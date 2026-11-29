@@ -1,4 +1,5 @@
 """Generate the overhead lights panel: `python -m panel.overhead.lights`."""
+
 from pathlib import Path
 
 from panel.commons import write_scad

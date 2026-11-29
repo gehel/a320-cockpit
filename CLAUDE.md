@@ -23,12 +23,14 @@ Shared and standalone pieces:
 
 ## Commands
 
-No tests, linters or CI are configured.
-
 ```bash
 poetry install            # package-mode = false: installs dependencies only, the repo isn't a package
 poetry run python -m panel.overhead.lights   # from the repo root
+poetry run ruff check && poetry run ruff format --check
+poetry run mypy
 ```
+
+Ruff and mypy skip the BOSL2 submodule. Ruff's formatter removes blank lines inside a bracketed list, so the panel descriptions group their components with `# …` comments instead.
 
 Each panel package has a `__main__.py` that writes `target/out.scad` and `target/out.kicad_sch` inside the panel's directory. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
 

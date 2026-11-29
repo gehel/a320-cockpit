@@ -1,12 +1,14 @@
 from pathlib import Path
 
-from panel.commons import KICAD_TEMPLATE, Line, KorrySwitch, FlipSwitch, Potentiometer, Label
 from skip import Schematic
+
+from panel.commons import KICAD_TEMPLATE, FlipSwitch, KorrySwitch, Label, Line, Potentiometer
 
 panel_x = 310
 panel_y = 130
 
 components = [
+    # Separator lines
     Line('L1', (5, panel_y - 25), (5, 25)),
     Line('L2', (panel_x - 5, panel_y - 25), (panel_x - 5, 25)),
     Line('L3', (35, 110), (35, 90)),
@@ -22,7 +24,7 @@ components = [
     Line('L13', (93, 37), (93, 35)),
     Line('L14', (175, 43), (panel_x - 10, 43)),
     Line('L15', (237, 35), (237, 5)),
-
+    # Top row (y=100)
     Label('ANTI ICE', 65, 120, text='ANTI ICE', size=3),
     KorrySwitch('WING', 20, 100, text='WING'),
     KorrySwitch('ENG 1', 80, 100, text='ENG 1'),
@@ -35,21 +37,31 @@ components = [
     KorrySwitch('MODE_SEL', 220, 100, text='MODE SEL', text_right='AUTO', text_right_direction='ttb'),
     Potentiometer('LDG_ELEV', 250, 100, text_top_1='LDG ELEV', text_top_2='AUTO'),
     KorrySwitch('DITCHING', 280, 100, text='DITCHING'),
-
-    FlipSwitch('STROBE', 20, 60, text_top_1='STROBE', text_top_2='ON', text_right='AUTO', text_bottom='OFF',
-               text_right_direction='ttb'),
+    # Middle row (y=60)
+    FlipSwitch(
+        'STROBE',
+        20,
+        60,
+        text_top_1='STROBE',
+        text_top_2='ON',
+        text_right='AUTO',
+        text_bottom='OFF',
+        text_right_direction='ttb',
+    ),
     FlipSwitch('BEACON', 50, 60, text_top_1='BEACON', text_top_2='ON', text_bottom='OFF'),
     Label('EXT_LT', 65, 80, text='EXT LT', size=3),
     FlipSwitch('EXT_LT_WING', 80, 60, text_top_1='WING', text_top_2='ON', text_bottom='OFF'),
     FlipSwitch('EXT_LT_NAV_LOGO', 110, 60, text_top_1='NAV & LOGO', text_top_2='2', text_right='1', text_bottom='OFF'),
     Label('APU', 150, 80, text='APU', size=3),
     KorrySwitch('APU_MASTER_SW', 150, 60, text='MASTER SW'),
-    Potentiometer('OVHD_INTEG_LT', 190, 60, text_top_1='OVHD INTEG LT', text_bottom_left='OFF', text_bottom_right='BRT'),
+    Potentiometer(
+        'OVHD_INTEG_LT', 190, 60, text_top_1='OVHD INTEG LT', text_bottom_left='OFF', text_bottom_right='BRT'
+    ),
     FlipSwitch('LT', 220, 60, text_top_1='ICE IND &', text_top_2='STBY COMPASS', text_bottom='OFF'),
     Label('INT_LT', 235, 80, text='INT LT', size=3),
     FlipSwitch('INT_LT_', 250, 60, text_top_2='DOME', text_right_up='BRT', text_right='DIM', text_right_down='OFF'),
     FlipSwitch('ANN_LT', 280, 60, text_top_2='ANN LT', text_right_up='TEST', text_right='BRT', text_right_down='DIM'),
-
+    # Bottom row (y=20)
     FlipSwitch('RUNWAY TURN OFF', 20, 20, text_top_1='RUNWAY TURN OFF', text_top_2='ON', text_bottom='OFF'),
     FlipSwitch('LAND_L', 50, 20, text_top_2='L'),
     Label('LAND', 65, 37, text='LAND'),
@@ -57,8 +69,16 @@ components = [
     FlipSwitch('TAXI', 110, 20, text_top_2='NOSE', text_right_up='T.O', text_right='TAXI', text_right_down='OFF'),
     KorrySwitch('APU_START', 150, 20, text='START'),
     FlipSwitch('SEAT_BELTS', 190, 20, text_top_1='SEAT BELTS', text_top_2='ON', text_bottom='OFF'),
-    FlipSwitch('NO_SMOKING', 220, 20, text_top_1='NO SMOKING', text_top_2='ON', text_right='AUTO', text_bottom='OFF',
-               text_right_direction='ttb'),
+    FlipSwitch(
+        'NO_SMOKING',
+        220,
+        20,
+        text_top_1='NO SMOKING',
+        text_top_2='ON',
+        text_right='AUTO',
+        text_bottom='OFF',
+        text_right_direction='ttb',
+    ),
     Label('SIGNS', 242, 40, text='SIGNS', size=3),
     KorrySwitch('EMER_EXT_LT', 250, 20),
     Label('EMER_EXT_LT_LABEL', 265, 33, text='EMER EXT LT'),

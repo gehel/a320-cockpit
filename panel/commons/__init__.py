@@ -1,7 +1,7 @@
 import os
 from abc import ABC, abstractmethod
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 COMMONS_DIR = Path(__file__).resolve().parent
 PANELS_SCAD = COMMONS_DIR / 'panels.scad'
@@ -18,7 +18,6 @@ $fn=100;
 
 
 class Component:
-
     def __init__(self, id: str):
         self.id = id
 
@@ -30,8 +29,7 @@ class Component:
 
 
 class Line(Component):
-
-    def __init__(self, id: str, start:tuple[int, int], end:tuple[int, int]):
+    def __init__(self, id: str, start: tuple[int, int], end: tuple[int, int]):
         super().__init__(id)
         self.start = start
         self.end = end
@@ -73,8 +71,15 @@ class PositionedComponent(Component, ABC):
 
 
 class KorrySwitch(PositionedComponent):
-
-    def __init__(self, id: str, x: int, y: int, text: str | None = None, text_right: str | None = None, text_right_direction: str | None = None) -> None:
+    def __init__(
+        self,
+        id: str,
+        x: int,
+        y: int,
+        text: str | None = None,
+        text_right: str | None = None,
+        text_right_direction: str | None = None,
+    ) -> None:
         super().__init__(id, x, y)
         self.text = text
         self.text_right = text_right
@@ -96,8 +101,19 @@ class KorrySwitch(PositionedComponent):
 
 
 class FlipSwitch(PositionedComponent):
-
-    def __init__(self, id: str, x: int, y: int, text_top_1: str | None = None, text_top_2: str | None = None, text_right_up: str | None = None, text_right: str | None = None, text_right_down: str | None = None, text_bottom: str | None = None, text_right_direction: str | None = None) -> None:
+    def __init__(
+        self,
+        id: str,
+        x: int,
+        y: int,
+        text_top_1: str | None = None,
+        text_top_2: str | None = None,
+        text_right_up: str | None = None,
+        text_right: str | None = None,
+        text_right_down: str | None = None,
+        text_bottom: str | None = None,
+        text_right_direction: str | None = None,
+    ) -> None:
         super().__init__(id, x, y)
         self.text_top_1 = text_top_1
         self.text_top_2 = text_top_2
@@ -124,15 +140,23 @@ class FlipSwitch(PositionedComponent):
         if self.text_right_direction:
             args.append(f'text_right_direction="{self.text_right_direction}"')
 
-        return  f'switch_outline({", ".join(args)})'
+        return f'switch_outline({", ".join(args)})'
 
     def _hole(self) -> str:
         return 'switch_hole()'
 
 
 class Potentiometer(PositionedComponent):
-
-    def __init__(self, id: str, x: int, y: int, text_top_1: str | None = None, text_top_2: str | None = None, text_bottom_left: str | None = None, text_bottom_right: str | None = None) -> None:
+    def __init__(
+        self,
+        id: str,
+        x: int,
+        y: int,
+        text_top_1: str | None = None,
+        text_top_2: str | None = None,
+        text_bottom_left: str | None = None,
+        text_bottom_right: str | None = None,
+    ) -> None:
         super().__init__(id, x, y)
         self.text_top_1 = text_top_1
         self.text_top_2 = text_top_2
@@ -149,15 +173,21 @@ class Potentiometer(PositionedComponent):
             args.append(f'text_bottom_left="{self.text_bottom_left}"')
         if self.text_bottom_right:
             args.append(f'text_bottom_right="{self.text_bottom_right}"')
-        return  f'pot_outline({", ".join(args)})'
+        return f'pot_outline({", ".join(args)})'
 
     def _hole(self) -> str:
         return 'pot_hole()'
 
 
 class Label(PositionedComponent):
-
-    def __init__(self, id: str, x: int, y: int, text: str | None = None, size: float | None = None,) -> None:
+    def __init__(
+        self,
+        id: str,
+        x: int,
+        y: int,
+        text: str | None = None,
+        size: float | None = None,
+    ) -> None:
         super().__init__(id, x, y)
         self.text = text
         self.size = size
@@ -168,7 +198,7 @@ class Label(PositionedComponent):
             args.append(f'text="{self.text}"')
         if self.size:
             args.append(f'size={self.size}')
-        return  f'label({", ".join(args)})'
+        return f'label({", ".join(args)})'
 
     def _hole(self) -> str:
         return ''
@@ -176,16 +206,14 @@ class Label(PositionedComponent):
 
 def main_panel(x: int, y: int, components: Sequence[Component]) -> str:
 
-    head = ('difference() {\n'
-            'color("grey")\n'
-            'linear_extrude(backplate_thickness)\n'
-            f'rounded_square(x={x}, y={y}, r=3, center=false  );\n')
+    head = (
+        'difference() {\n'
+        'color("grey")\n'
+        'linear_extrude(backplate_thickness)\n'
+        f'rounded_square(x={x}, y={y}, r=3, center=false  );\n'
+    )
 
-    return '\n'.join([
-        head,
-        '\n'.join([c.hole() for c in components if c.hole()]),
-        '}'
-    ])
+    return '\n'.join([head, '\n'.join([c.hole() for c in components if c.hole()]), '}'])
 
 
 def write_scad(file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int):
