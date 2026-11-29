@@ -24,11 +24,10 @@ Shared and standalone pieces:
 ## Commands
 
 ```bash
-poetry install            # package-mode = false: installs dependencies only, the repo isn't a package
-poetry run python -m panel.overhead.lights   # from the repo root
-poetry run ruff check && poetry run ruff format --check
-poetry run mypy
-poetry run pytest                                   # with coverage
+make install      # BOSL2 submodule + poetry install (package-mode = false: dependencies only)
+make check        # lint (ruff check + ruff format --check), typecheck (mypy), test (pytest with coverage)
+make format       # ruff format + safe fixes
+make generate     # run every panel generator: python -m panel.<area>.<panel>, from the repo root
 poetry run pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test
 ```
 
