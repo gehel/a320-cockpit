@@ -533,7 +533,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "04a7372e-a195-4aa9-87ea-83cb5747fb56")
 		(at 236.5 101.7)
@@ -559,7 +559,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2957,7 +2957,7 @@
 			(uuid "38327085-2dc8-4c6b-b01f-430d7b8a26b4")
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "197f0de5-b9d1-408e-8393-12933c932cf7")
 		(at 58.5 101.7)
@@ -2983,7 +2983,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3524,7 +3524,7 @@
 			(uuid "0761a891-6827-4bea-a94a-72e38ffb77ad")
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "230edb96-ce89-4620-b157-aa66310a214c")
 		(at 210 136.8)
@@ -3550,7 +3550,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4751,7 +4751,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "3241fc6e-1ca2-47f3-8e06-51a1be5822ed")
 		(at 186 65.2)
@@ -4777,7 +4777,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5203,7 +5203,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "37e6cdea-f48b-4e9c-ba29-b70b1e2ac674")
 		(at 265.5 138.3)
@@ -5229,7 +5229,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6491,7 +6491,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "4370852c-0318-4905-8992-f16168a32ca6")
 		(at 79 136.8)
@@ -6517,7 +6517,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7775,7 +7775,7 @@
 			(uuid "f6889d54-3215-4e6c-8b95-a1d25fe34bdb")
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "56988cdc-cf78-429b-9043-6fccd140af70")
 		(at 211 105.5)
@@ -7801,7 +7801,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10568,7 +10568,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "77214b40-0974-484c-b7e0-ccd8db6af204")
 		(at 34.5 135.8)
@@ -10594,7 +10594,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11047,7 +11047,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "7ec63fcc-d8ec-4c24-9631-61b4fdcecf12")
 		(at 186.5 134.7)
@@ -11073,7 +11073,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12024,7 +12024,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "9bb0a738-cc66-4218-acd5-b0899f354221")
 		(at 35.5 100)
@@ -12050,7 +12050,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13751,7 +13751,7 @@
 			)
 		)
 	)
-	(footprint "Library:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
+	(footprint "a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
 		(layer "F.Cu")
 		(uuid "ab8c334c-f5b7-481e-a056-571fa1ede9c4")
 		(at 185.5 107.5)
@@ -13779,7 +13779,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
+		(property "Footprint" "a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14615,7 +14615,7 @@
 			(uuid "ecdb7ea0-267b-499c-8bf8-9be2efdd6859")
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "b34243b4-c78c-4ac8-aca7-cb946d76efba")
 		(at 98.5 104.5)
@@ -14641,7 +14641,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15317,7 +15317,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "bea49ab8-ea5d-47fd-b1c3-8530fa4b9eb3")
 		(at 102.5 137.2)
@@ -15343,7 +15343,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17056,7 +17056,7 @@
 			)
 		)
 	)
-	(footprint "Library:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
+	(footprint "a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
 		(layer "F.Cu")
 		(uuid "d40be519-0b87-47ab-ac06-6d865688f3d9")
 		(at 238.1 70)
@@ -17084,7 +17084,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
+		(property "Footprint" "a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17395,7 +17395,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "d7dec79e-1f32-4f30-b20b-9b7280ae0afc")
 		(at 115.5 141.5)
@@ -17421,7 +17421,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18853,7 +18853,7 @@
 			)
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "df0e9cd2-76b2-4173-bd20-3206f27ee8fb")
 		(at 121 108.5)
@@ -18879,7 +18879,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21419,7 +21419,7 @@
 			(uuid "51ca5c28-9824-4b28-9b49-c6482880137a")
 		)
 	)
-	(footprint "Library:ToggleSwitch_MTS-102_SPDT"
+	(footprint "a320:ToggleSwitch_MTS-102_SPDT"
 		(layer "F.Cu")
 		(uuid "fde3c113-bfef-4344-9b26-fe40054ceb47")
 		(at 263.5 102.2)
@@ -21445,7 +21445,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

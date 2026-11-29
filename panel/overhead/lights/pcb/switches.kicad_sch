@@ -2022,7 +2022,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
+		(property "Footprint" "a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
 			(at 80.01 127 0)
 			(effects
 				(font
@@ -2162,7 +2162,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 30.48 50.8 0)
 			(effects
 				(font
@@ -2299,7 +2299,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 30.48 76.2 0)
 			(effects
 				(font
@@ -2502,7 +2502,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 30.48 152.4 0)
 			(effects
 				(font
@@ -2573,7 +2573,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 132.08 50.8 0)
 			(effects
 				(font
@@ -2644,7 +2644,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 30.48 25.4 0)
 			(effects
 				(font
@@ -2715,7 +2715,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 81.28 25.4 0)
 			(effects
 				(font
@@ -2984,7 +2984,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 132.08 127 0)
 			(effects
 				(font
@@ -3055,7 +3055,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 81.28 50.8 0)
 			(effects
 				(font
@@ -3192,7 +3192,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 81.28 76.2 0)
 			(effects
 				(font
@@ -3263,7 +3263,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
+		(property "Footprint" "a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
 			(at 105.41 127 0)
 			(effects
 				(font
@@ -3601,7 +3601,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 30.48 127 0)
 			(effects
 				(font
@@ -3672,7 +3672,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 30.48 177.8 0)
 			(effects
 				(font
@@ -3809,7 +3809,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 132.08 25.4 0)
 			(effects
 				(font
@@ -3946,7 +3946,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 132.08 76.2 0)
 			(effects
 				(font
@@ -4017,7 +4017,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 132.08 101.6 0)
 			(effects
 				(font
@@ -4220,7 +4220,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:ToggleSwitch_MTS-102_SPDT"
+		(property "Footprint" "a320:ToggleSwitch_MTS-102_SPDT"
 			(at 30.48 101.6 0)
 			(effects
 				(font
