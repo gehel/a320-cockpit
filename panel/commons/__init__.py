@@ -17,7 +17,7 @@ $fn=100;
 """
 
 
-class Component(ABC):
+class Component:
 
     def __init__(self, id: str):
         self.id = id
@@ -40,7 +40,7 @@ class Line(Component):
         return f'line([{self.start[0]}, {self.start[1]}], [{self.end[0]}, {self.end[1]}]);'
 
 
-class PositionedComponent(Component):
+class PositionedComponent(Component, ABC):
     def __init__(self, id: str, x: int, y: int) -> None:
         super().__init__(id)
         self.x = x
@@ -74,7 +74,7 @@ class PositionedComponent(Component):
 
 class KorrySwitch(PositionedComponent):
 
-    def __init__(self, id: str, x: int, y: int, text:str=None, text_right:str=None, text_right_direction:str=None) -> None:
+    def __init__(self, id: str, x: int, y: int, text: str | None = None, text_right: str | None = None, text_right_direction: str | None = None) -> None:
         super().__init__(id, x, y)
         self.text = text
         self.text_right = text_right
@@ -97,7 +97,7 @@ class KorrySwitch(PositionedComponent):
 
 class FlipSwitch(PositionedComponent):
 
-    def __init__(self, id: str, x: int, y: int, text_top_1:str=None, text_top_2:str=None, text_right_up:str=None, text_right:str=None, text_right_down:str=None, text_bottom:str=None, text_right_direction:str=None) -> None:
+    def __init__(self, id: str, x: int, y: int, text_top_1: str | None = None, text_top_2: str | None = None, text_right_up: str | None = None, text_right: str | None = None, text_right_down: str | None = None, text_bottom: str | None = None, text_right_direction: str | None = None) -> None:
         super().__init__(id, x, y)
         self.text_top_1 = text_top_1
         self.text_top_2 = text_top_2
@@ -132,7 +132,7 @@ class FlipSwitch(PositionedComponent):
 
 class Potentiometer(PositionedComponent):
 
-    def __init__(self, id: str, x: int, y: int, text_top_1:str=None, text_top_2:str=None, text_bottom_left:str=None, text_bottom_right:str=None) -> None:
+    def __init__(self, id: str, x: int, y: int, text_top_1: str | None = None, text_top_2: str | None = None, text_bottom_left: str | None = None, text_bottom_right: str | None = None) -> None:
         super().__init__(id, x, y)
         self.text_top_1 = text_top_1
         self.text_top_2 = text_top_2
@@ -157,7 +157,7 @@ class Potentiometer(PositionedComponent):
 
 class Label(PositionedComponent):
 
-    def __init__(self, id: str, x: int, y: int, text:str=None, size:float=None,) -> None:
+    def __init__(self, id: str, x: int, y: int, text: str | None = None, size: float | None = None,) -> None:
         super().__init__(id, x, y)
         self.text = text
         self.size = size
