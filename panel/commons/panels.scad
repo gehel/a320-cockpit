@@ -1,4 +1,4 @@
-use <BOSL2/std.scad>
+include <BOSL2/std.scad>
 
 
 backplate_thickness=3;

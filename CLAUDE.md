@@ -32,11 +32,15 @@ cd panel/overhead/lights && PYTHONPATH=../../.. poetry run python __init__.py
 
 The generator uses paths relative to the working directory (`target/…`, `../../commons/kicad-template/…`) and imports `from panel.commons import …`. Run it from the panel's directory with the repo root on `PYTHONPATH`. It writes `target/out.scad` and `target/out.kicad_sch`.
 
-Rendering the faceplate requires [BOSL2](https://github.com/BelfrySCAD/BOSL2) on OpenSCAD's library path (`panels.scad` does `use <BOSL2/std.scad>`):
+[BOSL2](https://github.com/BelfrySCAD/BOSL2) is a git submodule at `panel/commons/BOSL2`, pinned to a release tag. `panels.scad` includes it with a path relative to itself, so no OpenSCAD library path setup is needed. Clone with `--recurse-submodules`, or run `git submodule update --init`.
 
 ```bash
-openscad -o lights.stl panel/overhead/lights/a320-overhead-lights.scad
+openscad --hardwarnings --backend=manifold -o lights.stl panel/overhead/lights/a320-overhead-lights.scad
 ```
+
+- **`--hardwarnings`:** without it, a missing library is only a warning. OpenSCAD then silently drops every call into it and exports a blank plate.
+- **Manifold backend:** needs OpenSCAD 2025 or later and renders in seconds. OpenSCAD 2021.01 (the Ubuntu package) has no `--backend` option and needs more than 10 minutes on CGAL.
+- **`include`, not `use`:** BOSL2 only works when it is `include`d. With `use`, its special variables are undefined.
 
 KiCad 9 is installed as a snap, so the CLI is `kicad.kicad-cli`. The snap has a private `/tmp`, so write its reports under the home directory, not `/tmp`:
 

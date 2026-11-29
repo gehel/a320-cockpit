@@ -1,0 +1,3 @@
+[submodule "panel/commons/BOSL2"]
+	path = panel/commons/BOSL2
+	url = https://github.com/BelfrySCAD/BOSL2.git
