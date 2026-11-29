@@ -28,6 +28,7 @@ make install      # BOSL2 submodule + poetry install (package-mode = false: depe
 make check        # lint (ruff check + ruff format --check), typecheck (mypy), test (pytest with coverage)
 make format       # ruff format + safe fixes
 make generate     # run every panel generator: python -m panel.<area>.<panel>, from the repo root
+make faceplates   # render every faceplate .scad to build/faceplates/**.stl (OpenSCAD in Docker)
 poetry run pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test
 ```
 
@@ -38,6 +39,8 @@ Ruff and mypy skip the BOSL2 submodule. Ruff's formatter removes blank lines ins
 Each panel package has a `__main__.py` that writes `target/out.scad` and `target/out.kicad_sch` inside the panel's directory. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
 
 [BOSL2](https://github.com/BelfrySCAD/BOSL2) is a git submodule at `panel/commons/BOSL2`, pinned to a release tag. `panels.scad` includes it with a path relative to itself, so no OpenSCAD library path setup is needed. Clone with `--recurse-submodules`, or run `git submodule update --init`.
+
+`make faceplates` runs OpenSCAD from a pinned Docker image (`OPENSCAD_IMAGE` in the Makefile), the same one CI uses. With a local OpenSCAD 2025 or later, use `make faceplates OPENSCAD=openscad`. The render command it runs is:
 
 ```bash
 openscad --hardwarnings --backend=manifold -o lights.stl panel/overhead/lights/a320-overhead-lights.scad
@@ -61,6 +64,7 @@ KiCad review skills from [kicad-happy](https://github.com/aklofas/kicad-happy) a
 GitHub Actions workflows in `.github/workflows/` run on every pull request and on pushes to `main`:
 
 - `python.yml`: `make lint`, `make typecheck` and `make test` on Python 3.10 (the `requires-python` floor) and 3.14. Poetry is pinned to the version that wrote `poetry.lock`; bump both together.
+- `faceplates.yml`: `make faceplates` with the BOSL2 submodule checked out, then uploads the STLs as the `faceplates` artifact.
 
 Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:latest`.
 

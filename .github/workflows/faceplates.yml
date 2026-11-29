@@ -1,0 +1,34 @@
+name: Faceplates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  render:
+    name: Render faceplates
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true  # BOSL2
+
+      # Renders in the pinned OpenSCAD image (see OPENSCAD_IMAGE in the Makefile).
+      # --hardwarnings turns a missing library or unknown module into a failure.
+      - name: Render
+        run: make faceplates
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: faceplates
+          path: build/faceplates/
+          if-no-files-found: error
+          retention-days: ${{ github.event_name == 'push' && 90 || 14 }}
