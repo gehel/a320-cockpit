@@ -99,6 +99,29 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - For each component it clones the matching template, sets the reference to the component `id`, moves the symbol to the panel (x, y), then deletes the templates. Only `FlipSwitch` is handled so far.
 - Component `id`s are meant to become KiCad references, so they need to be unique.
 
+## KiCad schematic writer (`panel/commons/kicad/`)
+
+Writes KiCad 9 schematics from a `Circuit`: a list of `Part`s (reference, library id, value, footprint, net per pin number).
+
+- `sexpr.py`: a small S-expression parser and writer. Atoms stay text, so numbers round-trip exactly; quoted strings are `QStr`.
+- `symbols.py`: loads `.kicad_sym` libraries, flattens derived symbols (`extends`), and gives pin positions and symbol extents. `Libraries()` loads `kicad-lib/stock/*.kicad_sym` (nickname = file name) and `kicad-lib/*.kicad_sym`.
+- `schematic.py`: `write_schematic` lays parts out in titled sections, flowing left to right, on the smallest paper from A3 to A0 that fits.
+  - Pins aren't wired to each other. Each connected pin gets a 2.54 mm wire stub ending in a net label, or a power symbol for `+5V`, `+12V` and `GND`. Unconnected pins get a no-connect flag, so ERC stays clean.
+  - `Circuit.check` rejects unknown pins, duplicate references and signal nets with a single pin.
+  - UUIDs are `uuid5` of the project and the element, so regenerating an unchanged circuit writes an identical file and KiCad keeps the schematic–PCB links. `root_uuid(project)` is the root sheet's.
+  - Symbols are placed unrotated, on a 2.54 mm grid. Power symbols are rotated to point away from their pin.
+- `project.py`: `write_project` points a project at the generated root sheet and writes `sym-lib-table`/`fp-lib-table` for the shared libraries. A new project starts from `empty.kicad_pro` and `empty.kicad_pcb`, saved by KiCad 9's `pcbnew`: KiBot crashes on minimal hand-written ones.
+- `tests/schematic_nets.py` rebuilds connectivity from a written schematic's geometry, independently of the writer. Tests compare it to the `Circuit`. KiCad's own netlist export (`kicad.kicad-cli sch export netlist`) gives the same nets.
+
+## KiCad libraries (`panel/commons/kicad-lib/`)
+
+Shared by every board; `README.md` there lists sources and licenses.
+
+- `a320`: project parts. The Korry switch symbol and footprint are original. The toggle (`ToggleSwitch_MTS-102_SPDT`) and pot (`Potentiometer_Bourns_PTV09A-1_Single_Vertical`) footprints were copied from the user's synth repo, with their 3D models (`a320.3dshapes/`). Footprints reference the models as `../a320.3dshapes/…`, a path KiCad resolves from the `.pretty` folder, so it works at any project depth.
+- `arduino-library`: the Arduino Mega 2560 Pro socket, vendored from Alarm-Siren's arduino-kicad-library (CC-BY-SA 4.0). The symbol came from the user's old schematic, already in KiCad 8 format; upstream's file is KiCad 6.
+- `stock/`: copies of the KiCad 9.0.7 stock symbols the generators place, flattened, so generation works without KiCad (CI). Generated schematics keep the stock library ids (`74xx:74HC165`), so KiCad links them to its own libraries. Refresh them, for instance for the KiCad 10 upgrade, with `python -m panel.commons.kicad.vendor <KiCad symbols dir>` (`/snap/kicad/current/usr/share/kicad/symbols` here); the list is `STOCK` in `vendor.py`.
+- Project lib tables point to the libraries with `${KIPRJMOD}/<relative path>/…`.
+
 ## Overhead lights PCB (`panel/overhead/lights/pcb/`)
 
 - Hierarchical schematic. The root sheet links these sub-sheets:
@@ -110,9 +133,6 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - Logic runs at 5 V.
 - Footprints are placed but **not routed**. The tracks of the board ordered in Feb 2025 were ripped up when the Korry switches were introduced. `kibot.yaml` sets `ignore_unconnected` until routing is done. The placement predates the 3D panel and does not follow its coordinates.
 - DRC currently fails with 7 `copper_edge_clearance` errors. The board outline is 308.6 × 106.3 mm (y = 26 to 132.3), but the bottom row of switches sits at y = 135 to 141, across the bottom edge. The driver ICs, Arduino, resistors, capacitors and barrel jack are still parked outside the board, at negative y.
-- Custom parts live in the shared `a320` library in `panel/commons/kicad-lib/` (`a320.kicad_sym`, `a320.pretty/`).
-  - Each panel's `pcb/fp-lib-table` and `pcb/sym-lib-table` point to it with `${KIPRJMOD}/../../../commons/kicad-lib/…`. A panel at a different depth needs a different number of `../`.
-  - The toggle (`ToggleSwitch_MTS-102_SPDT`) and pot (`Potentiometer_Bourns_PTV09A-1_Single_Vertical`) footprints were copied from the user's synth repo. Their 3D models were copied too, into `a320.3dshapes/`. Footprints reference them as `../a320.3dshapes/…`, a path KiCad resolves from the `.pretty` folder, so it works at any project depth.
 - The Korry footprint: LED on pads 1/2 and 9/10, DPDT on 3–8 at 2.5 mm pitch, plus two 1×10 mm Edge.Cuts slots at x = ±9.5. It is untested on hardware; check it against the panel's Korry cut-out before relying on it.
 - The Arduino socket (`PCM_arduino-library:Clone_Mega2560_Pro_Socket`) comes from KiCad's Plugin and Content Manager and isn't vendored. ERC/DRC report it as one `footprint_link_issues` / `lib_footprint_issues` warning.
 - File format: the PCB project is KiCad 8 and the KiCad template is KiCad 9. Saving from KiCad 9 upgrades the format.
