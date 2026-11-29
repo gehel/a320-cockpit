@@ -62,7 +62,7 @@ openscad --hardwarnings --backend=manifold -o lights.stl panel/overhead/lights/a
 `make pcbs` runs [KiBot](https://github.com/INTI-CMNB/KiBot) from a pinned Docker image (`KIBOT_IMAGE` in the Makefile: KiBot 1.9.1, KiCad 9.0.7). It uses the shared config `kibot.yaml`:
 
 - **Outputs:** schematic PDF, layer prints, top and bottom renders, BoM, interactive BoM, gerbers and drill files plus a zip of them, and an HTML index (`*-navigate.html`).
-- **Checks:** ERC and DRC. Both run before the outputs. DRC has `dont_stop`, so the outputs are still built. `kibot -F` then makes the run fail at the end if a check found errors.
+- **Checks:** ERC and DRC. Both run before the outputs. DRC has `dont_stop`, so the outputs are still built, and `kibot -D` keeps going when an output fails (an empty board has no interactive BoM, for instance). `kibot -F` then makes the run fail at the end.
 
 For a quick manual check, KiCad 9 is installed locally as a snap, so the CLI is `kicad.kicad-cli`. The snap has a private `/tmp`, so write its reports under the home directory, not `/tmp`:
 

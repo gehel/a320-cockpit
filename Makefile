@@ -54,13 +54,13 @@ build/faceplates/%.stl: panel/%.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
 	$(OPENSCAD) --hardwarnings --backend=manifold -o $@ $<
 
-# -F: fail at the end when a check (DRC with dont_stop) found errors, after building every output.
-# Every project is built even if an earlier one fails.
+# -D: keep going when an output fails; -F: then fail at the end, as for a check (DRC with dont_stop)
+# that found errors. Every project is built even if an earlier one fails.
 pcbs:  ## Check (ERC, DRC) and build every PCB with KiBot into build/pcb/
 	@status=0; for project in $(PCB_PROJECTS); do \
 		base=$${project%.kicad_pro}; panel=$${project#panel/}; panel=$${panel%/pcb/*}; \
 		echo "== $$panel"; \
-		$(KIBOT) -F -c kibot.yaml -e $$base.kicad_sch -b $$base.kicad_pcb -d build/pcb/$$panel || status=1; \
+		$(KIBOT) -D -F -c kibot.yaml -e $$base.kicad_sch -b $$base.kicad_pcb -d build/pcb/$$panel || status=1; \
 	done; exit $$status
 
 clean:  ## Remove build outputs and caches
