@@ -14,6 +14,8 @@ dependencies = [
 dev = [
     "ruff (>=0.17.6,<0.18.0)",
     "mypy (>=2.4.1,<3.0.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
 ]
 
 [tool.poetry]
@@ -39,9 +41,24 @@ select = [
 [tool.ruff.format]
 quote-style = "single"
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["--cov=panel", "--cov-report=term-missing"]
+filterwarnings = [
+    "error",
+    # kicad-skip has invalid escape sequences in its regular expressions: a
+    # DeprecationWarning up to Python 3.11, a SyntaxWarning since 3.12
+    "ignore:invalid escape sequence:DeprecationWarning",
+    "ignore:invalid escape sequence:SyntaxWarning",
+]
+
+[tool.coverage.run]
+omit = ["panel/commons/BOSL2/*"]
+
 [tool.mypy]
 python_version = "3.10"
-files = ["panel"]
+files = ["panel", "tests"]
 exclude = ["^panel/commons/BOSL2/"]
 check_untyped_defs = true
 warn_unused_ignores = true

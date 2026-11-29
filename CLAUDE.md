@@ -28,7 +28,11 @@ poetry install            # package-mode = false: installs dependencies only, th
 poetry run python -m panel.overhead.lights   # from the repo root
 poetry run ruff check && poetry run ruff format --check
 poetry run mypy
+poetry run pytest                                   # with coverage
+poetry run pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test
 ```
+
+pytest turns warnings into errors, except the "invalid escape sequence" warnings from kicad-skip's own code. `tests/test_overhead_lights.py` checks that the overhead lights description reproduces the holes and lines of the hand-written `a320-overhead-lights.scad`. Change both together.
 
 Ruff and mypy skip the BOSL2 submodule. Ruff's formatter removes blank lines inside a bracketed list, so the panel descriptions group their components with `# …` comments instead.
 
