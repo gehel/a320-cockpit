@@ -56,6 +56,14 @@ kicad.kicad-cli pcb drc -o drc.rpt panel/overhead/lights/pcb/a320-overhead-light
 
 KiCad review skills from [kicad-happy](https://github.com/aklofas/kicad-happy) are pinned in `skills-lock.json` and their install folder `.claude/skills/` is gitignored. Restore them with `npx skills experimental_install`.
 
+## CI
+
+GitHub Actions workflows in `.github/workflows/` run on every pull request and on pushes to `main`:
+
+- `python.yml`: `make lint`, `make typecheck` and `make test` on Python 3.10 (the `requires-python` floor) and 3.14. Poetry is pinned to the version that wrote `poetry.lock`; bump both together.
+
+Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:latest`.
+
 ## Faceplate generation
 
 - Class hierarchy in `panel/commons/__init__.py`: `Component` → `PositionedComponent(id, x, y)` → `KorrySwitch`, `FlipSwitch`, `Potentiometer`, `Label`. `Line` takes start and end points instead of a position.
