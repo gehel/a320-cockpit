@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-3D-printed panels and their backing PCBs for a home A320 cockpit simulator. The first panel is the overhead lights panel (anti-ice, ext/int lights, APU, cabin press, signs). A 3 mm OpenSCAD faceplate holds toggle switches, potentiometers and Korry pushbuttons, and a PCB fixed behind it carries them.
+3D-printed panels and their backing PCBs for a home A320 cockpit simulator. The overhead panel's center column is described (see Panels below). A 3 mm OpenSCAD faceplate holds toggle switches, potentiometers, rotary selectors and Korry pushbuttons, and a PCB fixed behind it carries them.
 
 The goal is one abstract Python description per panel (a list of positioned components with labels, e.g. `panel/overhead/lights/__init__.py`) that generates as much as possible of both the faceplate and the KiCad project. Today the faceplate and the schematic are generated; PCB layout is still done by hand in KiCad.
 
@@ -150,6 +150,24 @@ Shared by every board; `README.md` there lists sources and licenses.
 - `arduino-library`: the Arduino Mega 2560 Pro socket, vendored from Alarm-Siren's arduino-kicad-library (CC-BY-SA 4.0). The symbol came from the user's old schematic, already in KiCad 8 format; upstream's file is KiCad 6.
 - `stock/`: copies of the KiCad 9.0.7 stock symbols the generators place, flattened, so generation works without KiCad (CI). Generated schematics keep the stock library ids (`74xx:74HC165`), so KiCad links them to its own libraries. Refresh them, for instance for the KiCad 10 upgrade, with `python -m panel.commons.kicad.vendor <KiCad symbols dir>` (`/snap/kicad/current/usr/share/kicad/symbols` here); the list is `STOCK` in `vendor.py`.
 - Project lib tables point to the libraries with `${KIPRJMOD}/<relative path>/…`.
+
+## Panels
+
+The overhead panel's center column, top to bottom, every panel 310 mm wide:
+
+| Package | Panels | Size (mm) |
+| --- | --- | --- |
+| `panel.overhead.fire_hyd_fuel` | FIRE, HYD and FUEL, stacked | 310 × 203 |
+| `panel.overhead.elec` | ELEC | 310 × 99 |
+| `panel.overhead.air_cond` | AIR COND | 310 × 112 |
+| `panel.overhead.lights` | ANTI ICE and CABIN PRESS; EXT LT, APU, INT LT and SIGNS | 310 × 130 |
+
+- In the cockpit, FIRE, HYD, FUEL, ELEC and AIR COND each span the column; ANTI ICE and CABIN PRESS sit side by side, merged in the lights panel. FIRE, HYD and FUEL are stacked into one panel so that the four panels fill the controller's four ports.
+- The side columns (ADIRS, FLT CTL, CALLS…) and the higher panels (circuit breakers, MAINT…) are deliberately not done yet.
+- Layouts follow the reference pictures on the aviationhunt.com A320 panel pages linked from `TODO.md`, scaled to 310 mm: positions are picture pixels converted by an `at(px, py)` function (AIR COND lists the converted millimetres). Synoptics, vertical panel names, boxed and bracketed labels are copied from the pictures. Our Korry switches are smaller than the real ones, so labels sit at the pictures' positions rather than against the switches.
+- Not modeled yet: guards (ENG and APU FIRE, RAT MAN ON, BLUE ELEC PUMP, IDG, RAM AIR), the large FIRE pushbuttons and the round TEST pushbuttons (all Korry switches here).
+- The new panels' boards are KiCad's empty board, waiting for "Update PCB from schematic" and a layout.
+- Preview a faceplate without a slicer: `openscad --render --projection=ortho --camera=0,0,0,0,0,0,0 --viewall --autocenter --imgsize=2000,1300 -o top.png <panel>.scad`, with the same Docker image and `--backend=manifold`. Compare it with the reference picture.
 
 ## Controller board (`panel/commons/controller/`)
 

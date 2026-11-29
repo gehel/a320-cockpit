@@ -4,6 +4,8 @@
 
 Each panel board reads its switches through 74HC165 shift registers and lights its Korry LEDs and backlight through TLC5917 LED drivers, both supported by MobiFlight. Two 2x5 ribbon cables and a 12 V cable connect it to the controller board, an Arduino Mega 2560 Pro with four panel ports.
 
+The overhead panel's center column is done, as four panels 310 mm wide: FIRE, HYD and FUEL stacked, ELEC, AIR COND, and the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS).
+
 Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/`:
 
 - `__init__.py`: the panel described as positioned components (toggle switches, Korry pushbuttons, potentiometers, labels, lines) and its backlight. The faceplate and the board's schematic are generated from it.
