@@ -79,8 +79,8 @@ def test_momentary_switch_type() -> None:
 
 
 def test_limits_are_enforced() -> None:
-    with pytest.raises(ValueError, match='at most 2 pots'):
-        panel_circuit('t', 'T', [Potentiometer(f'P{i}', 0, 0) for i in range(3)])
+    with pytest.raises(ValueError, match='at most 3 pots'):
+        panel_circuit('t', 'T', [Potentiometer(f'P{i}', 0, 0) for i in range(4)])
     with pytest.raises(ValueError, match='at most 64'):
         panel_circuit('t', 'T', [KorrySwitch(f'K{i}', 0, 0) for i in range(65)])
     with pytest.raises(ValueError, match='collide'):

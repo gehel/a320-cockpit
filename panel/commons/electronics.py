@@ -7,7 +7,7 @@ and connects to the controller board (the Arduino) with three cables:
 
 - an input ribbon (2x5): up to two chains of four 74HC165, 64 inputs;
 - an output ribbon (2x5): the TLC5917 chain, its two dimming lines (Korry LEDs
-  and backlight are dimmed separately) and two pots;
+  and backlight are dimmed separately) and three pots;
 - a 2-pin 12 V power cable for the backlight.
 
 MobiFlight supports both chip types: each 74HC165 chain is an "input shift
@@ -47,7 +47,7 @@ OUTPUT_CABLE = {
     '5': 'LED_DATA',
     '6': 'ANNUN_OE',
     '7': 'BACKLIGHT_OE',
-    '8': 'GND',
+    '8': 'POT_C',
     '9': 'POT_A',
     '10': 'POT_B',
 }
@@ -55,7 +55,7 @@ POWER_CABLE = {'1': '+12V', '2': 'GND'}
 
 INPUT_CHAINS = ('A', 'B')
 CHIPS_PER_CHAIN = 4  # MobiFlight's limit for an input shift register
-POTS = ('POT_A', 'POT_B')
+POTS = ('POT_A', 'POT_B', 'POT_C')
 
 FOOTPRINTS = {
     'toggle': 'a320:ToggleSwitch_MTS-102_SPDT',

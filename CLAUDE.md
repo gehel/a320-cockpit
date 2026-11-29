@@ -108,7 +108,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 - **Cables to the controller.** Each panel has two 2×5 IDC ribbons and a 2-pin JST XH 12 V cable. Their pinouts are `INPUT_CABLE`, `OUTPUT_CABLE` and `POWER_CABLE`, and the controller board uses the same constants.
   - Input ribbon: two 74HC165 chains (`IN_A`, `IN_B`), each with its own clock, latch and data line.
-  - Output ribbon: the TLC5917 chain, its two dimming lines (`ANNUN_OE` for the Korry LEDs, `BACKLIGHT_OE` for the backlight; active low, on PWM pins), and two pots (`POT_A`, `POT_B`).
+  - Output ribbon: the TLC5917 chain, its two dimming lines (`ANNUN_OE` for the Korry LEDs, `BACKLIGHT_OE` for the backlight; active low, on PWM pins), and three pots (`POT_A`, `POT_B`, `POT_C`). Pin 8 was a second ground until the AIR COND panel needed a third pot.
   - Cable lines a panel doesn't use are left unconnected.
 - **Inputs.** Each switch contact goes to a 74HC165 input, pulled up by a 10k SIP network; the switch common goes to GND (MobiFlight reads a press as low).
   - Contacts are allocated in description order: chain A takes the first 4 chips, chain B the next 4. MobiFlight chains at most 4, so a panel has at most 64 inputs.
@@ -120,7 +120,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - `FlipSwitch(positions=2|3, momentary=False)`: an ON-ON switch uses contact C; an ON-OFF-ON switch uses A and C; B is the common.
   - `KorrySwitch(legends=(upper, lower))`: the push contact (NO1) is an input. The upper (pin 1) and lower (pin 9) LEDs are outputs named after their legends, with anodes on +5 V. A `None` legend leaves that LED off the board, so `legends=(None, None)` is a plain pushbutton (TEST, RAT MAN ON). The default `('UPPER', 'LOWER')` keeps the overhead lights panel's names.
   - `RotarySelector(positions=[...])`: a 1P12T rotary switch (`a320:rotary_switch_1P12T`, from the synth repo) with its stop set to the number of positions. Each position (pins 1 to n) is an input; the common (pin 13) goes to GND.
-  - `Potentiometer`: the wiper goes to a cable analog line; MobiFlight only reads pots on the Arduino's analog pins, so there are at most 2 per panel.
+  - `Potentiometer`: the wiper goes to a cable analog line; MobiFlight only reads pots on the Arduino's analog pins, so there are at most 3 per panel.
   - `Backlight(strings, leds_per_string)`: strings of LEDs on +12 V.
 - **Names.** Net names come from component ids (`ENG 1` → `ENG_1_PUSH`), and colliding names are an error. References are conventional (`SW`, `RV`, `U`, `RN`, `D`, `J`); the value is the component id.
 - **Footprints.** All parts are through-hole, from `FOOTPRINTS`: DIP-16 chips, and the `a320` footprints for switches, Korrys and pots.
@@ -153,7 +153,7 @@ Shared by every board; `README.md` there lists sources and licenses.
 
 An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with `PORTS` = 4 panel ports. Each port has an input ribbon, an output ribbon and a 12 V connector. `python -m panel.commons.controller` writes its schematic and `pin-map.md`, the Arduino pin behind each cable line, to `pcb/`.
 
-- Port pins (`port_pins`): 9 digital lines from D22–D53 and then D14–D17; the two dimming lines on PWM pins D2–D9; the pots on A0–A7. D0/D1 (USB serial) aren't used. D10–D13, D18–D21 and A8–A15 stay free for inputs MobiFlight can't read through shift registers, such as encoders.
+- Port pins (`port_pins`): 9 digital lines from D22–D53 and then D14–D17; the two dimming lines on PWM pins D2–D9; the pots on A0–A11. D0/D1 (USB serial) aren't used. D10–D13, D18–D21 and A12–A15 stay free for inputs MobiFlight can't read through shift registers, such as encoders.
 - Power: the Arduino runs from USB, and its 5V pin is left unconnected. A 12 V barrel jack feeds the panels' 12 V connectors and a Murata OKI-78SR-5/1.5 switching regulator. The regulator powers the ribbons' +5 V, because four panels' Korry LEDs draw about 0.9 A, more than USB can supply. If the 12 V supply is off while USB is on, the Arduino drives unpowered chips.
 - The board file is KiCad's empty board: DRC fails (no outline) until it is laid out.
 

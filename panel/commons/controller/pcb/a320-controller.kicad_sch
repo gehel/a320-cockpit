@@ -4005,13 +4005,49 @@
 		)
 		(uuid "091274c3-8c75-5201-8705-b7f33c80977b")
 	)
-	(no_connect
-		(at 45.72 110.49)
-		(uuid "93095953-9d4f-5026-a94b-4214df6062db")
+	(wire
+		(pts
+			(xy 45.72 110.49)
+			(xy 43.18 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7e1b3ff-5d07-59e7-8e85-cbffd7962960")
 	)
-	(no_connect
-		(at 45.72 113.03)
-		(uuid "9d6cd081-02da-5a36-a656-eadeebdfaa3a")
+	(label "P4_POT_B"
+		(at 43.18 110.49 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "672e5635-0044-510c-87b8-e226a16cfc6a")
+	)
+	(wire
+		(pts
+			(xy 45.72 113.03)
+			(xy 43.18 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bdb4367b-c198-55f3-a73c-97743673ef41")
+	)
+	(label "P4_POT_C"
+		(at 43.18 113.03 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "02d5bde2-3c1f-59dd-9018-86d1b00e68ea")
 	)
 	(no_connect
 		(at 45.72 115.57)
@@ -4040,7 +4076,7 @@
 		)
 		(uuid "2cd4c478-06b5-5f6f-9ef3-219dae4520c6")
 	)
-	(label "P2_POT_A"
+	(label "P1_POT_C"
 		(at 43.18 90.17 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4062,7 +4098,7 @@
 		)
 		(uuid "6fc30ffb-8040-5778-ab4d-ba4b9c51de1e")
 	)
-	(label "P2_POT_B"
+	(label "P2_POT_A"
 		(at 43.18 92.71 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4084,7 +4120,7 @@
 		)
 		(uuid "f38b15b4-c262-51d6-8ac0-14ec09645838")
 	)
-	(label "P3_POT_A"
+	(label "P2_POT_B"
 		(at 43.18 95.25 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4106,7 +4142,7 @@
 		)
 		(uuid "5b6a70c0-4bf7-52a5-96b5-256affaf8c6e")
 	)
-	(label "P3_POT_B"
+	(label "P2_POT_C"
 		(at 43.18 97.79 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4128,7 +4164,7 @@
 		)
 		(uuid "f79ebdfc-34f8-5f47-9552-c1c664cb05a9")
 	)
-	(label "P4_POT_A"
+	(label "P3_POT_A"
 		(at 43.18 100.33 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4150,7 +4186,7 @@
 		)
 		(uuid "38bd090b-d809-5174-9184-6be292eee16a")
 	)
-	(label "P4_POT_B"
+	(label "P3_POT_B"
 		(at 43.18 102.87 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4161,13 +4197,49 @@
 		)
 		(uuid "20e4a5bc-861e-5eae-9e81-8e733ebe15ce")
 	)
-	(no_connect
-		(at 45.72 105.41)
-		(uuid "e069e708-cdb0-5bf6-b00f-6fc96f19bac8")
+	(wire
+		(pts
+			(xy 45.72 105.41)
+			(xy 43.18 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "407b5110-67f9-57a8-99c2-dcfeb501b5da")
 	)
-	(no_connect
-		(at 45.72 107.95)
-		(uuid "436f8061-2d0f-5dd8-88fa-8dd9d4d00488")
+	(label "P3_POT_C"
+		(at 43.18 105.41 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1b418903-efe1-56df-ab32-06e895448712")
+	)
+	(wire
+		(pts
+			(xy 45.72 107.95)
+			(xy 43.18 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09dc56c0-8890-521a-9bc9-82c97832abe7")
+	)
+	(label "P4_POT_A"
+		(at 43.18 107.95 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2d16e51a-e24f-5f02-9b6d-d0aa666b2676")
 	)
 	(no_connect
 		(at 45.72 125.73)
@@ -7522,70 +7594,16 @@
 		)
 		(uuid "b20fab37-1aaa-593a-ab7e-307b8b0da064")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 121.92 261.62 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f42cc779-6a2c-5283-b726-cb74bd732b0b")
-		(property "Reference" "#PWR020"
-			(at 126.92 263.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(label "P1_POT_C"
+		(at 121.92 261.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "GND"
-			(at 126.92 261.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 121.92 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 121.92 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "282ce8e5-93b9-5f01-8628-cb3ee986a3c9")
-		)
-		(instances
-			(project "a320-controller"
-				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR020")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "48356321-7328-55aa-861a-b68e40cc72ee")
 	)
 	(wire
 		(pts
@@ -7696,7 +7714,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "484339d5-e361-5f50-a781-abca2a0c2e10")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR020"
 			(at 147.4 255.54 0)
 			(effects
 				(font
@@ -7746,7 +7764,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR021")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -7772,7 +7790,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "94c4e351-b464-5a77-bf7d-6f1b9289adae")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR021"
 			(at 147.4 258.08 0)
 			(effects
 				(font
@@ -7822,7 +7840,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR022")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -7939,7 +7957,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "96c9e7e0-2c80-5254-8ae1-e1ca1083c5df")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR022"
 			(at 180.42 255.54 0)
 			(effects
 				(font
@@ -7989,7 +8007,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR023")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -8103,7 +8121,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "6eb87872-781c-5a86-92f3-3d01cf608741")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR023"
 			(at 208.2 255.54 0)
 			(effects
 				(font
@@ -8153,7 +8171,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR024")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -8201,7 +8219,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "03a7328f-1b1f-5f77-b398-d4fae77be35a")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR024"
 			(at 208.2 260.62 0)
 			(effects
 				(font
@@ -8251,7 +8269,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR025")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -8299,7 +8317,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9a4020a0-21a1-5399-916a-7782777509a7")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR025"
 			(at 208.2 265.7 0)
 			(effects
 				(font
@@ -8349,7 +8367,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR026")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -8466,7 +8484,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5770a84a-f7c1-5137-a781-6e534240483a")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR026"
 			(at 241.38 255.54 0)
 			(effects
 				(font
@@ -8516,7 +8534,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR027")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -8630,7 +8648,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7ca2f7c2-df93-5eb7-b434-792b1de5e3ff")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR027"
 			(at 269.16 255.54 0)
 			(effects
 				(font
@@ -8680,7 +8698,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR028")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -8741,70 +8759,16 @@
 		)
 		(uuid "e1fb4dc1-944d-517f-baf2-80f68bf9c7ac")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 264.16 261.62 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "9b5882b3-71dd-5c65-95fa-821be8879273")
-		(property "Reference" "#PWR029"
-			(at 269.16 263.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(label "P2_POT_C"
+		(at 264.16 261.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "GND"
-			(at 269.16 261.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 264.16 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 264.16 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 264.16 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8a789049-5b40-5afe-aa23-5b4a74797933")
-		)
-		(instances
-			(project "a320-controller"
-				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR029")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "347fbc19-3b3e-5d4d-ab01-44130af535ed")
 	)
 	(wire
 		(pts
@@ -8915,7 +8879,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9cfdfb83-4c41-5193-bf09-8c63417e6712")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR028"
 			(at 289.64 255.54 0)
 			(effects
 				(font
@@ -8965,7 +8929,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR030")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -8991,7 +8955,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "24149ee3-654c-5385-b456-38169f11e8fe")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR029"
 			(at 289.64 258.08 0)
 			(effects
 				(font
@@ -9041,7 +9005,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR031")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -9158,7 +9122,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d35b1832-8a05-5c16-ad72-f14a89f765c2")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR030"
 			(at 320.12 255.54 0)
 			(effects
 				(font
@@ -9208,7 +9172,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR032")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -9322,7 +9286,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5c106cbf-fc26-5fb8-9319-49fe9e68c43f")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR031"
 			(at 347.9 255.54 0)
 			(effects
 				(font
@@ -9372,7 +9336,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR033")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -9420,7 +9384,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "fe28a1da-c75d-5082-ac76-a02c01d12cce")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR032"
 			(at 347.9 260.62 0)
 			(effects
 				(font
@@ -9470,7 +9434,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR034")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -9518,7 +9482,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "59ef66aa-6dd8-58ed-aba8-4e2a5aa512da")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR033"
 			(at 347.9 265.7 0)
 			(effects
 				(font
@@ -9568,7 +9532,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR035")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -9685,7 +9649,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7b9b657c-abcf-5519-812b-48654c3666c0")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR034"
 			(at 383.62 255.54 0)
 			(effects
 				(font
@@ -9735,7 +9699,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR036")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -9849,7 +9813,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "1f35f09b-e88e-55f7-965f-d62c5c971129")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR035"
 			(at 411.4 255.54 0)
 			(effects
 				(font
@@ -9899,7 +9863,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR037")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -9960,70 +9924,16 @@
 		)
 		(uuid "f28e5c3a-914b-5146-b080-3106c7114a72")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 406.4 261.62 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "66edd623-d306-54e9-8bd6-6cffe713d845")
-		(property "Reference" "#PWR038"
-			(at 411.4 263.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(label "P3_POT_C"
+		(at 406.4 261.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "GND"
-			(at 411.4 261.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 406.4 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 406.4 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 406.4 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6d08085d-e0f3-5069-a0b6-59c981dbf80a")
-		)
-		(instances
-			(project "a320-controller"
-				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR038")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "3d126a1d-66db-5355-b6ca-73cec26b670d")
 	)
 	(wire
 		(pts
@@ -10134,7 +10044,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "bb2f4909-b580-59bf-bec4-aa5ba293532c")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR036"
 			(at 431.88 255.54 0)
 			(effects
 				(font
@@ -10184,7 +10094,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR039")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -10210,7 +10120,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7245e60e-7ff6-5f13-a24d-5add7e1c0ae9")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR037"
 			(at 431.88 258.08 0)
 			(effects
 				(font
@@ -10260,7 +10170,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR040")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -10377,7 +10287,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b2b241c8-ca4f-56ec-84fb-ad587acac61e")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR038"
 			(at 462.36 255.54 0)
 			(effects
 				(font
@@ -10427,7 +10337,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR041")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -10541,7 +10451,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "48d2700c-c613-5972-b7e4-4576e49d8cfa")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR039"
 			(at 490.14 255.54 0)
 			(effects
 				(font
@@ -10591,7 +10501,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR042")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -10639,7 +10549,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "850c9d51-b915-598e-a343-7ece65674dc4")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR040"
 			(at 490.14 260.62 0)
 			(effects
 				(font
@@ -10689,7 +10599,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR043")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -10737,7 +10647,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9218123b-8f8e-5634-88d6-6f6e3f7005c9")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR041"
 			(at 490.14 265.7 0)
 			(effects
 				(font
@@ -10787,7 +10697,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR044")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -10904,7 +10814,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "acec0860-9ca9-5b7f-9b24-828ea4af823b")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR042"
 			(at 523.32 255.54 0)
 			(effects
 				(font
@@ -10954,7 +10864,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR045")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -11068,7 +10978,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3277ffbf-0c5e-576f-9846-dbfe8e0677ba")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR043"
 			(at 551.1 255.54 0)
 			(effects
 				(font
@@ -11118,7 +11028,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR046")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -11179,70 +11089,16 @@
 		)
 		(uuid "6b6d9ce3-e65b-5621-b4dc-cb3858cc3668")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 546.1 261.62 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "52866b79-47b3-5989-84f0-af011bbdb1da")
-		(property "Reference" "#PWR047"
-			(at 551.1 263.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(label "P4_POT_C"
+		(at 546.1 261.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "GND"
-			(at 551.1 261.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 546.1 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 546.1 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 546.1 261.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e54b6e10-b9a5-5a68-b911-ed1ca32f4d78")
-		)
-		(instances
-			(project "a320-controller"
-				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR047")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "ef69fb02-d6af-5180-9404-e98bcf7ed448")
 	)
 	(wire
 		(pts
@@ -11353,7 +11209,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d5f90089-9420-5a56-bb65-bd915911803c")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR044"
 			(at 28.02 283.48 0)
 			(effects
 				(font
@@ -11403,7 +11259,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR048")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -11429,7 +11285,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "bf6c48de-10c5-5025-8f12-9569b4952368")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR045"
 			(at 28.02 286.02 0)
 			(effects
 				(font
@@ -11479,7 +11335,7 @@
 		(instances
 			(project "a320-controller"
 				(path "/dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
-					(reference "#PWR049")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)

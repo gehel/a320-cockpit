@@ -33,13 +33,13 @@ DIGITAL_SIGNALS = (
     'LED_DATA',
 )
 PWM_SIGNALS = ('ANNUN_OE', 'BACKLIGHT_OE')
-ANALOG_SIGNALS = ('POT_A', 'POT_B')
+ANALOG_SIGNALS = ('POT_A', 'POT_B', 'POT_C')
 
 # Arduino pins for the ports. Left free for direct inputs (encoders, which
-# MobiFlight can't read through shift registers): D10-D13, D18-D21, A8-A15.
+# MobiFlight can't read through shift registers): D10-D13, D18-D21, A12-A15.
 DIGITAL_PINS = [f'D{n}' for n in range(22, 54)] + ['D14', 'D15', 'D16', 'D17']
 PWM_PINS = [f'D{n}' for n in range(2, 10)]
-ANALOG_PINS = [f'A{n}' for n in range(8)]
+ANALOG_PINS = [f'A{n}' for n in range(12)]
 
 
 def port_pins(port: int) -> dict[str, str]:
@@ -47,7 +47,7 @@ def port_pins(port: int) -> dict[str, str]:
     i = port - 1
     pins = dict(zip(DIGITAL_SIGNALS, DIGITAL_PINS[9 * i : 9 * i + 9], strict=True))
     pins.update(zip(PWM_SIGNALS, PWM_PINS[2 * i : 2 * i + 2], strict=True))
-    pins.update(zip(ANALOG_SIGNALS, ANALOG_PINS[2 * i : 2 * i + 2], strict=True))
+    pins.update(zip(ANALOG_SIGNALS, ANALOG_PINS[3 * i : 3 * i + 3], strict=True))
     return pins
 
 

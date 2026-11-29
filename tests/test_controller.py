@@ -12,7 +12,7 @@ MEGA_PWM = {f'D{n}' for n in (*range(2, 14), 44, 45, 46)}
 
 def test_every_port_line_has_its_own_arduino_pin() -> None:
     pins = [pin for port in range(1, PORTS + 1) for pin in port_pins(port).values()]
-    assert len(pins) == len(set(pins)) == 13 * PORTS
+    assert len(pins) == len(set(pins)) == 14 * PORTS
     arduino = {pin.number for pin in Libraries()['arduino-library:Clone_Mega2560_Pro_Socket'].pins}
     assert set(pins) <= arduino
     assert {'D0', 'D1'}.isdisjoint(pins)  # USB serial
@@ -22,7 +22,7 @@ def test_dimming_lines_are_on_pwm_pins_and_pots_on_analog_pins() -> None:
     for port in range(1, PORTS + 1):
         pins = port_pins(port)
         assert {pins['ANNUN_OE'], pins['BACKLIGHT_OE']} <= MEGA_PWM
-        assert pins['POT_A'].startswith('A') and pins['POT_B'].startswith('A')
+        assert all(pins[pot].startswith('A') for pot in ('POT_A', 'POT_B', 'POT_C'))
 
 
 def test_port_connectors_reach_the_arduino() -> None:
