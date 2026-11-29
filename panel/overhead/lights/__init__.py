@@ -1,4 +1,6 @@
-from panel.commons import Line, KorrySwitch, FlipSwitch, Potentiometer, Label, write_scad
+from pathlib import Path
+
+from panel.commons import KICAD_TEMPLATE, Line, KorrySwitch, FlipSwitch, Potentiometer, Label
 from skip import Schematic
 
 panel_x = 310
@@ -64,8 +66,10 @@ components = [
 ]
 
 
-def kicad_schematic(filename, components):
-    schem = Schematic('../../commons/kicad-template/kicad-template.kicad_sch')
+def kicad_schematic(filename: str | Path, components):
+    filename = Path(filename)
+    filename.parent.mkdir(parents=True, exist_ok=True)
+    schem = Schematic(str(KICAD_TEMPLATE))
 
     spdt = schem.symbol.SW1
     korry = schem.symbol.SW2
@@ -80,8 +84,4 @@ def kicad_schematic(filename, components):
     spdt.delete()
     korry.delete()
     pot.delete()
-    schem.write(filename)
-
-if __name__ == '__main__':
-    write_scad('target/out.scad', components, panel_x, panel_y)
-    kicad_schematic('target/out.kicad_sch', components)
+    schem.write(str(filename))

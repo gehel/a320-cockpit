@@ -27,10 +27,10 @@ No tests, linters or CI are configured.
 
 ```bash
 poetry install            # package-mode = false: installs dependencies only, the repo isn't a package
-cd panel/overhead/lights && PYTHONPATH=../../.. poetry run python __init__.py
+poetry run python -m panel.overhead.lights   # from the repo root
 ```
 
-The generator uses paths relative to the working directory (`target/…`, `../../commons/kicad-template/…`) and imports `from panel.commons import …`. Run it from the panel's directory with the repo root on `PYTHONPATH`. It writes `target/out.scad` and `target/out.kicad_sch`.
+Each panel package has a `__main__.py` that writes `target/out.scad` and `target/out.kicad_sch` inside the panel's directory. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
 
 [BOSL2](https://github.com/BelfrySCAD/BOSL2) is a git submodule at `panel/commons/BOSL2`, pinned to a release tag. `panels.scad` includes it with a path relative to itself, so no OpenSCAD library path setup is needed. Clone with `--recurse-submodules`, or run `git submodule update --init`.
 
@@ -64,7 +64,7 @@ KiCad review skills from [kicad-happy](https://github.com/aklofas/kicad-happy) a
   - `tolerance` is added to through-holes only.
 - Coordinates are in millimetres, origin at the panel's bottom-left, Y up (OpenSCAD convention). KiCad uses Y down, so placing footprints from the same description needs a Y flip.
 - `a320-overhead-lights.scad` is the hand-written reference design that the user is happy with. The component list in `__init__.py` reproduces its holes and lines exactly. Keep the two consistent.
-- `write_scad`'s header hard-codes `include <../../commons/panels.scad>`. OpenSCAD resolves includes relative to the generated file, so that path only works for files written exactly two levels below `panel/`. It does not work for `target/out.scad`.
+- `write_scad` computes the `include` of `panels.scad` relative to the file it writes, because OpenSCAD resolves includes from the including file's directory. Template and library paths are resolved from `panel/commons/__init__.py` (`PANELS_SCAD`, `KICAD_TEMPLATE`), never from the working directory.
 
 ## KiCad generation
 

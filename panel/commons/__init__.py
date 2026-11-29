@@ -1,9 +1,17 @@
+import os
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Sequence
 
+COMMONS_DIR = Path(__file__).resolve().parent
+PANELS_SCAD = COMMONS_DIR / 'panels.scad'
+KICAD_TEMPLATE = COMMONS_DIR / 'kicad-template' / 'kicad-template.kicad_sch'
 
-header = """include <../../commons/panels.scad>
+
+def header(scad_file: Path) -> str:
+    """OpenSCAD preamble, including panels.scad relative to the file being written."""
+    include = Path(os.path.relpath(PANELS_SCAD, scad_file.resolve().parent)).as_posix()
+    return f"""include <{include}>
 
 $fn=100;
 """
@@ -180,12 +188,12 @@ def main_panel(x: int, y: int, components: Sequence[Component]) -> str:
     ])
 
 
-def write_scad(file: Path, components: Sequence[Component], panel_x: int, panel_y: int):
-    if not file.parent.exists():
-        file.parent.mkdir()
+def write_scad(file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int):
+    file = Path(file)
+    file.parent.mkdir(parents=True, exist_ok=True)
 
     with file.open('w') as f:
-        f.write(header)
+        f.write(header(file))
         f.write(main_panel(panel_x, panel_y, components))
 
         f.write('\n')
