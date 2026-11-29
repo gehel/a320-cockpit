@@ -1,17 +1,19 @@
-[tool.poetry]
-name = "a320"
+[project]
+name = "a320-cockpit"
 version = "0.1.0"
-description = "Creates Airbus A320 panels"
-authors = ["Guillaume Lederrey <guillaume.lederrey@gmail.com>"]
+description = "Generates 3D-printed panels and their PCBs for an A320 home cockpit"
+authors = [{ name = "Guillaume Lederrey", email = "guillaume.lederrey@gmail.com" }]
 license = "Apache-2.0"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "kicad-skip (>=0.2.5,<0.3.0)",
+]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-kicad-skip = "^0.2.5"
-pathlib = "^1.0.1"
-
-[tool.poetry.dev-dependencies]
+[tool.poetry]
+# A repository of panels, not a library to publish: install dependencies only.
+package-mode = false
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"

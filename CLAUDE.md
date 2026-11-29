@@ -26,7 +26,7 @@ Shared and standalone pieces:
 No tests, linters or CI are configured.
 
 ```bash
-poetry install --no-root   # pyproject declares no package dir, so a plain `poetry install` fails
+poetry install            # package-mode = false: installs dependencies only, the repo isn't a package
 cd panel/overhead/lights && PYTHONPATH=../../.. poetry run python __init__.py
 ```
 
