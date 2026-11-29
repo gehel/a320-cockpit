@@ -1,0 +1,82 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+3D-printed panels and their backing PCBs for a home A320 cockpit simulator. The first panel is the overhead lights panel (anti-ice, ext/int lights, APU, cabin press, signs). A 3 mm OpenSCAD faceplate holds toggle switches, potentiometers and Korry pushbuttons, and a PCB fixed behind it carries them.
+
+The goal is one abstract Python description per panel (a list of positioned components with labels, e.g. `panel/overhead/lights/__init__.py`) that generates as much as possible of both the faceplate and the KiCad schematic/PCB. Today faceplate generation works; KiCad generation is a first step; the real PCB under `electronics/` is still drawn by hand.
+
+## Layout
+
+- `panel/commons/`: shared generator code (`__init__.py`), the OpenSCAD module library (`panels.scad`), and the KiCad template schematic whose symbols get cloned.
+- `panel/overhead/lights/`: the panel description and its generators (`__init__.py`), the hand-written reference faceplate (`a320-overhead-lights.scad`), and an early KiCad 9 project (`a320-overhead-lights/`).
+- `electronics/overhead/lights/a320-overhead-lights/`: hand-drawn KiCad 8 project for the PCB.
+- `korry-switch/`: drawsvg experiment for Korry cap faces (its own `requirements.txt`, not part of the poetry env).
+- `support-mcdu-throttle.FCStd`: FreeCAD model of the MCDU/throttle support.
+- `kicad-template/` (root): empty KiCad skeleton, superseded by `panel/commons/kicad-template/`.
+
+## Commands
+
+No tests, linters or CI are configured.
+
+```bash
+poetry install --no-root   # pyproject declares no package dir, so a plain `poetry install` fails
+cd panel/overhead/lights && PYTHONPATH=../../.. poetry run python __init__.py
+```
+
+The generator uses paths relative to the working directory (`target/…`, `../../commons/kicad-template/…`) and imports `from panel.commons import …`. Run it from the panel's directory with the repo root on `PYTHONPATH`. It writes `target/out.scad` and `target/out.kicad_sch`.
+
+Rendering the faceplate requires [BOSL2](https://github.com/BelfrySCAD/BOSL2) on OpenSCAD's library path (`panels.scad` does `use <BOSL2/std.scad>`):
+
+```bash
+openscad -o lights.stl panel/overhead/lights/a320-overhead-lights.scad
+```
+
+KiCad 9 is installed as a snap, so the CLI is `kicad.kicad-cli`. The snap has a private `/tmp`, so write its reports under the home directory, not `/tmp`:
+
+```bash
+kicad.kicad-cli sch erc -o erc.rpt electronics/overhead/lights/a320-overhead-lights/a320-overhead-lights.kicad_sch
+kicad.kicad-cli pcb drc -o drc.rpt electronics/overhead/lights/a320-overhead-lights/a320-overhead-lights.kicad_pcb
+```
+
+KiCad review skills from [kicad-happy](https://github.com/aklofas/kicad-happy) are pinned in `skills-lock.json` and their install folder `.claude/skills/` is gitignored. Restore them with `npx skills experimental_install`.
+
+## Faceplate generation
+
+- Class hierarchy in `panel/commons/__init__.py`: `Component` → `PositionedComponent(id, x, y)` → `KorrySwitch`, `FlipSwitch`, `Potentiometer`, `Label`. `Line` takes start and end points instead of a position.
+- Each component emits two OpenSCAD snippets: `hole()`, which is cut from the backplate, and `outline()`, which adds raised markings.
+- The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, plus `label` and `line`. A new component type, or a new label slot, needs changes on both sides.
+- `write_scad` writes three parts: the `include` header, then `difference() { rounded plate; all holes }`, then all outlines. Outlines are 0.4 mm white text and strokes on top of the 3 mm grey plate.
+- Physical dimensions all live at the top of `panels.scad`:
+  - Korry: 10×10 mm cut-out.
+  - Toggle switch: 12 mm through-hole, counterbored to 20 mm from 1 mm up. Only 1 mm of plate remains for the switch nut to clamp.
+  - Potentiometer: 7 mm through-hole with a 12 mm counterbore, same idea.
+  - `tolerance` is added to through-holes only.
+- Coordinates are in millimetres, origin at the panel's bottom-left, Y up (OpenSCAD convention). KiCad uses Y down, so placing footprints from the same description needs a Y flip.
+- `a320-overhead-lights.scad` is the hand-written reference design that the user is happy with. The component list in `__init__.py` reproduces its holes and lines exactly. Keep the two consistent.
+- `write_scad`'s header hard-codes `include <../../commons/panels.scad>`. OpenSCAD resolves includes relative to the generated file, so that path only works for files written exactly two levels below `panel/`. It does not work for `target/out.scad`.
+
+## KiCad generation
+
+- `kicad_schematic()` lives in the panel's `__init__.py` and uses kicad-skip. It loads `panel/commons/kicad-template/kicad-template.kicad_sch`, which holds three template symbols:
+  - `SW1`: `Switch:SW_SPDT`, for toggles.
+  - `SW2`: `Switch:SW_Push`, intended for Korry switches.
+  - `RV1`: `Device:R_Potentiometer`.
+- For each component it clones the matching template, sets the reference to the component `id`, moves the symbol to the panel (x, y), then deletes the templates. Only `FlipSwitch` is handled so far.
+- Component `id`s are meant to become KiCad references, so they need to be unique.
+
+## Hand-made PCB (`electronics/overhead/lights/a320-overhead-lights/`)
+
+- Hierarchical schematic. The root sheet links these sub-sheets:
+  - `microcontroller`: Arduino Mega 2560 Pro clone socket and 2×8 ribbon headers.
+  - `switches`: MTS-102 SPDT toggles and Bourns PTV09A pots.
+  - `korri-switches`: each Korry is a DPDT pushbutton plus 2 LEDs.
+  - `led-drivers`: 3 cascaded LED1642GW drivers.
+  - `backlight`: 3 mm LEDs, powered from a 12 V barrel jack.
+- Logic runs at 5 V.
+- Footprints are placed but **not routed**. The tracks of the board ordered in Feb 2025 were ripped up when the Korry switches were introduced. The placement predates the 3D panel and does not follow its coordinates.
+- The Korry symbol and footprint are in the project-local `a320` library (`a320.kicad_sym`, `a320.pretty/`). Footprint pads: LED on 1/2 and 9/10, DPDT on 3–8 at 2.5 mm pitch, plus two 1×10 mm Edge.Cuts slots at x = ±9.5. It is untested on hardware; check it against the panel's Korry cut-out before relying on it.
+- Toggle and pot footprints use a `Library:` nickname that is missing from the project `fp-lib-table`. That library lives in the user's synth repo (`~/synth/Library.pretty`). `PCM_arduino-library` comes from KiCad's Plugin and Content Manager. ERC/DRC report these as `footprint_link_issues` / `lib_footprint_issues`.
+- File formats: `electronics/` is KiCad 8 and the `panel/` KiCad files are KiCad 9. Saving from KiCad 9 upgrades the format.
