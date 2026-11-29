@@ -723,7 +723,7 @@
 			(pintype "passive")
 			(uuid "39c7c5ad-8218-4104-80dc-49f6ebaab2a1")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -3147,7 +3147,7 @@
 			(pintype "passive")
 			(uuid "bf0b680e-f78b-466a-b18e-3aadfd0d581c")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -3714,7 +3714,7 @@
 			(pintype "passive")
 			(uuid "e0a95469-9d1e-4a0b-b125-79d596352d34")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -4941,7 +4941,7 @@
 			(pintype "passive")
 			(uuid "8c725ad0-706f-486d-9382-43397722702c")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -5393,7 +5393,7 @@
 			(pintype "passive")
 			(uuid "a77058ca-189f-4793-9bc0-af887eaf1a65")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -6681,7 +6681,7 @@
 			(pintype "passive")
 			(uuid "fb9b077b-b3c1-4d78-92fa-268f5d813870")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -7965,7 +7965,7 @@
 			(pintype "passive")
 			(uuid "04dd7e37-8b16-4477-8d3b-8cbbbab64e9f")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -10758,7 +10758,7 @@
 			(pintype "passive")
 			(uuid "996cce4e-8b0d-4d3c-b56b-df09d80eb71b")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -11237,7 +11237,7 @@
 			(pintype "passive")
 			(uuid "9cc9dcab-fa24-41f4-9ff0-e7b1e13c6efd")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -12214,7 +12214,7 @@
 			(pintype "passive")
 			(uuid "27c7daad-8539-4bc7-aa43-47530f57880e")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -14078,7 +14078,7 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "/home/gehel/dev/synth/3d_models/ptv09a-4x15f-xxxx.stp"
+		(model "../a320.3dshapes/ptv09a-4x15f-xxxx.stp"
 			(offset
 				(xyz 0 0 6.5)
 			)
@@ -14805,7 +14805,7 @@
 			(pintype "passive")
 			(uuid "b9db34b9-5b29-4686-ad89-2f8212cb8525")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -15507,7 +15507,7 @@
 			(pintype "passive")
 			(uuid "223b56de-c28e-49a8-86ff-9b4f977e3b00")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -17383,7 +17383,7 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "/home/gehel/dev/synth/3d_models/ptv09a-4x15f-xxxx.stp"
+		(model "../a320.3dshapes/ptv09a-4x15f-xxxx.stp"
 			(offset
 				(xyz 0 0 6.5)
 			)
@@ -17585,7 +17585,7 @@
 			(pintype "passive")
 			(uuid "fec5ab0f-1dea-4a1a-bde3-24cab686965a")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -19043,7 +19043,7 @@
 			(pintype "passive")
 			(uuid "60ad83fc-3d48-404a-8b5d-864dd2cb656e")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)
@@ -21609,7 +21609,7 @@
 			(pintype "passive")
 			(uuid "78ac2414-4b5e-421f-aea7-52f6304f0fe3")
 		)
-		(model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+		(model "../a320.3dshapes/MTS-1xx-C1-blue.step"
 			(offset
 				(xyz 0 0 10)
 			)

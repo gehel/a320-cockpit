@@ -30,7 +30,7 @@
   (pad "1" thru_hole oval (at 0 -4.7) (size 3.2 1.8) (drill oval 2.2 0.9) (layers "*.Cu" "*.Mask") (tstamp 421d5bc6-9753-4c34-85ec-bb4ab1662bf7))
   (pad "2" thru_hole oval (at 0 0) (size 3.2 1.8) (drill oval 2.2 0.9) (layers "*.Cu" "*.Mask") (tstamp ce268da8-6d90-4315-a2af-dda81bb3428c))
   (pad "3" thru_hole oval (at 0 4.7) (size 3.2 1.8) (drill oval 2.2 0.9) (layers "*.Cu" "*.Mask") (tstamp 547d747f-908e-4d6e-9b56-880104b4a1bf))
-  (model "/home/gehel/dev/synth/3d_models/MTS-1xx-C1-blue.step"
+  (model "../a320.3dshapes/MTS-1xx-C1-blue.step"
     (offset (xyz 0 0 10))
     (scale (xyz 1 1 1))
     (rotate (xyz 90 0 0))
