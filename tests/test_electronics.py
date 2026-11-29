@@ -62,7 +62,7 @@ def test_backlight_strings() -> None:
 
 def test_pots_go_to_the_output_cable() -> None:
     board = PANEL.circuit()
-    assert [a.component for a in board.assignments if a.device.startswith('POT_')] == ['LDG_ELEV', 'OVHD_INTEG_LT']
+    assert [a.component for a in board.assignments if a.device.startswith('POT_')] == ['LDG ELEV', 'OVHD INTEG LT']
 
 
 def test_unused_cable_lines_are_left_unconnected() -> None:

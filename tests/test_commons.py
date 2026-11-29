@@ -29,7 +29,7 @@ def test_line_has_an_outline_but_no_hole() -> None:
 
 
 def test_korry_switch() -> None:
-    korry = KorrySwitch('AUTO', 150, 100, text_right='AUTO', text_right_direction='ttb')
+    korry = KorrySwitch('PROBE/WINDOW HEAT', 150, 100, text_right='AUTO', text_right_direction='ttb')
     assert korry.hole() == 'translate([150, 100]) korry_hole();'
     assert korry.outline() == 'translate([150, 100]) korry_outline(text_right="AUTO", text_right_direction="ttb");'
 
@@ -47,7 +47,7 @@ def test_flip_switch_passes_only_the_labels_it_has() -> None:
 
 
 def test_potentiometer() -> None:
-    pot = Potentiometer('LDG_ELEV', 250, 100, text_top_1='LDG ELEV', text_bottom_right='BRT')
+    pot = Potentiometer('LDG ELEV', 250, 100, text_top_1='LDG ELEV', text_bottom_right='BRT')
     assert pot.hole() == 'translate([250, 100]) pot_hole();'
     assert pot.outline() == 'translate([250, 100]) pot_outline(text_top_1="LDG ELEV", text_bottom_right="BRT");'
 

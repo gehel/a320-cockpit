@@ -9,38 +9,38 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 4 modules (74HC165).
 
 | Input | Component | Contact |
 | ---: | --- | --- |
-| 0 | WING | PUSH |
-| 1 | ENG 1 | PUSH |
-| 2 | ENG2 | PUSH |
-| 3 | AUTO | PUSH |
-| 4 | CABIN_PRESSURE | A |
-| 5 | CABIN_PRESSURE | C |
-| 6 | MODE_SEL | PUSH |
+| 0 | WING ANTI ICE | PUSH |
+| 1 | ENG 1 ANTI ICE | PUSH |
+| 2 | ENG 2 ANTI ICE | PUSH |
+| 3 | PROBE/WINDOW HEAT | PUSH |
+| 4 | MAN V/S CTL | A |
+| 5 | MAN V/S CTL | C |
+| 6 | MODE SEL | PUSH |
 | 7 | DITCHING | PUSH |
 | 8 | STROBE | A |
 | 9 | STROBE | C |
 | 10 | BEACON | C |
-| 11 | EXT_LT_WING | C |
-| 12 | EXT_LT_NAV_LOGO | A |
-| 13 | EXT_LT_NAV_LOGO | C |
-| 14 | APU_MASTER_SW | PUSH |
-| 15 | LT | C |
-| 16 | INT_LT_ | A |
-| 17 | INT_LT_ | C |
-| 18 | ANN_LT | A |
-| 19 | ANN_LT | C |
+| 11 | EXT LT WING | C |
+| 12 | NAV & LOGO | A |
+| 13 | NAV & LOGO | C |
+| 14 | APU MASTER SW | PUSH |
+| 15 | ICE IND & STBY COMPASS | C |
+| 16 | DOME | A |
+| 17 | DOME | C |
+| 18 | ANN LT | A |
+| 19 | ANN LT | C |
 | 20 | RUNWAY TURN OFF | C |
-| 21 | LAND_L | A |
-| 22 | LAND_L | C |
-| 23 | LAND_R | A |
-| 24 | LAND_R | C |
-| 25 | TAXI | A |
-| 26 | TAXI | C |
-| 27 | APU_START | PUSH |
-| 28 | SEAT_BELTS | C |
-| 29 | NO_SMOKING | A |
-| 30 | NO_SMOKING | C |
-| 31 | EMER_EXT_LT | PUSH |
+| 21 | LAND L | A |
+| 22 | LAND L | C |
+| 23 | LAND R | A |
+| 24 | LAND R | C |
+| 25 | NOSE | A |
+| 26 | NOSE | C |
+| 27 | APU START | PUSH |
+| 28 | SEAT BELTS | C |
+| 29 | NO SMOKING | A |
+| 30 | NO SMOKING | C |
+| 31 | EMER EXIT LT LIGHT | PUSH |
 
 ## Input shift register B
 
@@ -48,8 +48,8 @@ Input cable `IN_B_LATCH`, `IN_B_CLK`, `IN_B_DATA`; 1 module (74HC165).
 
 | Input | Component | Contact |
 | ---: | --- | --- |
-| 0 | EMER_EXT_LT_ | A |
-| 1 | EMER_EXT_LT_ | C |
+| 0 | EMER EXIT LT | A |
+| 1 | EMER EXIT LT | C |
 
 ## Output shift register
 
@@ -58,24 +58,24 @@ Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIG
 
 | Output | Component | LED |
 | ---: | --- | --- |
-| 0 | WING | UPPER |
-| 1 | WING | LOWER |
-| 2 | ENG 1 | UPPER |
-| 3 | ENG 1 | LOWER |
-| 4 | ENG2 | UPPER |
-| 5 | ENG2 | LOWER |
-| 6 | AUTO | UPPER |
-| 7 | AUTO | LOWER |
-| 8 | MODE_SEL | UPPER |
-| 9 | MODE_SEL | LOWER |
+| 0 | WING ANTI ICE | UPPER |
+| 1 | WING ANTI ICE | LOWER |
+| 2 | ENG 1 ANTI ICE | UPPER |
+| 3 | ENG 1 ANTI ICE | LOWER |
+| 4 | ENG 2 ANTI ICE | UPPER |
+| 5 | ENG 2 ANTI ICE | LOWER |
+| 6 | PROBE/WINDOW HEAT | UPPER |
+| 7 | PROBE/WINDOW HEAT | LOWER |
+| 8 | MODE SEL | UPPER |
+| 9 | MODE SEL | LOWER |
 | 10 | DITCHING | UPPER |
 | 11 | DITCHING | LOWER |
-| 12 | APU_MASTER_SW | UPPER |
-| 13 | APU_MASTER_SW | LOWER |
-| 14 | APU_START | UPPER |
-| 15 | APU_START | LOWER |
-| 16 | EMER_EXT_LT | UPPER |
-| 17 | EMER_EXT_LT | LOWER |
+| 12 | APU MASTER SW | UPPER |
+| 13 | APU MASTER SW | LOWER |
+| 14 | APU START | UPPER |
+| 15 | APU START | LOWER |
+| 16 | EMER EXIT LT LIGHT | UPPER |
+| 17 | EMER EXIT LT LIGHT | LOWER |
 | 24 | Backlight | string 0 |
 | 25 | Backlight | string 1 |
 | 26 | Backlight | string 2 |
@@ -89,5 +89,5 @@ Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIG
 
 | Line | Component |
 | --- | --- |
-| `POT_A` | LDG_ELEV |
-| `POT_B` | OVHD_INTEG_LT |
+| `POT_A` | LDG ELEV |
+| `POT_B` | OVHD INTEG LT |

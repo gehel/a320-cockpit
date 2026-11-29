@@ -26,14 +26,14 @@ components = [
     Line('L15', (237, 35), (237, 5)),
     # Top row (y=100)
     Label('ANTI ICE', 65, 120, text='ANTI ICE', size=3),
-    KorrySwitch('WING', 20, 100, text='WING'),
-    KorrySwitch('ENG 1', 80, 100, text='ENG 1'),
-    KorrySwitch('ENG2', 110, 100, text='ENG 2'),
+    KorrySwitch('WING ANTI ICE', 20, 100, text='WING'),
+    KorrySwitch('ENG 1 ANTI ICE', 80, 100, text='ENG 1'),
+    KorrySwitch('ENG 2 ANTI ICE', 110, 100, text='ENG 2'),
     Label('PROBE_WINDOW', 150, 120, text='PROBE/WINDOW', size=3),
     Label('HEAT', 150, 115, text='HEAT', size=3),
-    KorrySwitch('AUTO', 150, 100, text_right='AUTO', text_right_direction='ttb'),
+    KorrySwitch('PROBE/WINDOW HEAT', 150, 100, text_right='AUTO', text_right_direction='ttb'),
     FlipSwitch(
-        'CABIN_PRESSURE',
+        'MAN V/S CTL',
         190,
         100,
         text_top_1='MAN V/S CTL',
@@ -43,8 +43,8 @@ components = [
         momentary=True,
     ),
     Label('CABIN_PRESS', 220, 120, text='CABIN PRESS', size=3),
-    KorrySwitch('MODE_SEL', 220, 100, text='MODE SEL', text_right='AUTO', text_right_direction='ttb'),
-    Potentiometer('LDG_ELEV', 250, 100, text_top_1='LDG ELEV', text_top_2='AUTO'),
+    KorrySwitch('MODE SEL', 220, 100, text='MODE SEL', text_right='AUTO', text_right_direction='ttb'),
+    Potentiometer('LDG ELEV', 250, 100, text_top_1='LDG ELEV', text_top_2='AUTO'),
     KorrySwitch('DITCHING', 280, 100, text='DITCHING'),
     # Middle row (y=60)
     FlipSwitch(
@@ -60,9 +60,9 @@ components = [
     ),
     FlipSwitch('BEACON', 50, 60, text_top_1='BEACON', text_top_2='ON', text_bottom='OFF'),
     Label('EXT_LT', 65, 80, text='EXT LT', size=3),
-    FlipSwitch('EXT_LT_WING', 80, 60, text_top_1='WING', text_top_2='ON', text_bottom='OFF'),
+    FlipSwitch('EXT LT WING', 80, 60, text_top_1='WING', text_top_2='ON', text_bottom='OFF'),
     FlipSwitch(
-        'EXT_LT_NAV_LOGO',
+        'NAV & LOGO',
         110,
         60,
         text_top_1='NAV & LOGO',
@@ -72,17 +72,17 @@ components = [
         positions=3,
     ),
     Label('APU', 150, 80, text='APU', size=3),
-    KorrySwitch('APU_MASTER_SW', 150, 60, text='MASTER SW'),
+    KorrySwitch('APU MASTER SW', 150, 60, text='MASTER SW'),
     Potentiometer(
-        'OVHD_INTEG_LT', 190, 60, text_top_1='OVHD INTEG LT', text_bottom_left='OFF', text_bottom_right='BRT'
+        'OVHD INTEG LT', 190, 60, text_top_1='OVHD INTEG LT', text_bottom_left='OFF', text_bottom_right='BRT'
     ),
-    FlipSwitch('LT', 220, 60, text_top_1='ICE IND &', text_top_2='STBY COMPASS', text_bottom='OFF'),
+    FlipSwitch('ICE IND & STBY COMPASS', 220, 60, text_top_1='ICE IND &', text_top_2='STBY COMPASS', text_bottom='OFF'),
     Label('INT_LT', 235, 80, text='INT LT', size=3),
     FlipSwitch(
-        'INT_LT_', 250, 60, text_top_2='DOME', text_right_up='BRT', text_right='DIM', text_right_down='OFF', positions=3
+        'DOME', 250, 60, text_top_2='DOME', text_right_up='BRT', text_right='DIM', text_right_down='OFF', positions=3
     ),
     FlipSwitch(
-        'ANN_LT',
+        'ANN LT',
         280,
         60,
         text_top_2='ANN LT',
@@ -93,16 +93,16 @@ components = [
     ),
     # Bottom row (y=20)
     FlipSwitch('RUNWAY TURN OFF', 20, 20, text_top_1='RUNWAY TURN OFF', text_top_2='ON', text_bottom='OFF'),
-    FlipSwitch('LAND_L', 50, 20, text_top_2='L', positions=3),
+    FlipSwitch('LAND L', 50, 20, text_top_2='L', positions=3),
     Label('LAND', 65, 37, text='LAND'),
-    FlipSwitch('LAND_R', 80, 20, text_top_2='R', positions=3),
+    FlipSwitch('LAND R', 80, 20, text_top_2='R', positions=3),
     FlipSwitch(
-        'TAXI', 110, 20, text_top_2='NOSE', text_right_up='T.O', text_right='TAXI', text_right_down='OFF', positions=3
+        'NOSE', 110, 20, text_top_2='NOSE', text_right_up='T.O', text_right='TAXI', text_right_down='OFF', positions=3
     ),
-    KorrySwitch('APU_START', 150, 20, text='START'),
-    FlipSwitch('SEAT_BELTS', 190, 20, text_top_1='SEAT BELTS', text_top_2='ON', text_bottom='OFF'),
+    KorrySwitch('APU START', 150, 20, text='START'),
+    FlipSwitch('SEAT BELTS', 190, 20, text_top_1='SEAT BELTS', text_top_2='ON', text_bottom='OFF'),
     FlipSwitch(
-        'NO_SMOKING',
+        'NO SMOKING',
         220,
         20,
         text_top_1='NO SMOKING',
@@ -113,9 +113,9 @@ components = [
         positions=3,
     ),
     Label('SIGNS', 242, 40, text='SIGNS', size=3),
-    KorrySwitch('EMER_EXT_LT', 250, 20),
+    KorrySwitch('EMER EXIT LT LIGHT', 250, 20),
     Label('EMER_EXT_LT_LABEL', 265, 33, text='EMER EXT LT'),
-    FlipSwitch('EMER_EXT_LT_', 280, 20, text_right_up='ON', text_right='ARM', text_right_down='OFF', positions=3),
+    FlipSwitch('EMER EXIT LT', 280, 20, text_right_up='ON', text_right='ARM', text_right_down='OFF', positions=3),
 ]
 
 
