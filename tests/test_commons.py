@@ -7,6 +7,7 @@ from panel.commons import (
     Label,
     Line,
     Potentiometer,
+    RotarySelector,
     header,
     main_panel,
     write_scad,
@@ -76,3 +77,11 @@ def test_write_scad_accepts_a_string_and_creates_directories(tmp_path: Path) -> 
     assert scad.startswith('include <')
     assert 'translate([20, 100]) korry_hole();' in scad
     assert 'translate([20, 100]) korry_outline(text="K");' in scad
+
+
+def test_rotary_selector() -> None:
+    selector = RotarySelector('X BLEED', 155, 22, ['SHUT', 'AUTO', 'OPEN'], text='X BLEED')
+    assert selector.hole() == 'translate([155, 22]) selector_hole();'
+    assert selector.outline() == (
+        'translate([155, 22]) selector_outline(text_top_1="X BLEED", positions=["SHUT", "AUTO", "OPEN"]);'
+    )

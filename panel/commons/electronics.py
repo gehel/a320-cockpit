@@ -23,7 +23,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-from panel.commons import Component, FlipSwitch, KorrySwitch, Potentiometer
+from panel.commons import Component, FlipSwitch, KorrySwitch, Potentiometer, RotarySelector
 from panel.commons.kicad.schematic import Circuit, Part
 
 # Cable pinouts, shared by the panel boards and the controller board
@@ -61,6 +61,7 @@ FOOTPRINTS = {
     'toggle': 'a320:ToggleSwitch_MTS-102_SPDT',
     'korry': 'a320:Korry Switch',
     'pot': 'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical',
+    'rotary': 'a320:rotary_switch_1P12T',
     'dip16': 'Package_DIP:DIP-16_W7.62mm',
     'resistor_network': 'Resistor_THT:R_Array_SIP9',
     'resistor': 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',
@@ -75,6 +76,9 @@ FOOTPRINTS = {
 SR_INPUTS = ('11', '12', '13', '14', '3', '4', '5', '6')
 # TLC5917: outputs OUT0..OUT7
 LED_OUTPUTS = ('5', '6', '7', '8', '9', '10', '11', '12')
+# Korry switch LEDs: upper and lower cathodes and anodes
+KORRY_CATHODES = ('1', '9')
+KORRY_ANODES = ('2', '10')
 # TLC5917 current: I = 15 * 1.25 V / R-EXT, about 12 mA with 1.6k
 REXT = '1.6k'
 # Toggle switch type by (positions, momentary)
@@ -123,13 +127,16 @@ def _contacts(component: Component) -> list[tuple[str, str]]:
         return [('A', '1'), ('C', '3')] if component.positions == 3 else [('C', '3')]
     if isinstance(component, KorrySwitch):
         return [('PUSH', '4')]
+    if isinstance(component, RotarySelector):
+        # Positions on pins 1 to n, common on 13
+        return [(position, str(i + 1)) for i, position in enumerate(component.positions)]
     return []
 
 
 def _leds(component: Component) -> list[tuple[str, str]]:
     """The (signal name, cathode pin) LEDs of a component."""
     if isinstance(component, KorrySwitch):
-        return [('UPPER', '1'), ('LOWER', '9')]
+        return [(legend, pin) for legend, pin in zip(component.legends, KORRY_CATHODES, strict=True) if legend]
     return []
 
 
@@ -171,9 +178,25 @@ def panel_circuit(
                 )
             )
         elif isinstance(component, KorrySwitch):
-            nets.update({'3': 'GND', '2': '+5V', '10': '+5V'})
+            nets['3'] = 'GND'
+            for legend, anode in zip(component.legends, KORRY_ANODES, strict=True):
+                if legend:
+                    nets[anode] = '+5V'
             parts.append(
                 Part(refs.next('SW'), 'a320:Korry_Switch', component.id, FOOTPRINTS['korry'], nets, 'Korry switches')
+            )
+        elif isinstance(component, RotarySelector):
+            nets['13'] = 'GND'
+            parts.append(
+                Part(
+                    refs.next('SW'),
+                    'Switch:SW_Rotary_1x12',
+                    component.id,
+                    FOOTPRINTS['rotary'],
+                    nets,
+                    'Rotary selectors',
+                    {'Positions': ' / '.join(component.positions)},
+                )
             )
         elif isinstance(component, Potentiometer):
             if len(pots) == len(POTS):
@@ -334,6 +357,7 @@ def panel_circuit(
         'Cables',
         'Toggle switches',
         'Korry switches',
+        'Rotary selectors',
         'Potentiometers',
         'Input shift registers',
         'LED drivers',

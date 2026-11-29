@@ -78,11 +78,14 @@ class KorrySwitch(PositionedComponent):
         text: str | None = None,
         text_right: str | None = None,
         text_right_direction: str | None = None,
+        legends: tuple[str | None, str | None] = ('UPPER', 'LOWER'),
     ) -> None:
         super().__init__(id, x, y)
         self.text = text
         self.text_right = text_right
         self.text_right_direction = text_right_direction
+        # Electrical: the upper and lower lights, named after their legends; None for an unlit half
+        self.legends = legends
 
     def _outline(self) -> str:
         args = []
@@ -183,6 +186,27 @@ class Potentiometer(PositionedComponent):
 
     def _hole(self) -> str:
         return 'pot_hole()'
+
+
+class RotarySelector(PositionedComponent):
+    """A rotary selector: a 1P12T switch with its stop set to the number of positions, one input each."""
+
+    def __init__(self, id: str, x: int, y: int, positions: Sequence[str], text: str | None = None) -> None:
+        super().__init__(id, x, y)
+        if not 2 <= len(positions) <= 12:
+            raise ValueError(f'{id}: a rotary selector has 2 to 12 positions, not {len(positions)}')
+        self.positions = list(positions)
+        self.text = text
+
+    def _outline(self) -> str:
+        args = []
+        if self.text:
+            args.append(f'text_top_1="{self.text}"')
+        args.append('positions=[' + ', '.join(f'"{position}"' for position in self.positions) + ']')
+        return f'selector_outline({", ".join(args)})'
+
+    def _hole(self) -> str:
+        return 'selector_hole()'
 
 
 class Label(PositionedComponent):

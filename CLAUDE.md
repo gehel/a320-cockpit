@@ -87,14 +87,15 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 ## Faceplate generation
 
-- Class hierarchy in `panel/commons/__init__.py`: `Component` → `PositionedComponent(id, x, y)` → `KorrySwitch`, `FlipSwitch`, `Potentiometer`, `Label`. `Line` takes start and end points instead of a position.
+- Class hierarchy in `panel/commons/__init__.py`: `Component` → `PositionedComponent(id, x, y)` → `KorrySwitch`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `Label`. `Line` takes start and end points instead of a position.
 - Each component emits two OpenSCAD snippets: `hole()`, which is cut from the backplate, and `outline()`, which adds raised markings.
-- The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, plus `label` and `line`. A new component type, or a new label slot, needs changes on both sides.
+- The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, `selector_hole`/`selector_outline`, plus `label` and `line`. A new component type, or a new label slot, needs changes on both sides.
 - `write_scad` writes three parts: the `include` header, then `difference() { rounded plate; all holes }`, then all outlines. Outlines are 0.4 mm white text and strokes on top of the 3 mm grey plate.
 - Physical dimensions all live at the top of `panels.scad`:
   - Korry: 10×10 mm cut-out.
   - Toggle switch: 12 mm through-hole, counterbored to 20 mm from 1 mm up. Only 1 mm of plate remains for the switch nut to clamp.
   - Potentiometer: 7 mm through-hole with a 12 mm counterbore, same idea.
+  - Rotary selector: 10 mm through-hole (3/8" bushing) with a 16 mm counterbore. Position labels spread over `selector_span` = 90°, with a tick each. The bushing size is an assumption, not checked against the part.
   - `tolerance` is added to through-holes only.
 - Coordinates are in millimetres, origin at the panel's bottom-left, Y up (OpenSCAD convention). KiCad uses Y down, so placing footprints from the same description needs a Y flip.
 - The overhead lights faceplate was first written by hand, and the user is happy with it. The generated one renders to a byte-identical STL; keep new panels in the same style.
@@ -116,7 +117,8 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - The whole chain is one MobiFlight output shift register, numbered `8 × module + output` with module 0 at the cable.
 - **Components.**
   - `FlipSwitch(positions=2|3, momentary=False)`: an ON-ON switch uses contact C; an ON-OFF-ON switch uses A and C; B is the common.
-  - `KorrySwitch`: the push contact (NO1) is an input; the upper (pin 1) and lower (pin 9) LEDs are outputs, with anodes on +5 V.
+  - `KorrySwitch(legends=(upper, lower))`: the push contact (NO1) is an input. The upper (pin 1) and lower (pin 9) LEDs are outputs named after their legends, with anodes on +5 V. A `None` legend leaves that LED off the board, so `legends=(None, None)` is a plain pushbutton (TEST, RAT MAN ON). The default `('UPPER', 'LOWER')` keeps the overhead lights panel's names.
+  - `RotarySelector(positions=[...])`: a 1P12T rotary switch (`a320:rotary_switch_1P12T`, from the synth repo) with its stop set to the number of positions. Each position (pins 1 to n) is an input; the common (pin 13) goes to GND.
   - `Potentiometer`: the wiper goes to a cable analog line; MobiFlight only reads pots on the Arduino's analog pins, so there are at most 2 per panel.
   - `Backlight(strings, leds_per_string)`: strings of LEDs on +12 V.
 - **Names.** Net names come from component ids (`ENG 1` → `ENG_1_PUSH`), and colliding names are an error. References are conventional (`SW`, `RV`, `U`, `RN`, `D`, `J`); the value is the component id.

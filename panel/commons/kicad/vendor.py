@@ -22,7 +22,7 @@ STOCK = {
     'Converter_DCDC': ['OKI-78SR-5_1.5-W36-C'],
     'Device': ['C', 'C_Polarized', 'LED', 'R', 'R_Network08', 'R_Potentiometer_MountingPin'],
     'Driver_LED': ['TLC5917'],
-    'Switch': ['SW_SPDT'],
+    'Switch': ['SW_Rotary_1x12', 'SW_SPDT'],
     'power': ['+12V', '+5V', 'GND', 'PWR_FLAG'],
 }
 

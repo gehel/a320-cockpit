@@ -3,7 +3,7 @@ from itertools import pairwise
 
 import pytest
 
-from panel.commons import FlipSwitch, KorrySwitch, Potentiometer
+from panel.commons import FlipSwitch, KorrySwitch, Potentiometer, RotarySelector
 from panel.commons.electronics import Backlight, PanelCircuit, panel_circuit
 from panel.overhead.lights import PANEL
 
@@ -93,3 +93,30 @@ def test_backlight_without_switches() -> None:
     board = panel_circuit('t', 'T', [], Backlight(strings=2, leds_per_string=3))
     assert len(_parts(board, 'Device:LED')) == 6
     assert [d.nets['13'] for d in _parts(board, 'Driver_LED:TLC5917')] == ['BACKLIGHT_OE']
+
+
+def test_rotary_selector_has_one_input_per_position() -> None:
+    board = panel_circuit('t', 'T', [RotarySelector('PACK FLOW', 0, 0, ['LO', 'NORM', 'HI'])])
+    (selector,) = _parts(board, 'Switch:SW_Rotary_1x12')
+    assert selector.nets == {'1': 'PACK_FLOW_LO', '2': 'PACK_FLOW_NORM', '3': 'PACK_FLOW_HI', '13': 'GND'}
+    assert [a.signal for a in board.assignments] == ['LO', 'NORM', 'HI']
+
+
+def test_korry_lights_follow_the_legends() -> None:
+    board = panel_circuit(
+        't',
+        'T',
+        [
+            KorrySwitch('ENG 1 FIRE', 0, 0, legends=('FIRE', None)),
+            KorrySwitch('TEST', 0, 0, legends=(None, None)),
+        ],
+    )
+    fire, test = _parts(board, 'a320:Korry_Switch')
+    assert fire.nets == {'4': 'ENG_1_FIRE_PUSH', '3': 'GND', '1': 'ENG_1_FIRE_FIRE', '2': '+5V'}
+    assert test.nets == {'4': 'TEST_PUSH', '3': 'GND'}
+    assert [(a.component, a.signal) for a in board.assignments if a.device == 'LED'] == [('ENG 1 FIRE', 'FIRE')]
+
+
+def test_rotary_selector_positions_are_checked() -> None:
+    with pytest.raises(ValueError, match='2 to 12 positions'):
+        RotarySelector('S', 0, 0, ['ONLY'])

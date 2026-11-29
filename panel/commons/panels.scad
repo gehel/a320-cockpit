@@ -15,6 +15,11 @@ switch_dia_big=20;
 pot_dia=7;
 pot_dia_big=12;
 
+// Rotary selector (1P12T, 3/8" bushing), positions spread over selector_span degrees
+selector_dia=10;
+selector_dia_big=16;
+selector_span=90;
+
 tolerance=.1;
 
 module rounded_square(x, y, r, center=true) {
@@ -131,6 +136,34 @@ module pot_hole() {
             cylinder(h=backplate_thickness+2, d=pot_dia+tolerance);
         up(1)
             cylinder(h=backplate_thickness, d=pot_dia_big);
+    }
+}
+
+module selector_outline(text_top_1="", positions=[]) {
+    r = selector_dia_big/2+outline_distance;
+    n = len(positions);
+    color("white")
+    up(backplate_thickness)
+    linear_extrude(outline_height)
+    union() {
+        translate([0, r+8])
+            text(text_top_1, size=2, halign="center");
+        if (n > 0) for (i = [0:n-1]) {
+            a = n == 1 ? 90 : 90 + selector_span/2 - i*selector_span/(n-1);
+            rotate(a) translate([r-1, -outline_width/2])
+                square([2, outline_width]);
+            translate([(r+4)*cos(a), (r+4)*sin(a)])
+                text(positions[i], size=2, halign="center", valign="center");
+        }
+    }
+}
+
+module selector_hole() {
+    color("grey") union() {
+        down(1)
+            cylinder(h=backplate_thickness+2, d=selector_dia+tolerance);
+        up(1)
+            cylinder(h=backplate_thickness, d=selector_dia_big);
     }
 }
 
