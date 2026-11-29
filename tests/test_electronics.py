@@ -45,12 +45,12 @@ def test_each_input_is_pulled_up() -> None:
 def test_led_drivers_dim_korrys_and_backlight_separately() -> None:
     board = PANEL.circuit()
     drivers = _parts(board, 'Driver_LED:TLC5917')
-    assert [d.nets['13'] for d in drivers] == ['ANNUN_OE'] * 3 + ['BACKLIGHT_OE']
+    assert [d.nets['13'] for d in drivers] == ['ANNUN_OE'] * 2 + ['BACKLIGHT_OE']
     leds = [a for a in board.assignments if a.device == 'LED']
     korry = [a.number for a in leds if a.component != 'Backlight']
     backlight = [a.number for a in leds if a.component == 'Backlight']
-    assert korry == list(range(18))
-    assert backlight == list(range(24, 32))  # the backlight starts on its own module
+    assert korry == list(range(15))  # 9 Korrys, 3 of them with a single light
+    assert backlight == list(range(16, 24))  # the backlight starts on its own module
 
 
 def test_backlight_strings() -> None:

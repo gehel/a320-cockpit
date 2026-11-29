@@ -7,6 +7,8 @@ from panel.commons.panel import Panel
 panel_x = 310
 panel_y = 130
 
+FAULT_ON = ('FAULT', 'ON')
+
 components = [
     # Separator lines
     Line('L1', (5, panel_y - 25), (5, 25)),
@@ -26,12 +28,12 @@ components = [
     Line('L15', (237, 35), (237, 5)),
     # Top row (y=100)
     Label('ANTI ICE', 65, 120, text='ANTI ICE', size=3),
-    KorrySwitch('WING ANTI ICE', 20, 100, text='WING'),
-    KorrySwitch('ENG 1 ANTI ICE', 80, 100, text='ENG 1'),
-    KorrySwitch('ENG 2 ANTI ICE', 110, 100, text='ENG 2'),
+    KorrySwitch('WING ANTI ICE', 20, 100, text='WING', legends=FAULT_ON),
+    KorrySwitch('ENG 1 ANTI ICE', 80, 100, text='ENG 1', legends=FAULT_ON),
+    KorrySwitch('ENG 2 ANTI ICE', 110, 100, text='ENG 2', legends=FAULT_ON),
     Label('PROBE_WINDOW', 150, 120, text='PROBE/WINDOW', size=3),
     Label('HEAT', 150, 115, text='HEAT', size=3),
-    KorrySwitch('PROBE/WINDOW HEAT', 150, 100, text_right='AUTO', text_right_direction='ttb'),
+    KorrySwitch('PROBE/WINDOW HEAT', 150, 100, text_right='AUTO', text_right_direction='ttb', legends=(None, 'ON')),
     FlipSwitch(
         'MAN V/S CTL',
         190,
@@ -43,9 +45,11 @@ components = [
         momentary=True,
     ),
     Label('CABIN_PRESS', 220, 120, text='CABIN PRESS', size=3),
-    KorrySwitch('MODE SEL', 220, 100, text='MODE SEL', text_right='AUTO', text_right_direction='ttb'),
+    KorrySwitch(
+        'MODE SEL', 220, 100, text='MODE SEL', text_right='AUTO', text_right_direction='ttb', legends=('FAULT', 'MAN')
+    ),
     Potentiometer('LDG ELEV', 250, 100, text_top_1='LDG ELEV', text_top_2='AUTO'),
-    KorrySwitch('DITCHING', 280, 100, text='DITCHING'),
+    KorrySwitch('DITCHING', 280, 100, text='DITCHING', legends=(None, 'ON')),
     # Middle row (y=60)
     FlipSwitch(
         'STROBE',
@@ -72,7 +76,7 @@ components = [
         positions=3,
     ),
     Label('APU', 150, 80, text='APU', size=3),
-    KorrySwitch('APU MASTER SW', 150, 60, text='MASTER SW'),
+    KorrySwitch('APU MASTER SW', 150, 60, text='MASTER SW', legends=FAULT_ON),
     Potentiometer(
         'OVHD INTEG LT', 190, 60, text_top_1='OVHD INTEG LT', text_bottom_left='OFF', text_bottom_right='BRT'
     ),
@@ -99,7 +103,7 @@ components = [
     FlipSwitch(
         'NOSE', 110, 20, text_top_2='NOSE', text_right_up='T.O', text_right='TAXI', text_right_down='OFF', positions=3
     ),
-    KorrySwitch('APU START', 150, 20, text='START'),
+    KorrySwitch('APU START', 150, 20, text='START', legends=('AVAIL', 'ON')),
     FlipSwitch('SEAT BELTS', 190, 20, text_top_1='SEAT BELTS', text_top_2='ON', text_bottom='OFF'),
     FlipSwitch(
         'NO SMOKING',
@@ -113,7 +117,7 @@ components = [
         positions=3,
     ),
     Label('SIGNS', 242, 40, text='SIGNS', size=3),
-    KorrySwitch('EMER EXIT LT LIGHT', 250, 20),
+    KorrySwitch('EMER EXIT LT LIGHT', 250, 20, legends=(None, 'OFF')),
     Label('EMER_EXT_LT_LABEL', 265, 33, text='EMER EXT LT'),
     FlipSwitch('EMER EXIT LT', 280, 20, text_right_up='ON', text_right='ARM', text_right_down='OFF', positions=3),
 ]

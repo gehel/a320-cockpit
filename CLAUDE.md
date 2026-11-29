@@ -119,7 +119,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - The whole chain is one MobiFlight output shift register, numbered `8 × module + output` with module 0 at the cable.
 - **Components.**
   - `FlipSwitch(positions=2|3, momentary=False)`: an ON-ON switch uses contact C; an ON-OFF-ON switch uses A and C; B is the common.
-  - `KorrySwitch(legends=(upper, lower))`: the push contact (NO1) is an input. The upper (pin 1) and lower (pin 9) LEDs are outputs named after their legends, with anodes on +5 V. A `None` legend leaves that LED off the board, so `legends=(None, None)` is a plain pushbutton (TEST, RAT MAN ON). The default `('UPPER', 'LOWER')` keeps the overhead lights panel's names.
+  - `KorrySwitch(legends=(upper, lower))`: the push contact (NO1) is an input. The upper (pin 1) and lower (pin 9) LEDs are outputs named after their legends, with anodes on +5 V. A `None` legend leaves that LED off the board, so `legends=(None, None)` is a plain pushbutton (TEST, RAT MAN ON). The default `('UPPER', 'LOWER')` names the lights by position when the legends aren't known.
   - `SevenSegmentDisplay(digits, text, unit)`: one SC39-11 digit (0.39", common cathode) per digit, on a MAX7219 (DIP-24, RSET 27k to +5 V, about 20 mA a segment). A MAX7219 drives 8 digits; a display never spans two, and MobiFlight chains up to 8. MobiFlight writes a display's text from the highest digit line it uses down, so digits are wired left to right on descending DIG lines; `io-map.md` lists them in that order.
   - `RotarySelector(positions=[...])`: a 1P12T rotary switch (`a320:rotary_switch_1P12T`, from the synth repo) with its stop set to the number of positions. Each position (pins 1 to n) is an input; the common (pin 13) goes to GND.
   - `Potentiometer`: the wiper goes to a cable analog line; MobiFlight only reads pots on the Arduino's analog pins, so there are at most 3 per panel.
@@ -179,7 +179,7 @@ An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with `PORTS
 
 ## Overhead lights PCB (`panel/overhead/lights/pcb/`)
 
-- The schematic is generated: 15 toggles (10 with 3 positions), 9 Korrys and 2 pots on five 74HC165 (chains of 4 and 1, 34 inputs), and four TLC5917 (three for 18 Korry LEDs, one for the backlight's 8 strings of 4 LEDs).
+- The schematic is generated: 15 toggles (10 with 3 positions), 9 Korrys and 2 pots on five 74HC165 (chains of 4 and 1, 34 inputs), and three TLC5917 (two for the Korrys' 15 lights, one for the backlight's 8 strings of 4 LEDs).
 - The board (`.kicad_pcb`) is still the layout of the earlier hand-drawn design: Arduino on board, LED1642 drivers, a barrel jack, no tracks. It needs "Update PCB from schematic" and a new layout. Until then, DRC reports the schematic mismatch as parity warnings.
 - DRC fails with 7 `copper_edge_clearance` errors: the board outline (y = 26 to 132.3) cuts through the bottom row of switches (y = 135 to 141). The PCBs are not ready, so a failing PCB workflow is expected for now. `kibot.yaml` sets `ignore_unconnected` until routing is done.
 - Backlight strings of 4 LEDs on 12 V leave little headroom for the TLC5917 with white LEDs (around 3 V each); fine for amber or yellow ones.

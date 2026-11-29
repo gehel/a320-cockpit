@@ -53,37 +53,34 @@ Input cable `IN_B_LATCH`, `IN_B_CLK`, `IN_B_DATA`; 1 module (74HC165).
 
 ## Output shift register
 
-Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 4 modules (TLC5917).
+Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 3 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
 | Output | Component | LED |
 | ---: | --- | --- |
-| 0 | WING ANTI ICE | UPPER |
-| 1 | WING ANTI ICE | LOWER |
-| 2 | ENG 1 ANTI ICE | UPPER |
-| 3 | ENG 1 ANTI ICE | LOWER |
-| 4 | ENG 2 ANTI ICE | UPPER |
-| 5 | ENG 2 ANTI ICE | LOWER |
-| 6 | PROBE/WINDOW HEAT | UPPER |
-| 7 | PROBE/WINDOW HEAT | LOWER |
-| 8 | MODE SEL | UPPER |
-| 9 | MODE SEL | LOWER |
-| 10 | DITCHING | UPPER |
-| 11 | DITCHING | LOWER |
-| 12 | APU MASTER SW | UPPER |
-| 13 | APU MASTER SW | LOWER |
-| 14 | APU START | UPPER |
-| 15 | APU START | LOWER |
-| 16 | EMER EXIT LT LIGHT | UPPER |
-| 17 | EMER EXIT LT LIGHT | LOWER |
-| 24 | Backlight | string 0 |
-| 25 | Backlight | string 1 |
-| 26 | Backlight | string 2 |
-| 27 | Backlight | string 3 |
-| 28 | Backlight | string 4 |
-| 29 | Backlight | string 5 |
-| 30 | Backlight | string 6 |
-| 31 | Backlight | string 7 |
+| 0 | WING ANTI ICE | FAULT |
+| 1 | WING ANTI ICE | ON |
+| 2 | ENG 1 ANTI ICE | FAULT |
+| 3 | ENG 1 ANTI ICE | ON |
+| 4 | ENG 2 ANTI ICE | FAULT |
+| 5 | ENG 2 ANTI ICE | ON |
+| 6 | PROBE/WINDOW HEAT | ON |
+| 7 | MODE SEL | FAULT |
+| 8 | MODE SEL | MAN |
+| 9 | DITCHING | ON |
+| 10 | APU MASTER SW | FAULT |
+| 11 | APU MASTER SW | ON |
+| 12 | APU START | AVAIL |
+| 13 | APU START | ON |
+| 14 | EMER EXIT LT LIGHT | OFF |
+| 16 | Backlight | string 0 |
+| 17 | Backlight | string 1 |
+| 18 | Backlight | string 2 |
+| 19 | Backlight | string 3 |
+| 20 | Backlight | string 4 |
+| 21 | Backlight | string 5 |
+| 22 | Backlight | string 6 |
+| 23 | Backlight | string 7 |
 
 ## Analog inputs
 
