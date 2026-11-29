@@ -58,10 +58,19 @@ Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIG
 
 ## 7-segment displays
 
-LED 7-segment (MAX7219), 1 module, on the input cable's second chain lines:
-`IN_B_DATA` is DIN, `IN_B_CLK` is CLK, `IN_B_LATCH` is CS.
+LED 7-segment (MAX7219), 1 module: input cable `DISP_DIN`, `DISP_CLK`, `DISP_CS`.
 
 | Component | Module | Digits, left to right |
 | --- | ---: | --- |
 | BAT 1 VOLTAGE | 0 | 5, 4, 3 |
 | BAT 2 VOLTAGE | 0 | 2, 1, 0 |
+
+## Cables
+
+Straight cables: each pin of the panel connector goes to the same pin of the controller port.
+
+| Cable | Connector | Pinout |
+| --- | --- | --- |
+| Inputs | IDC-Header_2x04_P2.54mm_Vertical | 1 `+5V`, 2 `GND`, 3 `IN_A_CLK`, 4 `IN_A_LATCH`, 5 `IN_A_DATA`, 6 `DISP_DIN`, 7 `DISP_CLK`, 8 `DISP_CS` |
+| Outputs | IDC-Header_2x04_P2.54mm_Vertical | 1 `+5V`, 2 `GND`, 3 `LED_CLK`, 4 `LED_LATCH`, 5 `LED_DATA`, 6 `ANNUN_OE`, 7 `BACKLIGHT_OE`, 8 `GND` |
+| 12V | JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical | 1 `+12V`, 2 `GND` |

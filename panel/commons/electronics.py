@@ -3,14 +3,17 @@
 A panel board carries the toggle switches, Korry switches and pots mounted
 through its faceplate. It reads the switches through 74HC165 input shift
 registers, lights the Korry LEDs and the backlight through TLC5917 LED drivers,
-and connects to the controller board (the Arduino) with three cables:
+and connects to the controller board (the Arduino) with up to three cables,
+each carrying only the lines the panel uses:
 
-- an input ribbon (2x5): up to two chains of four 74HC165, 64 inputs. On a
-  panel with 7-segment displays, the second chain's lines carry a MAX7219
-  chain instead, and the panel has at most 32 inputs;
-- an output ribbon (2x5): the TLC5917 chain, its two dimming lines (Korry LEDs
-  and backlight are dimmed separately) and three pots;
+- an input ribbon: +5 V, ground, and the lines of each 74HC165 chain (up to
+  two chains of four, 64 inputs) and of the MAX7219 display chain;
+- an output ribbon: +5 V, ground, the TLC5917 chain, its two dimming lines
+  (Korry LEDs and backlight are dimmed separately) and up to three pots;
 - a 2-pin 12 V power cable for the backlight.
+
+Ribbons use the smallest 2-row IDC header that fits (2x3 to 2x5), padded with
+ground; the controller board's ports mirror them.
 
 MobiFlight supports these chips: each 74HC165 chain is an "input shift
 register" device, the TLC5917 chain an "output shift register" device, the
@@ -30,33 +33,6 @@ from dataclasses import dataclass, field
 from panel.commons import Component, FlipSwitch, KorrySwitch, Potentiometer, RotarySelector, SevenSegmentDisplay
 from panel.commons.kicad.schematic import Circuit, Part
 
-# Cable pinouts, shared by the panel boards and the controller board
-INPUT_CABLE = {
-    '1': '+5V',
-    '2': 'GND',
-    '3': 'IN_A_CLK',
-    '4': 'IN_A_LATCH',
-    '5': 'IN_A_DATA',
-    '6': 'GND',
-    '7': 'IN_B_CLK',
-    '8': 'IN_B_LATCH',
-    '9': 'IN_B_DATA',
-    '10': 'GND',
-}
-OUTPUT_CABLE = {
-    '1': '+5V',
-    '2': 'GND',
-    '3': 'LED_CLK',
-    '4': 'LED_LATCH',
-    '5': 'LED_DATA',
-    '6': 'ANNUN_OE',
-    '7': 'BACKLIGHT_OE',
-    '8': 'POT_C',
-    '9': 'POT_A',
-    '10': 'POT_B',
-}
-POWER_CABLE = {'1': '+12V', '2': 'GND'}
-
 INPUT_CHAINS = ('A', 'B')
 CHIPS_PER_CHAIN = 4  # MobiFlight's limit for an input shift register
 POTS = ('POT_A', 'POT_B', 'POT_C')
@@ -74,9 +50,12 @@ FOOTPRINTS = {
     'capacitor': 'Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm',
     'electrolytic': 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm',
     'led': 'LED_THT:LED_D3.0mm',
-    'ribbon': 'Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical',
     'power': 'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical',
 }
+# Ribbon connectors: 2-row IDC headers, by pin count
+RIBBON_SIZES = (6, 8, 10)
+# Dimming lines, on PWM pins of the controller (the pots go to analog pins)
+PWM_LINES = ('ANNUN_OE', 'BACKLIGHT_OE')
 
 # 74HC165: parallel inputs D0..D7, serial in (DS), out (Q7), load (~PL), clock (CP), enable (~CE)
 SR_INPUTS = ('11', '12', '13', '14', '3', '4', '5', '6')
@@ -87,8 +66,8 @@ KORRY_CATHODES = ('1', '9')
 KORRY_ANODES = ('2', '10')
 # TLC5917 current: I = 15 * 1.25 V / R-EXT, about 12 mA with 1.6k
 REXT = '1.6k'
-# 7-segment displays: MAX7219 chips on the input cable's second chain lines (pin -> net)
-DISPLAY_LINES = {'7': 'DISP_CLK', '8': 'DISP_CS', '9': 'DISP_DIN'}
+# 7-segment displays: MAX7219 chips on their own lines of the input ribbon
+DISPLAY_LINES = ('DISP_DIN', 'DISP_CLK', 'DISP_CS')
 DIGITS_PER_DRIVER = 8
 # MAX7219 pins: segments and digit lines DIG_0 to DIG_7
 MAX7219_SEGMENTS = {'A': '14', 'B': '16', 'C': '20', 'D': '23', 'E': '21', 'F': '15', 'G': '17', 'DP': '22'}
@@ -112,6 +91,46 @@ class Backlight:
 
 
 @dataclass(frozen=True)
+class Cable:
+    """A cable to the controller board: the line on each of its connector's pins, pin 1 first."""
+
+    name: str
+    lines: tuple[str, ...]
+
+    @property
+    def pinout(self) -> dict[str, str]:
+        return {str(pin): line for pin, line in enumerate(self.lines, 1)}
+
+    @property
+    def signals(self) -> list[str]:
+        return [line for line in self.lines if line not in ('+5V', '+12V', 'GND')]
+
+    @property
+    def lib_id(self) -> str:
+        if len(self.lines) == 2:
+            return 'Connector_Generic:Conn_01x02'
+        return f'Connector_Generic:Conn_02x{len(self.lines) // 2:02d}_Odd_Even'
+
+    @property
+    def footprint(self) -> str:
+        if len(self.lines) == 2:
+            return FOOTPRINTS['power']
+        return f'Connector_IDC:IDC-Header_2x{len(self.lines) // 2:02d}_P2.54mm_Vertical'
+
+
+def ribbon(name: str, signals: Sequence[str]) -> Cable:
+    """A ribbon with +5 V and ground on pins 1 and 2, then the signals, padded with ground."""
+    lines = ['+5V', 'GND', *signals]
+    size = next((size for size in RIBBON_SIZES if size >= len(lines)), None)
+    if size is None:
+        raise ValueError(f'{name} ribbon: {len(signals)} signals, at most {RIBBON_SIZES[-1] - 2}')
+    return Cable(name, tuple(lines + ['GND'] * (size - len(lines))))
+
+
+POWER = Cable('12V', ('+12V', 'GND'))
+
+
+@dataclass(frozen=True)
 class Assignment:
     device: str  # MobiFlight device: 'IN_A', 'IN_B', 'LED', or an analog line
     number: int  # MobiFlight pin number within the device
@@ -122,6 +141,7 @@ class Assignment:
 @dataclass
 class PanelCircuit(Circuit):
     assignments: list[Assignment] = field(default_factory=list)
+    cables: list[Cable] = field(default_factory=list)
 
 
 def net_name(component_id: str, signal: str) -> str:
@@ -253,21 +273,19 @@ def panel_circuit(
                 anode = cathode
             backlight_outputs.append((f'BACKLIGHT_{string}', 'Backlight', f'string {string}'))
 
-    # Input shift registers: the second chain's lines go to the displays, if any
-    displays = [c for c in components if isinstance(c, SevenSegmentDisplay)]
-    chains = INPUT_CHAINS[:1] if displays else INPUT_CHAINS
+    # Input shift registers
     chips = math.ceil(len(inputs) / 8)
-    if chips > CHIPS_PER_CHAIN * len(chains):
-        limit = 8 * CHIPS_PER_CHAIN * len(chains)
-        raise ValueError(f'{len(inputs)} inputs: the input cable carries at most {limit} on this panel')
-    used_cable: set[str] = {'+5V', 'GND'}
+    if chips > CHIPS_PER_CHAIN * len(INPUT_CHAINS):
+        raise ValueError(f'{len(inputs)} inputs: a panel has at most {8 * CHIPS_PER_CHAIN * len(INPUT_CHAINS)}')
+    input_lines: list[str] = []
+    output_lines: list[str] = []
     remaining = list(inputs)
-    for chain in chains:
+    for chain in INPUT_CHAINS:
         count = min(CHIPS_PER_CHAIN, math.ceil(len(remaining) / 8))
         if count == 0:
             break
         prefix = f'IN_{chain}'
-        used_cable |= {f'{prefix}_CLK', f'{prefix}_LATCH', f'{prefix}_DATA'}
+        input_lines += [f'{prefix}_CLK', f'{prefix}_LATCH', f'{prefix}_DATA']
         for module in range(count):
             data = f'{prefix}_DATA' if module == 0 else f'{prefix}_SERIAL_{module}'
             serial_in = 'GND' if module == count - 1 else f'{prefix}_SERIAL_{module + 1}'
@@ -309,9 +327,11 @@ def panel_circuit(
     for oe, group in groups:
         for start in range(0, len(group), 8):
             led_chain.append((oe, group[start : start + 8]))
+    if led_chain:
+        output_lines += ['LED_CLK', 'LED_LATCH', 'LED_DATA']
+        output_lines += [oe for oe, group in groups if group]
     for module, (oe, leds) in enumerate(led_chain):
         ref = refs.next('U')
-        used_cable |= {'LED_CLK', 'LED_LATCH', 'LED_DATA', oe}
         nets = {
             '2': 'LED_DATA' if module == 0 else f'LED_SERIAL_{module}',
             '3': 'LED_CLK',
@@ -339,24 +359,25 @@ def panel_circuit(
         )
         parts.append(_decoupling(refs, 'LED drivers'))
 
+    displays = [c for c in components if isinstance(c, SevenSegmentDisplay)]
     _displays(displays, refs, parts, assignments)
+    if displays:
+        input_lines += DISPLAY_LINES
 
     for net, component_id in pots:
-        used_cable.add(net)
+        output_lines.append(net)
         assignments.append(Assignment(net, 0, component_id, 'wiper'))
 
     # Cables and power
-    cables = [
-        ('Input cable', INPUT_CABLE, FOOTPRINTS['ribbon'], 'Connector_Generic:Conn_02x05_Odd_Even'),
-        ('Output cable', OUTPUT_CABLE, FOOTPRINTS['ribbon'], 'Connector_Generic:Conn_02x05_Odd_Even'),
-    ]
+    cables = []
+    if input_lines:
+        cables.append(ribbon('Inputs', input_lines))
+    if output_lines:
+        cables.append(ribbon('Outputs', output_lines))
     if backlight:
-        cables.append(('Power', POWER_CABLE, FOOTPRINTS['power'], 'Connector_Generic:Conn_01x02'))
-    for value, pinout, footprint, lib_id in cables:
-        nets = {pin: net for pin, net in pinout.items() if net in used_cable or net in ('+12V',)}
-        if pinout is INPUT_CABLE and displays:
-            nets.update(DISPLAY_LINES)
-        parts.append(Part(refs.next('J'), lib_id, value, footprint, nets, 'Cables'))
+        cables.append(POWER)
+    for cable in cables:
+        parts.append(Part(refs.next('J'), cable.lib_id, f'{cable.name} cable', cable.footprint, cable.pinout, 'Cables'))
     parts.append(
         Part(
             refs.next('C'), 'Device:C_Polarized', '10u', FOOTPRINTS['electrolytic'], {'1': '+5V', '2': 'GND'}, 'Cables'
@@ -390,7 +411,7 @@ def panel_circuit(
         'Backlight',
     ]
     parts.sort(key=lambda part: order.index(part.section))
-    return PanelCircuit(project, title, parts, generator, assignments)
+    return PanelCircuit(project, title, parts, generator, assignments, cables)
 
 
 def _displays(
@@ -505,8 +526,7 @@ def io_map(circuit: PanelCircuit) -> str:
             '',
             '## 7-segment displays',
             '',
-            f"LED 7-segment (MAX7219), {_modules(modules)}, on the input cable's second chain lines:",
-            '`IN_B_DATA` is DIN, `IN_B_CLK` is CLK, `IN_B_LATCH` is CS.',
+            f'LED 7-segment (MAX7219), {_modules(modules)}: input cable `DISP_DIN`, `DISP_CLK`, `DISP_CS`.',
             '',
             '| Component | Module | Digits, left to right |',
             '| --- | ---: | --- |',
@@ -521,4 +541,17 @@ def io_map(circuit: PanelCircuit) -> str:
     if analog:
         lines += ['', '## Analog inputs', '', '| Line | Component |', '| --- | --- |']
         lines += [f'| `{a.device}` | {a.component} |' for a in analog]
+    lines += [
+        '',
+        '## Cables',
+        '',
+        'Straight cables: each pin of the panel connector goes to the same pin of the controller port.',
+        '',
+        '| Cable | Connector | Pinout |',
+        '| --- | --- | --- |',
+    ]
+    for cable in circuit.cables:
+        connector = cable.footprint.split(':')[1]
+        pinout = ', '.join(f'{pin} `{line}`' for pin, line in cable.pinout.items())
+        lines.append(f'| {cable.name} | {connector} | {pinout} |')
     return '\n'.join(lines) + '\n'

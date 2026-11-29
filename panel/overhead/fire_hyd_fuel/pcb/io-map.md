@@ -89,3 +89,13 @@ Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIG
 | 45 | Backlight | string 5 |
 | 46 | Backlight | string 6 |
 | 47 | Backlight | string 7 |
+
+## Cables
+
+Straight cables: each pin of the panel connector goes to the same pin of the controller port.
+
+| Cable | Connector | Pinout |
+| --- | --- | --- |
+| Inputs | IDC-Header_2x03_P2.54mm_Vertical | 1 `+5V`, 2 `GND`, 3 `IN_A_CLK`, 4 `IN_A_LATCH`, 5 `IN_A_DATA`, 6 `GND` |
+| Outputs | IDC-Header_2x04_P2.54mm_Vertical | 1 `+5V`, 2 `GND`, 3 `LED_CLK`, 4 `LED_LATCH`, 5 `LED_DATA`, 6 `ANNUN_OE`, 7 `BACKLIGHT_OE`, 8 `GND` |
+| 12V | JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical | 1 `+12V`, 2 `GND` |

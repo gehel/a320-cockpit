@@ -107,10 +107,11 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 `panel_circuit(project, title, components, backlight)` turns a panel description into a `PanelCircuit`: parts, nets and the MobiFlight assignments. `io_map` renders the assignments as Markdown.
 
-- **Cables to the controller.** Each panel has two 2×5 IDC ribbons and a 2-pin JST XH 12 V cable. Their pinouts are `INPUT_CABLE`, `OUTPUT_CABLE` and `POWER_CABLE`, and the controller board uses the same constants.
-  - Input ribbon: two 74HC165 chains (`IN_A`, `IN_B`), each with its own clock, latch and data line. On a panel with 7-segment displays, chain B's lines carry the MAX7219 chain instead (DIN on `IN_B_DATA`, CLK on `IN_B_CLK`, CS on `IN_B_LATCH`), so that panel has at most 32 inputs. The controller doesn't change: MobiFlight configures those pins as an LED 7-segment device.
-  - Output ribbon: the TLC5917 chain, its two dimming lines (`ANNUN_OE` for the Korry LEDs, `BACKLIGHT_OE` for the backlight; active low, on PWM pins), and three pots (`POT_A`, `POT_B`, `POT_C`). Pin 8 was a second ground until the AIR COND panel needed a third pot.
-  - Cable lines a panel doesn't use are left unconnected.
+- **Cables to the controller.** Each panel has up to three cables, carrying only the lines it uses (`PanelCircuit.cables`, `Cable`):
+  - Input ribbon: +5 V, ground, then each used 74HC165 chain's clock, latch and data (`IN_A_*`, `IN_B_*`), then the MAX7219 chain's (`DISP_DIN`, `DISP_CLK`, `DISP_CS`) if the panel has displays.
+  - Output ribbon: +5 V, ground, the TLC5917 chain (`LED_CLK`, `LED_LATCH`, `LED_DATA`), its dimming lines (`ANNUN_OE` for the Korry LEDs, `BACKLIGHT_OE` for the backlight; active low, on PWM pins), and up to three pots (`POT_A`, `POT_B`, `POT_C`).
+  - 12 V: a 2-pin JST XH, for the backlight.
+  - `ribbon()` picks the smallest 2-row IDC header that fits (2×3, 2×4 or 2×5) and pads it with ground; more than 8 signals on one ribbon is an error. The cables are straight, and `io-map.md` lists their pinouts.
 - **Inputs.** Each switch contact goes to a 74HC165 input, pulled up by a 10k SIP network; the switch common goes to GND (MobiFlight reads a press as low).
   - Contacts are allocated in description order: chain A takes the first 4 chips, chain B the next 4. MobiFlight chains at most 4, so a panel has at most 64 inputs.
   - In a chain, module 0 drives the cable's data line and each chip's serial input comes from the next chip. MobiFlight numbers the inputs `8 × module + bit`.
@@ -120,7 +121,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - **Components.**
   - `FlipSwitch(positions=2|3, momentary=False)`: an ON-ON switch uses contact C; an ON-OFF-ON switch uses A and C; B is the common.
   - `KorrySwitch(legends=(upper, lower))`: the push contact (NO1) is an input. The upper (pin 1) and lower (pin 9) LEDs are outputs named after their legends, with anodes on +5 V. A `None` legend leaves that LED off the board, so `legends=(None, None)` is a plain pushbutton (TEST, RAT MAN ON). The default `('UPPER', 'LOWER')` names the lights by position when the legends aren't known.
-  - `SevenSegmentDisplay(digits, text, unit)`: one SC39-11 digit (0.39", common cathode) per digit, on a MAX7219 (DIP-24, RSET 27k to +5 V, about 20 mA a segment). A MAX7219 drives 8 digits; a display never spans two, and MobiFlight chains up to 8. MobiFlight writes a display's text from the highest digit line it uses down, so digits are wired left to right on descending DIG lines; `io-map.md` lists them in that order.
+  - `SevenSegmentDisplay(digits, text, unit)`: on the input ribbon's `DISP_*` lines; one SC39-11 digit (0.39", common cathode) per digit, on a MAX7219 (DIP-24, RSET 27k to +5 V, about 20 mA a segment). A MAX7219 drives 8 digits; a display never spans two, and MobiFlight chains up to 8. MobiFlight writes a display's text from the highest digit line it uses down, so digits are wired left to right on descending DIG lines; `io-map.md` lists them in that order.
   - `RotarySelector(positions=[...])`: a 1P12T rotary switch (`a320:rotary_switch_1P12T`, from the synth repo) with its stop set to the number of positions. Each position (pins 1 to n) is an input; the common (pin 13) goes to GND.
   - `Potentiometer`: the wiper goes to a cable analog line; MobiFlight only reads pots on the Arduino's analog pins, so there are at most 3 per panel.
   - `Backlight(strings, leds_per_string)`: strings of LEDs on +12 V.
@@ -163,7 +164,7 @@ The overhead panel's center column, top to bottom, every panel 310 mm wide:
 | `panel.overhead.air_cond` | AIR COND | 310 × 112 |
 | `panel.overhead.lights` | ANTI ICE and CABIN PRESS; EXT LT, APU, INT LT and SIGNS | 310 × 130 |
 
-- In the cockpit, FIRE, HYD, FUEL, ELEC and AIR COND each span the column; ANTI ICE and CABIN PRESS sit side by side, merged in the lights panel. FIRE, HYD and FUEL are stacked into one panel so that the four panels fill the controller's four ports.
+- In the cockpit, FIRE, HYD, FUEL, ELEC and AIR COND each span the column; ANTI ICE and CABIN PRESS sit side by side, merged in the lights panel. FIRE, HYD and FUEL are stacked into one panel, so the column takes four panels.
 - The side columns (ADIRS, FLT CTL, CALLS…) and the higher panels (circuit breakers, MAINT…) are deliberately not done yet.
 - Layouts follow the reference pictures on the aviationhunt.com A320 panel pages linked from `TODO.md`, scaled to 310 mm: positions are picture pixels converted by an `at(px, py)` function (AIR COND lists the converted millimetres). Synoptics, vertical panel names, boxed and bracketed labels are copied from the pictures. Our Korry switches are smaller than the real ones, so labels sit at the pictures' positions rather than against the switches.
 - Not modeled yet: guards (ENG and APU FIRE, RAT MAN ON, BLUE ELEC PUMP, IDG, RAM AIR), the large FIRE pushbuttons and the round TEST pushbuttons (all Korry switches here).
@@ -172,9 +173,9 @@ The overhead panel's center column, top to bottom, every panel 310 mm wide:
 
 ## Controller board (`panel/commons/controller/`)
 
-An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with `PORTS` = 4 panel ports. Each port has an input ribbon, an output ribbon and a 12 V connector. `python -m panel.commons.controller` writes its schematic and `pin-map.md`, the Arduino pin behind each cable line, to `pcb/`.
+An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with a port for each panel in `PANELS`. Each port mirrors its panel's cables: same connectors, same pinouts. `python -m panel.commons.controller` writes its schematic and `pin-map.md`, the Arduino pin behind each cable line, to `pcb/`. Generating it imports the panels, so regenerate it after changing a panel's cables.
 
-- Port pins (`port_pins`): 9 digital lines from D22–D53 and then D14–D17; the two dimming lines on PWM pins D2–D9; the pots on A0–A11. D0/D1 (USB serial) aren't used. D10–D13, D18–D21 and A12–A15 stay free for inputs MobiFlight can't read through shift registers, such as encoders.
+- Port pins (`port_pins`): only the lines a panel uses get a pin, in port order: chain and display lines on digital pins from D22 up (then D14–D21), dimming lines on PWM pins from D2 up, pots on analog pins from A0 up. D0/D1 (USB serial) aren't used. `pin-map.md` lists the pins left free, for inputs MobiFlight can't read through shift registers, such as encoders.
 - Power: the Arduino runs from USB, and its 5V pin is left unconnected. A 12 V barrel jack feeds the panels' 12 V connectors and a Murata OKI-78SR-5/1.5 switching regulator. The regulator powers the ribbons' +5 V, because four panels' Korry LEDs draw about 0.9 A, more than USB can supply. If the 12 V supply is off while USB is on, the Arduino drives unpowered chips.
 - The board file is KiCad's empty board: DRC fails (no outline) until it is laid out.
 

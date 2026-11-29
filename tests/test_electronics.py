@@ -65,11 +65,24 @@ def test_pots_go_to_the_output_cable() -> None:
     assert [a.component for a in board.assignments if a.device.startswith('POT_')] == ['LDG ELEV', 'OVHD INTEG LT']
 
 
-def test_unused_cable_lines_are_left_unconnected() -> None:
+def test_cables_carry_only_the_lines_used() -> None:
     board = panel_circuit('t', 'T', [FlipSwitch('S', 0, 0)])
-    cables = {part.value: part for part in board.parts if part.section == 'Cables'}
-    assert set(cables['Input cable'].nets) == {'1', '2', '3', '4', '5', '6', '10'}
-    assert 'Power' not in cables  # no backlight, no 12 V
+    (cable,) = board.cables  # no lights, no pots, no backlight: inputs only
+    assert cable.lines == ('+5V', 'GND', 'IN_A_CLK', 'IN_A_LATCH', 'IN_A_DATA', 'GND')
+    assert cable.footprint == 'Connector_IDC:IDC-Header_2x03_P2.54mm_Vertical'
+    (connector,) = [p for p in board.parts if p.section == 'Cables' and p.lib_id.startswith('Connector')]
+    assert connector.nets == cable.pinout
+
+
+def test_ribbons_grow_with_the_lines() -> None:
+    board = panel_circuit(
+        't', 'T', [KorrySwitch('K', 0, 0), Potentiometer('P1', 0, 0), Potentiometer('P2', 0, 0)], Backlight(1, 3)
+    )
+    inputs, outputs, power = board.cables
+    assert len(inputs.lines) == 6
+    assert outputs.signals == ['LED_CLK', 'LED_LATCH', 'LED_DATA', 'ANNUN_OE', 'BACKLIGHT_OE', 'POT_A', 'POT_B']
+    assert outputs.lib_id == 'Connector_Generic:Conn_02x05_Odd_Even'
+    assert power.lines == ('+12V', 'GND')
 
 
 def test_momentary_switch_type() -> None:
@@ -122,7 +135,7 @@ def test_rotary_selector_positions_are_checked() -> None:
         RotarySelector('S', 0, 0, ['ONLY'])
 
 
-def test_displays_use_the_second_input_chain_lines() -> None:
+def test_displays_have_their_own_lines() -> None:
     board = panel_circuit(
         't',
         'T',
@@ -134,8 +147,8 @@ def test_displays_use_the_second_input_chain_lines() -> None:
     )
     (driver,) = _parts(board, 'Driver_LED:MAX7219')
     assert (driver.nets['1'], driver.nets['13'], driver.nets['12']) == ('DISP_DIN', 'DISP_CLK', 'DISP_CS')
-    (cable,) = [p for p in board.parts if p.value == 'Input cable']
-    assert {pin: cable.nets[pin] for pin in ('7', '8', '9')} == {'7': 'DISP_CLK', '8': 'DISP_CS', '9': 'DISP_DIN'}
+    inputs = board.cables[0]
+    assert inputs.signals == ['IN_A_CLK', 'IN_A_LATCH', 'IN_A_DATA', 'DISP_DIN', 'DISP_CLK', 'DISP_CS']
     # Left to right on descending digit lines, as MobiFlight writes them
     digits = [a for a in board.assignments if a.device == 'DISPLAY']
     assert [(a.component, a.number) for a in digits] == [
@@ -156,8 +169,3 @@ def test_displays_spread_over_drivers_without_splitting() -> None:
     first, second = _parts(board, 'Driver_LED:MAX7219')
     assert first.nets['24'] == second.nets['1'] == 'DISP_SERIAL_1'
     assert {a.number // 8 for a in board.assignments if a.component == 'D2'} == {1}
-
-
-def test_a_panel_with_displays_has_one_input_chain() -> None:
-    with pytest.raises(ValueError, match='at most 32 on this panel'):
-        panel_circuit('t', 'T', [SevenSegmentDisplay('D', 0, 0), *[KorrySwitch(f'K{i}', 0, 0) for i in range(33)]])

@@ -1,7 +1,9 @@
-"""Controller board: the Arduino Mega 2560 Pro running MobiFlight, with four panel ports.
+"""Controller board: the Arduino Mega 2560 Pro running MobiFlight, with a port for each panel.
 
-Each port has an input ribbon, an output ribbon and a 12 V power connector,
-with the same pinout as the panel boards (see panel.commons.electronics).
+Each port mirrors its panel's cables (see panel.commons.electronics): the same
+connectors and pinouts, so the cables are straight. Arduino pins are only
+allocated to the lines the panels use: digital pins for the shift register
+and display chains, PWM pins for the dimming lines, analog pins for the pots.
 
 The Arduino runs from USB. The panels' 5 V comes from a 1.5 A switching
 regulator on the 12 V input instead: the Korry LEDs of four panels draw about
@@ -10,90 +12,91 @@ regulator on the 12 V input instead: the Korry LEDs of four panels draw about
 
 from __future__ import annotations
 
+import importlib
+from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
-from panel.commons.electronics import FOOTPRINTS, INPUT_CABLE, OUTPUT_CABLE, POWER_CABLE
+from panel.commons.electronics import FOOTPRINTS, POTS, PWM_LINES, Cable
 from panel.commons.kicad.schematic import POWER_NETS, Circuit, Part
 from panel.commons.kicad.symbols import Libraries
 
 PROJECT = 'a320-controller'
 PCB_DIR = Path(__file__).resolve().parent / 'pcb'
-PORTS = 4
+
+# The panels on the ports, top to bottom in the overhead panel
+PANELS = (
+    'panel.overhead.fire_hyd_fuel',
+    'panel.overhead.elec',
+    'panel.overhead.air_cond',
+    'panel.overhead.lights',
+)
 
 ARDUINO = 'arduino-library:Clone_Mega2560_Pro_Socket'
-DIGITAL_SIGNALS = (
-    'IN_A_CLK',
-    'IN_A_LATCH',
-    'IN_A_DATA',
-    'IN_B_CLK',
-    'IN_B_LATCH',
-    'IN_B_DATA',
-    'LED_CLK',
-    'LED_LATCH',
-    'LED_DATA',
-)
-PWM_SIGNALS = ('ANNUN_OE', 'BACKLIGHT_OE')
-ANALOG_SIGNALS = ('POT_A', 'POT_B', 'POT_C')
 
-# Arduino pins for the ports. Left free for direct inputs (encoders, which
-# MobiFlight can't read through shift registers): D10-D13, D18-D21, A12-A15.
-DIGITAL_PINS = [f'D{n}' for n in range(22, 54)] + ['D14', 'D15', 'D16', 'D17']
-PWM_PINS = [f'D{n}' for n in range(2, 10)]
-ANALOG_PINS = [f'A{n}' for n in range(12)]
+# Arduino pins, in allocation order. D0/D1 are the USB serial port; the PWM pins D2-D13 are kept for dimming.
+DIGITAL_PINS = [f'D{n}' for n in range(22, 54)] + [f'D{n}' for n in range(14, 22)]
+PWM_PINS = [f'D{n}' for n in range(2, 14)]
+ANALOG_PINS = [f'A{n}' for n in range(16)]
 
 
-def port_pins(port: int) -> dict[str, str]:
-    """Arduino pin for each signal of a port (1-based)."""
-    i = port - 1
-    pins = dict(zip(DIGITAL_SIGNALS, DIGITAL_PINS[9 * i : 9 * i + 9], strict=True))
-    pins.update(zip(PWM_SIGNALS, PWM_PINS[2 * i : 2 * i + 2], strict=True))
-    pins.update(zip(ANALOG_SIGNALS, ANALOG_PINS[3 * i : 3 * i + 3], strict=True))
+@dataclass(frozen=True)
+class Port:
+    number: int
+    panel: str  # the panel's title
+    cables: tuple[Cable, ...]
+
+
+@cache
+def ports() -> tuple[Port, ...]:
+    """The ports, with the cables of the panel on each."""
+    result = []
+    for number, module in enumerate(PANELS, 1):
+        panel = importlib.import_module(module).PANEL
+        result.append(Port(number, panel.title, tuple(panel.circuit().cables)))
+    return tuple(result)
+
+
+@cache
+def port_pins() -> dict[tuple[int, str], str]:
+    """The Arduino pin of each (port, line), for every line a panel uses."""
+    pools = {'digital': iter(DIGITAL_PINS), 'pwm': iter(PWM_PINS), 'analog': iter(ANALOG_PINS)}
+    pins = {}
+    for port in ports():
+        for cable in port.cables:
+            for line in cable.signals:
+                kind = 'pwm' if line in PWM_LINES else 'analog' if line in POTS else 'digital'
+                pin = next(pools[kind], None)
+                if pin is None:
+                    raise ValueError(f'port {port.number} {line}: no {kind} pin left on the Arduino')
+                pins[port.number, line] = pin
     return pins
 
 
-def _cable(pinout: dict[str, str], port: int) -> dict[str, str]:
-    return {pin: net if net in POWER_NETS else f'P{port}_{net}' for pin, net in pinout.items()}
+def _net(port: int, line: str) -> str:
+    return line if line in POWER_NETS else f'P{port}_{line}'
 
 
 def circuit() -> Circuit:
     libraries = Libraries()
     arduino_nets = {pin.number: 'GND' for pin in libraries[ARDUINO].pins if pin.name == 'GND'}
-    parts = []
-    for port in range(1, PORTS + 1):
-        for signal, pin in port_pins(port).items():
-            arduino_nets[pin] = f'P{port}_{signal}'
-        section = 'Ports'
-        parts += [
-            Part(
-                f'J{3 * port - 2}',
-                'Connector_Generic:Conn_02x05_Odd_Even',
-                f'Port {port} inputs',
-                FOOTPRINTS['ribbon'],
-                _cable(INPUT_CABLE, port),
-                section,
-            ),
-            Part(
-                f'J{3 * port - 1}',
-                'Connector_Generic:Conn_02x05_Odd_Even',
-                f'Port {port} outputs',
-                FOOTPRINTS['ribbon'],
-                _cable(OUTPUT_CABLE, port),
-                section,
-            ),
-            Part(
-                f'J{3 * port}',
-                'Connector_Generic:Conn_01x02',
-                f'Port {port} 12V',
-                FOOTPRINTS['power'],
-                _cable(POWER_CABLE, port),
-                section,
-            ),
-        ]
+    for (number, line), pin in port_pins().items():
+        arduino_nets[pin] = _net(number, line)
+
+    connectors: list[Part] = []
+    for port in ports():
+        for cable in port.cables:
+            nets = {pin: _net(port.number, line) for pin, line in cable.pinout.items()}
+            part = Part(
+                f'J{len(connectors) + 1}', cable.lib_id, f'P{port.number} {cable.name}', cable.footprint, nets, 'Ports'
+            )
+            part.fields['Panel'] = port.panel
+            connectors.append(part)
 
     parts = [
         Part('A1', ARDUINO, 'Mega 2560 Pro', 'arduino-library:Clone_Mega2560_Pro_Socket', arduino_nets, 'Arduino'),
         Part(
-            'J13',
+            f'J{len(connectors) + 1}',
             'Connector:Barrel_Jack_Switch',
             '12V in',
             'Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal',
@@ -112,7 +115,7 @@ def circuit() -> Circuit:
         Part('C2', 'Device:C_Polarized', '10u', FOOTPRINTS['electrolytic'], {'1': '+5V', '2': 'GND'}, 'Power'),
         Part('#FLG1', 'power:PWR_FLAG', 'PWR_FLAG', '', {'1': '+12V'}, 'Power'),
         Part('#FLG2', 'power:PWR_FLAG', 'PWR_FLAG', '', {'1': 'GND'}, 'Power'),
-        *parts,
+        *connectors,
     ]
     return Circuit(PROJECT, 'A320 cockpit controller', parts, generator='python -m panel.commons.controller')
 
@@ -125,13 +128,15 @@ def pin_map() -> str:
         "Generated by `python -m panel.commons.controller`: do not edit by hand. Each panel's MobiFlight I/O map",
         '(`io-map.md` next to its PCB) says which inputs and outputs sit behind these lines.',
         '',
-        '| Port | Cable | Line | Arduino pin |',
-        '| ---: | --- | --- | --- |',
+        '| Port | Panel | Cable | Line | Arduino pin |',
+        '| ---: | --- | --- | --- | --- |',
     ]
-    for port in range(1, PORTS + 1):
-        pins = port_pins(port)
-        for cable, pinout in (('inputs', INPUT_CABLE), ('outputs', OUTPUT_CABLE)):
-            for net in pinout.values():
-                if net in pins:
-                    lines.append(f'| {port} | {cable} | `{net}` | {pins[net]} |')
+    pins = port_pins()
+    for port in ports():
+        for cable in port.cables:
+            for line in cable.signals:
+                lines.append(f'| {port.number} | {port.panel} | {cable.name} | `{line}` | {pins[port.number, line]} |')
+    used = set(pins.values())
+    free = [pin for pin in DIGITAL_PINS + PWM_PINS + ANALOG_PINS if pin not in used]
+    lines += ['', f'Free pins, for inputs MobiFlight reads directly (encoders): {", ".join(free)}.']
     return '\n'.join(lines) + '\n'

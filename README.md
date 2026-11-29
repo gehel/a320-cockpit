@@ -2,7 +2,7 @@
 
 3D-printed panels and their PCBs for a home A320 cockpit simulator, driven by [MobiFlight](https://www.mobiflight.com/).
 
-Each panel board reads its switches through 74HC165 shift registers and lights its Korry LEDs and backlight through TLC5917 LED drivers, both supported by MobiFlight. Two 2x5 ribbon cables and a 12 V cable connect it to the controller board, an Arduino Mega 2560 Pro with four panel ports.
+Each panel board reads its switches through 74HC165 shift registers and lights its Korry LEDs and backlight through TLC5917 LED drivers, both supported by MobiFlight. Two ribbon cables, sized to the lines each panel uses, and a 12 V cable connect it to the controller board, an Arduino Mega 2560 Pro with a port for each panel.
 
 The overhead panel's center column is done, as four panels 310 mm wide: FIRE, HYD and FUEL stacked, ELEC, AIR COND, and the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS).
 
