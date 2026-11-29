@@ -1,14 +1,16 @@
 # a320-cockpit
 
-3D-printed panels and their PCBs for a home A320 cockpit simulator.
+3D-printed panels and their PCBs for a home A320 cockpit simulator, driven by [MobiFlight](https://www.mobiflight.com/).
+
+Each panel board reads its switches through 74HC165 shift registers and lights its Korry LEDs and backlight through TLC5917 LED drivers, both supported by MobiFlight. Two 2x5 ribbon cables and a 12 V cable connect it to the controller board, an Arduino Mega 2560 Pro with four panel ports.
 
 Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/`:
 
-- `__init__.py`: the panel described as positioned components (toggle switches, Korry pushbuttons, potentiometers, labels, lines). The faceplate and a KiCad schematic are generated from it.
+- `__init__.py`: the panel described as positioned components (toggle switches, Korry pushbuttons, potentiometers, labels, lines) and its backlight. The faceplate and the board's schematic are generated from it.
 - `<name>.scad`: the faceplate, in OpenSCAD.
-- `pcb/`: the KiCad project for the board mounted behind the faceplate.
+- `pcb/`: the KiCad project for the board mounted behind the faceplate, and `io-map.md`, the MobiFlight input and output numbers of the panel.
 
-`panel/commons/` holds what the panels share: the generator code, the OpenSCAD module library (with [BOSL2](https://github.com/BelfrySCAD/BOSL2) as a submodule) and the KiCad library. `parts/` holds printed parts that don't belong to a single panel.
+`panel/commons/` holds what the panels share: the generator code, the OpenSCAD module library (with [BOSL2](https://github.com/BelfrySCAD/BOSL2) as a submodule), the KiCad libraries, and the controller board (`controller/`, with `pcb/pin-map.md` listing the Arduino pin behind each cable line). `parts/` holds printed parts that don't belong to a single panel.
 
 ## Building
 
@@ -19,7 +21,7 @@ git clone --recurse-submodules git@github.com:gehel/a320-cockpit.git
 cd a320-cockpit
 make install     # Python dependencies and the BOSL2 submodule
 make check       # ruff, mypy and pytest
-make generate    # run the panel generators
+make generate    # generate the faceplates and schematics
 make faceplates  # render the faceplates to build/faceplates/
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 ```

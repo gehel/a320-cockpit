@@ -26,7 +26,8 @@ Shared and standalone pieces:
   - `electronics.py`: the panel board's electronics;
   - `kicad/`: the KiCad schematic writer;
   - `panels.scad` and the BOSL2 submodule: the OpenSCAD module library;
-  - `kicad-lib/`: the shared KiCad libraries.
+  - `kicad-lib/`: the shared KiCad libraries;
+  - `controller/`: the controller board, the Arduino that every panel connects to.
 - `parts/`: printed parts that don't belong to a single panel: `korry-switch/` (drawsvg experiment for Korry cap faces, with its own `requirements.txt`, not part of the poetry env) and `support-mcdu-throttle.FCStd` (FreeCAD model of the MCDU/throttle support).
 
 ## Commands
@@ -102,7 +103,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 `panel_circuit(project, title, components, backlight)` turns a panel description into a `PanelCircuit`: parts, nets and the MobiFlight assignments. `io_map` renders the assignments as Markdown.
 
-- **Cables to the controller.** Each panel has two 2×5 IDC ribbons and a 2-pin JST XH 12 V cable. Their pinouts are `INPUT_CABLE`, `OUTPUT_CABLE` and `POWER_CABLE`.
+- **Cables to the controller.** Each panel has two 2×5 IDC ribbons and a 2-pin JST XH 12 V cable. Their pinouts are `INPUT_CABLE`, `OUTPUT_CABLE` and `POWER_CABLE`, and the controller board uses the same constants.
   - Input ribbon: two 74HC165 chains (`IN_A`, `IN_B`), each with its own clock, latch and data line.
   - Output ribbon: the TLC5917 chain, its two dimming lines (`ANNUN_OE` for the Korry LEDs, `BACKLIGHT_OE` for the backlight; active low, on PWM pins), and two pots (`POT_A`, `POT_B`).
   - Cable lines a panel doesn't use are left unconnected.
@@ -143,6 +144,14 @@ Shared by every board; `README.md` there lists sources and licenses.
 - `arduino-library`: the Arduino Mega 2560 Pro socket, vendored from Alarm-Siren's arduino-kicad-library (CC-BY-SA 4.0). The symbol came from the user's old schematic, already in KiCad 8 format; upstream's file is KiCad 6.
 - `stock/`: copies of the KiCad 9.0.7 stock symbols the generators place, flattened, so generation works without KiCad (CI). Generated schematics keep the stock library ids (`74xx:74HC165`), so KiCad links them to its own libraries. Refresh them, for instance for the KiCad 10 upgrade, with `python -m panel.commons.kicad.vendor <KiCad symbols dir>` (`/snap/kicad/current/usr/share/kicad/symbols` here); the list is `STOCK` in `vendor.py`.
 - Project lib tables point to the libraries with `${KIPRJMOD}/<relative path>/…`.
+
+## Controller board (`panel/commons/controller/`)
+
+An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with `PORTS` = 4 panel ports. Each port has an input ribbon, an output ribbon and a 12 V connector. `python -m panel.commons.controller` writes its schematic and `pin-map.md`, the Arduino pin behind each cable line, to `pcb/`.
+
+- Port pins (`port_pins`): 9 digital lines from D22–D53 and then D14–D17; the two dimming lines on PWM pins D2–D9; the pots on A0–A7. D0/D1 (USB serial) aren't used. D10–D13, D18–D21 and A8–A15 stay free for inputs MobiFlight can't read through shift registers, such as encoders.
+- Power: the Arduino runs from USB, and its 5V pin is left unconnected. A 12 V barrel jack feeds the panels' 12 V connectors and a Murata OKI-78SR-5/1.5 switching regulator. The regulator powers the ribbons' +5 V, because four panels' Korry LEDs draw about 0.9 A, more than USB can supply. If the 12 V supply is off while USB is on, the Arduino drives unpowered chips.
+- The board file is KiCad's empty board: DRC fails (no outline) until it is laid out.
 
 ## Overhead lights PCB (`panel/overhead/lights/pcb/`)
 
