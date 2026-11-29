@@ -2,10 +2,12 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from skip import Schematic
+from schematic_nets import read_nets
 
-from panel.commons import FlipSwitch, write_scad
-from panel.overhead.lights import components, kicad_schematic, panel_x, panel_y
+from panel.commons import write_scad
+from panel.commons.electronics import io_map
+from panel.commons.kicad.schematic import write_schematic
+from panel.overhead.lights import PCB_DIR, PROJECT, circuit, components, panel_x, panel_y
 
 REFERENCE_SCAD = Path(__file__).parents[1] / 'panel' / 'overhead' / 'lights' / 'a320-overhead-lights.scad'
 
@@ -43,15 +45,14 @@ def test_description_matches_the_hand_written_faceplate(tmp_path: Path) -> None:
     assert generated_lines == reference_lines
 
 
-def test_kicad_schematic_places_one_spdt_per_flip_switch(tmp_path: Path) -> None:
-    schematic_file = tmp_path / 'out.kicad_sch'
-    kicad_schematic(schematic_file, components)
+def test_generated_files_are_up_to_date(tmp_path: Path) -> None:
+    """The committed schematic and I/O map match the description: run `make generate` after changing it."""
+    board = circuit()
+    write_schematic(board, tmp_path / f'{PROJECT}.kicad_sch')
+    assert (tmp_path / f'{PROJECT}.kicad_sch').read_text() == (PCB_DIR / f'{PROJECT}.kicad_sch').read_text()
+    assert io_map(board) == (PCB_DIR / 'io-map.md').read_text()
 
-    symbols = list(Schematic(str(schematic_file)).symbol)
-    flip_switches = {c.id: c for c in components if isinstance(c, FlipSwitch)}
 
-    assert {s.property.Reference.value for s in symbols} == set(flip_switches)
-    for symbol in symbols:
-        assert symbol.lib_id.value == 'Switch:SW_SPDT'
-        switch = flip_switches[symbol.property.Reference.value]
-        assert symbol.at.value[:2] == [switch.x, switch.y]
+def test_schematic_has_the_circuit_connectivity() -> None:
+    nets, _ = read_nets(PCB_DIR / f'{PROJECT}.kicad_sch')
+    assert nets == {net: set(pins) for net, pins in circuit().nets().items()}

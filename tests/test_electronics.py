@@ -1,0 +1,95 @@
+from collections import Counter
+from itertools import pairwise
+
+import pytest
+
+from panel.commons import FlipSwitch, KorrySwitch, Potentiometer
+from panel.commons.electronics import Backlight, PanelCircuit, panel_circuit
+from panel.overhead.lights import circuit
+
+
+def _parts(board: PanelCircuit, lib_id: str) -> list:
+    return [part for part in board.parts if part.lib_id == lib_id]
+
+
+def test_every_switch_contact_has_its_own_input() -> None:
+    board = circuit()
+    inputs = [a for a in board.assignments if a.device in ('IN_A', 'IN_B')]
+    # 15 toggles, 10 of them with 3 positions, and 9 Korrys
+    assert len(inputs) == 5 + 2 * 10 + 9
+    assert len({(a.device, a.number) for a in inputs}) == len(inputs)
+    assert Counter(a.device for a in inputs) == {'IN_A': 32, 'IN_B': 2}
+
+
+def test_input_chains_follow_mobiflight() -> None:
+    board = circuit()
+    chain_a = [p for p in _parts(board, '74xx:74HC165') if p.nets['2'] == 'IN_A_CLK']
+    chain_b = [p for p in _parts(board, '74xx:74HC165') if p.nets['2'] == 'IN_B_CLK']
+    assert (len(chain_a), len(chain_b)) == (4, 1)  # MobiFlight chains at most 4 chips
+    # Module 0 drives the cable, the last module's serial input is tied low
+    assert chain_a[0].nets['9'] == 'IN_A_DATA'
+    assert chain_a[-1].nets['10'] == 'GND'
+    for upstream, downstream in pairwise(chain_a):
+        assert upstream.nets['10'] == downstream.nets['9']
+
+
+def test_each_input_is_pulled_up() -> None:
+    board = circuit()
+    nets = board.nets()
+    for chip in _parts(board, '74xx:74HC165'):
+        for pin in ('11', '12', '13', '14', '3', '4', '5', '6'):
+            refs = {ref for ref, _ in nets[chip.nets[pin]]}
+            assert any(ref.startswith('RN') for ref in refs), (chip.ref, pin)
+
+
+def test_led_drivers_dim_korrys_and_backlight_separately() -> None:
+    board = circuit()
+    drivers = _parts(board, 'Driver_LED:TLC5917')
+    assert [d.nets['13'] for d in drivers] == ['ANNUN_OE'] * 3 + ['BACKLIGHT_OE']
+    leds = [a for a in board.assignments if a.device == 'LED']
+    korry = [a.number for a in leds if a.component != 'Backlight']
+    backlight = [a.number for a in leds if a.component == 'Backlight']
+    assert korry == list(range(18))
+    assert backlight == list(range(24, 32))  # the backlight starts on its own module
+
+
+def test_backlight_strings() -> None:
+    board = circuit()
+    leds = _parts(board, 'Device:LED')
+    assert len(leds) == 32
+    assert sum(1 for led in leds if led.nets['2'] == '+12V') == 8
+
+
+def test_pots_go_to_the_output_cable() -> None:
+    board = circuit()
+    assert [a.component for a in board.assignments if a.device.startswith('POT_')] == ['LDG_ELEV', 'OVHD_INTEG_LT']
+
+
+def test_unused_cable_lines_are_left_unconnected() -> None:
+    board = panel_circuit('t', 'T', [FlipSwitch('S', 0, 0)])
+    cables = {part.value: part for part in board.parts if part.section == 'Cables'}
+    assert set(cables['Input cable'].nets) == {'1', '2', '3', '4', '5', '6', '10'}
+    assert 'Power' not in cables  # no backlight, no 12 V
+
+
+def test_momentary_switch_type() -> None:
+    board = panel_circuit('t', 'T', [FlipSwitch('S', 0, 0, positions=3, momentary=True)])
+    (switch,) = _parts(board, 'Switch:SW_SPDT')
+    assert switch.fields['Type'] == '(ON)-OFF-(ON)'
+
+
+def test_limits_are_enforced() -> None:
+    with pytest.raises(ValueError, match='at most 2 pots'):
+        panel_circuit('t', 'T', [Potentiometer(f'P{i}', 0, 0) for i in range(3)])
+    with pytest.raises(ValueError, match='at most 64'):
+        panel_circuit('t', 'T', [KorrySwitch(f'K{i}', 0, 0) for i in range(65)])
+    with pytest.raises(ValueError, match='collide'):
+        panel_circuit('t', 'T', [KorrySwitch('ENG 1', 0, 0), KorrySwitch('ENG_1', 0, 0)])
+    with pytest.raises(ValueError, match='2 or 3 positions'):
+        FlipSwitch('S', 0, 0, positions=4)
+
+
+def test_backlight_without_switches() -> None:
+    board = panel_circuit('t', 'T', [], Backlight(strings=2, leds_per_string=3))
+    assert len(_parts(board, 'Device:LED')) == 6
+    assert [d.nets['13'] for d in _parts(board, 'Driver_LED:TLC5917')] == ['BACKLIGHT_OE']

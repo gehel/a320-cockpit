@@ -6,19 +6,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 3D-printed panels and their backing PCBs for a home A320 cockpit simulator. The first panel is the overhead lights panel (anti-ice, ext/int lights, APU, cabin press, signs). A 3 mm OpenSCAD faceplate holds toggle switches, potentiometers and Korry pushbuttons, and a PCB fixed behind it carries them.
 
-The goal is one abstract Python description per panel (a list of positioned components with labels, e.g. `panel/overhead/lights/__init__.py`) that generates as much as possible of both the faceplate and the KiCad schematic/PCB. Today faceplate generation works; KiCad generation is a first step; each panel's real PCB is still drawn by hand.
+The goal is one abstract Python description per panel (a list of positioned components with labels, e.g. `panel/overhead/lights/__init__.py`) that generates as much as possible of both the faceplate and the KiCad project. Today the faceplate and the schematic are generated; PCB layout is still done by hand in KiCad.
+
+The boards are built for [MobiFlight](https://www.mobiflight.com/): the Arduino runs MobiFlight's firmware, so every chip must be one MobiFlight supports (74HC165 inputs, TLC5917 LED drivers).
 
 ## Layout
 
 The tree is organized by panel, following the cockpit's own grouping (`panel/<area>/<panel>/`). Everything for one panel lives in its directory:
 
-- `__init__.py`: the abstract panel description and its generators.
+- `__init__.py`: the abstract panel description: components, their electrical details, the backlight.
+- `__main__.py`: the generator (`python -m panel.<area>.<panel>`).
 - `<name>.scad`: the faceplate.
-- `pcb/`: the KiCad project for the PCB mounted behind the faceplate.
+- `pcb/`: the KiCad project for the PCB mounted behind the faceplate. The schematic and `io-map.md` (the MobiFlight input and output numbers) are generated; the board layout is not.
 
 Shared and standalone pieces:
 
-- `panel/commons/`: shared generator code (`__init__.py`), the OpenSCAD module library (`panels.scad`, plus the BOSL2 submodule), the shared KiCad library (`kicad-lib/`), and the KiCad template schematic whose symbols get cloned (`kicad-template/`).
+- `panel/commons/`: shared code and libraries:
+  - `__init__.py`: the components and the faceplate generator;
+  - `electronics.py`: the panel board's electronics;
+  - `kicad/`: the KiCad schematic writer;
+  - `panels.scad` and the BOSL2 submodule: the OpenSCAD module library;
+  - `kicad-lib/`: the shared KiCad libraries.
 - `parts/`: printed parts that don't belong to a single panel: `korry-switch/` (drawsvg experiment for Korry cap faces, with its own `requirements.txt`, not part of the poetry env) and `support-mcdu-throttle.FCStd` (FreeCAD model of the MCDU/throttle support).
 
 ## Commands
@@ -33,11 +41,11 @@ make pcbs         # KiBot: ERC, DRC and all outputs for every panel/**/pcb/ into
 poetry run pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test
 ```
 
-pytest turns warnings into errors, except the "invalid escape sequence" warnings from kicad-skip's own code. `tests/test_overhead_lights.py` checks that the overhead lights description reproduces the holes and lines of the hand-written `a320-overhead-lights.scad`. Change both together.
+pytest turns warnings into errors. `tests/test_overhead_lights.py` checks that the overhead lights description reproduces the holes and lines of the hand-written `a320-overhead-lights.scad`, so change both together. It also checks that the committed schematic and `io-map.md` match what the description generates: after changing the description or the generator, run `make generate` and commit the result. Never edit a generated `.kicad_sch` by hand.
 
 Ruff and mypy skip the BOSL2 submodule. Ruff's formatter removes blank lines inside a bracketed list, so the panel descriptions group their components with `# …` comments instead.
 
-Each panel package has a `__main__.py` that writes `target/out.scad` and `target/out.kicad_sch` inside the panel's directory. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
+Each panel's `__main__.py` writes the faceplate to `target/out.scad` (gitignored), and the schematic, `io-map.md` and project files to `pcb/`. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
 
 [BOSL2](https://github.com/BelfrySCAD/BOSL2) is a git submodule at `panel/commons/BOSL2`, pinned to a release tag. `panels.scad` includes it with a path relative to itself, so no OpenSCAD library path setup is needed. Clone with `--recurse-submodules`, or run `git submodule update --init`.
 
@@ -88,16 +96,30 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - `tolerance` is added to through-holes only.
 - Coordinates are in millimetres, origin at the panel's bottom-left, Y up (OpenSCAD convention). KiCad uses Y down, so placing footprints from the same description needs a Y flip.
 - `a320-overhead-lights.scad` is the hand-written reference design that the user is happy with. The component list in `__init__.py` reproduces its holes and lines exactly. Keep the two consistent.
-- `write_scad` computes the `include` of `panels.scad` relative to the file it writes, because OpenSCAD resolves includes from the including file's directory. Template and library paths are resolved from `panel/commons/__init__.py` (`PANELS_SCAD`, `KICAD_TEMPLATE`), never from the working directory.
+- `write_scad` computes the `include` of `panels.scad` relative to the file it writes, because OpenSCAD resolves includes from the including file's directory. Library paths are resolved from the source files (`PANELS_SCAD`, `KICAD_LIB`), never from the working directory.
 
-## KiCad generation
+## Panel electronics (`panel/commons/electronics.py`)
 
-- `kicad_schematic()` lives in the panel's `__init__.py` and uses kicad-skip. It loads `panel/commons/kicad-template/kicad-template.kicad_sch`, which holds three template symbols:
-  - `SW1`: `Switch:SW_SPDT`, for toggles.
-  - `SW2`: `Switch:SW_Push`, intended for Korry switches.
-  - `RV1`: `Device:R_Potentiometer`.
-- For each component it clones the matching template, sets the reference to the component `id`, moves the symbol to the panel (x, y), then deletes the templates. Only `FlipSwitch` is handled so far.
-- Component `id`s are meant to become KiCad references, so they need to be unique.
+`panel_circuit(project, title, components, backlight)` turns a panel description into a `PanelCircuit`: parts, nets and the MobiFlight assignments. `io_map` renders the assignments as Markdown.
+
+- **Cables to the controller.** Each panel has two 2×5 IDC ribbons and a 2-pin JST XH 12 V cable. Their pinouts are `INPUT_CABLE`, `OUTPUT_CABLE` and `POWER_CABLE`.
+  - Input ribbon: two 74HC165 chains (`IN_A`, `IN_B`), each with its own clock, latch and data line.
+  - Output ribbon: the TLC5917 chain, its two dimming lines (`ANNUN_OE` for the Korry LEDs, `BACKLIGHT_OE` for the backlight; active low, on PWM pins), and two pots (`POT_A`, `POT_B`).
+  - Cable lines a panel doesn't use are left unconnected.
+- **Inputs.** Each switch contact goes to a 74HC165 input, pulled up by a 10k SIP network; the switch common goes to GND (MobiFlight reads a press as low).
+  - Contacts are allocated in description order: chain A takes the first 4 chips, chain B the next 4. MobiFlight chains at most 4, so a panel has at most 64 inputs.
+  - In a chain, module 0 drives the cable's data line and each chip's serial input comes from the next chip. MobiFlight numbers the inputs `8 × module + bit`.
+- **Outputs.** Each Korry LED cathode, and each backlight string, goes to a TLC5917 output. The drivers are constant current (`REXT` = 1.6k, about 12 mA), so the LEDs need no resistors.
+  - The Korry LEDs come first; the backlight starts on its own module, so the two groups can be dimmed separately.
+  - The whole chain is one MobiFlight output shift register, numbered `8 × module + output` with module 0 at the cable.
+- **Components.**
+  - `FlipSwitch(positions=2|3, momentary=False)`: an ON-ON switch uses contact C; an ON-OFF-ON switch uses A and C; B is the common.
+  - `KorrySwitch`: the push contact (NO1) is an input; the upper (pin 1) and lower (pin 9) LEDs are outputs, with anodes on +5 V.
+  - `Potentiometer`: the wiper goes to a cable analog line; MobiFlight only reads pots on the Arduino's analog pins, so there are at most 2 per panel.
+  - `Backlight(strings, leds_per_string)`: strings of LEDs on +12 V.
+- **Names.** Net names come from component ids (`ENG 1` → `ENG_1_PUSH`), and colliding names are an error. References are conventional (`SW`, `RV`, `U`, `RN`, `D`, `J`); the value is the component id.
+- **Footprints.** All parts are through-hole, from `FOOTPRINTS`: DIP-16 chips, and the `a320` footprints for switches, Korrys and pots.
+- **Workflow.** Change the description, run `make generate`, then in KiCad run "Update PCB from schematic" and lay the board out.
 
 ## KiCad schematic writer (`panel/commons/kicad/`)
 
@@ -124,15 +146,9 @@ Shared by every board; `README.md` there lists sources and licenses.
 
 ## Overhead lights PCB (`panel/overhead/lights/pcb/`)
 
-- Hierarchical schematic. The root sheet links these sub-sheets:
-  - `microcontroller`: Arduino Mega 2560 Pro clone socket and 2×8 ribbon headers.
-  - `switches`: MTS-102 SPDT toggles and Bourns PTV09A pots.
-  - `korri-switches`: each Korry is a DPDT pushbutton plus 2 LEDs.
-  - `led-drivers`: 3 cascaded LED1642GW drivers.
-  - `backlight`: 3 mm LEDs, powered from a 12 V barrel jack.
-- Logic runs at 5 V.
-- Footprints are placed but **not routed**. The tracks of the board ordered in Feb 2025 were ripped up when the Korry switches were introduced. `kibot.yaml` sets `ignore_unconnected` until routing is done. The placement predates the 3D panel and does not follow its coordinates.
-- DRC currently fails with 7 `copper_edge_clearance` errors. The board outline is 308.6 × 106.3 mm (y = 26 to 132.3), but the bottom row of switches sits at y = 135 to 141, across the bottom edge. The driver ICs, Arduino, resistors, capacitors and barrel jack are still parked outside the board, at negative y.
+- The schematic is generated: 15 toggles (10 with 3 positions), 9 Korrys and 2 pots on five 74HC165 (chains of 4 and 1, 34 inputs), and four TLC5917 (three for 18 Korry LEDs, one for the backlight's 8 strings of 4 LEDs).
+- The board (`.kicad_pcb`) is still the layout of the earlier hand-drawn design: Arduino on board, LED1642 drivers, a barrel jack, no tracks. It needs "Update PCB from schematic" and a new layout. Until then, DRC reports the schematic mismatch as parity warnings.
+- DRC fails with 7 `copper_edge_clearance` errors: the board outline (y = 26 to 132.3) cuts through the bottom row of switches (y = 135 to 141). The PCBs are not ready, so a failing PCB workflow is expected for now. `kibot.yaml` sets `ignore_unconnected` until routing is done.
+- Backlight strings of 4 LEDs on 12 V leave little headroom for the TLC5917 with white LEDs (around 3 V each); fine for amber or yellow ones.
 - The Korry footprint: LED on pads 1/2 and 9/10, DPDT on 3–8 at 2.5 mm pitch, plus two 1×10 mm Edge.Cuts slots at x = ±9.5. It is untested on hardware; check it against the panel's Korry cut-out before relying on it.
-- The Arduino socket (`PCM_arduino-library:Clone_Mega2560_Pro_Socket`) comes from KiCad's Plugin and Content Manager and isn't vendored. ERC/DRC report it as one `footprint_link_issues` / `lib_footprint_issues` warning.
-- File format: the PCB project is KiCad 8 and the KiCad template is KiCad 9. Saving from KiCad 9 upgrades the format.
+- File format: the board file is still KiCad 8; saving it from KiCad 9 upgrades it. The generated schematic is KiCad 9.

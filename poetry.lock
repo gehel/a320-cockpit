@@ -380,21 +380,6 @@ files = [
 ]
 
 [[package]]
-name = "kicad-skip"
-version = "0.2.5"
-description = "A friendly way to skip the drudgery and manipulate kicad 7+ s-expression schematic, netlist and PCB files"
-optional = false
-python-versions = ">=3.8"
-groups = ["main"]
-files = [
-    {file = "kicad-skip-0.2.5.tar.gz", hash = "sha256:dc6b47215da1e82f2cc8567f0f1e8e5ac8297f5e1941d967192e043380e08c83"},
-    {file = "kicad_skip-0.2.5-py3-none-any.whl", hash = "sha256:276ba578d42859d3e3db5d39881853b8d3dcf28ec11f37ae363f8b23a0a83888"},
-]
-
-[package.dependencies]
-sexpdata = ">=0.0.3"
-
-[[package]]
 name = "librt"
 version = "0.17.0"
 description = "Mypyc runtime library"
@@ -752,18 +737,6 @@ files = [
 ]
 
 [[package]]
-name = "sexpdata"
-version = "1.0.2"
-description = "S-expression parser for Python"
-optional = false
-python-versions = ">=3.7"
-groups = ["main"]
-files = [
-    {file = "sexpdata-1.0.2-py3-none-any.whl", hash = "sha256:b39c918f055a85c5c35c1d4f7930aabb176bd29016e5ba5692e7e849914b2a1a"},
-    {file = "sexpdata-1.0.2.tar.gz", hash = "sha256:92b67b0361f6766f8f9e44b9519cf3fbcfafa755db85bbf893c3e1cf4ddac109"},
-]
-
-[[package]]
 name = "tomli"
 version = "2.5.0"
 description = "A lil' TOML parser"
@@ -854,4 +827,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10"
-content-hash = "ea7bc0f431176f09a36037df5708af60b9584b9158a8d2cd71f7240c42c9a62f"
+content-hash = "3f82dd99c282e0e4022d24a1b9fbdcb63d76974fa7e34b9136f70bbeb8694607"

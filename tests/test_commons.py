@@ -1,7 +1,6 @@
 from pathlib import Path
 
 from panel.commons import (
-    KICAD_TEMPLATE,
     PANELS_SCAD,
     FlipSwitch,
     KorrySwitch,
@@ -16,7 +15,6 @@ from panel.commons import (
 
 def test_shared_files_exist() -> None:
     assert PANELS_SCAD.is_file()
-    assert KICAD_TEMPLATE.is_file()
 
 
 def test_line_has_an_outline_but_no_hole() -> None:

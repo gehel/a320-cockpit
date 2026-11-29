@@ -1,8 +1,12 @@
+"""Overhead lights panel: anti-ice, cabin pressure, exterior and interior lights, APU and signs."""
+
 from pathlib import Path
 
-from skip import Schematic
+from panel.commons import FlipSwitch, KorrySwitch, Label, Line, Potentiometer
+from panel.commons.electronics import Backlight, PanelCircuit, panel_circuit
 
-from panel.commons import KICAD_TEMPLATE, FlipSwitch, KorrySwitch, Label, Line, Potentiometer
+PROJECT = 'a320-overhead-lights'
+PCB_DIR = Path(__file__).resolve().parent / 'pcb'
 
 panel_x = 310
 panel_y = 130
@@ -32,7 +36,16 @@ components = [
     Label('PROBE_WINDOW', 150, 120, text='PROBE/WINDOW', size=3),
     Label('HEAT', 150, 115, text='HEAT', size=3),
     KorrySwitch('AUTO', 150, 100, text_right='AUTO', text_right_direction='ttb'),
-    FlipSwitch('CABIN_PRESSURE', 190, 100, text_top_1='MAN V/S CTL', text_right_up='UP', text_right_down='DN'),
+    FlipSwitch(
+        'CABIN_PRESSURE',
+        190,
+        100,
+        text_top_1='MAN V/S CTL',
+        text_right_up='UP',
+        text_right_down='DN',
+        positions=3,
+        momentary=True,
+    ),
     Label('CABIN_PRESS', 220, 120, text='CABIN PRESS', size=3),
     KorrySwitch('MODE_SEL', 220, 100, text='MODE SEL', text_right='AUTO', text_right_direction='ttb'),
     Potentiometer('LDG_ELEV', 250, 100, text_top_1='LDG ELEV', text_top_2='AUTO'),
@@ -47,11 +60,21 @@ components = [
         text_right='AUTO',
         text_bottom='OFF',
         text_right_direction='ttb',
+        positions=3,
     ),
     FlipSwitch('BEACON', 50, 60, text_top_1='BEACON', text_top_2='ON', text_bottom='OFF'),
     Label('EXT_LT', 65, 80, text='EXT LT', size=3),
     FlipSwitch('EXT_LT_WING', 80, 60, text_top_1='WING', text_top_2='ON', text_bottom='OFF'),
-    FlipSwitch('EXT_LT_NAV_LOGO', 110, 60, text_top_1='NAV & LOGO', text_top_2='2', text_right='1', text_bottom='OFF'),
+    FlipSwitch(
+        'EXT_LT_NAV_LOGO',
+        110,
+        60,
+        text_top_1='NAV & LOGO',
+        text_top_2='2',
+        text_right='1',
+        text_bottom='OFF',
+        positions=3,
+    ),
     Label('APU', 150, 80, text='APU', size=3),
     KorrySwitch('APU_MASTER_SW', 150, 60, text='MASTER SW'),
     Potentiometer(
@@ -59,14 +82,27 @@ components = [
     ),
     FlipSwitch('LT', 220, 60, text_top_1='ICE IND &', text_top_2='STBY COMPASS', text_bottom='OFF'),
     Label('INT_LT', 235, 80, text='INT LT', size=3),
-    FlipSwitch('INT_LT_', 250, 60, text_top_2='DOME', text_right_up='BRT', text_right='DIM', text_right_down='OFF'),
-    FlipSwitch('ANN_LT', 280, 60, text_top_2='ANN LT', text_right_up='TEST', text_right='BRT', text_right_down='DIM'),
+    FlipSwitch(
+        'INT_LT_', 250, 60, text_top_2='DOME', text_right_up='BRT', text_right='DIM', text_right_down='OFF', positions=3
+    ),
+    FlipSwitch(
+        'ANN_LT',
+        280,
+        60,
+        text_top_2='ANN LT',
+        text_right_up='TEST',
+        text_right='BRT',
+        text_right_down='DIM',
+        positions=3,
+    ),
     # Bottom row (y=20)
     FlipSwitch('RUNWAY TURN OFF', 20, 20, text_top_1='RUNWAY TURN OFF', text_top_2='ON', text_bottom='OFF'),
-    FlipSwitch('LAND_L', 50, 20, text_top_2='L'),
+    FlipSwitch('LAND_L', 50, 20, text_top_2='L', positions=3),
     Label('LAND', 65, 37, text='LAND'),
-    FlipSwitch('LAND_R', 80, 20, text_top_2='R'),
-    FlipSwitch('TAXI', 110, 20, text_top_2='NOSE', text_right_up='T.O', text_right='TAXI', text_right_down='OFF'),
+    FlipSwitch('LAND_R', 80, 20, text_top_2='R', positions=3),
+    FlipSwitch(
+        'TAXI', 110, 20, text_top_2='NOSE', text_right_up='T.O', text_right='TAXI', text_right_down='OFF', positions=3
+    ),
     KorrySwitch('APU_START', 150, 20, text='START'),
     FlipSwitch('SEAT_BELTS', 190, 20, text_top_1='SEAT BELTS', text_top_2='ON', text_bottom='OFF'),
     FlipSwitch(
@@ -78,30 +114,24 @@ components = [
         text_right='AUTO',
         text_bottom='OFF',
         text_right_direction='ttb',
+        positions=3,
     ),
     Label('SIGNS', 242, 40, text='SIGNS', size=3),
     KorrySwitch('EMER_EXT_LT', 250, 20),
     Label('EMER_EXT_LT_LABEL', 265, 33, text='EMER EXT LT'),
-    FlipSwitch('EMER_EXT_LT_', 280, 20, text_right_up='ON', text_right='ARM', text_right_down='OFF'),
+    FlipSwitch('EMER_EXT_LT_', 280, 20, text_right_up='ON', text_right='ARM', text_right_down='OFF', positions=3),
 ]
 
 
-def kicad_schematic(filename: str | Path, components):
-    filename = Path(filename)
-    filename.parent.mkdir(parents=True, exist_ok=True)
-    schem = Schematic(str(KICAD_TEMPLATE))
+# Integral lighting: 8 strings of 4 LEDs on 12 V
+backlight = Backlight(strings=8, leds_per_string=4)
 
-    spdt = schem.symbol.SW1
-    korry = schem.symbol.SW2
-    pot = schem.symbol.RV1
 
-    for c in components:
-        if isinstance(c, FlipSwitch):
-            symbol = spdt.clone()
-            symbol.setAllReferences(c.id)
-            symbol.move(c.x, c.y)
-
-    spdt.delete()
-    korry.delete()
-    pot.delete()
-    schem.write(str(filename))
+def circuit() -> PanelCircuit:
+    return panel_circuit(
+        PROJECT,
+        'A320 overhead lights panel',
+        components,
+        backlight,
+        generator='python -m panel.overhead.lights',
+    )

@@ -6,9 +6,7 @@ authors = [{ name = "Guillaume Lederrey", email = "guillaume.lederrey@gmail.com"
 license = "Apache-2.0"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "kicad-skip (>=0.2.5,<0.3.0)",
-]
+dependencies = []
 
 [dependency-groups]
 dev = [
@@ -45,14 +43,7 @@ quote-style = "single"
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = ["--cov=panel", "--cov-report=term-missing"]
-filterwarnings = [
-    "error",
-    # kicad-skip has invalid escape sequences in its regular expressions: a
-    # DeprecationWarning up to Python 3.11, a SyntaxWarning since 3.12, reworded
-    # in 3.14 so that "invalid escape sequence" is no longer at the start
-    "ignore:.*invalid escape sequence:DeprecationWarning",
-    "ignore:.*invalid escape sequence:SyntaxWarning",
-]
+filterwarnings = ["error"]
 
 [tool.coverage.run]
 omit = ["panel/commons/BOSL2/*"]
@@ -64,11 +55,6 @@ exclude = ["^panel/commons/BOSL2/"]
 check_untyped_defs = true
 warn_unused_ignores = true
 warn_redundant_casts = true
-
-[[tool.mypy.overrides]]
-# kicad-skip ships no type information
-module = ["skip", "skip.*"]
-ignore_missing_imports = true
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

@@ -619,28 +619,8 @@
   },
   "sheets": [
     [
-      "a6380c82-c7b7-4173-9d72-a54a48f51bc9",
+      "9ad1bfce-6a7d-5f18-92c3-cbb08097f083",
       "Root"
-    ],
-    [
-      "a8c9e1b2-afac-43eb-af82-1230f858a352",
-      "microcontroller"
-    ],
-    [
-      "f311d552-6ed7-467d-bc2b-ae43fbec4ef0",
-      "switches"
-    ],
-    [
-      "59f3ac5f-7e35-49e8-9af5-f8116ac35179",
-      "backlight"
-    ],
-    [
-      "5475985d-b23d-4b9f-a5ee-16f550599801",
-      "korri-switches"
-    ],
-    [
-      "2733d106-f7fc-43bb-8d79-982f2580d593",
-      "led-drivers"
     ]
   ],
   "text_variables": {}

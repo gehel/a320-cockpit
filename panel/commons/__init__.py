@@ -5,7 +5,6 @@ from pathlib import Path
 
 COMMONS_DIR = Path(__file__).resolve().parent
 PANELS_SCAD = COMMONS_DIR / 'panels.scad'
-KICAD_TEMPLATE = COMMONS_DIR / 'kicad-template' / 'kicad-template.kicad_sch'
 
 
 def header(scad_file: Path) -> str:
@@ -113,8 +112,12 @@ class FlipSwitch(PositionedComponent):
         text_right_down: str | None = None,
         text_bottom: str | None = None,
         text_right_direction: str | None = None,
+        positions: int = 2,
+        momentary: bool = False,
     ) -> None:
         super().__init__(id, x, y)
+        if positions not in (2, 3):
+            raise ValueError(f'{id}: a toggle switch has 2 or 3 positions, not {positions}')
         self.text_top_1 = text_top_1
         self.text_top_2 = text_top_2
         self.text_right_up = text_right_up
@@ -122,6 +125,9 @@ class FlipSwitch(PositionedComponent):
         self.text_right_down = text_right_down
         self.text_bottom = text_bottom
         self.text_right_direction = text_right_direction
+        # Electrical: ON-ON (2) or ON-OFF-ON (3), momentary or latching
+        self.positions = positions
+        self.momentary = momentary
 
     def _outline(self) -> str:
         args = []
