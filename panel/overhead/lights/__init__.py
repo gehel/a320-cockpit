@@ -1,6 +1,9 @@
 """Overhead lights panel: anti-ice, cabin pressure, exterior and interior lights, APU and signs."""
 
-from panel.commons import FlipSwitch, KorrySwitch, Label, Line, Potentiometer
+import math
+from collections.abc import Mapping
+
+from panel.commons import Component, FlipSwitch, KorrySwitch, Label, Line, Potentiometer
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 
@@ -9,7 +12,24 @@ panel_y = 130
 
 FAULT_ON = ('FAULT', 'ON')
 
-components = [
+
+def dial(id: str, x: float, y: float, marks: Mapping[str, float], radius: float = 13.5) -> list[Component]:
+    """Labels around a knob, each at its angle in degrees (counterclockwise, 0 to the right)."""
+    return [
+        Label(
+            f'{id} {text}',
+            round(x + radius * math.cos(math.radians(angle)), 1),
+            round(y + radius * math.sin(math.radians(angle)), 1),
+            text=text,
+        )
+        for text, angle in marks.items()
+    ]
+
+
+# LDG ELEV: AUTO at the top, then the landing elevation scale clockwise from -2 to 14 (x 1000 ft)
+LDG_ELEV_SCALE = {'AUTO': 90, **{str(feet): 57 - 33 * i for i, feet in enumerate(range(-2, 16, 2))}}
+
+components: list[Component] = [
     # Separator lines
     Line('L1', (5, panel_y - 25), (5, 25)),
     Line('L2', (panel_x - 5, panel_y - 25), (panel_x - 5, 25)),
@@ -48,7 +68,9 @@ components = [
     KorrySwitch(
         'MODE SEL', 220, 100, text='MODE SEL', text_right='AUTO', text_right_direction='ttb', legends=('FAULT', 'MAN')
     ),
-    Potentiometer('LDG ELEV', 250, 100, text_top_1='LDG ELEV', text_top_2='AUTO'),
+    Potentiometer('LDG ELEV', 250, 100),
+    Label('LDG ELEV LABEL', 250, 120, text='LDG ELEV'),
+    *dial('LDG ELEV', 250, 100, LDG_ELEV_SCALE),
     KorrySwitch('DITCHING', 280, 100, text='DITCHING', legends=(None, 'ON')),
     # Middle row (y=60)
     FlipSwitch(
@@ -100,6 +122,10 @@ components = [
     FlipSwitch('LAND L', 50, 20, text_top_2='L', positions=3),
     Label('LAND', 65, 37, text='LAND'),
     FlipSwitch('LAND R', 80, 20, text_top_2='R', positions=3),
+    # LAND positions, between the two switches
+    Label('LAND ON', 65, 27, text='ON'),
+    Label('LAND OFF', 65, 20, text='OFF'),
+    Label('LAND RETRACT', 65, 10, text='RETRACT'),
     FlipSwitch(
         'NOSE', 110, 20, text_top_2='NOSE', text_right_up='T.O', text_right='TAXI', text_right_down='OFF', positions=3
     ),
