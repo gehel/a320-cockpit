@@ -33,7 +33,7 @@ class Panel:
 
     @property
     def faceplate(self) -> Path:
-        return self.directory / 'target' / 'out.scad'
+        return self.directory / f'{self.project}.scad'
 
     @property
     def pcb_dir(self) -> Path:

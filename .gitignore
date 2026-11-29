@@ -9,8 +9,7 @@ __pycache__/
 htmlcov/
 dist/
 
-# Build outputs: generated panels, rendered faceplates, KiBot outputs
-target/
+# Build outputs: rendered faceplates, KiBot outputs
 build/
 
 # KiCad: backups, autosaves, locks and per-user state

@@ -9,8 +9,8 @@ OPENSCAD_IMAGE ?= openscad/openscad:dev.2026-11-23
 OPENSCAD ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/src" -w /src \
 	--entrypoint openscad $(OPENSCAD_IMAGE)
 
-# Hand-written faceplates: every .scad under panel/ except the shared library and generator output
-FACEPLATES := $(shell find panel -name '*.scad' -not -path 'panel/commons/*' -not -path '*/target/*')
+# Faceplates: every .scad under panel/ except the shared library
+FACEPLATES := $(shell find panel -name '*.scad' -not -path 'panel/commons/*')
 STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES))
 
 # KiBot with KiCad 9, from a pinned Docker image (the one CI uses)
@@ -45,7 +45,7 @@ typecheck:  ## Type check with mypy
 test:  ## Run the tests with coverage
 	$(RUN) pytest
 
-generate:  ## Run every panel generator (writes panel/**/target/)
+generate:  ## Run every generator: faceplates, schematics, MobiFlight maps
 	@for module in $(PANEL_MODULES); do echo "$$module"; $(RUN) python -m $$module || exit 1; done
 
 faceplates: $(STLS)  ## Render every faceplate to build/faceplates/**.stl
@@ -65,4 +65,3 @@ pcbs:  ## Check (ERC, DRC) and build every PCB with KiBot into build/pcb/
 
 clean:  ## Remove build outputs and caches
 	rm -rf build .coverage .pytest_cache .mypy_cache .ruff_cache
-	find panel -type d -name target -prune -exec rm -rf {} +

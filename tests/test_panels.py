@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from schematic_nets import read_nets
 
+from panel.commons import scad
 from panel.commons.electronics import io_map
 from panel.commons.kicad.schematic import write_schematic
 from panel.commons.panel import Panel, all_panels
@@ -28,6 +29,7 @@ def test_component_ids_are_unique(panel: Panel) -> None:
 
 def test_generated_files_are_up_to_date(panel: Panel, tmp_path: Path) -> None:
     """The committed files match the description: run `make generate` after changing it."""
+    assert scad(panel.faceplate, panel.components, panel.width, panel.height) == panel.faceplate.read_text()
     board = panel.circuit()
     write_schematic(board, tmp_path / panel.schematic.name)
     assert (tmp_path / panel.schematic.name).read_text() == panel.schematic.read_text()

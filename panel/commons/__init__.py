@@ -222,14 +222,13 @@ def main_panel(x: int, y: int, components: Sequence[Component]) -> str:
     return '\n'.join([head, '\n'.join([c.hole() for c in components if c.hole()]), '}'])
 
 
+def scad(file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int) -> str:
+    """The OpenSCAD source of a faceplate, to be written to `file`."""
+    outlines = '\n'.join([c.outline() for c in components if c.outline()])
+    return header(Path(file)) + main_panel(panel_x, panel_y, components) + '\n' + outlines
+
+
 def write_scad(file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int):
     file = Path(file)
     file.parent.mkdir(parents=True, exist_ok=True)
-
-    with file.open('w') as f:
-        f.write(header(file))
-        f.write(main_panel(panel_x, panel_y, components))
-
-        f.write('\n')
-
-        f.write('\n'.join([c.outline() for c in components if c.outline()]))
+    file.write_text(scad(file, components, panel_x, panel_y))
