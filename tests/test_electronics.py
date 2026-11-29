@@ -5,7 +5,7 @@ import pytest
 
 from panel.commons import FlipSwitch, KorrySwitch, Potentiometer
 from panel.commons.electronics import Backlight, PanelCircuit, panel_circuit
-from panel.overhead.lights import circuit
+from panel.overhead.lights import PANEL
 
 
 def _parts(board: PanelCircuit, lib_id: str) -> list:
@@ -13,7 +13,7 @@ def _parts(board: PanelCircuit, lib_id: str) -> list:
 
 
 def test_every_switch_contact_has_its_own_input() -> None:
-    board = circuit()
+    board = PANEL.circuit()
     inputs = [a for a in board.assignments if a.device in ('IN_A', 'IN_B')]
     # 15 toggles, 10 of them with 3 positions, and 9 Korrys
     assert len(inputs) == 5 + 2 * 10 + 9
@@ -22,7 +22,7 @@ def test_every_switch_contact_has_its_own_input() -> None:
 
 
 def test_input_chains_follow_mobiflight() -> None:
-    board = circuit()
+    board = PANEL.circuit()
     chain_a = [p for p in _parts(board, '74xx:74HC165') if p.nets['2'] == 'IN_A_CLK']
     chain_b = [p for p in _parts(board, '74xx:74HC165') if p.nets['2'] == 'IN_B_CLK']
     assert (len(chain_a), len(chain_b)) == (4, 1)  # MobiFlight chains at most 4 chips
@@ -34,7 +34,7 @@ def test_input_chains_follow_mobiflight() -> None:
 
 
 def test_each_input_is_pulled_up() -> None:
-    board = circuit()
+    board = PANEL.circuit()
     nets = board.nets()
     for chip in _parts(board, '74xx:74HC165'):
         for pin in ('11', '12', '13', '14', '3', '4', '5', '6'):
@@ -43,7 +43,7 @@ def test_each_input_is_pulled_up() -> None:
 
 
 def test_led_drivers_dim_korrys_and_backlight_separately() -> None:
-    board = circuit()
+    board = PANEL.circuit()
     drivers = _parts(board, 'Driver_LED:TLC5917')
     assert [d.nets['13'] for d in drivers] == ['ANNUN_OE'] * 3 + ['BACKLIGHT_OE']
     leds = [a for a in board.assignments if a.device == 'LED']
@@ -54,14 +54,14 @@ def test_led_drivers_dim_korrys_and_backlight_separately() -> None:
 
 
 def test_backlight_strings() -> None:
-    board = circuit()
+    board = PANEL.circuit()
     leds = _parts(board, 'Device:LED')
     assert len(leds) == 32
     assert sum(1 for led in leds if led.nets['2'] == '+12V') == 8
 
 
 def test_pots_go_to_the_output_cable() -> None:
-    board = circuit()
+    board = PANEL.circuit()
     assert [a.component for a in board.assignments if a.device.startswith('POT_')] == ['LDG_ELEV', 'OVHD_INTEG_LT']
 
 

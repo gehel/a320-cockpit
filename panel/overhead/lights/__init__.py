@@ -1,12 +1,8 @@
 """Overhead lights panel: anti-ice, cabin pressure, exterior and interior lights, APU and signs."""
 
-from pathlib import Path
-
 from panel.commons import FlipSwitch, KorrySwitch, Label, Line, Potentiometer
-from panel.commons.electronics import Backlight, PanelCircuit, panel_circuit
-
-PROJECT = 'a320-overhead-lights'
-PCB_DIR = Path(__file__).resolve().parent / 'pcb'
+from panel.commons.electronics import Backlight
+from panel.commons.panel import Panel
 
 panel_x = 310
 panel_y = 130
@@ -123,15 +119,13 @@ components = [
 ]
 
 
-# Integral lighting: 8 strings of 4 LEDs on 12 V
-backlight = Backlight(strings=8, leds_per_string=4)
-
-
-def circuit() -> PanelCircuit:
-    return panel_circuit(
-        PROJECT,
-        'A320 overhead lights panel',
-        components,
-        backlight,
-        generator='python -m panel.overhead.lights',
-    )
+PANEL = Panel(
+    project='a320-overhead-lights',
+    title='A320 overhead lights panel',
+    module=__name__,
+    width=panel_x,
+    height=panel_y,
+    components=components,
+    # Integral lighting: 8 strings of 4 LEDs on 12 V
+    backlight=Backlight(strings=8, leds_per_string=4),
+)

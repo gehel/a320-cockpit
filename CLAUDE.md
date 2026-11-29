@@ -14,8 +14,8 @@ The boards are built for [MobiFlight](https://www.mobiflight.com/): the Arduino 
 
 The tree is organized by panel, following the cockpit's own grouping (`panel/<area>/<panel>/`). Everything for one panel lives in its directory:
 
-- `__init__.py`: the abstract panel description: components, their electrical details, the backlight.
-- `__main__.py`: the generator (`python -m panel.<area>.<panel>`).
+- `__init__.py`: the panel description, a `Panel` named `PANEL`: size, components with their electrical details, backlight.
+- `__main__.py`: `PANEL.generate()`, run as `python -m panel.<area>.<panel>`.
 - `<name>.scad`: the faceplate.
 - `pcb/`: the KiCad project for the PCB mounted behind the faceplate. The schematic and `io-map.md` (the MobiFlight input and output numbers) are generated; the board layout is not.
 
@@ -23,6 +23,7 @@ Shared and standalone pieces:
 
 - `panel/commons/`: shared code and libraries:
   - `__init__.py`: the components and the faceplate generator;
+  - `panel.py`: `Panel`, which generates a panel's files, and `all_panels()`, which finds every `PANEL`;
   - `electronics.py`: the panel board's electronics;
   - `kicad/`: the KiCad schematic writer;
   - `panels.scad` and the BOSL2 submodule: the OpenSCAD module library;
@@ -42,11 +43,11 @@ make pcbs         # KiBot: ERC, DRC and all outputs for every panel/**/pcb/ into
 poetry run pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test
 ```
 
-pytest turns warnings into errors. `tests/test_overhead_lights.py` checks that the overhead lights description reproduces the holes and lines of the hand-written `a320-overhead-lights.scad`, so change both together. It also checks that the committed schematic and `io-map.md` match what the description generates: after changing the description or the generator, run `make generate` and commit the result. Never edit a generated `.kicad_sch` by hand.
+pytest turns warnings into errors. `tests/test_overhead_lights.py` checks that the overhead lights description reproduces the holes and lines of the hand-written `a320-overhead-lights.scad`, so change both together. `tests/test_panels.py` runs on every panel `all_panels()` finds. It checks that the committed schematic and `io-map.md` match what the description generates: after changing a description or the generator, run `make generate` and commit the result. Never edit a generated `.kicad_sch` by hand.
 
 Ruff and mypy skip the BOSL2 submodule. Ruff's formatter removes blank lines inside a bracketed list, so the panel descriptions group their components with `# …` comments instead.
 
-Each panel's `__main__.py` writes the faceplate to `target/out.scad` (gitignored), and the schematic, `io-map.md` and project files to `pcb/`. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
+`Panel.generate()` writes the faceplate to `target/out.scad` (gitignored), and the schematic, `io-map.md` and project files to `pcb/`. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
 
 [BOSL2](https://github.com/BelfrySCAD/BOSL2) is a git submodule at `panel/commons/BOSL2`, pinned to a release tag. `panels.scad` includes it with a path relative to itself, so no OpenSCAD library path setup is needed. Clone with `--recurse-submodules`, or run `git submodule update --init`.
 
