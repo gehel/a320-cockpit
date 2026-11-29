@@ -3,7 +3,7 @@ from itertools import pairwise
 
 import pytest
 
-from panel.commons import FlipSwitch, KorrySwitch, Potentiometer, RotarySelector
+from panel.commons import FlipSwitch, KorrySwitch, Potentiometer, RotarySelector, SevenSegmentDisplay
 from panel.commons.electronics import Backlight, PanelCircuit, panel_circuit
 from panel.overhead.lights import PANEL
 
@@ -120,3 +120,44 @@ def test_korry_lights_follow_the_legends() -> None:
 def test_rotary_selector_positions_are_checked() -> None:
     with pytest.raises(ValueError, match='2 to 12 positions'):
         RotarySelector('S', 0, 0, ['ONLY'])
+
+
+def test_displays_use_the_second_input_chain_lines() -> None:
+    board = panel_circuit(
+        't',
+        'T',
+        [
+            SevenSegmentDisplay('BAT 1', 0, 0, digits=3),
+            SevenSegmentDisplay('BAT 2', 0, 0, digits=3),
+            KorrySwitch('K', 0, 0),
+        ],
+    )
+    (driver,) = _parts(board, 'Driver_LED:MAX7219')
+    assert (driver.nets['1'], driver.nets['13'], driver.nets['12']) == ('DISP_DIN', 'DISP_CLK', 'DISP_CS')
+    (cable,) = [p for p in board.parts if p.value == 'Input cable']
+    assert {pin: cable.nets[pin] for pin in ('7', '8', '9')} == {'7': 'DISP_CLK', '8': 'DISP_CS', '9': 'DISP_DIN'}
+    # Left to right on descending digit lines, as MobiFlight writes them
+    digits = [a for a in board.assignments if a.device == 'DISPLAY']
+    assert [(a.component, a.number) for a in digits] == [
+        ('BAT 1', 5),
+        ('BAT 1', 4),
+        ('BAT 1', 3),
+        ('BAT 2', 2),
+        ('BAT 2', 1),
+        ('BAT 2', 0),
+    ]
+    first_digit = next(p for p in _parts(board, 'Display_Character:SC39-11EWA'))
+    assert first_digit.nets['3'] == first_digit.nets['8'] == driver.nets['10']  # DIG_5
+    assert first_digit.nets['10'] == driver.nets['14']  # segment A
+
+
+def test_displays_spread_over_drivers_without_splitting() -> None:
+    board = panel_circuit('t', 'T', [SevenSegmentDisplay(f'D{i}', 0, 0, digits=3) for i in range(3)])
+    first, second = _parts(board, 'Driver_LED:MAX7219')
+    assert first.nets['24'] == second.nets['1'] == 'DISP_SERIAL_1'
+    assert {a.number // 8 for a in board.assignments if a.component == 'D2'} == {1}
+
+
+def test_a_panel_with_displays_has_one_input_chain() -> None:
+    with pytest.raises(ValueError, match='at most 32 on this panel'):
+        panel_circuit('t', 'T', [SevenSegmentDisplay('D', 0, 0), *[KorrySwitch(f'K{i}', 0, 0) for i in range(33)]])

@@ -15,6 +15,10 @@ switch_dia_big=20;
 pot_dia=7;
 pot_dia_big=12;
 
+// 7-segment display window: digits side by side (Kingbright SC39-11, 0.39")
+display_digit_pitch=10.5;
+display_height=12;
+
 // Rotary selector (1P12T, 3/8" bushing), positions spread over selector_span degrees
 selector_dia=10;
 selector_dia_big=16;
@@ -165,6 +169,27 @@ module selector_hole() {
         up(1)
             cylinder(h=backplate_thickness, d=selector_dia_big);
     }
+}
+
+module display_outline(digits=3, text="", unit="") {
+    w = digits*display_digit_pitch+2;
+    color("white")
+    up(backplate_thickness)
+    linear_extrude(outline_height)
+    union() {
+        rounded_square_perimeter(x=w+outline_distance, y=display_height+outline_distance, r=1, w=outline_width);
+        translate([0, display_height/2+outline_distance])
+            text(text, size=2, halign="center");
+        translate([w/2+outline_distance/2+1, display_height/2-2])
+            text(unit, size=2, halign="left");
+    }
+}
+
+module display_hole(digits=3) {
+    color("grey")
+    down(1)
+    linear_extrude(backplate_thickness+2)
+    rounded_square(x=digits*display_digit_pitch+2+tolerance, y=display_height+tolerance, r=1);
 }
 
 module line(from, to) {

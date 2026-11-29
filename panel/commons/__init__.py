@@ -266,6 +266,37 @@ class RotarySelector(PositionedComponent):
         return 'selector_hole()'
 
 
+class SevenSegmentDisplay(PositionedComponent):
+    """A 7-segment display behind a window, one digit module per digit, driven by a MAX7219."""
+
+    def __init__(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        digits: int = 3,
+        text: str | None = None,
+        unit: str | None = None,
+    ) -> None:
+        super().__init__(id, x, y)
+        if not 1 <= digits <= 8:
+            raise ValueError(f'{id}: a display has 1 to 8 digits, not {digits}')
+        self.digits = digits
+        self.text = text
+        self.unit = unit
+
+    def _outline(self) -> str:
+        args = [f'digits={self.digits}']
+        if self.text:
+            args.append(f'text="{self.text}"')
+        if self.unit:
+            args.append(f'unit="{self.unit}"')
+        return f'display_outline({", ".join(args)})'
+
+    def _hole(self) -> str:
+        return f'display_hole(digits={self.digits})'
+
+
 class Label(PositionedComponent):
     def __init__(
         self,

@@ -21,7 +21,8 @@ STOCK = {
     'Connector_Generic': ['Conn_01x02', 'Conn_02x05_Odd_Even'],
     'Converter_DCDC': ['OKI-78SR-5_1.5-W36-C'],
     'Device': ['C', 'C_Polarized', 'LED', 'R', 'R_Network08', 'R_Potentiometer_MountingPin'],
-    'Driver_LED': ['TLC5917'],
+    'Display_Character': ['SC39-11EWA'],
+    'Driver_LED': ['MAX7219', 'TLC5917'],
     'Switch': ['SW_Rotary_1x12', 'SW_SPDT'],
     'power': ['+12V', '+5V', 'GND', 'PWR_FLAG'],
 }

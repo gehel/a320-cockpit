@@ -11,6 +11,7 @@ from panel.commons import (
     Polyline,
     Potentiometer,
     RotarySelector,
+    SevenSegmentDisplay,
     header,
     main_panel,
     write_scad,
@@ -98,3 +99,9 @@ def test_synoptic_shapes() -> None:
         Label('V', 1, 2, text='AIR', direction='ttb').outline()
         == 'translate([1, 2]) label(text="AIR", direction="ttb");'
     )
+
+
+def test_seven_segment_display() -> None:
+    display = SevenSegmentDisplay('BAT 1', 101.5, 79, digits=3, text='BAT 1', unit='V')
+    assert display.hole() == 'translate([101.5, 79]) display_hole(digits=3);'
+    assert display.outline() == 'translate([101.5, 79]) display_outline(digits=3, text="BAT 1", unit="V");'

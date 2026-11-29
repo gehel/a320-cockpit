@@ -87,9 +87,9 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 ## Faceplate generation
 
-- Class hierarchy in `panel/commons/__init__.py`: `Component` → `PositionedComponent(id, x, y)` → `KorrySwitch`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `Label`. `Line`, `Polyline`, `Arrow` and `Arc` take points instead of a position.
+- Class hierarchy in `panel/commons/__init__.py`: `Component` → `PositionedComponent(id, x, y)` → `KorrySwitch`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `SevenSegmentDisplay`, `Label`. `Line`, `Polyline`, `Arrow` and `Arc` take points instead of a position.
 - Each component emits two OpenSCAD snippets: `hole()`, which is cut from the backplate, and `outline()`, which adds raised markings.
-- The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, `selector_hole`/`selector_outline`, plus `label`, `line`, `polyline`, `arrow` and `arc_line`. A new component type, or a new label slot, needs changes on both sides.
+- The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, `selector_hole`/`selector_outline`, `display_hole`/`display_outline`, plus `label`, `line`, `polyline`, `arrow` and `arc_line`. A new component type, or a new label slot, needs changes on both sides.
 - Synoptics, the flow diagrams some panels print in green, are drawn as raised lines like the separators: `Polyline` (brackets, and boxes when closed), `Arrow` (arrowhead at the end point), `Arc` (hops over crossing lines, and full circles for valves). `Label(direction='ttb')` writes vertical text, like the panel names down both sides.
 - `write_scad` writes three parts: the `include` header, then `difference() { rounded plate; all holes }`, then all outlines. Outlines are 0.4 mm white text and strokes on top of the 3 mm grey plate.
 - Physical dimensions all live at the top of `panels.scad`:
@@ -97,6 +97,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - Toggle switch: 12 mm through-hole, counterbored to 20 mm from 1 mm up. Only 1 mm of plate remains for the switch nut to clamp.
   - Potentiometer: 7 mm through-hole with a 12 mm counterbore, same idea.
   - Rotary selector: 10 mm through-hole (3/8" bushing) with a 16 mm counterbore. Position labels spread over `selector_span` = 90°, with a tick each. The bushing size is an assumption, not checked against the part.
+  - 7-segment display: a window through the plate, `digits` × 10.5 mm + 2 mm wide and 12 mm high, for Kingbright SC39-11 digits (10.5 × 13.5 mm bodies) behind it. The label goes above, the unit to the right.
   - `tolerance` is added to through-holes only.
 - Coordinates are in millimetres, origin at the panel's bottom-left, Y up (OpenSCAD convention). KiCad uses Y down, so placing footprints from the same description needs a Y flip.
 - The overhead lights faceplate was first written by hand, and the user is happy with it. The generated one renders to a byte-identical STL; keep new panels in the same style.
@@ -107,7 +108,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 `panel_circuit(project, title, components, backlight)` turns a panel description into a `PanelCircuit`: parts, nets and the MobiFlight assignments. `io_map` renders the assignments as Markdown.
 
 - **Cables to the controller.** Each panel has two 2×5 IDC ribbons and a 2-pin JST XH 12 V cable. Their pinouts are `INPUT_CABLE`, `OUTPUT_CABLE` and `POWER_CABLE`, and the controller board uses the same constants.
-  - Input ribbon: two 74HC165 chains (`IN_A`, `IN_B`), each with its own clock, latch and data line.
+  - Input ribbon: two 74HC165 chains (`IN_A`, `IN_B`), each with its own clock, latch and data line. On a panel with 7-segment displays, chain B's lines carry the MAX7219 chain instead (DIN on `IN_B_DATA`, CLK on `IN_B_CLK`, CS on `IN_B_LATCH`), so that panel has at most 32 inputs. The controller doesn't change: MobiFlight configures those pins as an LED 7-segment device.
   - Output ribbon: the TLC5917 chain, its two dimming lines (`ANNUN_OE` for the Korry LEDs, `BACKLIGHT_OE` for the backlight; active low, on PWM pins), and three pots (`POT_A`, `POT_B`, `POT_C`). Pin 8 was a second ground until the AIR COND panel needed a third pot.
   - Cable lines a panel doesn't use are left unconnected.
 - **Inputs.** Each switch contact goes to a 74HC165 input, pulled up by a 10k SIP network; the switch common goes to GND (MobiFlight reads a press as low).
@@ -119,6 +120,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - **Components.**
   - `FlipSwitch(positions=2|3, momentary=False)`: an ON-ON switch uses contact C; an ON-OFF-ON switch uses A and C; B is the common.
   - `KorrySwitch(legends=(upper, lower))`: the push contact (NO1) is an input. The upper (pin 1) and lower (pin 9) LEDs are outputs named after their legends, with anodes on +5 V. A `None` legend leaves that LED off the board, so `legends=(None, None)` is a plain pushbutton (TEST, RAT MAN ON). The default `('UPPER', 'LOWER')` keeps the overhead lights panel's names.
+  - `SevenSegmentDisplay(digits, text, unit)`: one SC39-11 digit (0.39", common cathode) per digit, on a MAX7219 (DIP-24, RSET 27k to +5 V, about 20 mA a segment). A MAX7219 drives 8 digits; a display never spans two, and MobiFlight chains up to 8. MobiFlight writes a display's text from the highest digit line it uses down, so digits are wired left to right on descending DIG lines; `io-map.md` lists them in that order.
   - `RotarySelector(positions=[...])`: a 1P12T rotary switch (`a320:rotary_switch_1P12T`, from the synth repo) with its stop set to the number of positions. Each position (pins 1 to n) is an input; the common (pin 13) goes to GND.
   - `Potentiometer`: the wiper goes to a cable analog line; MobiFlight only reads pots on the Arduino's analog pins, so there are at most 3 per panel.
   - `Backlight(strings, leds_per_string)`: strings of LEDs on +12 V.
