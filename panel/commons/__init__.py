@@ -27,18 +27,64 @@ class Component:
         return ''
 
 
+Point = tuple[float, float]
+
+
+def _point(point: Point) -> str:
+    return f'[{point[0]}, {point[1]}]'
+
+
 class Line(Component):
-    def __init__(self, id: str, start: tuple[int, int], end: tuple[int, int]):
+    def __init__(self, id: str, start: Point, end: Point):
         super().__init__(id)
         self.start = start
         self.end = end
 
     def outline(self) -> str:
-        return f'line([{self.start[0]}, {self.start[1]}], [{self.end[0]}, {self.end[1]}]);'
+        return f'line({_point(self.start)}, {_point(self.end)});'
+
+
+class Polyline(Component):
+    """A path through several points: brackets, lines with corners, or a box when closed."""
+
+    def __init__(self, id: str, points: Sequence[Point], closed: bool = False):
+        super().__init__(id)
+        self.points = list(points)
+        self.closed = closed
+
+    def outline(self) -> str:
+        points = ', '.join(_point(point) for point in self.points)
+        return f'polyline([{points}], closed=true);' if self.closed else f'polyline([{points}]);'
+
+
+class Arrow(Component):
+    """A line with an arrowhead at `end`."""
+
+    def __init__(self, id: str, start: Point, end: Point):
+        super().__init__(id)
+        self.start = start
+        self.end = end
+
+    def outline(self) -> str:
+        return f'arrow({_point(self.start)}, {_point(self.end)});'
+
+
+class Arc(Component):
+    """An arc of circle, counterclockwise from `start` degrees over `angle` degrees: a full circle by default."""
+
+    def __init__(self, id: str, center: Point, radius: float, start: float = 0, angle: float = 360):
+        super().__init__(id)
+        self.center = center
+        self.radius = radius
+        self.start = start
+        self.angle = angle
+
+    def outline(self) -> str:
+        return f'arc_line({_point(self.center)}, r={self.radius}, start={self.start}, angle={self.angle});'
 
 
 class PositionedComponent(Component, ABC):
-    def __init__(self, id: str, x: int, y: int) -> None:
+    def __init__(self, id: str, x: float, y: float) -> None:
         super().__init__(id)
         self.x = x
         self.y = y
@@ -73,8 +119,8 @@ class KorrySwitch(PositionedComponent):
     def __init__(
         self,
         id: str,
-        x: int,
-        y: int,
+        x: float,
+        y: float,
         text: str | None = None,
         text_right: str | None = None,
         text_right_direction: str | None = None,
@@ -106,8 +152,8 @@ class FlipSwitch(PositionedComponent):
     def __init__(
         self,
         id: str,
-        x: int,
-        y: int,
+        x: float,
+        y: float,
         text_top_1: str | None = None,
         text_top_2: str | None = None,
         text_right_up: str | None = None,
@@ -159,8 +205,8 @@ class Potentiometer(PositionedComponent):
     def __init__(
         self,
         id: str,
-        x: int,
-        y: int,
+        x: float,
+        y: float,
         text_top_1: str | None = None,
         text_top_2: str | None = None,
         text_bottom_left: str | None = None,
@@ -191,18 +237,29 @@ class Potentiometer(PositionedComponent):
 class RotarySelector(PositionedComponent):
     """A rotary selector: a 1P12T switch with its stop set to the number of positions, one input each."""
 
-    def __init__(self, id: str, x: int, y: int, positions: Sequence[str], text: str | None = None) -> None:
+    def __init__(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        positions: Sequence[str],
+        text: str | None = None,
+        span: float | None = None,
+    ) -> None:
         super().__init__(id, x, y)
         if not 2 <= len(positions) <= 12:
             raise ValueError(f'{id}: a rotary selector has 2 to 12 positions, not {len(positions)}')
         self.positions = list(positions)
         self.text = text
+        self.span = span  # degrees between the first and last positions
 
     def _outline(self) -> str:
         args = []
         if self.text:
             args.append(f'text_top_1="{self.text}"')
         args.append('positions=[' + ', '.join(f'"{position}"' for position in self.positions) + ']')
+        if self.span:
+            args.append(f'span={self.span}')
         return f'selector_outline({", ".join(args)})'
 
     def _hole(self) -> str:
@@ -213,14 +270,16 @@ class Label(PositionedComponent):
     def __init__(
         self,
         id: str,
-        x: int,
-        y: int,
+        x: float,
+        y: float,
         text: str | None = None,
         size: float | None = None,
+        direction: str | None = None,
     ) -> None:
         super().__init__(id, x, y)
         self.text = text
         self.size = size
+        self.direction = direction  # 'ttb' for vertical text
 
     def _outline(self) -> str:
         args = []
@@ -228,6 +287,8 @@ class Label(PositionedComponent):
             args.append(f'text="{self.text}"')
         if self.size:
             args.append(f'size={self.size}')
+        if self.direction:
+            args.append(f'direction="{self.direction}"')
         return f'label({", ".join(args)})'
 
     def _hole(self) -> str:

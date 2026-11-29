@@ -87,9 +87,10 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 ## Faceplate generation
 
-- Class hierarchy in `panel/commons/__init__.py`: `Component` → `PositionedComponent(id, x, y)` → `KorrySwitch`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `Label`. `Line` takes start and end points instead of a position.
+- Class hierarchy in `panel/commons/__init__.py`: `Component` → `PositionedComponent(id, x, y)` → `KorrySwitch`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `Label`. `Line`, `Polyline`, `Arrow` and `Arc` take points instead of a position.
 - Each component emits two OpenSCAD snippets: `hole()`, which is cut from the backplate, and `outline()`, which adds raised markings.
-- The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, `selector_hole`/`selector_outline`, plus `label` and `line`. A new component type, or a new label slot, needs changes on both sides.
+- The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, `selector_hole`/`selector_outline`, plus `label`, `line`, `polyline`, `arrow` and `arc_line`. A new component type, or a new label slot, needs changes on both sides.
+- Synoptics, the flow diagrams some panels print in green, are drawn as raised lines like the separators: `Polyline` (brackets, and boxes when closed), `Arrow` (arrowhead at the end point), `Arc` (hops over crossing lines, and full circles for valves). `Label(direction='ttb')` writes vertical text, like the panel names down both sides.
 - `write_scad` writes three parts: the `include` header, then `difference() { rounded plate; all holes }`, then all outlines. Outlines are 0.4 mm white text and strokes on top of the 3 mm grey plate.
 - Physical dimensions all live at the top of `panels.scad`:
   - Korry: 10×10 mm cut-out.

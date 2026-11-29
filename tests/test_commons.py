@@ -2,10 +2,13 @@ from pathlib import Path
 
 from panel.commons import (
     PANELS_SCAD,
+    Arc,
+    Arrow,
     FlipSwitch,
     KorrySwitch,
     Label,
     Line,
+    Polyline,
     Potentiometer,
     RotarySelector,
     header,
@@ -84,4 +87,14 @@ def test_rotary_selector() -> None:
     assert selector.hole() == 'translate([155, 22]) selector_hole();'
     assert selector.outline() == (
         'translate([155, 22]) selector_outline(text_top_1="X BLEED", positions=["SHUT", "AUTO", "OPEN"]);'
+    )
+
+
+def test_synoptic_shapes() -> None:
+    assert Polyline('P', [(0, 0), (1, 2.5)], closed=True).outline() == 'polyline([[0, 0], [1, 2.5]], closed=true);'
+    assert Arrow('A', (0, 0), (0, 5)).outline() == 'arrow([0, 0], [0, 5]);'
+    assert Arc('C', (3, 4), 5).outline() == 'arc_line([3, 4], r=5, start=0, angle=360);'
+    assert (
+        Label('V', 1, 2, text='AIR', direction='ttb').outline()
+        == 'translate([1, 2]) label(text="AIR", direction="ttb");'
     )

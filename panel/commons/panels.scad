@@ -139,7 +139,7 @@ module pot_hole() {
     }
 }
 
-module selector_outline(text_top_1="", positions=[]) {
+module selector_outline(text_top_1="", positions=[], span=selector_span) {
     r = selector_dia_big/2+outline_distance;
     n = len(positions);
     color("white")
@@ -149,7 +149,7 @@ module selector_outline(text_top_1="", positions=[]) {
         translate([0, r+8])
             text(text_top_1, size=2, halign="center");
         if (n > 0) for (i = [0:n-1]) {
-            a = n == 1 ? 90 : 90 + selector_span/2 - i*selector_span/(n-1);
+            a = n == 1 ? 90 : 90 + span/2 - i*span/(n-1);
             rotate(a) translate([r-1, -outline_width/2])
                 square([2, outline_width]);
             translate([(r+4)*cos(a), (r+4)*sin(a)])
@@ -174,9 +174,33 @@ module line(from, to) {
     stroke([from, to], width=outline_width);
 }
 
-module label(text, size=2, halign="center", valign="center") {
+// A path through several points, open or closed (a box)
+module polyline(points, closed=false) {
+    up(backplate_thickness)
+    color("white")
+    linear_extrude(outline_height)
+    stroke(points, width=outline_width, closed=closed);
+}
+
+// A line with an arrowhead at `to`, `head` times the line width wide and long
+module arrow(from, to, head=8) {
+    up(backplate_thickness)
+    color("white")
+    linear_extrude(outline_height)
+    stroke([from, to], width=outline_width, endcap2="arrow2", endcap_width2=head, endcap_length2=head);
+}
+
+// An arc of circle, counterclockwise from `start` degrees; 360 draws a full circle
+module arc_line(center, r, start=0, angle=360) {
+    up(backplate_thickness)
+    color("white")
+    linear_extrude(outline_height)
+    stroke(arc(r=r, cp=center, start=start, angle=angle), width=outline_width, closed=angle == 360);
+}
+
+module label(text, size=2, halign="center", valign="center", direction="ltr") {
         color("white")
         up(backplate_thickness)
         linear_extrude(outline_height)
-        text(text, size=size, halign=halign, valign=valign);
+        text(text, size=size, halign=halign, valign=valign, direction=direction);
 }
