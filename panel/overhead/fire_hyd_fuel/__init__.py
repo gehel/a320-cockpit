@@ -1,0 +1,178 @@
+"""FIRE, HYD and FUEL: the top of the overhead panel's center column, stacked into one 310 mm wide panel.
+
+Each section is laid out like its reference picture on aviationhunt.com
+(a320-fire-control-panel, a320-hydraulic-control-panel, a320-fuel-control-panel),
+scaled to the panel's width: positions are picture pixels, converted by the
+section's `at` function. The green synoptics are drawn with raised lines.
+"""
+
+from collections.abc import Callable
+
+from panel.commons import Arc, Arrow, Component, KorrySwitch, Label, Line, Polyline
+from panel.commons.electronics import Backlight
+from panel.commons.panel import Panel
+
+Point = tuple[float, float]
+
+# Section heights, from the pictures' sizes (840 x 190, 840 x 178 and 875 x 190 px)
+FUEL_HEIGHT = 190 * 310 / 875
+HYD_HEIGHT = 178 * 310 / 840
+FIRE_HEIGHT = 190 * 310 / 840
+
+panel_x = 310
+panel_y = round(FUEL_HEIGHT + HYD_HEIGHT + FIRE_HEIGHT)
+
+
+def section(width: float, height: float, base: float) -> Callable[[float, float], Point]:
+    """Converts a section picture's pixels to panel millimetres."""
+    scale = 310 / width
+
+    def at(px: float, py: float) -> Point:
+        return round(px * scale, 1), round(base + (height - py) * scale, 1)
+
+    return at
+
+
+fire = section(840, 190, FUEL_HEIGHT + HYD_HEIGHT)
+hyd = section(840, 178, FUEL_HEIGHT)
+fuel = section(875, 190, 0)
+
+FAULT_OFF = ('FAULT', 'OFF')
+AGENT = ('SQUIB', 'DISCH')
+PLAIN = (None, None)
+
+
+def korry(at: Callable[[float, float], Point], id: str, px: float, py: float, legends, label: str | None, ly: float):
+    """A Korry switch, and its label at `ly` in the picture."""
+    parts: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends)]
+    if label:
+        parts.append(Label(f'{id} LABEL', *at(px, ly), text=label, size=2.5))
+    return parts
+
+
+def box(at: Callable[[float, float], Point], id: str, px: float, py: float, width: float, height: float = 20):
+    left, right, top, bottom = px - width / 2, px + width / 2, py - height / 2, py + height / 2
+    return [
+        Polyline(f'{id} BOX', [at(left, bottom), at(right, bottom), at(right, top), at(left, top)], closed=True),
+        Label(f'{id} BOX LABEL', *at(px, py), text=id, size=2.5),
+    ]
+
+
+def bracket(at: Callable[[float, float], Point], id: str, left: float, right: float, py: float, depth: float = 6):
+    """A bracket over a label, its ends turned down."""
+    return Polyline(id, [at(left, py + depth), at(left, py), at(right, py), at(right, py + depth)])
+
+
+def feed(at: Callable[[float, float], Point], id: str, px: float, start: float, box_bottom: float) -> list[Component]:
+    """An arrow up into a box."""
+    return [
+        Arrow(f'{id} ARROW', at(px, start), at(px, box_bottom + 4)),
+        Line(f'{id} END', at(px, box_bottom + 4), at(px, box_bottom)),
+    ]
+
+
+components: list[Component] = [
+    # Section separators
+    Line('FIRE SEPARATOR', (5, round(FUEL_HEIGHT + HYD_HEIGHT, 1)), (305, round(FUEL_HEIGHT + HYD_HEIGHT, 1))),
+    Line('HYD SEPARATOR', (5, round(FUEL_HEIGHT, 1)), (305, round(FUEL_HEIGHT, 1))),
+    # FIRE
+    Label('FIRE LEFT', *fire(20, 95), text='FIRE', size=4, direction='ttb'),
+    Label('FIRE RIGHT', *fire(815, 95), text='FIRE', size=4, direction='ttb'),
+    Line('ENG 1 SEPARATOR', fire(334, 15), fire(334, 170)),
+    Line('ENG 2 SEPARATOR', fire(507, 15), fire(507, 170)),
+    Label('ENG 1', *fire(177, 42), text='ENG 1', size=4),
+    *korry(fire, 'ENG 1 AGENT 1', 62, 78, AGENT, 'AGENT 1', 37),
+    *korry(fire, 'ENG 1 FIRE', 177, 115, ('FIRE', None), None, 0),
+    *korry(fire, 'ENG 1 AGENT 2', 293, 78, AGENT, 'AGENT 2', 37),
+    *korry(fire, 'ENG 1 TEST', 62, 143, PLAIN, 'TEST', 121),
+    Label('APU', *fire(422, 18), text='APU', size=4),
+    *korry(fire, 'APU FIRE', 422, 75, ('FIRE', None), None, 0),
+    *korry(fire, 'APU AGENT', 370, 154, AGENT, None, 0),
+    Label('APU AGENT LABEL', *fire(428, 168), text='AGENT', size=2.5),
+    *korry(fire, 'APU TEST', 483, 154, PLAIN, 'TEST', 133),
+    Label('ENG 2', *fire(663, 42), text='ENG 2', size=4),
+    *korry(fire, 'ENG 2 AGENT 1', 542, 78, AGENT, 'AGENT 1', 37),
+    *korry(fire, 'ENG 2 FIRE', 663, 115, ('FIRE', None), None, 0),
+    *korry(fire, 'ENG 2 AGENT 2', 775, 78, AGENT, 'AGENT 2', 37),
+    *korry(fire, 'ENG 2 TEST', 775, 143, PLAIN, 'TEST', 121),
+    # HYD
+    Label('HYD LEFT', *hyd(22, 115), text='HYD', size=4, direction='ttb'),
+    Label('HYD RIGHT', *hyd(814, 115), text='HYD', size=4, direction='ttb'),
+    *box(hyd, 'GREEN', 173, 21, 50, 19),
+    *box(hyd, 'BLUE', 422, 21, 50, 19),
+    *box(hyd, 'YELLOW', 665, 21, 50, 19),
+    *korry(hyd, 'ENG 1 PUMP', 172, 135, FAULT_OFF, 'ENG 1 PUMP', 97),
+    bracket(hyd, 'ENG 1 PUMP BRACKET', 138, 208, 90),
+    *feed(hyd, 'GREEN', 173, 90, 31),
+    *korry(hyd, 'RAT MAN ON', 293, 145, PLAIN, 'RAT MAN ON', 67),
+    Polyline('RAT MAN ON BRACKET', [hyd(338, 57), hyd(343, 57), hyd(343, 75), hyd(338, 75)]),
+    Arrow('RAT MAN ON ARROW', hyd(343, 66), hyd(382, 66)),
+    Line('RAT MAN ON LINE', hyd(382, 66), hyd(422, 66)),
+    *korry(hyd, 'BLUE ELEC PUMP', 425, 135, FAULT_OFF, 'ELEC PUMP', 86),
+    bracket(hyd, 'BLUE ELEC PUMP BRACKET', 388, 455, 80),
+    Label('BLUE ELEC PUMP AUTO', *hyd(462, 130), text='AUTO', size=2, direction='ttb'),
+    *feed(hyd, 'BLUE', 422, 80, 31),
+    *korry(hyd, 'PTU', 545, 100, FAULT_OFF, None, 0),
+    Label('PTU AUTO', *hyd(584, 100), text='AUTO', size=2, direction='ttb'),
+    Label('PTU LABEL', *hyd(542, 49), text='PTU', size=2.5),
+    Polyline('PTU BRACKET LEFT', [hyd(531, 40), hyd(527, 40), hyd(527, 58), hyd(531, 58)]),
+    Polyline('PTU BRACKET RIGHT', [hyd(553, 40), hyd(557, 40), hyd(557, 58), hyd(553, 58)]),
+    Arrow('PTU TO BLUE', hyd(527, 49), hyd(480, 49)),
+    Line('PTU TO BLUE LINE', hyd(480, 49), hyd(435, 49)),
+    Arc('PTU HOP', hyd(422, 49), round(13 * 310 / 840, 1), start=180, angle=180),
+    Arrow('BLUE TO GREEN', hyd(409, 49), hyd(240, 49)),
+    Line('BLUE TO GREEN LINE', hyd(240, 49), hyd(173, 49)),
+    Arrow('PTU TO YELLOW', hyd(557, 49), hyd(612, 49)),
+    Line('PTU TO YELLOW LINE', hyd(612, 49), hyd(665, 49)),
+    *korry(hyd, 'ENG 2 PUMP', 667, 140, FAULT_OFF, 'ENG 2 PUMP', 97),
+    bracket(hyd, 'ENG 2 PUMP BRACKET', 633, 700, 90),
+    *feed(hyd, 'YELLOW', 665, 90, 31),
+    *korry(hyd, 'YELLOW ELEC PUMP', 755, 120, ('FAULT', 'ON'), 'ELEC PUMP', 88),
+    bracket(hyd, 'YELLOW ELEC PUMP BRACKET', 718, 785, 81),
+    Line('YELLOW ELEC PUMP LINE', hyd(750, 81), hyd(750, 59)),
+    Arrow('YELLOW ELEC PUMP ARROW', hyd(750, 59), hyd(703, 59)),
+    Line('YELLOW ELEC PUMP END', hyd(703, 59), hyd(665, 59)),
+    # FUEL
+    Label('FUEL LEFT', *fuel(20, 65), text='FUEL', size=4, direction='ttb'),
+    Label('FUEL RIGHT', *fuel(850, 65), text='FUEL', size=4, direction='ttb'),
+    *box(fuel, 'ENG 1', 178, 23, 53),
+    *box(fuel, 'APU', 350, 23, 50),
+    *box(fuel, 'ENG 2', 694, 23, 53),
+    *korry(fuel, 'X FEED', 441, 50, ('OPEN', 'ON'), 'X FEED', 9),
+    Line('X FEED LEFT', fuel(178, 52), fuel(441 - 18.3, 52)),
+    Line('X FEED RIGHT', fuel(441 + 18.3, 52), fuel(694, 52)),
+    *feed(fuel, 'ENG 1', 178, 82, 33),
+    *feed(fuel, 'APU', 350, 52, 33),
+    *feed(fuel, 'ENG 2', 694, 82, 33),
+    bracket(fuel, 'L TK PUMPS BRACKET', 102, 252, 82, 25),
+    Label('L TK PUMPS', *fuel(176, 91), text='L TK PUMPS', size=2.5),
+    *korry(fuel, 'L TK PUMP 1', 136, 145, FAULT_OFF, '1', 104),
+    *korry(fuel, 'L TK PUMP 2', 216, 145, FAULT_OFF, '2', 104),
+    Polyline('CTR TK BRACKET LEFT', [fuel(303, 117), fuel(303, 87), fuel(332, 87)]),
+    Line('CTR TK BRACKET', fuel(383, 87), fuel(500, 87)),
+    Polyline('CTR TK BRACKET RIGHT', [fuel(563, 87), fuel(572, 87), fuel(572, 117)]),
+    Label('CTR TK L', *fuel(357, 87), text='CTR TK', size=2.5),
+    Label('CTR TK R', *fuel(531, 87), text='CTR TK', size=2.5),
+    Arrow('CTR TK TO L TK', fuel(303, 99), fuel(270, 99)),
+    Line('CTR TK TO L TK LINE', fuel(270, 99), fuel(252, 99)),
+    Arrow('CTR TK TO R TK', fuel(572, 99), fuel(600, 99)),
+    Line('CTR TK TO R TK LINE', fuel(600, 99), fuel(618, 99)),
+    *korry(fuel, 'CTR TK L XFR', 357, 145, FAULT_OFF, 'L XFR', 104),
+    *korry(fuel, 'MODE SEL', 441, 145, ('FAULT', 'MAN'), 'MODE SEL', 104),
+    Label('MODE SEL AUTO', *fuel(482, 145), text='AUTO', size=2, direction='ttb'),
+    *korry(fuel, 'CTR TK R XFR', 526, 145, FAULT_OFF, 'R XFR', 104),
+    bracket(fuel, 'R TK PUMPS BRACKET', 618, 768, 82, 25),
+    Label('R TK PUMPS', *fuel(696, 91), text='R TK PUMPS', size=2.5),
+    *korry(fuel, 'R TK PUMP 1', 654, 145, FAULT_OFF, '1', 104),
+    *korry(fuel, 'R TK PUMP 2', 734, 145, FAULT_OFF, '2', 104),
+]
+
+PANEL = Panel(
+    project='a320-overhead-fire-hyd-fuel',
+    title='A320 overhead FIRE, HYD and FUEL panel',
+    module=__name__,
+    width=panel_x,
+    height=panel_y,
+    components=components,
+    backlight=Backlight(strings=8, leds_per_string=4),
+)
