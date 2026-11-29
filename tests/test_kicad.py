@@ -9,7 +9,7 @@ from panel.commons.kicad.project import EMPTY_BOARD, write_project
 from panel.commons.kicad.schematic import Circuit, Part, write_schematic
 from panel.commons.kicad.sexpr import QStr, dumps, parse
 from panel.commons.kicad.symbols import KICAD_LIB, Libraries
-from panel.commons.kicad.vendor import vendor
+from panel.commons.kicad.vendor import vendor_footprints, vendor_symbols
 
 
 @pytest.fixture(scope='module')
@@ -132,7 +132,10 @@ def test_existing_project_keeps_its_settings(tmp_path: Path) -> None:
 
 
 def test_vendoring_is_stable(tmp_path: Path) -> None:
-    """Vendoring the vendored symbols again changes nothing: they are already flattened."""
-    vendor(KICAD_LIB / 'stock', tmp_path)
+    """Vendoring the vendored libraries again changes nothing: the symbols are already flattened."""
+    vendor_symbols(KICAD_LIB / 'stock', tmp_path)
+    vendor_footprints(KICAD_LIB / 'stock', tmp_path)
     for path in (KICAD_LIB / 'stock').glob('*.kicad_sym'):
         assert (tmp_path / path.name).read_text() == path.read_text()
+    for path in (KICAD_LIB / 'stock').glob('*.pretty/*.kicad_mod'):
+        assert (tmp_path / path.parent.name / path.name).read_bytes() == path.read_bytes()

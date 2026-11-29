@@ -148,7 +148,8 @@ Shared by every board; `README.md` there lists sources and licenses.
 
 - `a320`: project parts. The Korry switch symbol and footprint are original. The toggle (`ToggleSwitch_MTS-102_SPDT`) and pot (`Potentiometer_Bourns_PTV09A-1_Single_Vertical`) footprints were copied from the user's synth repo, with their 3D models (`a320.3dshapes/`). Footprints reference the models as `../a320.3dshapes/…`, a path KiCad resolves from the `.pretty` folder, so it works at any project depth.
 - `arduino-library`: the Arduino Mega 2560 Pro socket, vendored from Alarm-Siren's arduino-kicad-library (CC-BY-SA 4.0). The symbol came from the user's old schematic, already in KiCad 8 format; upstream's file is KiCad 6.
-- `stock/`: copies of the KiCad 9.0.7 stock symbols the generators place, flattened, so generation works without KiCad (CI). Generated schematics keep the stock library ids (`74xx:74HC165`), so KiCad links them to its own libraries. Refresh them, for instance for the KiCad 10 upgrade, with `python -m panel.commons.kicad.vendor <KiCad symbols dir>` (`/snap/kicad/current/usr/share/kicad/symbols` here); the list is `STOCK` in `vendor.py`.
+- The `a320` and `arduino-library` footprints are in KiCad 9 format (upgraded with `kicad.kicad-cli fp upgrade --force`), so they embed as they are in KiCad 9 boards.
+- `stock/`: copies of the KiCad 9.0.7 stock symbols (`<Lib>.kicad_sym`, flattened) and footprints (`<Lib>.pretty/`) the generators place, so generation works without KiCad (CI). Generated files keep the stock library ids (`74xx:74HC165`, `LED_THT:LED_D3.0mm`), so KiCad links them to its own libraries. Refresh them, for instance for the KiCad 10 upgrade, with `python -m panel.commons.kicad.vendor <KiCad share dir>` (`/snap/kicad/current/usr/share/kicad` here); the lists are `STOCK` and `STOCK_FOOTPRINTS` in `vendor.py`.
 - Project lib tables point to the libraries with `${KIPRJMOD}/<relative path>/…`.
 
 ## Panels
