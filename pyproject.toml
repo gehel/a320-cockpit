@@ -48,9 +48,10 @@ addopts = ["--cov=panel", "--cov-report=term-missing"]
 filterwarnings = [
     "error",
     # kicad-skip has invalid escape sequences in its regular expressions: a
-    # DeprecationWarning up to Python 3.11, a SyntaxWarning since 3.12
-    "ignore:invalid escape sequence:DeprecationWarning",
-    "ignore:invalid escape sequence:SyntaxWarning",
+    # DeprecationWarning up to Python 3.11, a SyntaxWarning since 3.12, reworded
+    # in 3.14 so that "invalid escape sequence" is no longer at the start
+    "ignore:.*invalid escape sequence:DeprecationWarning",
+    "ignore:.*invalid escape sequence:SyntaxWarning",
 ]
 
 [tool.coverage.run]
