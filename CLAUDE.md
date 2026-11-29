@@ -29,6 +29,7 @@ make check        # lint (ruff check + ruff format --check), typecheck (mypy), t
 make format       # ruff format + safe fixes
 make generate     # run every panel generator: python -m panel.<area>.<panel>, from the repo root
 make faceplates   # render every faceplate .scad to build/faceplates/**.stl (OpenSCAD in Docker)
+make pcbs         # KiBot: ERC, DRC and all outputs for every panel/**/pcb/ into build/pcb/<area>/<panel>/
 poetry run pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test
 ```
 
@@ -50,7 +51,12 @@ openscad --hardwarnings --backend=manifold -o lights.stl panel/overhead/lights/a
 - **Manifold backend:** needs OpenSCAD 2025 or later and renders in seconds. OpenSCAD 2021.01 (the Ubuntu package) has no `--backend` option and needs more than 10 minutes on CGAL.
 - **`include`, not `use`:** BOSL2 only works when it is `include`d. With `use`, its special variables are undefined.
 
-KiCad 9 is installed as a snap, so the CLI is `kicad.kicad-cli`. The snap has a private `/tmp`, so write its reports under the home directory, not `/tmp`:
+`make pcbs` runs [KiBot](https://github.com/INTI-CMNB/KiBot) from a pinned Docker image (`KIBOT_IMAGE` in the Makefile: KiBot 1.9.1, KiCad 9.0.7). It uses the shared config `kibot.yaml`:
+
+- **Outputs:** schematic PDF, layer prints, top and bottom renders, BoM, interactive BoM, gerbers and drill files plus a zip of them, and an HTML index (`*-navigate.html`).
+- **Checks:** ERC and DRC. Both run before the outputs. DRC has `dont_stop`, so the outputs are still built. `kibot -F` then makes the run fail at the end if a check found errors.
+
+For a quick manual check, KiCad 9 is installed locally as a snap, so the CLI is `kicad.kicad-cli`. The snap has a private `/tmp`, so write its reports under the home directory, not `/tmp`:
 
 ```bash
 kicad.kicad-cli sch erc -o erc.rpt panel/overhead/lights/pcb/a320-overhead-lights.kicad_sch
@@ -65,6 +71,7 @@ GitHub Actions workflows in `.github/workflows/` run on every pull request and o
 
 - `python.yml`: `make lint`, `make typecheck` and `make test` on Python 3.10 (the `requires-python` floor) and 3.14. Poetry is pinned to the version that wrote `poetry.lock`; bump both together.
 - `faceplates.yml`: `make faceplates` with the BOSL2 submodule checked out, then uploads the STLs as the `faceplates` artifact.
+- `pcbs.yml`: `make pcbs`, then uploads `build/pcb/` as the `pcbs` artifact, even when the checks fail. On pull requests it only runs when a PCB, the shared KiCad library, `kibot.yaml`, the Makefile or the workflow changes.
 
 Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:latest`.
 
@@ -101,7 +108,8 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - `led-drivers`: 3 cascaded LED1642GW drivers.
   - `backlight`: 3 mm LEDs, powered from a 12 V barrel jack.
 - Logic runs at 5 V.
-- Footprints are placed but **not routed**. The tracks of the board ordered in Feb 2025 were ripped up when the Korry switches were introduced. The placement predates the 3D panel and does not follow its coordinates.
+- Footprints are placed but **not routed**. The tracks of the board ordered in Feb 2025 were ripped up when the Korry switches were introduced. `kibot.yaml` sets `ignore_unconnected` until routing is done. The placement predates the 3D panel and does not follow its coordinates.
+- DRC currently fails with 7 `copper_edge_clearance` errors. The board outline is 308.6 × 106.3 mm (y = 26 to 132.3), but the bottom row of switches sits at y = 135 to 141, across the bottom edge. The driver ICs, Arduino, resistors, capacitors and barrel jack are still parked outside the board, at negative y.
 - Custom parts live in the shared `a320` library in `panel/commons/kicad-lib/` (`a320.kicad_sym`, `a320.pretty/`).
   - Each panel's `pcb/fp-lib-table` and `pcb/sym-lib-table` point to it with `${KIPRJMOD}/../../../commons/kicad-lib/…`. A panel at a different depth needs a different number of `../`.
   - The toggle (`ToggleSwitch_MTS-102_SPDT`) and pot (`Potentiometer_Bourns_PTV09A-1_Single_Vertical`) footprints were copied from the user's synth repo. Their 3D model paths still point to absolute paths on the user's old machine.

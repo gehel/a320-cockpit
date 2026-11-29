@@ -1,0 +1,94 @@
+# KiBot configuration shared by every panel PCB (panel/**/pcb/).
+# `make pcbs` runs it once per project, with that project's schematic, board
+# and output directory (build/pcb/<area>/<panel>/).
+kibot:
+  version: 1
+
+preflight:
+  erc: true
+  drc:
+    # The board isn't routed yet: its tracks were ripped up when the Korry
+    # switches were added. Remove this once routing is done.
+    ignore_unconnected: true
+    # Build the outputs even when DRC finds errors; `kibot -F` (see the
+    # Makefile) still fails the run at the end.
+    dont_stop: true
+
+outputs:
+  # Documentation: what to look at when reviewing a change
+
+  - name: schematic
+    comment: Schematic, all sheets
+    type: pdf_sch_print
+    dir: docs
+
+  - name: layout
+    comment: Board layers, one page per side
+    type: pcb_print
+    dir: docs
+    options:
+      format: PDF
+      force_edge_cuts: true
+      scaling: 0  # fit the page: the boards are larger than A4
+      pages:
+        - sheet: Front
+          layers: [F.Cu, F.Mask, F.Silkscreen]
+        - sheet: Back
+          mirror: true
+          layers: [B.Cu, B.Mask, B.Silkscreen]
+
+  - name: render_top
+    comment: Top side render
+    type: pcbdraw
+    dir: docs
+    options:
+      format: png
+
+  - name: render_bottom
+    comment: Bottom side render
+    type: pcbdraw
+    dir: docs
+    options:
+      format: png
+      bottom: true
+
+  - name: bom
+    comment: Bill of materials
+    type: bom
+    dir: docs
+    options:
+      format: CSV
+
+  - name: ibom
+    comment: Interactive BoM, for assembly
+    type: ibom
+    dir: docs
+
+  # Fabrication: what to send to the board house
+
+  - name: gerbers
+    comment: Gerbers
+    type: gerber
+    dir: fab/gerbers
+    layers: [F.Cu, B.Cu, F.Mask, B.Mask, F.Silkscreen, B.Silkscreen, Edge.Cuts]
+
+  - name: drill
+    comment: Drill files
+    type: excellon
+    dir: fab/gerbers
+
+  - name: fabrication
+    comment: Gerbers and drill files, zipped
+    type: compress
+    dir: fab
+    options:
+      files:
+        - from_output: gerbers
+          dest: /
+        - from_output: drill
+          dest: /
+
+  - name: index
+    comment: HTML page linking every output
+    type: navigate_results
+    dir: .

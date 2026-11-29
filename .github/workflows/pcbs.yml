@@ -1,0 +1,40 @@
+name: PCBs
+
+on:
+  pull_request:
+    paths:
+      - 'panel/**/pcb/**'
+      - 'panel/commons/kicad-lib/**'
+      - 'kibot.yaml'
+      - 'Makefile'
+      - '.github/workflows/pcbs.yml'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  kibot:
+    name: ERC, DRC and fabrication outputs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      # KiBot runs in the pinned image set by KIBOT_IMAGE in the Makefile. It
+      # builds every output before failing on ERC/DRC errors, so the
+      # artifacts below are there to inspect even when the checks fail.
+      - name: Check and build
+        run: make pcbs
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pcbs
+          path: build/pcb/
+          if-no-files-found: warn
+          retention-days: ${{ github.event_name == 'push' && 90 || 14 }}

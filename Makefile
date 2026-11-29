@@ -13,7 +13,14 @@ OPENSCAD ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR
 FACEPLATES := $(shell find panel -name '*.scad' -not -path 'panel/commons/*' -not -path '*/target/*')
 STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES))
 
-.PHONY: help install check lint format typecheck test generate faceplates clean
+# KiBot with KiCad 9, from a pinned Docker image (the one CI uses)
+KIBOT_IMAGE ?= ghcr.io/inti-cmnb/kicad9_auto_full:1.9.1-2_k9.0.7_d13.2_b4.2.4LTS
+KIBOT ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/work" -w /work $(KIBOT_IMAGE) kibot
+
+# PCB projects: panel/<area>/<panel>/pcb/<name>.kicad_pro
+PCB_PROJECTS := $(shell find panel -path '*/pcb/*.kicad_pro')
+
+.PHONY: help install check lint format typecheck test generate faceplates pcbs clean
 
 help:  ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -46,6 +53,15 @@ faceplates: $(STLS)  ## Render every faceplate to build/faceplates/**.stl
 build/faceplates/%.stl: panel/%.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
 	$(OPENSCAD) --hardwarnings --backend=manifold -o $@ $<
+
+# -F: fail at the end when a check (DRC with dont_stop) found errors, after building every output.
+# Every project is built even if an earlier one fails.
+pcbs:  ## Check (ERC, DRC) and build every PCB with KiBot into build/pcb/
+	@status=0; for project in $(PCB_PROJECTS); do \
+		base=$${project%.kicad_pro}; panel=$${project#panel/}; panel=$${panel%/pcb/*}; \
+		echo "== $$panel"; \
+		$(KIBOT) -F -c kibot.yaml -e $$base.kicad_sch -b $$base.kicad_pcb -d build/pcb/$$panel || status=1; \
+	done; exit $$status
 
 clean:  ## Remove build outputs and caches
 	rm -rf build .coverage .pytest_cache .mypy_cache .ruff_cache
