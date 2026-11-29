@@ -44,7 +44,7 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 4 modules (74HC165).
 
 ## Input shift register B
 
-Input cable `IN_B_LATCH`, `IN_B_CLK`, `IN_B_DATA`; 1 modules (74HC165).
+Input cable `IN_B_LATCH`, `IN_B_CLK`, `IN_B_DATA`; 1 module (74HC165).
 
 | Input | Component | Contact |
 | ---: | --- | --- |

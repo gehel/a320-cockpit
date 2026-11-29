@@ -347,6 +347,10 @@ def _decoupling(refs: _Refs, section: str) -> Part:
     return Part(refs.next('C'), 'Device:C', '100n', FOOTPRINTS['capacitor'], {'1': '+5V', '2': 'GND'}, section)
 
 
+def _modules(count: int) -> str:
+    return f'{count} module' if count == 1 else f'{count} modules'
+
+
 def io_map(circuit: PanelCircuit) -> str:
     """MobiFlight configuration for the panel, as Markdown."""
     lines = [
@@ -370,7 +374,7 @@ def io_map(circuit: PanelCircuit) -> str:
             '',
             f'## Input shift register {chain}',
             '',
-            f'Input cable `{device}_LATCH`, `{device}_CLK`, `{device}_DATA`; {modules} modules (74HC165).',
+            f'Input cable `{device}_LATCH`, `{device}_CLK`, `{device}_DATA`; {_modules(modules)} (74HC165).',
             '',
             '| Input | Component | Contact |',
             '| ---: | --- | --- |',
@@ -383,7 +387,7 @@ def io_map(circuit: PanelCircuit) -> str:
             '',
             '## Output shift register',
             '',
-            f'Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; {modules} modules (TLC5917).',
+            f'Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; {_modules(modules)} (TLC5917).',
             'Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).',
             '',
             '| Output | Component | LED |',
