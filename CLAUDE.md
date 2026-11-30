@@ -37,14 +37,23 @@ Shared and standalone pieces:
 ## Commands
 
 ```bash
-make install      # BOSL2 submodule + poetry install (package-mode = false: dependencies only)
+make install      # BOSL2 submodule + the Python toolchain and dependencies (see Python toolchain below)
 make check        # lint (ruff check + ruff format --check), typecheck (mypy), test (pytest with coverage)
 make format       # ruff format + safe fixes
 make generate     # run every panel generator: python -m panel.<area>.<panel>, from the repo root
 make faceplates   # render every faceplate piece (print/*.scad) to build/faceplates/**.stl (OpenSCAD in Docker)
 make pcbs         # KiBot: ERC, DRC and all outputs for every panel/**/pcb/ into build/pcb/<area>/<panel>/
-poetry run pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test
+.venv/bin/pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test, once the toolchain is installed
 ```
+
+### Python toolchain
+
+The Makefile sets up Python itself; only pyenv, and what it needs to build Python, comes from the system. Every Python target (`lint`, `typecheck`, `test`, `generate`, `format`) depends on the toolchain, so a fresh clone runs `make check` directly:
+
+- **Python** at the exact version in `.python-version` (3.10.22, the `requires-python` floor), installed by the system's pyenv (`PYENV`, found on the `PATH`). `make check PYTHON_VERSION=3.14.10` uses another one. The pinned Python comes first on the recipes' `PATH`, and `PYENV_VERSION` is exported, so no other `python` is picked up.
+- **Poetry** at `POETRY_VERSION`, the version that wrote `poetry.lock` (bump both together), in its own venv in `.tools/`. A Poetry on the system isn't used.
+- **Dependencies** in `.venv` (`POETRY_VIRTUALENVS_IN_PROJECT`), installed again when `pyproject.toml`, `poetry.lock` or the Python changes (stamp `.venv/.installed-<version>`). Poetry's venv is made again when its Python is.
+- `make distclean` removes `.tools` and `.venv`. Ruff skips `.tools` because it is gitignored.
 
 pytest turns warnings into errors. `tests/test_panels.py` runs on every panel `all_panels()` finds. It checks that the committed faceplate and its pieces, schematic, board and `io-map.md` match what the description generates, and the layout rules (pieces fit the bed, screws per piece, no overlapping parts): after changing a description or the generator, run `make generate` and commit the result. Never edit a generated `.scad` or `.kicad_sch` by hand, nor a board's placement (see Board layout).
 
@@ -76,13 +85,13 @@ kicad.kicad-cli sch erc -o erc.rpt panel/overhead/lights/pcb/a320-overhead-light
 kicad.kicad-cli pcb drc -o drc.rpt panel/overhead/lights/pcb/a320-overhead-lights.kicad_pcb
 ```
 
-KiCad review skills from [kicad-happy](https://github.com/aklofas/kicad-happy) are pinned in `skills-lock.json` and their install folder `.claude/skills/` is gitignored. Restore them with `npx skills experimental_install`.
+KiCad review skills from [kicad-happy](https://github.com/aklofas/kicad-happy) are pinned in `skills-lock.json` and their install folder `.agents/skills/` is gitignored (so ruff skips it). Restore them with `npx skills experimental_install`.
 
 ## CI
 
 GitHub Actions workflows in `.github/workflows/` run on every pull request and on pushes to `main`:
 
-- `python.yml`: `make lint`, `make typecheck` and `make test` on Python 3.10 (the `requires-python` floor) and 3.14. Poetry is pinned to the version that wrote `poetry.lock`; bump both together.
+- `python.yml`: `make lint`, `make typecheck` and `make test` on Python 3.10 (the `requires-python` floor) and 3.14. Each job installs a pinned pyenv (`PYENV_TAG` in the workflow), then lets the Makefile build `PYTHON_VERSION` from the matrix; pyenv's Pythons and `.tools/` are cached by pyenv tag and `make toolchain-key`, and the Python build libraries are installed only when the cache misses.
 - `faceplates.yml`: `make faceplates` with the BOSL2 submodule checked out, then uploads the STLs as the `faceplates` artifact.
 - `pcbs.yml`: `make pcbs`, then uploads `build/pcb/` as the `pcbs` artifact, even when the checks fail. On pull requests it only runs when a PCB, the shared KiCad library, `kibot.yaml`, the Makefile or the workflow changes.
 

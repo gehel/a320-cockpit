@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 .venv/
+# Poetry, installed by the Makefile
+.tools/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -41,5 +43,6 @@ fp-info-cache
 *.iml
 
 # Agent skills installed with `npx skills`, restored from skills-lock.json
+.agents/
 .claude/skills/
 .claude/settings.local.json

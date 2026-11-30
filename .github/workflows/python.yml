@@ -19,24 +19,44 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Oldest supported (requires-python) and newest
-        python-version: ["3.10", "3.14"]
+        # Oldest supported (requires-python, as in .python-version) and newest
+        python-version: ["3.10.22", "3.14.10"]
+    env:
+      # The Makefile installs this Python with pyenv
+      PYTHON_VERSION: ${{ matrix.python-version }}
+      PYENV_TAG: v2.8.15
+      PYENV_ROOT: ${{ github.workspace }}/../pyenv
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Poetry
-        run: pipx install poetry==2.3.2
-
-      - uses: actions/setup-python@v7
-        id: python
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: poetry
-
-      - name: Install dependencies
+      - name: Install pyenv
         run: |
-          poetry env use '${{ steps.python.outputs.python-path }}'
-          poetry install
+          git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$PYENV_TAG" \
+            https://github.com/pyenv/pyenv.git "$PYENV_ROOT"
+          echo "$PYENV_ROOT/bin" >> "$GITHUB_PATH"
+
+      - name: Toolchain versions
+        id: toolchain
+        run: echo "key=$(make -s toolchain-key)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        id: cache
+        with:
+          path: |
+            ${{ env.PYENV_ROOT }}/versions
+            .tools
+          key: ${{ runner.os }}-pyenv-${{ env.PYENV_TAG }}-${{ steps.toolchain.outputs.key }}
+
+      # Libraries that pyenv needs to build Python, as its wiki lists them for Ubuntu
+      - name: Install the Python build dependencies
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev \
+            libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+
+      - name: Install the toolchain and dependencies
+        run: make python
 
       - name: Lint
         run: make lint

@@ -16,12 +16,12 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 
 ## Building
 
-You need make, Python 3.10 or later, [Poetry](https://python-poetry.org/) and Docker. OpenSCAD and [KiBot](https://github.com/INTI-CMNB/KiBot) run from pinned Docker images.
+You need make, Docker and [pyenv](https://github.com/pyenv/pyenv#installation), with [what it needs to build Python](https://github.com/pyenv/pyenv/wiki#suggested-build-environment). The Makefile does the rest: pyenv installs the Python in `.python-version`, a pinned [Poetry](https://python-poetry.org/) goes in `.tools/`, and the dependencies in `.venv/`. OpenSCAD and [KiBot](https://github.com/INTI-CMNB/KiBot) run from pinned Docker images.
 
 ```bash
 git clone --recurse-submodules git@github.com:gehel/a320-cockpit.git
 cd a320-cockpit
-make install     # Python dependencies and the BOSL2 submodule
+make install     # Python toolchain and dependencies, and the BOSL2 submodule
 make check       # ruff, mypy and pytest
 make generate    # generate the faceplates, schematics and boards
 make faceplates  # render the faceplate pieces to build/faceplates/

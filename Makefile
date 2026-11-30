@@ -1,4 +1,24 @@
-RUN ?= poetry run
+# Python toolchain. Only pyenv (and what it needs to build Python) comes from the system:
+# - pyenv builds the Python in .python-version (override PYTHON_VERSION for another one);
+# - Poetry, pinned to the version that wrote poetry.lock, runs from that Python, in .tools/;
+# - Poetry installs the dependencies in .venv, with the same Python.
+# Every Python target depends on the toolchain, so a fresh clone only needs `make check`.
+PYENV ?= pyenv
+PYTHON_VERSION ?= $(shell cat .python-version)
+POETRY_VERSION ?= 2.3.2
+PYENV_ROOT := $(shell $(PYENV) root 2>/dev/null)
+PYTHON := $(PYENV_ROOT)/versions/$(PYTHON_VERSION)/bin/python
+TOOLS := $(CURDIR)/.tools
+POETRY_HOME := $(TOOLS)/poetry-$(POETRY_VERSION)-python-$(PYTHON_VERSION)
+POETRY := $(POETRY_HOME)/bin/poetry
+VENV_STAMP := .venv/.installed-$(PYTHON_VERSION)
+# Poetry keeps the environment in .venv. The pinned Python comes first on the PATH, so that no
+# other `python` is used.
+export POETRY_VIRTUALENVS_IN_PROJECT := true
+export PYENV_VERSION := $(PYTHON_VERSION)
+export PATH := $(dir $(PYTHON)):$(PATH)
+
+RUN ?= $(POETRY) run
 
 # Panels with a generator: every panel/**/__main__.py, as module names (panel.overhead.lights)
 PANEL_MODULES := $(subst /,.,$(patsubst %/__main__.py,%,$(shell find panel -name __main__.py -not -path '*/BOSL2/*')))
@@ -20,32 +40,52 @@ KIBOT ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/
 # PCB projects: panel/<area>/<panel>/pcb/<name>.kicad_pro
 PCB_PROJECTS := $(shell find panel -path '*/pcb/*.kicad_pro')
 
-.PHONY: help install check lint format typecheck test generate faceplates pcbs clean
+.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates pcbs clean distclean
 
 help:  ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
 
-install:  ## Install the Python dependencies and the BOSL2 submodule
+install: $(VENV_STAMP)  ## Install the Python toolchain and dependencies, and the BOSL2 submodule
 	git submodule update --init
-	poetry install
+
+python: $(VENV_STAMP)  ## Install Python with pyenv, Poetry in .tools/ and the dependencies in .venv/
+
+toolchain-key:  ## Print the toolchain versions, as a cache key
+	@echo python-$(PYTHON_VERSION)-poetry-$(POETRY_VERSION)
+
+$(PYTHON):
+	@command -v $(PYENV) >/dev/null || { echo 'pyenv not found: install it, see https://github.com/pyenv/pyenv#installation' >&2; exit 1; }
+	$(PYENV) install --skip-existing $(PYTHON_VERSION)
+
+# Poetry and the environment are made again when their Python is (re)installed
+$(POETRY): $(PYTHON)
+	rm -rf $(POETRY_HOME)
+	$(PYTHON) -m venv $(POETRY_HOME)
+	$(POETRY_HOME)/bin/pip install --quiet --disable-pip-version-check poetry==$(POETRY_VERSION)
+
+$(VENV_STAMP): pyproject.toml poetry.lock $(POETRY)
+	rm -rf .venv
+	$(POETRY) env use --quiet $(PYTHON)
+	$(POETRY) install
+	touch $@
 
 check: lint typecheck test  ## Run every Python check: lint, typecheck, test
 
-lint:  ## Lint and check formatting with ruff
+lint: $(VENV_STAMP)  ## Lint and check formatting with ruff
 	$(RUN) ruff check
 	$(RUN) ruff format --check
 
-format:  ## Format the code and apply ruff's safe fixes
+format: $(VENV_STAMP)  ## Format the code and apply ruff's safe fixes
 	$(RUN) ruff format
 	$(RUN) ruff check --fix
 
-typecheck:  ## Type check with mypy
+typecheck: $(VENV_STAMP)  ## Type check with mypy
 	$(RUN) mypy
 
-test:  ## Run the tests with coverage
+test: $(VENV_STAMP)  ## Run the tests with coverage
 	$(RUN) pytest
 
-generate:  ## Run every generator: faceplates, boards, schematics, MobiFlight maps
+generate: $(VENV_STAMP)  ## Run every generator: faceplates, boards, schematics, MobiFlight maps
 	@for module in $(PANEL_MODULES); do echo "$$module"; $(RUN) python -m $$module || exit 1; done
 
 faceplates: $(STLS)  ## Render every faceplate piece to build/faceplates/**.stl
@@ -65,3 +105,6 @@ pcbs:  ## Check (ERC, DRC) and build every PCB with KiBot into build/pcb/
 
 clean:  ## Remove build outputs and caches
 	rm -rf build .coverage .pytest_cache .mypy_cache .ruff_cache
+
+distclean: clean  ## Also remove Poetry (.tools) and the environment (.venv)
+	rm -rf .tools .venv
