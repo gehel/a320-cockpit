@@ -8,6 +8,9 @@ and display chains, PWM pins for the dimming lines, analog pins for the pots.
 The Arduino runs from USB. The panels' 5 V comes from a 1.5 A switching
 regulator on the 12 V input instead: the Korry LEDs of four panels draw about
 0.9 A, more than USB can supply.
+
+The board has the ports' connectors in a row along its top edge, port by
+port, and below them the 12 V input, its regulator and the Arduino.
 """
 
 from __future__ import annotations
@@ -18,8 +21,11 @@ from functools import cache
 from pathlib import Path
 
 from panel.commons.electronics import FOOTPRINTS, POTS, PWM_LINES, Cable
+from panel.commons.kicad.board import Board, Placement
+from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import POWER_NETS, Circuit, Part
 from panel.commons.kicad.symbols import Libraries
+from panel.commons.layout import ORIGIN
 
 PROJECT = 'a320-controller'
 PCB_DIR = Path(__file__).resolve().parent / 'pcb'
@@ -38,6 +44,13 @@ ARDUINO = 'arduino-library:Clone_Mega2560_Pro_Socket'
 DIGITAL_PINS = [f'D{n}' for n in range(22, 54)] + [f'D{n}' for n in range(14, 22)]
 PWM_PINS = [f'D{n}' for n in range(2, 14)]
 ANALOG_PINS = [f'A{n}' for n in range(16)]
+
+# Board layout, in mm
+HOLE_INSET = 5.0  # mounting hole centers from the board's edges
+CORNER = 2 * HOLE_INSET + 1  # kept free for the holes, left and right of the rows
+MARGIN = 3.0  # board edge to parts
+GAP = 3.0  # between parts
+PORT_GAP = 8.0  # between ports
 
 
 @dataclass(frozen=True)
@@ -116,8 +129,68 @@ def circuit() -> Circuit:
         Part('#FLG1', 'power:PWR_FLAG', 'PWR_FLAG', '', {'1': '+12V'}, 'Power'),
         Part('#FLG2', 'power:PWR_FLAG', 'PWR_FLAG', '', {'1': 'GND'}, 'Power'),
         *connectors,
+        *[
+            Part(f'H{n}', 'Mechanical:MountingHole', 'MountingHole', FOOTPRINTS['screw'], {}, 'Mounting')
+            for n in range(1, 5)
+        ],
     ]
     return Circuit(PROJECT, 'A320 cockpit controller', parts, generator='python -m panel.commons.controller')
+
+
+def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
+    """The controller board: the ports' connectors in a row along the top, the power input and the Arduino below."""
+    footprints = footprints or Footprints()
+    parts = {part.ref: part for part in circuit.parts}
+    places: dict[str, tuple[float, float]] = {}
+    texts: list[tuple[str, float, float]] = []
+
+    def put(ref: str, x: float, y: float) -> tuple[float, float]:
+        """Put a part's keepout's top-left corner at (x, y): its size."""
+        box = footprints[parts[ref].footprint].keepout
+        places[ref] = (x - box.min_x, y - box.min_y)
+        return box.max_x - box.min_x, box.max_y - box.min_y
+
+    # The ports, in a row
+    x, bottom = CORNER, MARGIN
+    connectors = [part for part in circuit.parts if part.section == 'Ports']
+    for port in ports():
+        start = x
+        for part in connectors:
+            if part.value.startswith(f'P{port.number} '):
+                width, height = put(part.ref, x, MARGIN)
+                x += width + GAP
+                bottom = max(bottom, MARGIN + height)
+        texts.append((f'P{port.number}', (start + x - GAP) / 2, 0.0))
+        x += PORT_GAP - GAP
+    right = x - PORT_GAP
+    texts = [(text, tx, bottom + 2) for text, tx, _ in texts]
+
+    # Power and the Arduino, below
+    top = bottom + 5
+    x = CORNER
+    rows: list[tuple[str, float]] = []
+    for ref in ('J13', 'U1', 'C1', 'C2', 'A1'):
+        width, height = put(ref, x, top)
+        rows.append((ref, height))
+        x += width + GAP
+    right = max(right, x - GAP)
+    height = top + max(h for _, h in rows) + MARGIN
+    width = right + CORNER
+    # The 12 V jack opens on the bottom edge
+    jack = footprints[parts['J13'].footprint].keepout
+    places['J13'] = (places['J13'][0], height - jack.max_y)
+
+    holes = [(HOLE_INSET, HOLE_INSET), (width - HOLE_INSET, HOLE_INSET)]
+    holes += [(HOLE_INSET, height - HOLE_INSET), (width - HOLE_INSET, height - HOLE_INSET)]
+    for n, (hx, hy) in enumerate(holes, 1):
+        places[f'H{n}'] = (hx, hy)
+
+    ox, oy = ORIGIN
+    return Board(
+        {ref: Placement(round(ox + px, 4), round(oy + py, 4)) for ref, (px, py) in places.items()},
+        (ox, oy, round(ox + width, 4), round(oy + height, 4)),
+        [(text, round(ox + tx, 4), round(oy + ty, 4), False) for text, tx, ty in texts],
+    )
 
 
 def pin_map() -> str:

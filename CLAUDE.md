@@ -202,14 +202,14 @@ The overhead panel's center column, top to bottom, every panel 310 mm wide:
 
 ## Controller board (`panel/commons/controller/`)
 
-An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with a port for each panel in `PANELS`. Each port mirrors its panel's cables: same connectors, same pinouts. `python -m panel.commons.controller` writes its schematic and `pin-map.md`, the Arduino pin behind each cable line, to `pcb/`. Generating it imports the panels, so regenerate it after changing a panel's cables.
+An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with a port for each panel in `PANELS`. Each port mirrors its panel's cables: same connectors, same pinouts. `python -m panel.commons.controller` writes its schematic, its board and `pin-map.md`, the Arduino pin behind each cable line, to `pcb/`. Generating it imports the panels, so regenerate it after changing a panel's cables.
 
 - Port pins (`port_pins`): only the lines a panel uses get a pin, in port order: chain and display lines on digital pins from D22 up (then D14–D21), dimming lines on PWM pins from D2 up, pots on analog pins from A0 up. D0/D1 (USB serial) aren't used. `pin-map.md` lists the pins left free, for inputs MobiFlight can't read through shift registers, such as encoders.
 - Power: the Arduino runs from USB, and its 5V pin is left unconnected. A 12 V barrel jack feeds the panels' 12 V connectors and a Murata OKI-78SR-5/1.5 switching regulator. The regulator powers the ribbons' +5 V, because four panels' Korry LEDs draw about 0.9 A, more than USB can supply. If the 12 V supply is off while USB is on, the Arduino drives unpowered chips.
-- The board file is KiCad's empty board: DRC fails (no outline) until it is laid out.
+- Board (`board()`): the ports' connectors in a row along the top edge, port by port with `P1` to `P4` on the silkscreen; below them the 12 V jack (opening on the bottom edge), the regulator, its capacitors and the Arduino; an M3 hole in each corner. The vendored Arduino footprint has two mirrored-text DRC warnings of its own.
 
 ## PCB notes
 
-- The panel boards are placed, not routed: `kibot.yaml` sets `ignore_unconnected` until routing is done. DRC is otherwise clean of errors; the warnings left are silkscreen overlaps (display digits side by side, references over bodies).
+- The boards are placed, not routed: `kibot.yaml` sets `ignore_unconnected` until routing is done. DRC is otherwise clean of errors; the warnings left are silkscreen overlaps (display digits side by side, references over bodies).
 - The lights board replaces the earlier hand-drawn design (Arduino on board, LED1642 drivers, no tracks).
 - The Korry footprint: LED on pads 1/2 and 9/10, DPDT on 3–8 at 2.5 mm pitch, plus two 1×10 mm Edge.Cuts slots at x = ±9.5. It is untested on hardware; check it against the panel's Korry cut-out before relying on it.
