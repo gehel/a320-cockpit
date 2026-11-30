@@ -34,15 +34,16 @@ translate([186.4, 15.9]) korry_hole();
 translate([231.7, 15.9]) korry_hole();
 translate([260.0, 15.9]) korry_hole();
 translate([13.0, 9.9]) screw_hole();
-translate([140.5, 30.9]) screw_hole();
+translate([144.0, 30.9]) screw_hole();
 translate([15.0, 95.65]) screw_hole();
-translate([140.5, 95.65]) screw_hole();
+translate([162.0, 107.65]) screw_hole();
 translate([39.0, 181.4]) screw_hole();
-translate([139.5, 181.4]) screw_hole();
+translate([162.0, 160.4]) screw_hole();
+translate([202.0, 9.9]) screw_hole();
 translate([293.0, 9.9]) screw_hole();
-translate([180.5, 95.65]) screw_hole();
+translate([186.0, 75.65]) screw_hole();
 translate([293.0, 105.65]) screw_hole();
-translate([179.5, 181.4]) screw_hole();
+translate([202.0, 159.4]) screw_hole();
 translate([270.0, 181.4]) screw_hole();
 }
 line([5, 133.0], [305, 133.0]);
@@ -167,5 +168,5 @@ translate([231.7, 30.5]) label(text="1", size=2.5);
 translate([260.0, 15.9]) korry_outline();
 translate([260.0, 30.5]) label(text="2", size=2.5);
 }
-translate([145.5, -1, -1]) cube([165.5, 205, 20]);
+translate([167.0, -1, -1]) cube([144.0, 205, 20]);
 }

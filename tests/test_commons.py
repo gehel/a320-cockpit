@@ -1,6 +1,9 @@
+import re
 from pathlib import Path
 
 from panel.commons import (
+    KORRY_SIZE,
+    OUTLINE_DISTANCE,
     PANELS_SCAD,
     Arc,
     Arrow,
@@ -23,6 +26,13 @@ from panel.commons.geometry import Box
 
 def test_shared_files_exist() -> None:
     assert PANELS_SCAD.is_file()
+
+
+def test_korry_dimensions_match_panels_scad() -> None:
+    """The Korry's keepouts are computed from the dimensions panels.scad draws it with."""
+    settings = dict(re.findall(r'^(\w+)\s*=\s*(-?[\d.]+);', PANELS_SCAD.read_text(), re.MULTILINE))
+    assert float(settings['korry_width']) == float(settings['korry_heigth']) == KORRY_SIZE
+    assert float(settings['outline_distance']) == OUTLINE_DISTANCE
 
 
 def test_line_has_an_outline_but_no_hole() -> None:
@@ -113,8 +123,8 @@ def test_seven_segment_display() -> None:
 def test_keepouts_cover_holes_and_labels() -> None:
     korry = KorrySwitch('K', 100, 50, text='WING')
     hole, text = korry.keepouts()
-    assert hole == Box(93.5, 43.5, 106.5, 56.5)
-    assert text.min_y == 58 and text.center[0] == 100
+    assert hole == Box(91, 41, 109, 59)  # the 15 mm hole and its 18 mm outline
+    assert text.min_y == 60.5 and text.center[0] == 100
     assert Line('L', (0, 0), (10, 0)).keepouts() == []
     assert Line('L', (0, 0), (10, 0)).segments() == [((0, 0), (10, 0))]
     box = Polyline('B', [(0, 0), (10, 0), (10, 5), (0, 5)], closed=True)

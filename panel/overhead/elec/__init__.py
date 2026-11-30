@@ -6,7 +6,17 @@ and scaled to the panel's width with `at(px, py)`. The green synoptic (buses
 and power flow) is drawn with raised lines.
 """
 
-from panel.commons import Arrow, Component, KorrySwitch, Label, Line, Polyline, SevenSegmentDisplay
+from panel.commons import (
+    KORRY_SIZE,
+    OUTLINE_DISTANCE,
+    Arrow,
+    Component,
+    KorrySwitch,
+    Label,
+    Line,
+    Polyline,
+    SevenSegmentDisplay,
+)
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 
@@ -15,7 +25,7 @@ panel_x = 310
 panel_y = round(269 * SCALE)
 
 FAULT_OFF = ('FAULT', 'OFF')
-KORRY = 17.6  # half the width of a Korry outline (6.5 mm), in picture pixels
+KORRY = (KORRY_SIZE + OUTLINE_DISTANCE) / 2 / SCALE  # half the width of a Korry outline, in picture pixels
 
 
 def at(px: float, py: float) -> tuple[float, float]:

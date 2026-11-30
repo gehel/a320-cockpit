@@ -109,7 +109,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - `ScrewHole`: a countersunk M3 hole (`screw_hole()`, for a flat head screw into the board's standoff). `Panel.faceplate_components()` adds one at each of the layout's screws.
 - Physical dimensions all live at the top of `panels.scad`:
   - `board_gap`: 12 mm from the board's front to the faceplate's back, set by the toggle switches (MobiFlight's 12 mm panel-mount toggle): the standoffs' length, and the height every front part must fit under.
-  - Korry: 10×10 mm cut-out.
+  - Korry: 15×15 mm cut-out, wide enough for a hollow button: the footprint's LEDs, 5 mm off center, shine straight through it. `KORRY_SIZE` and `OUTLINE_DISTANCE` in `panel/commons/__init__.py` repeat it for the keepouts, and a test checks they match.
   - Toggle switch: 12 mm through-hole, counterbored to 20 mm from 1 mm up. Only 1 mm of plate remains for the switch nut to clamp.
   - Potentiometer: 7 mm through-hole with a 12 mm counterbore, same idea.
   - Rotary selector: the Lorlin CK series the board's footprint matches. A 10.3 mm through-hole for its M10 × 0.75 bushing, with a 16 mm counterbore, and a 3.2 mm hole for its anti-rotation pin, 9.5 mm right of the center (`selector_pin_angle`): the pin sits in the gap between positions 1 and 12, which the footprint puts on the right. Position labels spread over `selector_span` = 90°, with a tick each; spans past 160° would reach the pin's hole.

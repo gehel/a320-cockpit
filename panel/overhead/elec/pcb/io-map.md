@@ -58,6 +58,7 @@ Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIG
 | 30 | Backlight | string 6 |
 | 31 | Backlight | string 7 |
 | 32 | Backlight | string 8 |
+| 33 | Backlight | string 9 |
 
 ## 7-segment displays
 

@@ -35,12 +35,12 @@ translate([220, 20]) switch_hole();
 translate([250, 20]) korry_hole();
 translate([280, 20]) switch_hole();
 translate([13.0, 43.0]) screw_hole();
-translate([159.0, 35.0]) screw_hole();
+translate([159.5, 35.0]) screw_hole();
 translate([39.0, 106.0]) screw_hole();
-translate([134.0, 106.0]) screw_hole();
-translate([202.0, 36.0]) screw_hole();
+translate([134.5, 106.0]) screw_hole();
+translate([201.5, 36.0]) screw_hole();
 translate([293.0, 36.0]) screw_hole();
-translate([171.0, 90.0]) screw_hole();
+translate([170.5, 88.0]) screw_hole();
 translate([293.0, 79.0]) screw_hole();
 }
 line([5, 105], [5, 25]);
@@ -109,5 +109,5 @@ translate([250, 20]) korry_outline();
 translate([265, 33]) label(text="EMER EXT LT");
 translate([280, 20]) switch_outline(text_right_up="ON", text_right="ARM", text_right_down="OFF");
 }
-translate([-1.0, -1, -1]) cube([165.0, 132, 20]);
+translate([-1.0, -1, -1]) cube([165.5, 132, 20]);
 }

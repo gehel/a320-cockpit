@@ -9,8 +9,8 @@ outline_height=.4;
 outline_width=.4;
 outline_distance=3;
 
-korry_heigth=10;
-korry_width=10;
+korry_heigth=15;
+korry_width=15;
 
 switch_dia=12;
 switch_dia_big=20;

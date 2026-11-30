@@ -14,6 +14,11 @@ PANELS_SCAD = COMMONS_DIR / 'panels.scad'
 CHAR_WIDTH = 0.72
 LINE_HEIGHT = 1.4
 
+# Dimensions set in panels.scad: the Korry's square hole (korry_width, korry_heigth), and the
+# distance its outline adds around it (outline_distance)
+KORRY_SIZE = 15
+OUTLINE_DISTANCE = 3
+
 
 def header(scad_file: Path) -> str:
     """OpenSCAD preamble, including panels.scad relative to the file being written."""
@@ -215,12 +220,16 @@ class KorrySwitch(PositionedComponent):
         return 'korry_hole()'
 
     def _keepouts(self) -> list[Box]:
+        # As korry_outline() draws them: the outline, its label above and the one on its right
+        outline = (KORRY_SIZE + OUTLINE_DISTANCE) / 2
+        above = KORRY_SIZE / 2 + OUTLINE_DISTANCE
+        right_x = above + 1
         right = (
-            _vertical_text(9, 0, self.text_right)
+            _vertical_text(right_x, 0, self.text_right)
             if self.text_right_direction == 'ttb'
-            else _text(9, 0, self.text_right, halign='left', valign='center')
+            else _text(right_x, 0, self.text_right, halign='left', valign='center')
         )
-        return [Box.around(0, 0, 6.5), *_text(0, 8, self.text), *right]
+        return [Box.around(0, 0, outline), *_text(0, above, self.text), *right]
 
 
 class FlipSwitch(PositionedComponent):
