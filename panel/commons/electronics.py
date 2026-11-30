@@ -38,6 +38,14 @@ INPUT_CHAINS = ('A', 'B')
 CHIPS_PER_CHAIN = 4  # MobiFlight's limit for an input shift register
 POTS = ('POT_A', 'POT_B', 'POT_C')
 
+# Datasheets of the parts placed with a generic symbol, by footprint. The toggle switch, an MTS-102 sold
+# under many brands, has no manufacturer's datasheet; generic resistors, capacitors, LEDs and headers have none.
+DATASHEETS = {
+    'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical': 'https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf',
+    'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical': 'https://www.jst-mfg.com/product/pdf/eng/eXH.pdf',
+    'Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal': 'https://gct.co/files/drawings/dcj200-10.pdf',
+}
+
 FOOTPRINTS = {
     'toggle': 'a320:ToggleSwitch_MTS-102_SPDT',
     'korry': 'a320:Korry Switch',
@@ -45,7 +53,7 @@ FOOTPRINTS = {
     'rotary': 'a320:rotary_switch_1P12T',
     'dip16': 'Package_DIP:DIP-16_W7.62mm',
     'dip24': 'Package_DIP:DIP-24_W7.62mm',
-    'digit': 'Display_7Segment:Sx39-1xxxxx',
+    'digit': 'a320:Sx39-1xxxxx',  # KiCad's, with a 3D model
     'resistor_network': 'Resistor_THT:R_Array_SIP9',
     'resistor': 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',
     'capacitor': 'Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm',
@@ -468,6 +476,8 @@ def panel_circuit(
         'Mounting',
     ]
     parts.sort(key=lambda part: order.index(part.section))
+    for part in parts:
+        part.datasheet = DATASHEETS.get(part.footprint)
     return PanelCircuit(project, title, parts, generator, assignments, cables)
 
 

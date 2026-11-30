@@ -5245,7 +5245,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
 			(at 147.32 38.1 0)
 			(effects
 				(font
@@ -12559,7 +12559,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf"
 			(at 40.64 208.28 0)
 			(effects
 				(font
@@ -12891,7 +12891,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf"
 			(at 78.74 208.28 0)
 			(effects
 				(font

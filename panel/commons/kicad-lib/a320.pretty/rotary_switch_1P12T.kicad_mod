@@ -201,4 +201,15 @@
 		(uuid "e1076e1a-219c-4ee4-8ff8-3d2d7b134276")
 	)
 	(embedded_fonts no)
+	(model "../a320.3dshapes/rotary_switch_1P12T.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

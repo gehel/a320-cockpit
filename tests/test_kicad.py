@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from schematic_nets import read_nets
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import Board, Placement, Text, board_net, text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
+from panel.commons.kicad.models import BLACK, box, cylinder, models
 from panel.commons.kicad.project import EMPTY_BOARD, write_project
 from panel.commons.kicad.schematic import Circuit, Part, symbol_uuid, write_schematic
 from panel.commons.kicad.sexpr import Node, QStr, child, children, dumps, parse
@@ -252,3 +254,55 @@ def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Librarie
     codes = {str(net[2]): str(net[1]) for net in children(tree, 'net')}
     (segment,) = children(tree, 'segment')
     assert child(segment, 'net') == ['net', codes['/IN0']] and codes['/IN0'] != '0'
+
+
+# Footprints left without a 3D model: a hole, and the Korry, whose dimensions are unknown
+NO_MODEL = {'MountingHole:MountingHole_3.2mm_M3', 'a320:Korry Switch'}
+
+
+def _kicad_models() -> Path | None:
+    """KiCad's own 3D models, when KiCad is installed."""
+    candidates = [os.environ.get('KICAD9_3DMODEL_DIR', ''), '/usr/share/kicad/3dmodels']
+    candidates.append('/snap/kicad/current/usr/share/kicad/3dmodels')
+    return next((Path(path) for path in candidates if path and Path(path).is_dir()), None)
+
+
+def _placed_footprints() -> set[str]:
+    from panel.commons.controller import circuit
+    from panel.commons.panel import all_panels
+
+    circuits = [panel.circuit() for panel in all_panels()] + [circuit()]
+    return {part.footprint for board in circuits for part in board.parts if part.footprint}
+
+
+def test_generated_models_are_up_to_date() -> None:
+    for path, text in models().items():
+        assert path.read_text() == text, f'run python -m panel.commons.kicad.models: {path.name}'
+
+
+def test_every_placed_footprint_has_a_3d_model() -> None:
+    footprints = Footprints()
+    kicad_models = _kicad_models()
+    for lib_id in sorted(_placed_footprints() - NO_MODEL):
+        paths = [str(node[1]) for node in children(footprints[lib_id].tree, 'model')]
+        assert paths, lib_id
+        for path in paths:
+            if path.startswith('${KICAD9_3DMODEL_DIR}/'):
+                if kicad_models:  # KiCad's own, checked where KiCad is installed
+                    assert (kicad_models / path.split('/', 1)[1]).exists(), (lib_id, path)
+            else:
+                library = lib_id.split(':')[0]
+                assert (KICAD_LIB / f'{library}.pretty' / path).resolve().exists(), (lib_id, path)
+
+
+def test_model_faces_point_outward() -> None:
+    """VRML faces are counterclockwise seen from outside, in VRML's frame: KiCad culls the others."""
+    for mesh in (box(0, 0, 0, 2, 3, 4, BLACK), cylinder(1, 2, 0, 5, 3, BLACK)):
+        points = [(x, -y, z) for x, y, z in mesh.points]
+        center = [sum(p[i] for p in points) / len(points) for i in range(3)]
+        for a, b, c in mesh.triangles:
+            p, q, r = points[a], points[c], points[b]  # as written: each triangle reversed with the y flip
+            u, v = [q[i] - p[i] for i in range(3)], [r[i] - p[i] for i in range(3)]
+            normal = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+            out = [(p[i] + q[i] + r[i]) / 3 - center[i] for i in range(3)]
+            assert sum(normal[i] * out[i] for i in range(3)) > 0

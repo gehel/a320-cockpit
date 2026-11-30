@@ -1043,6 +1043,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1a8099ff-be42-5e65-95d0-feb8c34eb128")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/31bbc35b-ec1d-5586-a6cb-882ccdc36485")
 		(sheetname "/")
 		(sheetfile "a320-overhead-elec.kicad_sch")
@@ -9818,6 +9832,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2d0cb9de-fd1a-53c2-bbd9-90ce0b6d8467")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/2802f900-cf24-5cbd-9f43-947a6631d3ec")
 		(sheetname "/")
 		(sheetfile "a320-overhead-elec.kicad_sch")
@@ -10145,6 +10173,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7479351e-994f-59f2-b4e7-39b8a8eb22b0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/bfc7855e-5b57-500b-afa2-e43f7d2c6764")
 		(sheetname "/")
 		(sheetfile "a320-overhead-elec.kicad_sch")
@@ -10445,6 +10487,20 @@
 		(property "Value" "74HC165"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "771038b6-1a4e-5000-bf5d-51fbb77d9dbc")
 			(effects
 				(font
 					(size 1 1)
@@ -10780,6 +10836,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6b87d41c-19c2-5505-b50b-f6dce17c3ab1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/9a063e16-5afc-5b63-8171-1128af0337ac")
 		(sheetname "/")
 		(sheetfile "a320-overhead-elec.kicad_sch")
@@ -11080,6 +11150,20 @@
 		(property "Value" "TLC5917"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5d65171a-27eb-59cd-a1eb-da9dedefb665")
 			(effects
 				(font
 					(size 1 1)
@@ -11671,6 +11755,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e7ab74d9-9e35-532e-9aec-6988eebe8c90")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f2a6223f-f2aa-5c31-aa66-6ad66a29ca46")
 		(sheetname "/")
 		(sheetfile "a320-overhead-elec.kicad_sch")
@@ -12246,6 +12344,20 @@
 		(property "Value" "TLC5917"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "304fd834-96c4-5b26-985d-3f32ac01845f")
 			(effects
 				(font
 					(size 1 1)
@@ -12837,6 +12949,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f8cfce0e-330b-596f-8ccf-12baef27986d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3a43658c-3424-5a42-b73c-8324de9c34f3")
 		(sheetname "/")
 		(sheetfile "a320-overhead-elec.kicad_sch")
@@ -13420,6 +13546,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "98800d64-2540-58c7-ab48-339ad3fa3518")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e4bd83d4-30ec-5ea0-a8ce-8c5b3d28aac8")
 		(sheetname "/")
 		(sheetfile "a320-overhead-elec.kicad_sch")
@@ -13975,7 +14115,7 @@
 			)
 		)
 	)
-	(footprint "Display_7Segment:Sx39-1xxxxx"
+	(footprint "a320:Sx39-1xxxxx"
 		(layer "F.Cu")
 		(uuid "18db940f-2b5a-5523-a575-e21ca0ef7ca8")
 		(at 137.19 54.92)
@@ -14003,7 +14143,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.kingbrightusa.com/images/catalog/SPEC/sc39-11ewa.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14305,7 +14445,7 @@
 			(pintype "input")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Display_7Segment.3dshapes/Sx39-1xxxxx.step"
+		(model "../a320.3dshapes/SC39-11.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14317,7 +14457,7 @@
 			)
 		)
 	)
-	(footprint "Display_7Segment:Sx39-1xxxxx"
+	(footprint "a320:Sx39-1xxxxx"
 		(layer "F.Cu")
 		(uuid "47bb5e86-28b1-51de-95e5-4b29bc58dfad")
 		(at 147.69 54.92)
@@ -14345,7 +14485,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.kingbrightusa.com/images/catalog/SPEC/sc39-11ewa.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14647,7 +14787,7 @@
 			(pintype "input")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Display_7Segment.3dshapes/Sx39-1xxxxx.step"
+		(model "../a320.3dshapes/SC39-11.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14659,7 +14799,7 @@
 			)
 		)
 	)
-	(footprint "Display_7Segment:Sx39-1xxxxx"
+	(footprint "a320:Sx39-1xxxxx"
 		(layer "F.Cu")
 		(uuid "1ee5b894-d508-5625-9112-2f7e72f9d4d1")
 		(at 158.19 54.92)
@@ -14687,7 +14827,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.kingbrightusa.com/images/catalog/SPEC/sc39-11ewa.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14989,7 +15129,7 @@
 			(pintype "input")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Display_7Segment.3dshapes/Sx39-1xxxxx.step"
+		(model "../a320.3dshapes/SC39-11.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15001,7 +15141,7 @@
 			)
 		)
 	)
-	(footprint "Display_7Segment:Sx39-1xxxxx"
+	(footprint "a320:Sx39-1xxxxx"
 		(layer "F.Cu")
 		(uuid "05921e4c-f1bf-5ecf-a0a3-bf17751be47b")
 		(at 222.09 54.92)
@@ -15029,7 +15169,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.kingbrightusa.com/images/catalog/SPEC/sc39-11ewa.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15331,7 +15471,7 @@
 			(pintype "input")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Display_7Segment.3dshapes/Sx39-1xxxxx.step"
+		(model "../a320.3dshapes/SC39-11.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15343,7 +15483,7 @@
 			)
 		)
 	)
-	(footprint "Display_7Segment:Sx39-1xxxxx"
+	(footprint "a320:Sx39-1xxxxx"
 		(layer "F.Cu")
 		(uuid "6988762d-5ce9-5697-918a-826b3ee18afd")
 		(at 232.59 54.92)
@@ -15371,7 +15511,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.kingbrightusa.com/images/catalog/SPEC/sc39-11ewa.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15673,7 +15813,7 @@
 			(pintype "input")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Display_7Segment.3dshapes/Sx39-1xxxxx.step"
+		(model "../a320.3dshapes/SC39-11.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15685,7 +15825,7 @@
 			)
 		)
 	)
-	(footprint "Display_7Segment:Sx39-1xxxxx"
+	(footprint "a320:Sx39-1xxxxx"
 		(layer "F.Cu")
 		(uuid "2fbf8dca-b666-59ab-8dfc-896b8745d077")
 		(at 243.09 54.92)
@@ -15713,7 +15853,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.kingbrightusa.com/images/catalog/SPEC/sc39-11ewa.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16015,7 +16155,7 @@
 			(pintype "input")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Display_7Segment.3dshapes/Sx39-1xxxxx.step"
+		(model "../a320.3dshapes/SC39-11.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16047,6 +16187,20 @@
 		(property "Value" "MAX7219"
 			(at 3.81 -30.27 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://datasheets.maximintegrated.com/en/ds/MAX7219-MAX7221.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "45d105c3-0a66-5b93-ba84-7cd75702f6dc")
 			(effects
 				(font
 					(size 1 1)

@@ -101,7 +101,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - Korry: 10×10 mm cut-out.
   - Toggle switch: 12 mm through-hole, counterbored to 20 mm from 1 mm up. Only 1 mm of plate remains for the switch nut to clamp.
   - Potentiometer: 7 mm through-hole with a 12 mm counterbore, same idea.
-  - Rotary selector: 10 mm through-hole (3/8" bushing) with a 16 mm counterbore. Position labels spread over `selector_span` = 90°, with a tick each. The bushing size is an assumption, not checked against the part.
+  - Rotary selector: 10 mm through-hole with a 16 mm counterbore. Position labels spread over `selector_span` = 90°, with a tick each. The board's rotary footprint matches the Lorlin CK series, whose datasheet asks for a 10.3 mm hole (M10 × 0.75 bushing) and a 3.2 mm hole for the anti-rotation pin, 9.5 mm from the center: the faceplate doesn't follow it yet.
   - 7-segment display: a window through the plate, `digits` × 10.5 mm + 2 mm wide and 12 mm high, for Kingbright SC39-11 digits (10.5 × 13.5 mm bodies) behind it. The label goes above, the unit to the right.
   - `tolerance` is added to through-holes only.
 - Coordinates are in millimetres, origin at the panel's bottom-left, Y up (OpenSCAD convention). KiCad uses Y down, so placing footprints from the same description needs a Y flip.
@@ -131,6 +131,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - `Potentiometer`: the wiper goes to a cable analog line; MobiFlight only reads pots on the Arduino's analog pins, so there are at most 3 per panel.
   - `Backlight(pitch=30, leds_per_string=3)`: LEDs spread over the board about `pitch` mm apart (the layout places them), in strings on +12 V. Three white LEDs (about 3 V each) leave the TLC5917 enough headroom.
   - Mounting holes: a `Mechanical:MountingHole` (M3, `H` references, not in the BoM) at each screw.
+- **Datasheets.** `DATASHEETS` gives the parts drawn with a generic symbol their own (`Part.datasheet`), by footprint: the PTV09A pot, the JST XH and the GCT barrel jack. The MTS-102 toggle, sold under many brands, has no manufacturer's datasheet; generic resistors, capacitors, LEDs and headers have none. The others come from their symbols.
 - **Layout hints.** `Part.position` puts a part on the board's front at a faceplate position: switches, Korrys, pots, selectors, display digits (centered behind the window, 10.5 mm apart), LEDs, mounting holes. `Part.near` keeps a satellite next to its chip or connector: resistor networks, decoupling and bulk capacitors, `REXT` and `RSET`.
 - **Names.** Net names come from component ids (`ENG 1` → `ENG_1_PUSH`), and colliding names are an error. References are conventional (`SW`, `RV`, `U`, `RN`, `D`, `J`); the value is the component id.
 - **Footprints.** All parts are through-hole, from `FOOTPRINTS`: DIP-16 chips, and the `a320` footprints for switches, Korrys and pots.
@@ -163,10 +164,12 @@ Write KiCad 9 schematics and boards from a `Circuit`: a list of `Part`s (referen
   - UUIDs are `uuid5` of the project and the element, so regenerating an unchanged circuit writes an identical file and KiCad keeps the schematic–PCB links. `root_uuid(project)` is the root sheet's.
   - Symbols are placed unrotated, on a 2.54 mm grid. Power symbols are rotated to point away from their pin.
   - Symbol instances take `in_bom` and `on_board` from the library symbol: mounting holes stay out of the BoM, as their footprints do.
+  - The `Datasheet` field is the part's own (`Part.datasheet`) or else the symbol's.
 - `footprints.py`: loads footprints from `kicad-lib/stock/*.pretty` and the project `.pretty` libraries: pads, courtyard, keepout.
 - `board.py`: `write_board(circuit, Board(placements, outline, texts), path, routing=)` writes a board from the empty board's header.
   - Each footprint is embedded with its pads on the circuit's nets: local labels as `/NAME`, power nets as they are, unconnected pins named as KiCad names them (`unconnected-(U1-~{Q7}-Pad7)`, the pin name left out when it is the number). Its `path` links it to its symbol (`symbol_uuid`), so KiCad's parity check passes.
   - Back footprints are flipped top to bottom, as KiCad does: then they match their library copy.
+  - Each footprint gets the part's datasheet, added as a hidden field when the library footprint has none, as KiCad's update from the schematic does.
   - UUIDs are `uuid5` of the project and the element: an unchanged board is written identically.
   - The outline is an Edge.Cuts rectangle.
   - `Text`s go on the silkscreen, centered, or as `block`s anchored at the start of their first line as read. The back is read mirrored, so a back block (KiCad's `justify left top mirror`) grows left of its anchor and down. `text_extent` estimates a block's size from KiCad's stroke font as measured: 1.0 × size per character, 1.62 × size per line.
@@ -178,8 +181,9 @@ Write KiCad 9 schematics and boards from a `Circuit`: a list of `Part`s (referen
 
 Shared by every board; `README.md` there lists sources and licenses.
 
-- `a320`: project parts. The Korry switch symbol and footprint are original. The toggle (`ToggleSwitch_MTS-102_SPDT`) and pot (`Potentiometer_Bourns_PTV09A-1_Single_Vertical`) footprints were copied from the user's synth repo, with their 3D models (`a320.3dshapes/`). Footprints reference the models as `../a320.3dshapes/…`, a path KiCad resolves from the `.pretty` folder, so it works at any project depth.
-- `arduino-library`: the Arduino Mega 2560 Pro socket, vendored from Alarm-Siren's arduino-kicad-library (CC-BY-SA 4.0). The symbol came from the user's old schematic, already in KiCad 8 format; upstream's file is KiCad 6.
+- `a320`: project parts. The Korry switch symbol and footprint are original. The toggle (`ToggleSwitch_MTS-102_SPDT`) and pot (`Potentiometer_Bourns_PTV09A-1_Single_Vertical`) footprints were copied from the user's synth repo, with their 3D models (`a320.3dshapes/`). The 1P12T rotary footprint, also from there, matches the Lorlin CK series (CK-1049: positions on a 22.2 mm circle, commons on 7.7 mm). `Sx39-1xxxxx`, the display digit, is KiCad's footprint with a model of its own: KiCad 9.0.7 ships none for it. Footprints reference the models as `../a320.3dshapes/…`, a path KiCad resolves from the `.pretty` folder, so it works at any project depth.
+- 3D models: every footprint placed has one except the Korry (its dimensions aren't known) and the mounting holes. `python -m panel.commons.kicad.models` writes the ones KiCad and the synth repo don't have, as VRML boxes and cylinders after the parts' datasheets: the SC39-11 digit, the Lorlin CK rotary switch (its 50 mm shaft uncut) and the Mega 2560 Pro on its female headers. A test checks they're up to date, and that every model a footprint references exists (KiCad's own only where KiCad is installed). Check them with `kicad.kicad-cli pcb render --perspective --rotate 310,0,20 -o board.png <board>` (the CLI takes no negative angle).
+- `arduino-library`: the Arduino Mega 2560 Pro socket, vendored from Alarm-Siren's arduino-kicad-library (CC-BY-SA 4.0), with a generated 3D model in `arduino-library.3dshapes/`. The symbol came from the user's old schematic, already in KiCad 8 format; upstream's file is KiCad 6.
 - The `a320` and `arduino-library` footprints are in KiCad 9 format (upgraded with `kicad.kicad-cli fp upgrade --force`), so they embed as they are in KiCad 9 boards.
 - `stock/`: copies of the KiCad 9.0.7 stock symbols (`<Lib>.kicad_sym`, flattened) and footprints (`<Lib>.pretty/`) the generators place, so generation works without KiCad (CI). Generated files keep the stock library ids (`74xx:74HC165`, `LED_THT:LED_D3.0mm`), so KiCad links them to its own libraries. Refresh them, for instance for the KiCad 10 upgrade, with `python -m panel.commons.kicad.vendor <KiCad share dir>` (`/snap/kicad/current/usr/share/kicad` here); the lists are `STOCK` and `STOCK_FOOTPRINTS` in `vendor.py`.
 - Project lib tables point to the libraries with `${KIPRJMOD}/<relative path>/…`.

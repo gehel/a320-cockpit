@@ -5373,7 +5373,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
 			(at 147.32 38.1 0)
 			(effects
 				(font
@@ -17827,7 +17827,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Display_7Segment:Sx39-1xxxxx"
+		(property "Footprint" "a320:Sx39-1xxxxx"
 			(at 53.34 350.52 0)
 			(effects
 				(font
@@ -18147,7 +18147,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Display_7Segment:Sx39-1xxxxx"
+		(property "Footprint" "a320:Sx39-1xxxxx"
 			(at 114.3 350.52 0)
 			(effects
 				(font
@@ -18467,7 +18467,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Display_7Segment:Sx39-1xxxxx"
+		(property "Footprint" "a320:Sx39-1xxxxx"
 			(at 175.26 350.52 0)
 			(effects
 				(font
@@ -18787,7 +18787,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Display_7Segment:Sx39-1xxxxx"
+		(property "Footprint" "a320:Sx39-1xxxxx"
 			(at 236.22 350.52 0)
 			(effects
 				(font
@@ -19107,7 +19107,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Display_7Segment:Sx39-1xxxxx"
+		(property "Footprint" "a320:Sx39-1xxxxx"
 			(at 294.64 350.52 0)
 			(effects
 				(font
@@ -19427,7 +19427,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Display_7Segment:Sx39-1xxxxx"
+		(property "Footprint" "a320:Sx39-1xxxxx"
 			(at 355.6 350.52 0)
 			(effects
 				(font

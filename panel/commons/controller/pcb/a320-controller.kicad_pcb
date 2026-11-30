@@ -193,7 +193,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.pcboard.ca/mega-2560-pro"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1492,6 +1492,17 @@
 			(pintype "power_in")
 		)
 		(embedded_fonts no)
+		(model "../arduino-library.3dshapes/Clone_Mega2560_Pro_Socket.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal"
 		(layer "F.Cu")
@@ -1521,7 +1532,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://gct.co/files/drawings/dcj200-10.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1846,7 +1857,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://power.murata.com/data/power/oki-78sr.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5391,6 +5402,19 @@
 				)
 			)
 		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "39c40863-abde-5b57-93c4-7c737e8eb4d9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/7b083d4f-a3a5-5e04-92dd-7fce6ed9a404")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -6371,6 +6395,19 @@
 				)
 			)
 		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e26d9e1-6872-56f3-a936-2f1d03b3ec80")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/d750b73b-c7a4-545c-82f2-6488bd801adf")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -7344,6 +7381,19 @@
 		(property "Value" "P3 12V"
 			(at 1.25 4.6 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "77e9d021-1a6f-50a2-b88d-1b381d52c791")
 			(effects
 				(font
 					(size 1 1)
@@ -8344,6 +8394,19 @@
 		(property "Value" "P4 12V"
 			(at 1.25 4.6 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "33f7d13a-1b39-5aa3-89e1-bfe671f1f6f4")
 			(effects
 				(font
 					(size 1 1)

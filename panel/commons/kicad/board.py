@@ -180,6 +180,10 @@ class _Writer:
         placement = self.board.placements[part.ref]
         pins = {pin.number: pin for pin in self.libraries[part.lib_id].pins}
         pad_nets = self._pad_nets(part, footprint)
+        # As KiCad's update from the schematic: the symbol's datasheet, when it has one
+        datasheet = part.datasheet or self.libraries[part.lib_id].property('Datasheet')
+        if datasheet in ('', '~'):
+            datasheet = ''
         node: list[Node] = [
             'footprint',
             QStr(part.footprint),
@@ -197,6 +201,8 @@ class _Writer:
                     item[2] = QStr(part.ref)
                 elif item[1] == 'Value':
                     item[2] = QStr(part.value)
+                elif item[1] == 'Datasheet' and datasheet:
+                    item[2] = QStr(datasheet)
             if kind == 'pad' and isinstance(item, list):
                 number = text(item[1])
                 if number in pad_nets:
@@ -206,6 +212,23 @@ class _Writer:
                         item.append(['pinfunction', QStr(pins[number].name)])
                         item.append(['pintype', QStr(pins[number].electrical_type)])
             items.append(item)
+        properties = [i for i, item in enumerate(items) if head(item) == 'property']
+        if datasheet and not any(items[i][1] == 'Datasheet' for i in properties):
+            # KiCad adds the field, hidden, when it updates a board from the schematic
+            items.insert(
+                properties[-1] + 1,
+                [
+                    'property',
+                    QStr('Datasheet'),
+                    QStr(datasheet),
+                    ['at', '0', '0', '0'],
+                    ['unlocked', 'yes'],
+                    ['layer', QStr('F.Fab')],
+                    ['hide', 'yes'],
+                    ['uuid', QStr('')],  # numbered below
+                    ['effects', ['font', ['size', '1', '1'], ['thickness', '0.15']]],
+                ],
+            )
         # The link to the schematic symbol, after the properties
         last_property = max((i for i, item in enumerate(items) if head(item) == 'property'), default=-1)
         items[last_property + 1 : last_property + 1] = [

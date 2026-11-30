@@ -40,7 +40,6 @@ STOCK_FOOTPRINTS = {
     ],
     'Connector_JST': ['JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical'],
     'Converter_DCDC': ['Converter_DCDC_Murata_OKI-78SR_Vertical'],
-    'Display_7Segment': ['Sx39-1xxxxx'],
     'LED_THT': ['LED_D3.0mm'],
     'MountingHole': ['MountingHole_3.2mm_M3'],
     'Package_DIP': ['DIP-16_W7.62mm', 'DIP-24_W7.62mm'],

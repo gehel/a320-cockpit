@@ -1059,6 +1059,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b5f7748e-02fc-50cb-90f6-fb1de8ad545b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/2c1d953c-5535-5f3d-9baf-99cc437cf5df")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -11160,7 +11174,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11436,17 +11450,6 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTV09A-1_Single_Vertical.wrl"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 		(model "../a320.3dshapes/ptv09a-4x15f-xxxx.stp"
 			(offset
 				(xyz 0 0 6.5)
@@ -11487,7 +11490,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11763,17 +11766,6 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTV09A-1_Single_Vertical.wrl"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 		(model "../a320.3dshapes/ptv09a-4x15f-xxxx.stp"
 			(offset
 				(xyz 0 0 6.5)
@@ -11806,6 +11798,20 @@
 		(property "Value" "74HC165"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7d307d78-2971-52ce-8fd3-13be5387feaa")
 			(effects
 				(font
 					(size 1 1)
@@ -12141,6 +12147,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f953528b-a4cc-53ae-88a9-b5b96b203de2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e0d51066-d255-52a8-a15b-d7bbe5e12c89")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -12441,6 +12461,20 @@
 		(property "Value" "74HC165"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b9e05e62-31c4-54b0-94e5-5f273fed284a")
 			(effects
 				(font
 					(size 1 1)
@@ -12776,6 +12810,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9d0b1cae-ec37-5894-b701-d0ee4d40d4c3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/b45ca232-d864-5262-920d-fe338f687625")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -13076,6 +13124,20 @@
 		(property "Value" "74HC165"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2c559817-da1f-50a6-bc98-0770d9bee3d9")
 			(effects
 				(font
 					(size 1 1)
@@ -13411,6 +13473,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9942d397-439d-5fe8-adc5-849760f6ab5c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/5a97d1bf-63d7-5b1e-854d-2a952b7b9cd8")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -13711,6 +13787,20 @@
 		(property "Value" "74HC165"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7c8c6a7c-d61e-59d9-9d0f-3bfb4913f5d4")
 			(effects
 				(font
 					(size 1 1)
@@ -14046,6 +14136,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d74ff906-fef0-5cef-b08d-0a34f3543d36")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/99076aa2-1f3c-5a97-9486-f0a6bca80543")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -14346,6 +14450,20 @@
 		(property "Value" "74HC165"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "678595ba-684d-5daa-9999-9a00234d3db5")
 			(effects
 				(font
 					(size 1 1)
@@ -14681,6 +14799,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4f4dc887-f9db-5270-aa44-62f2bf43d403")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/419d3816-eb39-5c3c-9bd2-9d66744ea62f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -14981,6 +15113,20 @@
 		(property "Value" "TLC5917"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2260c440-d266-56fc-b75d-12bd0e0e8e97")
 			(effects
 				(font
 					(size 1 1)
@@ -15572,6 +15718,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "88381ada-e458-52b4-8f01-01582d293c55")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/4a4e4d71-41c9-5381-a1fd-654c6503e807")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -16155,6 +16315,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1a1b62e4-8953-5f48-85d6-0e1a3c54ab51")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/ef259060-24dd-51a4-877d-1151497d9d90")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -16730,6 +16904,20 @@
 		(property "Value" "TLC5917"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ad0d6f4b-bef2-53de-965b-67b09100b825")
 			(effects
 				(font
 					(size 1 1)

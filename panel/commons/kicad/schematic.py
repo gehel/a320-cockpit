@@ -52,6 +52,8 @@ class Part:
     # Layout hints for the board: a place on the panel (mm, y up), or a part to sit next to
     position: tuple[float, float] | None = None
     near: str | None = None
+    # The part's own datasheet, when its symbol is a generic one
+    datasheet: str | None = None
 
 
 @dataclass
@@ -180,7 +182,7 @@ class _Writer:
             prop('Reference', part.ref, cx, y + box.min_y + 2.54, hidden=power),
             prop('Value', part.value, cx, y + box.max_y - 1.27, hidden=False),
             prop('Footprint', part.footprint, x, y, hidden=True),
-            prop('Datasheet', symbol.property('Datasheet'), x, y, hidden=True),
+            prop('Datasheet', part.datasheet or symbol.property('Datasheet'), x, y, hidden=True),
             prop('Description', symbol.property('Description'), x, y, hidden=True),
         ]
         props += [prop(name, value, x, y, hidden=True) for name, value in part.fields.items()]

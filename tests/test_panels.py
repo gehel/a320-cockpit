@@ -122,3 +122,16 @@ def test_io_map_is_printed_clear_of_parts_and_pads(panel: Panel) -> None:
     for i, area in enumerate(texts):
         assert layout.board.contains(area)
         assert not [box for box in back + through + texts[i + 1 :] if box.overlaps(area)]
+
+
+def test_parts_carry_their_datasheets(panel: Panel) -> None:
+    """Parts drawn with a generic symbol get their own datasheet, in the schematic and on the board."""
+    circuit = panel.circuit()
+    pots = [part for part in circuit.parts if part.lib_id == 'Device:R_Potentiometer_MountingPin']
+    power = [part for part in circuit.parts if part.value == '12V cable']
+    for part in pots + power:
+        assert part.datasheet and part.datasheet.startswith('https://')
+        assert f'(property "Datasheet" "{part.datasheet}"' in ' '.join(panel.schematic.read_text().split())
+    board = panel.board.read_text()
+    for part in pots + power:
+        assert board.count(f'"{part.datasheet}"') >= 1

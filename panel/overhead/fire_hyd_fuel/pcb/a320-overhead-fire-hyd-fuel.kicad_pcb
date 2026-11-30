@@ -1138,6 +1138,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "364447c8-2b35-5461-9fd3-c8c15a4204e7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f61ff148-96d1-5504-bbc3-cb9eaaa704e1")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -16582,6 +16596,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "de3ca3f2-8207-563a-9062-ae5a4c29c0be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/35315038-5b13-5aab-a1f1-532e8e4b60e6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -16909,6 +16937,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ab663bad-f421-5c9c-9f27-5fae0f3ed560")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/fee651aa-b508-53fe-b020-a02c5b2c3063")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -17209,6 +17251,20 @@
 		(property "Value" "74HC165"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bf419ba7-2089-596e-8dd2-b102baa8ff58")
 			(effects
 				(font
 					(size 1 1)
@@ -17544,6 +17600,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "23ab155b-a134-5cd0-b6d6-d04f19efbc2a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/6913851b-fb01-5532-887d-2f15bcac83ce")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -17844,6 +17914,20 @@
 		(property "Value" "74HC165"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "45306c6f-dbb8-5578-886c-972343026bd5")
 			(effects
 				(font
 					(size 1 1)
@@ -18179,6 +18263,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c579e0c5-b7fb-572f-ba76-2c9f9ef39942")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1a30349f-1d12-5b89-82d5-9debc17f403a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -18479,6 +18577,20 @@
 		(property "Value" "74HC165"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e75033e6-452f-5675-b2cb-386003e12316")
 			(effects
 				(font
 					(size 1 1)
@@ -18814,6 +18926,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c2346d2e-4b81-5672-a970-096e4b6442f1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/107e74a8-b590-5937-b997-763e0b9c02c1")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -19114,6 +19240,20 @@
 		(property "Value" "TLC5917"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2833de86-f043-5b58-8fcd-67e20d724101")
 			(effects
 				(font
 					(size 1 1)
@@ -19705,6 +19845,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c79cf02f-bdab-5ce3-9d74-7f846c7b62b7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e4d42dba-a331-55f6-a0bf-125bfcd679c0")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -20280,6 +20434,20 @@
 		(property "Value" "TLC5917"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e9b97c14-21f8-56e6-8170-993f4ee3c330")
 			(effects
 				(font
 					(size 1 1)
@@ -20871,6 +21039,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "86ecb213-0455-52ab-ae61-c111d8c48ddd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d7b1e6d8-5d0a-51b5-bd04-491b4422ca1a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -21446,6 +21628,20 @@
 		(property "Value" "TLC5917"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "10f90a2e-3eab-5764-a844-4b1c4d313673")
 			(effects
 				(font
 					(size 1 1)
@@ -22037,6 +22233,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8b74d553-48a4-5fbf-9141-e6e415d5a33d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/c13d8054-13f6-5287-8cf4-b66486ab64b4")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -22620,6 +22830,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6d4f2d06-5d4a-55b1-a0d7-080e0ee4ac52")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/0d78459d-ac02-5ad7-9451-a4150a254d8f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -23195,6 +23419,20 @@
 		(property "Value" "TLC5917"
 			(at 3.81 -20.11 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5432aefb-e12b-572f-bfea-ec2c00b6b118")
 			(effects
 				(font
 					(size 1 1)

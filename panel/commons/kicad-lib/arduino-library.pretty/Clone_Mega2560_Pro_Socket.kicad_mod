@@ -1064,4 +1064,15 @@
 		(uuid "f70fd6a9-d331-4ab0-ae70-7760a9f9fc76")
 	)
 	(embedded_fonts no)
+	(model "../arduino-library.3dshapes/Clone_Mega2560_Pro_Socket.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

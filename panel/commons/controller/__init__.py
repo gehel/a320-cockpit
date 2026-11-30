@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-from panel.commons.electronics import FOOTPRINTS, POTS, PWM_LINES, Cable
+from panel.commons.electronics import DATASHEETS, FOOTPRINTS, POTS, PWM_LINES, Cable
 from panel.commons.kicad.board import Board, Placement, Text, text_extent
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import POWER_NETS, Circuit, Part
@@ -135,6 +135,8 @@ def circuit() -> Circuit:
             for n in range(1, 5)
         ],
     ]
+    for part in parts:
+        part.datasheet = DATASHEETS.get(part.footprint)
     return Circuit(PROJECT, 'A320 cockpit controller', parts, generator='python -m panel.commons.controller')
 
 
