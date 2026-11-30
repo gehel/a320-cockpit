@@ -17,8 +17,9 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from panel.commons.geometry import Box
 from panel.commons.kicad.sexpr import Node, QStr, dumps
-from panel.commons.kicad.symbols import Box, Libraries, LibSymbol, Pin
+from panel.commons.kicad.symbols import Libraries, LibSymbol, Pin
 
 POWER_NETS = ('+5V', '+12V', 'GND')
 SCHEMATIC_VERSION = '20250114'  # KiCad 9
@@ -79,6 +80,11 @@ class Circuit:
         lonely = [net for net, pins in self.nets().items() if len(pins) < 2 and net not in POWER_NETS]
         if lonely:
             raise ValueError(f'nets with a single pin: {sorted(lonely)}')
+
+
+def symbol_uuid(project: str, ref: str) -> str:
+    """UUID of a part's symbol: the board's footprints link to it."""
+    return str(uuid.uuid5(_UUID_NAMESPACE, f'{project}/symbol/{ref}'))
 
 
 def root_uuid(project: str) -> str:
@@ -184,8 +190,8 @@ class _Writer:
             ['at', _fmt(x), _fmt(y), str(angle)],
             ['unit', '1'],
             ['exclude_from_sim', 'no'],
-            ['in_bom', 'yes'],
-            ['on_board', 'yes'],
+            ['in_bom', symbol.flag('in_bom')],
+            ['on_board', symbol.flag('on_board')],
             ['dnp', 'no'],
             ['uuid', self._uuid(key)],
             *self._properties(part, symbol, x, y, box),

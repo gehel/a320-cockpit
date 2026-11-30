@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
+from panel.commons.geometry import Box
 from panel.commons.kicad.sexpr import Node, QStr, child, children, head, number, parse, text
 
 KICAD_LIB = Path(__file__).resolve().parents[1] / 'kicad-lib'
@@ -22,22 +23,6 @@ class Pin:
     y: float
     angle: int  # direction from the connection point to the symbol body
     length: float
-
-
-@dataclass(frozen=True)
-class Box:
-    min_x: float
-    min_y: float
-    max_x: float
-    max_y: float
-
-    def union(self, other: Box) -> Box:
-        return Box(
-            min(self.min_x, other.min_x),
-            min(self.min_y, other.min_y),
-            max(self.max_x, other.max_x),
-            max(self.max_y, other.max_y),
-        )
 
 
 _UNIT = re.compile(r'^(.*)_(\d+)_(\d+)$')
@@ -58,6 +43,11 @@ class LibSymbol:
     @property
     def is_power(self) -> bool:
         return child(self.tree, 'power') is not None
+
+    def flag(self, name: str) -> str:
+        """A yes/no attribute of the symbol, such as `in_bom`: yes unless the library says otherwise."""
+        node = child(self.tree, name)
+        return str(node[1]) if node else 'yes'
 
     def property(self, name: str) -> str:
         for prop in children(self.tree, 'property'):

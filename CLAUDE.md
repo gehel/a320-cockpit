@@ -25,7 +25,8 @@ Shared and standalone pieces:
   - `__init__.py`: the components and the faceplate generator;
   - `panel.py`: `Panel`, which generates a panel's files, and `all_panels()`, which finds every `PANEL`;
   - `electronics.py`: the panel board's electronics;
-  - `kicad/`: the KiCad schematic writer;
+  - `geometry.py`: `Box` and other plane geometry;
+  - `kicad/`: the KiCad schematic and board writers;
   - `panels.scad` and the BOSL2 submodule: the OpenSCAD module library;
   - `kicad-lib/`: the shared KiCad libraries;
   - `controller/`: the controller board, the Arduino that every panel connects to.
@@ -129,9 +130,9 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - **Footprints.** All parts are through-hole, from `FOOTPRINTS`: DIP-16 chips, and the `a320` footprints for switches, Korrys and pots.
 - **Workflow.** Change the description, run `make generate`, then in KiCad run "Update PCB from schematic" and lay the board out.
 
-## KiCad schematic writer (`panel/commons/kicad/`)
+## KiCad writers (`panel/commons/kicad/`)
 
-Writes KiCad 9 schematics from a `Circuit`: a list of `Part`s (reference, library id, value, footprint, net per pin number).
+Write KiCad 9 schematics and boards from a `Circuit`: a list of `Part`s (reference, library id, value, footprint, net per pin number).
 
 - `sexpr.py`: a small S-expression parser and writer. Atoms stay text, so numbers round-trip exactly; quoted strings are `QStr`.
 - `symbols.py`: loads `.kicad_sym` libraries, flattens derived symbols (`extends`), and gives pin positions and symbol extents. `Libraries()` loads `kicad-lib/stock/*.kicad_sym` (nickname = file name) and `kicad-lib/*.kicad_sym`.
@@ -140,6 +141,14 @@ Writes KiCad 9 schematics from a `Circuit`: a list of `Part`s (reference, librar
   - `Circuit.check` rejects unknown pins, duplicate references and signal nets with a single pin.
   - UUIDs are `uuid5` of the project and the element, so regenerating an unchanged circuit writes an identical file and KiCad keeps the schematic–PCB links. `root_uuid(project)` is the root sheet's.
   - Symbols are placed unrotated, on a 2.54 mm grid. Power symbols are rotated to point away from their pin.
+  - Symbol instances take `in_bom` and `on_board` from the library symbol: mounting holes stay out of the BoM, as their footprints do.
+- `footprints.py`: loads footprints from `kicad-lib/stock/*.pretty` and the project `.pretty` libraries: pads, courtyard, keepout.
+- `board.py`: `write_board(circuit, Board(placements, outline, texts), path, routing=)` writes a board from the empty board's header.
+  - Each footprint is embedded with its pads on the circuit's nets: local labels as `/NAME`, power nets as they are, unconnected pins named as KiCad names them (`unconnected-(U1-~{Q7}-Pad7)`, the pin name left out when it is the number). Its `path` links it to its symbol (`symbol_uuid`), so KiCad's parity check passes.
+  - Back footprints are flipped top to bottom, as KiCad does: then they match their library copy.
+  - UUIDs are `uuid5` of the project and the element: an unchanged board is written identically.
+  - The outline is an Edge.Cuts rectangle; texts go on the silkscreen.
+  - `routing`, the board being replaced: its `setup`, tracks, vias and zones are kept, their net codes renumbered by net name.
 - `project.py`: `write_project` points a project at the generated root sheet and writes `sym-lib-table`/`fp-lib-table` for the shared libraries. A new project starts from `empty.kicad_pro` and `empty.kicad_pcb`, saved by KiCad 9's `pcbnew`: KiBot crashes on minimal hand-written ones.
 - `tests/schematic_nets.py` rebuilds connectivity from a written schematic's geometry, independently of the writer. Tests compare it to the `Circuit`. KiCad's own netlist export (`kicad.kicad-cli sch export netlist`) gives the same nets.
 

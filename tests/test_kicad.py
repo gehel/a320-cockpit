@@ -5,9 +5,12 @@ from pathlib import Path
 import pytest
 from schematic_nets import read_nets
 
+from panel.commons.geometry import Box
+from panel.commons.kicad.board import Board, Placement, board_net, write_board
+from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.project import EMPTY_BOARD, write_project
-from panel.commons.kicad.schematic import Circuit, Part, write_schematic
-from panel.commons.kicad.sexpr import QStr, dumps, parse
+from panel.commons.kicad.schematic import Circuit, Part, symbol_uuid, write_schematic
+from panel.commons.kicad.sexpr import Node, QStr, child, children, dumps, parse
 from panel.commons.kicad.symbols import KICAD_LIB, Libraries
 from panel.commons.kicad.vendor import vendor_footprints, vendor_symbols
 
@@ -139,3 +142,95 @@ def test_vendoring_is_stable(tmp_path: Path) -> None:
         assert (tmp_path / path.name).read_text() == path.read_text()
     for path in (KICAD_LIB / 'stock').glob('*.pretty/*.kicad_mod'):
         assert (tmp_path / path.parent.name / path.name).read_bytes() == path.read_bytes()
+
+
+def _board_circuit() -> Circuit:
+    circuit = _circuit()
+    footprints = {
+        'U1': 'Package_DIP:DIP-16_W7.62mm',
+        'RN1': 'Resistor_THT:R_Array_SIP9',
+        'J1': 'Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical',
+    }
+    for part in circuit.parts:
+        part.footprint = footprints[part.ref]
+    return circuit
+
+
+def _board_nets(path: Path) -> tuple[dict[str, set[tuple[str, str]]], dict[str, list[Node]]]:
+    """The pads of each net, read back from a written board, and each footprint by reference."""
+    nets: dict[str, set[tuple[str, str]]] = {}
+    footprints = {}
+    for footprint in children(parse(path.read_text()), 'footprint'):
+        ref = next(str(p[2]) for p in children(footprint, 'property') if p[1] == 'Reference')
+        footprints[ref] = footprint
+        for pad in children(footprint, 'pad'):
+            net = child(pad, 'net')
+            if net:
+                nets.setdefault(str(net[2]), set()).add((ref, str(pad[1])))
+    return nets, footprints
+
+
+def test_written_board_has_the_circuit_connectivity(tmp_path: Path, libraries: Libraries) -> None:
+    circuit = _board_circuit()
+    board = Board(
+        {'U1': Placement(20, 20), 'RN1': Placement(40, 20, back=True), 'J1': Placement(60, 20, back=True)},
+        (0, 0, 80, 40),
+        [('TEST', 40, 35, True)],
+    )
+    path = tmp_path / 'test.kicad_pcb'
+    write_board(circuit, board, path, libraries=libraries)
+
+    nets, footprints = _board_nets(path)
+    connected = {name: pads for name, pads in nets.items() if not name.startswith('unconnected-')}
+    assert connected == {board_net(net): set(pins) for net, pins in circuit.nets().items()}
+    assert {name for name in nets if name.startswith('unconnected-')} == {
+        'unconnected-(U1-~{Q7}-Pad7)',
+        *{f'unconnected-(J1-Pin_{pin}-Pad{pin})' for pin in range(6, 11)},
+    }
+    # Footprints link to their symbols, and back ones are flipped onto the back layers
+    assert child(footprints['U1'], 'path') == ['path', f'/{symbol_uuid("test", "U1")}']
+    assert child(footprints['RN1'], 'layer') == ['layer', 'B.Cu']
+    pad_2 = next(pad for pad in children(footprints['RN1'], 'pad') if pad[1] == '2')
+    assert child(pad_2, 'at') == ['at', '2.54', '0']
+    assert 'B.Cu' not in dumps(footprints['U1']) and 'F.SilkS' not in dumps(footprints['J1'])
+
+
+def test_board_writing_is_deterministic(tmp_path: Path, libraries: Libraries) -> None:
+    board = Board({'U1': Placement(20, 20), 'RN1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
+    write_board(_board_circuit(), board, tmp_path / 'a.kicad_pcb', libraries=libraries)
+    write_board(_board_circuit(), board, tmp_path / 'b.kicad_pcb', libraries=libraries)
+    text = (tmp_path / 'a.kicad_pcb').read_text()
+    assert text == (tmp_path / 'b.kicad_pcb').read_text()
+    uuids = re.findall(r'\(uuid "([^"]+)"\)', text)
+    assert len(uuids) == len(set(uuids))
+
+
+def test_footprints_give_pads_and_keepouts() -> None:
+    footprints = Footprints()
+    dip = footprints['Package_DIP:DIP-16_W7.62mm']
+    assert len(dip.pads) == 16 and (dip.pads[0].x, dip.pads[0].y) == (0, 0)
+    assert dip.keepout == dip.courtyard
+    korry = footprints['a320:Korry Switch']
+    # The Korry's body (silkscreen) and slots (board cutouts) are wider than its courtyard
+    assert korry.keepout == Box(-11, -10, 11, 10)
+    assert korry.courtyard.max_x < 7
+
+
+def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Libraries) -> None:
+    board = Board({'U1': Placement(20, 20), 'RN1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
+    path = tmp_path / 'test.kicad_pcb'
+    write_board(_board_circuit(), board, path, libraries=libraries)
+    tree = parse(path.read_text())
+    codes = {str(net[2]): str(net[1]) for net in children(tree, 'net')}
+    track = f'(segment (start 20 20) (end 40 20) (width 0.25) (layer "F.Cu") (net {codes["/IN0"]}) (uuid "x"))'
+    path.write_text(path.read_text().replace('(embedded_fonts no)', track + ' (embedded_fonts no)'))
+
+    # Another circuit: the nets are renumbered
+    circuit = _board_circuit()
+    circuit.parts[0].nets['7'] = 'Q7'
+    circuit.parts[2].nets['6'] = 'Q7'
+    write_board(circuit, board, path, libraries=libraries, routing=path)
+    tree = parse(path.read_text())
+    codes = {str(net[2]): str(net[1]) for net in children(tree, 'net')}
+    (segment,) = children(tree, 'segment')
+    assert child(segment, 'net') == ['net', codes['/IN0']] and codes['/IN0'] != '0'
