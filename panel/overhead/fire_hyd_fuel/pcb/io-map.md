@@ -37,7 +37,7 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 4 modules (74HC165).
 
 ## Output shift register
 
-Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 6 modules (TLC5917).
+Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 8 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
 | Output | Component | LED |
@@ -89,6 +89,17 @@ Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIG
 | 45 | Backlight | string 5 |
 | 46 | Backlight | string 6 |
 | 47 | Backlight | string 7 |
+| 48 | Backlight | string 8 |
+| 49 | Backlight | string 9 |
+| 50 | Backlight | string 10 |
+| 51 | Backlight | string 11 |
+| 52 | Backlight | string 12 |
+| 53 | Backlight | string 13 |
+| 54 | Backlight | string 14 |
+| 55 | Backlight | string 15 |
+| 56 | Backlight | string 16 |
+| 57 | Backlight | string 17 |
+| 58 | Backlight | string 18 |
 
 ## Cables
 

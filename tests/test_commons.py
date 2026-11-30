@@ -11,6 +11,7 @@ from panel.commons import (
     Polyline,
     Potentiometer,
     RotarySelector,
+    ScrewHole,
     SevenSegmentDisplay,
     header,
     main_panel,
@@ -115,8 +116,9 @@ def test_keepouts_cover_holes_and_labels() -> None:
     assert hole == Box(93.5, 43.5, 106.5, 56.5)
     assert text.min_y == 58 and text.center[0] == 100
     assert Line('L', (0, 0), (10, 0)).keepouts() == []
+    assert Line('L', (0, 0), (10, 0)).segments() == [((0, 0), (10, 0))]
     box = Polyline('B', [(0, 0), (10, 0), (10, 5), (0, 5)], closed=True)
-    assert box.keepouts() == [Box(0, 0, 10, 5)]
+    assert box.keepouts() == [Box(0, 0, 10, 5)] and len(box.segments()) == 4
     assert Polyline('P', [(0, 0), (10, 0), (10, 5)]).keepouts() == []
 
 
@@ -127,3 +129,10 @@ def test_faceplate_piece_is_the_plate_within_a_region(tmp_path: Path) -> None:
     assert piece.startswith(header(tmp_path / 'p.scad') + 'intersection() {\nunion() {\n')
     assert whole.removeprefix(header(tmp_path / 'p.scad')) in piece
     assert piece.endswith('translate([-1, -1, -1]) cube([51, 52, 20]);\n}\n')
+
+
+def test_screw_hole() -> None:
+    screw = ScrewHole('SCREW 1', 10, 20)
+    assert screw.hole() == 'translate([10, 20]) screw_hole();'
+    assert screw.outline() == ''
+    assert screw.keepouts() == [Box(6.5, 16.5, 13.5, 23.5)]

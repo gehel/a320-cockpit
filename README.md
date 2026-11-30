@@ -8,9 +8,9 @@ The overhead panel's center column is done, as four panels 310 mm wide: FIRE, HY
 
 Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/`:
 
-- `__init__.py`: the panel described as positioned components (toggle switches, Korry pushbuttons, potentiometers, labels, lines) and its backlight. The faceplate and the board's schematic are generated from it.
-- `<name>.scad`: the faceplate, in OpenSCAD, and `print/`, its pieces: each panel is wider than the Prusa MK3S bed, so it is printed in two pieces.
-- `pcb/`: the KiCad project for the board mounted behind the faceplate, and `io-map.md`, the MobiFlight input and output numbers of the panel.
+- `__init__.py`: the panel described as positioned components (toggle switches, Korry pushbuttons, potentiometers, rotary selectors, displays, labels, lines) and its backlight. The faceplate and the board are generated from it.
+- `<name>.scad`: the faceplate, in OpenSCAD, and `print/`, its pieces: each panel is wider than the Prusa MK3S bed, so it is printed in two pieces, held together by the board they are screwed to.
+- `pcb/`: the KiCad project for the board mounted behind the faceplate: the schematic, the board with its parts placed (switches at the faceplate's holes, backlight LEDs spread over the board, chips on the back, mounting holes), and `io-map.md`, the MobiFlight input and output numbers of the panel. The boards are routed by hand in KiCad; regenerating them keeps the routing.
 
 `panel/commons/` holds what the panels share: the generator code, the OpenSCAD module library (with [BOSL2](https://github.com/BelfrySCAD/BOSL2) as a submodule), the KiCad libraries, and the controller board (`controller/`, with `pcb/pin-map.md` listing the Arduino pin behind each cable line). `parts/` holds printed parts that don't belong to a single panel.
 
@@ -23,7 +23,7 @@ git clone --recurse-submodules git@github.com:gehel/a320-cockpit.git
 cd a320-cockpit
 make install     # Python dependencies and the BOSL2 submodule
 make check       # ruff, mypy and pytest
-make generate    # generate the faceplates, their pieces and the schematics
+make generate    # generate the faceplates, schematics and boards
 make faceplates  # render the faceplate pieces to build/faceplates/
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 ```

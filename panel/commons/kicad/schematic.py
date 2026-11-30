@@ -49,6 +49,9 @@ class Part:
     nets: dict[str, str] = field(default_factory=dict)
     section: str = ''
     fields: dict[str, str] = field(default_factory=dict)
+    # Layout hints for the board: a place on the panel (mm, y up), or a part to sit next to
+    position: tuple[float, float] | None = None
+    near: str | None = None
 
 
 @dataclass

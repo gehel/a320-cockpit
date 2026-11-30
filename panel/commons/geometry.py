@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 Point = tuple[float, float]
@@ -41,6 +42,29 @@ class Box:
             and other.min_y < self.max_y
         )
 
+    def contains(self, other: Box) -> bool:
+        return (
+            self.min_x <= other.min_x
+            and self.min_y <= other.min_y
+            and other.max_x <= self.max_x
+            and other.max_y <= self.max_y
+        )
+
+    def distance(self, x: float, y: float) -> float:
+        """Distance from a point to the box, 0 inside."""
+        dx = max(self.min_x - x, 0, x - self.max_x)
+        dy = max(self.min_y - y, 0, y - self.max_y)
+        return math.hypot(dx, dy)
+
     @property
     def center(self) -> Point:
         return (self.min_x + self.max_x) / 2, (self.min_y + self.max_y) / 2
+
+
+def segment_distance(x: float, y: float, start: Point, end: Point) -> float:
+    """Distance from a point to a segment."""
+    (x1, y1), (x2, y2) = start, end
+    dx, dy = x2 - x1, y2 - y1
+    length = dx * dx + dy * dy
+    t = 0.0 if length == 0 else max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / length))
+    return math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))

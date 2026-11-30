@@ -127,5 +127,5 @@ PANEL = Panel(
     width=panel_x,
     height=panel_y,
     components=components,
-    backlight=Backlight(strings=6, leds_per_string=4),
+    backlight=Backlight(),
 )

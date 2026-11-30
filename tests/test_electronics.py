@@ -45,19 +45,19 @@ def test_each_input_is_pulled_up() -> None:
 def test_led_drivers_dim_korrys_and_backlight_separately() -> None:
     board = PANEL.circuit()
     drivers = _parts(board, 'Driver_LED:TLC5917')
-    assert [d.nets['13'] for d in drivers] == ['ANNUN_OE'] * 2 + ['BACKLIGHT_OE']
+    assert [d.nets['13'] for d in drivers] == ['ANNUN_OE'] * 2 + ['BACKLIGHT_OE'] * 2
     leds = [a for a in board.assignments if a.device == 'LED']
     korry = [a.number for a in leds if a.component != 'Backlight']
     backlight = [a.number for a in leds if a.component == 'Backlight']
     assert korry == list(range(15))  # 9 Korrys, 3 of them with a single light
-    assert backlight == list(range(16, 24))  # the backlight starts on its own module
+    assert backlight == list(range(16, 26))  # the backlight starts on its own module
 
 
 def test_backlight_strings() -> None:
     board = PANEL.circuit()
     leds = _parts(board, 'Device:LED')
-    assert len(leds) == 32
-    assert sum(1 for led in leds if led.nets['2'] == '+12V') == 8
+    assert len(leds) == 30  # the layout spreads them over the board, 30 mm apart
+    assert sum(1 for led in leds if led.nets['2'] == '+12V') == 10
 
 
 def test_pots_go_to_the_output_cable() -> None:
@@ -76,7 +76,11 @@ def test_cables_carry_only_the_lines_used() -> None:
 
 def test_ribbons_grow_with_the_lines() -> None:
     board = panel_circuit(
-        't', 'T', [KorrySwitch('K', 0, 0), Potentiometer('P1', 0, 0), Potentiometer('P2', 0, 0)], Backlight(1, 3)
+        't',
+        'T',
+        [KorrySwitch('K', 0, 0), Potentiometer('P1', 0, 0), Potentiometer('P2', 0, 0)],
+        Backlight(),
+        leds=[(0, 0), (10, 0), (20, 0)],
     )
     inputs, outputs, power = board.cables
     assert len(inputs.lines) == 6
@@ -103,9 +107,30 @@ def test_limits_are_enforced() -> None:
 
 
 def test_backlight_without_switches() -> None:
-    board = panel_circuit('t', 'T', [], Backlight(strings=2, leds_per_string=3))
-    assert len(_parts(board, 'Device:LED')) == 6
+    leds = [(10 * i, 0) for i in range(6)]
+    board = panel_circuit('t', 'T', [], Backlight(), leds=leds)
+    assert [d.position for d in _parts(board, 'Device:LED')] == leds
     assert [d.nets['13'] for d in _parts(board, 'Driver_LED:TLC5917')] == ['BACKLIGHT_OE']
+    # Strings of three in a row, from +12V to a driver output
+    first, second, third = _parts(board, 'Device:LED')[:3]
+    assert (first.nets['2'], first.nets['1'] == second.nets['2'], third.nets['1']) == ('+12V', True, 'BACKLIGHT_0')
+
+
+def test_backlight_takes_whole_strings() -> None:
+    with pytest.raises(ValueError, match='not a whole number of strings'):
+        panel_circuit('t', 'T', [], Backlight(), leds=[(0, 0)] * 4)
+
+
+def test_board_layout_hints() -> None:
+    board = panel_circuit(
+        't', 'T', [KorrySwitch('K', 50, 40), SevenSegmentDisplay('V', 100, 40, digits=2)], screws=[(5, 5)]
+    )
+    positions = {part.ref: part.position for part in board.parts if part.position}
+    assert positions == {'SW1': (50, 40), 'DS1': (94.75, 40), 'DS2': (105.25, 40), 'H1': (5, 5)}
+    nears = {part.ref: part.near for part in board.parts if part.near}
+    chips = {part.ref for part in board.parts if part.ref.startswith('U')}
+    assert set(nears.values()) <= chips | {'J1', 'J2'}
+    assert nears['RN1'] == 'U1'
 
 
 def test_rotary_selector_has_one_input_per_position() -> None:

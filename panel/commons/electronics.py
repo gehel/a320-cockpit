@@ -31,6 +31,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from panel.commons import Component, FlipSwitch, KorrySwitch, Potentiometer, RotarySelector, SevenSegmentDisplay
+from panel.commons.geometry import Point
 from panel.commons.kicad.schematic import Circuit, Part
 
 INPUT_CHAINS = ('A', 'B')
@@ -51,6 +52,7 @@ FOOTPRINTS = {
     'electrolytic': 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm',
     'led': 'LED_THT:LED_D3.0mm',
     'power': 'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical',
+    'screw': 'MountingHole:MountingHole_3.2mm_M3',
 }
 # Ribbon connectors: 2-row IDC headers, by pin count
 RIBBON_SIZES = (6, 8, 10)
@@ -76,6 +78,7 @@ MAX7219_DIGITS = ('2', '11', '6', '7', '3', '10', '5', '8')
 RSET = '27k'
 # Kingbright SC39-11 single digit, common cathode: segment pins and the two cathode pins
 DIGIT = 'Display_Character:SC39-11EWA'
+DIGIT_PITCH = 10.5  # mm, as the faceplate's display_digit_pitch
 DIGIT_SEGMENTS = {'A': '10', 'B': '9', 'C': '7', 'D': '5', 'E': '4', 'F': '2', 'G': '1', 'DP': '6'}
 DIGIT_CATHODES = ('3', '8')
 # Toggle switch type by (positions, momentary)
@@ -84,10 +87,14 @@ SWITCH_TYPES = {(2, False): 'ON-ON', (2, True): 'ON-(ON)', (3, False): 'ON-OFF-O
 
 @dataclass(frozen=True)
 class Backlight:
-    """Panel backlight: LED strings on 12 V, one LED driver output per string."""
+    """Panel backlight: LEDs spread over the board about `pitch` mm apart, in strings on 12 V.
 
-    strings: int
-    leds_per_string: int
+    Each string takes one LED driver output. Three white LEDs (about 3 V each)
+    leave the TLC5917 enough headroom on 12 V.
+    """
+
+    pitch: float = 30
+    leds_per_string: int = 3
 
 
 @dataclass(frozen=True)
@@ -184,7 +191,10 @@ def panel_circuit(
     components: Sequence[Component],
     backlight: Backlight | None = None,
     generator: str = '',
+    leds: Sequence[Point] = (),
+    screws: Sequence[Point] = (),
 ) -> PanelCircuit:
+    """The board of a panel: `leds` and `screws` are the positions of the backlight LEDs and mounting holes."""
     refs = _Refs()
     parts: list[Part] = []
     assignments: list[Assignment] = []
@@ -213,6 +223,7 @@ def panel_circuit(
                     nets,
                     'Toggle switches',
                     {'Type': kind},
+                    position=(component.x, component.y),
                 )
             )
         elif isinstance(component, KorrySwitch):
@@ -221,7 +232,15 @@ def panel_circuit(
                 if legend:
                     nets[anode] = '+5V'
             parts.append(
-                Part(refs.next('SW'), 'a320:Korry_Switch', component.id, FOOTPRINTS['korry'], nets, 'Korry switches')
+                Part(
+                    refs.next('SW'),
+                    'a320:Korry_Switch',
+                    component.id,
+                    FOOTPRINTS['korry'],
+                    nets,
+                    'Korry switches',
+                    position=(component.x, component.y),
+                )
             )
         elif isinstance(component, RotarySelector):
             nets['13'] = 'GND'
@@ -234,6 +253,7 @@ def panel_circuit(
                     nets,
                     'Rotary selectors',
                     {'Positions': ' / '.join(component.positions)},
+                    position=(component.x, component.y),
                 )
             )
         elif isinstance(component, Potentiometer):
@@ -251,6 +271,7 @@ def panel_circuit(
                     nets,
                     'Potentiometers',
                     {'Resistance': '10k'},
+                    position=(component.x, component.y),
                 )
             )
 
@@ -260,14 +281,23 @@ def panel_circuit(
     # Backlight: strings of LEDs from +12V to a driver output
     backlight_outputs: list[tuple[str, str, str]] = []
     if backlight:
-        for string in range(backlight.strings):
+        per_string = backlight.leds_per_string
+        if len(leds) % per_string:
+            raise ValueError(f'{len(leds)} backlight LEDs: not a whole number of strings of {per_string}')
+        for string in range(len(leds) // per_string):
             anode = '+12V'
-            for led in range(backlight.leds_per_string):
-                last = led == backlight.leds_per_string - 1
+            for led in range(per_string):
+                last = led == per_string - 1
                 cathode = f'BACKLIGHT_{string}' if last else f'BACKLIGHT_{string}_{led}'
                 parts.append(
                     Part(
-                        refs.next('D'), 'Device:LED', 'LED', FOOTPRINTS['led'], {'2': anode, '1': cathode}, 'Backlight'
+                        refs.next('D'),
+                        'Device:LED',
+                        'LED',
+                        FOOTPRINTS['led'],
+                        {'2': anode, '1': cathode},
+                        'Backlight',
+                        position=leds[string * per_string + led],
                     )
                 )
                 anode = cathode
@@ -317,9 +347,10 @@ def panel_circuit(
                     FOOTPRINTS['resistor_network'],
                     network,
                     'Input shift registers',
+                    near=ref,
                 )
             )
-            parts.append(_decoupling(refs, 'Input shift registers'))
+            parts.append(_decoupling(refs, 'Input shift registers', ref))
 
     # LED drivers: Korry LEDs first, then the backlight, each group with its own dimming line
     groups = [('ANNUN_OE', outputs), ('BACKLIGHT_OE', backlight_outputs)]
@@ -330,7 +361,7 @@ def panel_circuit(
     if led_chain:
         output_lines += ['LED_CLK', 'LED_LATCH', 'LED_DATA']
         output_lines += [oe for oe, group in groups if group]
-    for module, (oe, leds) in enumerate(led_chain):
+    for module, (oe, driven) in enumerate(led_chain):
         ref = refs.next('U')
         nets = {
             '2': 'LED_DATA' if module == 0 else f'LED_SERIAL_{module}',
@@ -343,7 +374,7 @@ def panel_circuit(
         }
         if module < len(led_chain) - 1:
             nets['14'] = f'LED_SERIAL_{module + 1}'
-        for bit, (net, component_id, signal) in enumerate(leds):
+        for bit, (net, component_id, signal) in enumerate(driven):
             nets[LED_OUTPUTS[bit]] = net
             assignments.append(Assignment('LED', 8 * module + bit, component_id, signal))
         parts.append(Part(ref, 'Driver_LED:TLC5917', 'TLC5917', FOOTPRINTS['dip16'], nets, 'LED drivers'))
@@ -355,9 +386,10 @@ def panel_circuit(
                 FOOTPRINTS['resistor'],
                 {'1': f'{ref}_REXT', '2': 'GND'},
                 'LED drivers',
+                near=ref,
             )
         )
-        parts.append(_decoupling(refs, 'LED drivers'))
+        parts.append(_decoupling(refs, 'LED drivers', ref))
 
     displays = [c for c in components if isinstance(c, SevenSegmentDisplay)]
     _displays(displays, refs, parts, assignments)
@@ -376,11 +408,21 @@ def panel_circuit(
         cables.append(ribbon('Outputs', output_lines))
     if backlight:
         cables.append(POWER)
+    connectors = {}
     for cable in cables:
-        parts.append(Part(refs.next('J'), cable.lib_id, f'{cable.name} cable', cable.footprint, cable.pinout, 'Cables'))
+        connectors[cable.name] = refs.next('J')
+        parts.append(
+            Part(connectors[cable.name], cable.lib_id, f'{cable.name} cable', cable.footprint, cable.pinout, 'Cables')
+        )
     parts.append(
         Part(
-            refs.next('C'), 'Device:C_Polarized', '10u', FOOTPRINTS['electrolytic'], {'1': '+5V', '2': 'GND'}, 'Cables'
+            refs.next('C'),
+            'Device:C_Polarized',
+            '10u',
+            FOOTPRINTS['electrolytic'],
+            {'1': '+5V', '2': 'GND'},
+            'Cables',
+            near=next(iter(connectors.values()), None),
         )
     )
     rails = ['+5V', 'GND']
@@ -393,9 +435,22 @@ def panel_circuit(
                 FOOTPRINTS['electrolytic'],
                 {'1': '+12V', '2': 'GND'},
                 'Cables',
+                near=connectors[POWER.name],
             )
         )
         rails.append('+12V')
+    for position in screws:
+        parts.append(
+            Part(
+                refs.next('H'),
+                'Mechanical:MountingHole',
+                'MountingHole',
+                FOOTPRINTS['screw'],
+                {},
+                'Mounting',
+                position=position,
+            )
+        )
     for rail in rails:
         parts.append(Part(refs.next('#FLG'), 'power:PWR_FLAG', 'PWR_FLAG', '', {'1': rail}, 'Cables'))
 
@@ -409,6 +464,7 @@ def panel_circuit(
         'LED drivers',
         'Displays',
         'Backlight',
+        'Mounting',
     ]
     parts.sort(key=lambda part: order.index(part.section))
     return PanelCircuit(project, title, parts, generator, assignments, cables)
@@ -447,15 +503,33 @@ def _displays(
                 nets[MAX7219_DIGITS[line]] = cathode
                 digit_nets = {pin: f'{prefix}_SEG_{segment}' for segment, pin in DIGIT_SEGMENTS.items()}
                 digit_nets.update(dict.fromkeys(DIGIT_CATHODES, cathode))
-                part = Part(refs.next('DS'), DIGIT, display.id, FOOTPRINTS['digit'], digit_nets, 'Displays')
+                # Behind the display's window, centered on it
+                x = display.x + (digit - (display.digits - 1) / 2) * DIGIT_PITCH
+                part = Part(
+                    refs.next('DS'),
+                    DIGIT,
+                    display.id,
+                    FOOTPRINTS['digit'],
+                    digit_nets,
+                    'Displays',
+                    position=(x, display.y),
+                )
                 part.fields['Digit'] = str(digit + 1)
                 parts.append(part)
                 assignments.append(Assignment('DISPLAY', 8 * module + line, display.id, f'digit {digit + 1}'))
         parts.append(Part(ref, 'Driver_LED:MAX7219', 'MAX7219', FOOTPRINTS['dip24'], nets, 'Displays'))
         parts.append(
-            Part(refs.next('R'), 'Device:R', RSET, FOOTPRINTS['resistor'], {'1': f'{ref}_ISET', '2': '+5V'}, 'Displays')
+            Part(
+                refs.next('R'),
+                'Device:R',
+                RSET,
+                FOOTPRINTS['resistor'],
+                {'1': f'{ref}_ISET', '2': '+5V'},
+                'Displays',
+                near=ref,
+            )
         )
-        parts.append(_decoupling(refs, 'Displays'))
+        parts.append(_decoupling(refs, 'Displays', ref))
         parts.append(
             Part(
                 refs.next('C'),
@@ -464,12 +538,15 @@ def _displays(
                 FOOTPRINTS['electrolytic'],
                 {'1': '+5V', '2': 'GND'},
                 'Displays',
+                near=ref,
             )
         )
 
 
-def _decoupling(refs: _Refs, section: str) -> Part:
-    return Part(refs.next('C'), 'Device:C', '100n', FOOTPRINTS['capacitor'], {'1': '+5V', '2': 'GND'}, section)
+def _decoupling(refs: _Refs, section: str, near: str) -> Part:
+    return Part(
+        refs.next('C'), 'Device:C', '100n', FOOTPRINTS['capacitor'], {'1': '+5V', '2': 'GND'}, section, near=near
+    )
 
 
 def _modules(count: int) -> str:

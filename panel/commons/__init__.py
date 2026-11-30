@@ -2,6 +2,7 @@ import math
 import os
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
+from itertools import pairwise
 from pathlib import Path
 
 from panel.commons.geometry import Box, Point
@@ -56,6 +57,10 @@ class Component:
         """The faceplate areas taken by the component's hole and markings, approximately."""
         return []
 
+    def segments(self) -> list[tuple[Point, Point]]:
+        """The lines the component draws: a cut may cross them, a screw may not."""
+        return []
+
 
 def _point(point: Point) -> str:
     return f'[{point[0]}, {point[1]}]'
@@ -70,6 +75,9 @@ class Line(Component):
     def outline(self) -> str:
         return f'line({_point(self.start)}, {_point(self.end)});'
 
+    def segments(self) -> list[tuple[Point, Point]]:
+        return [(self.start, self.end)]
+
 
 class Polyline(Component):
     """A path through several points: brackets, lines with corners, or a box when closed."""
@@ -82,6 +90,10 @@ class Polyline(Component):
     def outline(self) -> str:
         points = ', '.join(_point(point) for point in self.points)
         return f'polyline([{points}], closed=true);' if self.closed else f'polyline([{points}]);'
+
+    def segments(self) -> list[tuple[Point, Point]]:
+        points = self.points + self.points[:1] if self.closed else self.points
+        return list(pairwise(points))
 
     def keepouts(self) -> list[Box]:
         """A box around a label: keep cuts out of it."""
@@ -102,6 +114,9 @@ class Arrow(Component):
     def outline(self) -> str:
         return f'arrow({_point(self.start)}, {_point(self.end)});'
 
+    def segments(self) -> list[tuple[Point, Point]]:
+        return [(self.start, self.end)]
+
 
 class Arc(Component):
     """An arc of circle, counterclockwise from `start` degrees over `angle` degrees: a full circle by default."""
@@ -115,6 +130,17 @@ class Arc(Component):
 
     def outline(self) -> str:
         return f'arc_line({_point(self.center)}, r={self.radius}, start={self.start}, angle={self.angle});'
+
+    def segments(self) -> list[tuple[Point, Point]]:
+        steps = 12
+        points = [
+            (
+                self.center[0] + self.radius * math.cos(math.radians(self.start + self.angle * i / steps)),
+                self.center[1] + self.radius * math.sin(math.radians(self.start + self.angle * i / steps)),
+            )
+            for i in range(steps + 1)
+        ]
+        return list(pairwise(points))
 
 
 class PositionedComponent(Component, ABC):
@@ -419,6 +445,19 @@ class Label(PositionedComponent):
         if self.direction == 'ttb':
             return _vertical_text(0, 0, self.text, size, halign='center')
         return _text(0, 0, self.text, size, valign='center')
+
+
+class ScrewHole(PositionedComponent):
+    """A countersunk M3 hole for a screw holding the PCB behind the faceplate."""
+
+    def _outline(self) -> str:
+        return ''
+
+    def _hole(self) -> str:
+        return 'screw_hole()'
+
+    def _keepouts(self) -> list[Box]:
+        return [Box.around(0, 0, 3.5)]
 
 
 def main_panel(x: int, y: int, components: Sequence[Component]) -> str:

@@ -32,6 +32,14 @@ translate([190, 20]) switch_hole();
 translate([220, 20]) switch_hole();
 translate([250, 20]) korry_hole();
 translate([280, 20]) switch_hole();
+translate([13.0, 43.0]) screw_hole();
+translate([159.0, 35.0]) screw_hole();
+translate([39.0, 106.0]) screw_hole();
+translate([134.0, 106.0]) screw_hole();
+translate([202.0, 36.0]) screw_hole();
+translate([293.0, 36.0]) screw_hole();
+translate([171.0, 90.0]) screw_hole();
+translate([293.0, 79.0]) screw_hole();
 }
 line([5, 105], [5, 25]);
 line([305, 105], [305, 25]);

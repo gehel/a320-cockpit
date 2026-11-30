@@ -20,6 +20,14 @@ translate([114.3, 20.8]) korry_hole();
 translate([156.6, 20.8]) korry_hole();
 translate([202.9, 20.8]) selector_hole();
 translate([244.8, 20.8]) korry_hole();
+translate([13.0, 11.205]) screw_hole();
+translate([136.5, 11.205]) screw_hole();
+translate([16.0, 65.895]) screw_hole();
+translate([136.5, 93.895]) screw_hole();
+translate([176.5, 11.205]) screw_hole();
+translate([293.0, 11.205]) screw_hole();
+translate([176.5, 93.895]) screw_hole();
+translate([293.0, 93.895]) screw_hole();
 }
 translate([9.5, 57]) label(text="AIR COND", size=4, direction="ttb");
 translate([300.5, 57]) label(text="AIR COND", size=4, direction="ttb");

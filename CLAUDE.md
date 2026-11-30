@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 3D-printed panels and their backing PCBs for a home A320 cockpit simulator. The overhead panel's center column is described (see Panels below). A 3 mm OpenSCAD faceplate holds toggle switches, potentiometers, rotary selectors and Korry pushbuttons, and a PCB fixed behind it carries them.
 
-The goal is one abstract Python description per panel (a list of positioned components with labels, e.g. `panel/overhead/lights/__init__.py`) that generates as much as possible of both the faceplate and the KiCad project. Today the faceplate and the schematic are generated; PCB layout is still done by hand in KiCad.
+The goal is one abstract Python description per panel (a list of positioned components with labels, e.g. `panel/overhead/lights/__init__.py`) that generates as much as possible of both the faceplate and the KiCad project. Today the faceplate (cut in pieces that fit the printer), the schematic and the board's placement are generated; the board is routed by hand in KiCad.
 
 The boards are built for [MobiFlight](https://www.mobiflight.com/): the Arduino runs MobiFlight's firmware, so every chip must be one MobiFlight supports (74HC165 inputs, TLC5917 LED drivers).
 
@@ -18,7 +18,7 @@ The tree is organized by panel, following the cockpit's own grouping (`panel/<ar
 - `__main__.py`: `PANEL.generate()`, run as `python -m panel.<area>.<panel>`.
 - `<project>.scad`: the whole faceplate, generated, to preview it.
 - `print/`: the faceplate's pieces (`<project>-left.scad`, `-right.scad`), generated, each fitting the Prusa MK3S bed: what gets printed.
-- `pcb/`: the KiCad project for the PCB mounted behind the faceplate. The schematic and `io-map.md` (the MobiFlight input and output numbers) are generated; the board layout is not.
+- `pcb/`: the KiCad project for the PCB mounted behind the faceplate. The schematic, the board (parts placed, not routed) and `io-map.md` (the MobiFlight input and output numbers) are generated; routing is done in KiCad.
 
 Shared and standalone pieces:
 
@@ -26,7 +26,7 @@ Shared and standalone pieces:
   - `__init__.py`: the components and the faceplate generator;
   - `panel.py`: `Panel`, which generates a panel's files, and `all_panels()`, which finds every `PANEL`;
   - `electronics.py`: the panel board's electronics;
-  - `layout.py`: the faceplate cuts;
+  - `layout.py`: the board layout and the faceplate cuts;
   - `geometry.py`: `Box` and other plane geometry;
   - `kicad/`: the KiCad schematic and board writers;
   - `panels.scad` and the BOSL2 submodule: the OpenSCAD module library;
@@ -46,11 +46,11 @@ make pcbs         # KiBot: ERC, DRC and all outputs for every panel/**/pcb/ into
 poetry run pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test
 ```
 
-pytest turns warnings into errors. `tests/test_panels.py` runs on every panel `all_panels()` finds. It checks that the committed faceplate and its pieces, schematic and `io-map.md` match what the description generates, and that the pieces fit the printer: after changing a description or the generator, run `make generate` and commit the result. Never edit a generated `.scad` or `.kicad_sch` by hand.
+pytest turns warnings into errors. `tests/test_panels.py` runs on every panel `all_panels()` finds. It checks that the committed faceplate and its pieces, schematic, board and `io-map.md` match what the description generates, and the layout rules (pieces fit the bed, screws per piece, no overlapping parts): after changing a description or the generator, run `make generate` and commit the result. Never edit a generated `.scad` or `.kicad_sch` by hand, nor a board's placement (see Board layout).
 
 Ruff and mypy skip the BOSL2 submodule. Ruff's formatter removes blank lines inside a bracketed list, so the panel descriptions group their components with `# …` comments instead.
 
-`Panel.generate()` writes the faceplate next to the description, its pieces to `print/`, and the schematic, `io-map.md` and project files to `pcb/`. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
+`Panel.generate()` writes the faceplate next to the description, its pieces to `print/`, and the schematic, board, `io-map.md` and project files to `pcb/`. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
 
 [BOSL2](https://github.com/BelfrySCAD/BOSL2) is a git submodule at `panel/commons/BOSL2`, pinned to a release tag. `panels.scad` includes it with a path relative to itself, so no OpenSCAD library path setup is needed. Clone with `--recurse-submodules`, or run `git submodule update --init`.
 
@@ -95,8 +95,8 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, `selector_hole`/`selector_outline`, `display_hole`/`display_outline`, plus `label`, `line`, `polyline`, `arrow` and `arc_line`. A new component type, or a new label slot, needs changes on both sides.
 - Synoptics, the flow diagrams some panels print in green, are drawn as raised lines like the separators: `Polyline` (brackets, and boxes when closed), `Arrow` (arrowhead at the end point), `Arc` (hops over crossing lines, and full circles for valves). `Label(direction='ttb')` writes vertical text, like the panel names down both sides.
 - `write_scad` writes three parts: the `include` header, then `difference() { rounded plate; all holes }`, then all outlines. Outlines are 0.4 mm white text and strokes on top of the 3 mm grey plate. With a `region`, it writes a piece: the same plate, intersected with the region.
-- Each component also gives `keepouts()`, the boxes its hole and markings take (text sizes estimated with `CHAR_WIDTH` and `LINE_HEIGHT`; boxed labels count, open lines don't). Cuts stay out of keepouts.
-- **Pieces.** `faceplate_cuts` (`panel/commons/layout.py`) cuts a faceplate wider than the printer's bed (`PRINT_BED`, the Prusa MK3S's 250 × 210 mm, less `PRINT_MARGIN`) in pieces as equal as it can: straight vertical cuts, outside every keepout grown by 1 mm. Every panel is cut once, near its middle. `Panel.piece_regions()` gives the pieces' regions.
+- Each component also gives `keepouts()`, the boxes its hole and markings take (text sizes estimated with `CHAR_WIDTH` and `LINE_HEIGHT`; boxed labels count, open lines don't), and `segments()`, the lines it draws. Cuts stay out of keepouts; screws stay out of both.
+- `ScrewHole`: a countersunk M3 hole (`screw_hole()`, for a flat head screw into the board's standoff). `Panel.faceplate_components()` adds one at each of the layout's screws.
 - Physical dimensions all live at the top of `panels.scad`:
   - Korry: 10×10 mm cut-out.
   - Toggle switch: 12 mm through-hole, counterbored to 20 mm from 1 mm up. Only 1 mm of plate remains for the switch nut to clamp.
@@ -105,12 +105,12 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - 7-segment display: a window through the plate, `digits` × 10.5 mm + 2 mm wide and 12 mm high, for Kingbright SC39-11 digits (10.5 × 13.5 mm bodies) behind it. The label goes above, the unit to the right.
   - `tolerance` is added to through-holes only.
 - Coordinates are in millimetres, origin at the panel's bottom-left, Y up (OpenSCAD convention). KiCad uses Y down, so placing footprints from the same description needs a Y flip.
-- The overhead lights faceplate was first written by hand, and the user is happy with it. The generated one renders to a byte-identical STL; keep new panels in the same style.
+- The overhead lights faceplate was first written by hand, and the user is happy with it; keep new panels in the same style.
 - `write_scad` computes the `include` of `panels.scad` relative to the file it writes, because OpenSCAD resolves includes from the including file's directory. Library paths are resolved from the source files (`PANELS_SCAD`, `KICAD_LIB`), never from the working directory.
 
 ## Panel electronics (`panel/commons/electronics.py`)
 
-`panel_circuit(project, title, components, backlight)` turns a panel description into a `PanelCircuit`: parts, nets and the MobiFlight assignments. `io_map` renders the assignments as Markdown.
+`panel_circuit(project, title, components, backlight, generator, leds, screws)` turns a panel description into a `PanelCircuit`: parts, nets and the MobiFlight assignments. `leds` and `screws` are the backlight LEDs' and mounting holes' positions, from the layout. `io_map` renders the assignments as Markdown.
 
 - **Cables to the controller.** Each panel has up to three cables, carrying only the lines it uses (`PanelCircuit.cables`, `Cable`):
   - Input ribbon: +5 V, ground, then each used 74HC165 chain's clock, latch and data (`IN_A_*`, `IN_B_*`), then the MAX7219 chain's (`DISP_DIN`, `DISP_CLK`, `DISP_CS`) if the panel has displays.
@@ -129,14 +129,30 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - `SevenSegmentDisplay(digits, text, unit)`: on the input ribbon's `DISP_*` lines; one SC39-11 digit (0.39", common cathode) per digit, on a MAX7219 (DIP-24, RSET 27k to +5 V, about 20 mA a segment). A MAX7219 drives 8 digits; a display never spans two, and MobiFlight chains up to 8. MobiFlight writes a display's text from the highest digit line it uses down, so digits are wired left to right on descending DIG lines; `io-map.md` lists them in that order.
   - `RotarySelector(positions=[...])`: a 1P12T rotary switch (`a320:rotary_switch_1P12T`, from the synth repo) with its stop set to the number of positions. Each position (pins 1 to n) is an input; the common (pin 13) goes to GND.
   - `Potentiometer`: the wiper goes to a cable analog line; MobiFlight only reads pots on the Arduino's analog pins, so there are at most 3 per panel.
-  - `Backlight(strings, leds_per_string)`: strings of LEDs on +12 V.
+  - `Backlight(pitch=30, leds_per_string=3)`: LEDs spread over the board about `pitch` mm apart (the layout places them), in strings on +12 V. Three white LEDs (about 3 V each) leave the TLC5917 enough headroom.
+  - Mounting holes: a `Mechanical:MountingHole` (M3, `H` references, not in the BoM) at each screw.
+- **Layout hints.** `Part.position` puts a part on the board's front at a faceplate position: switches, Korrys, pots, selectors, display digits (centered behind the window, 10.5 mm apart), LEDs, mounting holes. `Part.near` keeps a satellite next to its chip or connector: resistor networks, decoupling and bulk capacitors, `REXT` and `RSET`.
 - **Names.** Net names come from component ids (`ENG 1` → `ENG_1_PUSH`), and colliding names are an error. References are conventional (`SW`, `RV`, `U`, `RN`, `D`, `J`); the value is the component id.
 - **Footprints.** All parts are through-hole, from `FOOTPRINTS`: DIP-16 chips, and the `a320` footprints for switches, Korrys and pots.
-- **Workflow.** Change the description, run `make generate`, then in KiCad run "Update PCB from schematic" and lay the board out.
+- **Workflow.** Change the description and run `make generate`: it rewrites the board's placement and keeps its routing. Route in KiCad, save, then run `make generate` again before committing: KiCad saves the file its own way, and the tests compare it with the generator's.
+
+## Board layout (`panel/commons/layout.py`)
+
+`lay_out` places a panel's board, in faceplate coordinates (mm, y up), in this order:
+
+1. **Faceplate cuts** (`faceplate_cuts`): straight vertical cuts, as close to equal pieces as possible, outside every keepout grown by 1 mm. Each piece fits `PRINT_BED` (Prusa MK3S, 250 × 210 mm) less `PRINT_MARGIN`: every panel is cut once.
+2. **Board size.** Every board spans the same columns (`board_columns()` in `panel.py`: the union of every panel's front parts), so the boards are all 290 mm wide. Each is as tall as its front parts need, grown 5 mm at a time while the rest doesn't fit, and stays 3 mm inside the faceplate.
+3. **Screws** (`_screws`): at least 3 per faceplate piece, near the corners of the board behind it (and every `SCREW_PITCH` along long edges), moved to the nearest spot clear of the faceplate's holes, labels and lines and of the board's front parts. The board holds the pieces together. The standoff length (switch body height) isn't derived.
+4. **Backlight** (`_leds`): one LED per `pitch` cell, moved to the nearest free spot of its cell, chained into strings snaking through the rows. LEDs past a whole number of strings are dropped.
+5. **Back parts** (`_place_back`): everything without a position, flipped onto the back as KiCad flips footprints. In circuit order, each goes to the free 1.27 mm grid point closest to its `near` part, or to the centroid of the parts it shares signal nets with.
+
+- Keepouts are a footprint's courtyard plus its silkscreen and board cutouts (`Footprint.keepout`: the Korry's 22 × 20 mm body and slots are larger than its courtyard). All parts are through-hole, so every keepout blocks both sides. Parts keep 1 mm (`CLEARANCE`) from each other and from the board edge.
+- `ANCHORS` gives the center of footprints whose origin isn't (digits, LEDs), so that a `position` is the part's center.
+- `Layout.placements()` converts to KiCad coordinates: y down, the faceplate's top-left corner at `ORIGIN` = (50, 40) on the A3 page. `Layout.pieces()` gives the pieces' regions for `write_scad`.
 
 ## KiCad writers (`panel/commons/kicad/`)
 
-Write KiCad 9 schematics and boards from a `Circuit`: a list of `Part`s (reference, library id, value, footprint, net per pin number).
+Write KiCad 9 schematics and boards from a `Circuit`: a list of `Part`s (reference, library id, value, footprint, net per pin number, layout hints).
 
 - `sexpr.py`: a small S-expression parser and writer. Atoms stay text, so numbers round-trip exactly; quoted strings are `QStr`.
 - `symbols.py`: loads `.kicad_sym` libraries, flattens derived symbols (`extends`), and gives pin positions and symbol extents. `Libraries()` loads `kicad-lib/stock/*.kicad_sym` (nickname = file name) and `kicad-lib/*.kicad_sym`.
@@ -181,8 +197,8 @@ The overhead panel's center column, top to bottom, every panel 310 mm wide:
 - The side columns (ADIRS, FLT CTL, CALLS…) and the higher panels (circuit breakers, MAINT…) are deliberately not done yet.
 - Layouts follow the reference pictures on the aviationhunt.com A320 panel pages linked from `TODO.md`, scaled to 310 mm: positions are picture pixels converted by an `at(px, py)` function (AIR COND lists the converted millimetres). Synoptics, vertical panel names, boxed and bracketed labels are copied from the pictures. Our Korry switches are smaller than the real ones, so labels sit at the pictures' positions rather than against the switches.
 - Not modeled yet: guards (ENG and APU FIRE, RAT MAN ON, BLUE ELEC PUMP, IDG, RAM AIR), the large FIRE pushbuttons and the round TEST pushbuttons (all Korry switches here).
-- The new panels' boards are KiCad's empty board, waiting for "Update PCB from schematic" and a layout.
-- Preview a faceplate without a slicer: `openscad --render --projection=ortho --camera=0,0,0,0,0,0,0 --viewall --autocenter --imgsize=2000,1300 -o top.png <panel>.scad`, with the same Docker image and `--backend=manifold`. Compare it with the reference picture.
+- Boards: all 290 mm wide (x = 8 to 298), placed but not routed. Each faceplate is cut in two near its middle, between holes and labels.
+- Preview a faceplate without a slicer: `openscad --render --projection=ortho --camera=0,0,0,0,0,0,0 --viewall --autocenter --imgsize=2000,1300 -o top.png <project>.scad`, with the same Docker image and `--backend=manifold`. Compare it with the reference picture.
 
 ## Controller board (`panel/commons/controller/`)
 
@@ -192,11 +208,8 @@ An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with a port
 - Power: the Arduino runs from USB, and its 5V pin is left unconnected. A 12 V barrel jack feeds the panels' 12 V connectors and a Murata OKI-78SR-5/1.5 switching regulator. The regulator powers the ribbons' +5 V, because four panels' Korry LEDs draw about 0.9 A, more than USB can supply. If the 12 V supply is off while USB is on, the Arduino drives unpowered chips.
 - The board file is KiCad's empty board: DRC fails (no outline) until it is laid out.
 
-## Overhead lights PCB (`panel/overhead/lights/pcb/`)
+## PCB notes
 
-- The schematic is generated: 15 toggles (10 with 3 positions), 9 Korrys and 2 pots on five 74HC165 (chains of 4 and 1, 34 inputs), and three TLC5917 (two for the Korrys' 15 lights, one for the backlight's 8 strings of 4 LEDs).
-- The board (`.kicad_pcb`) is still the layout of the earlier hand-drawn design: Arduino on board, LED1642 drivers, a barrel jack, no tracks. It needs "Update PCB from schematic" and a new layout. Until then, DRC reports the schematic mismatch as parity warnings.
-- DRC fails with 7 `copper_edge_clearance` errors: the board outline (y = 26 to 132.3) cuts through the bottom row of switches (y = 135 to 141). The PCBs are not ready, so a failing PCB workflow is expected for now. `kibot.yaml` sets `ignore_unconnected` until routing is done.
-- Backlight strings of 4 LEDs on 12 V leave little headroom for the TLC5917 with white LEDs (around 3 V each); fine for amber or yellow ones.
+- The panel boards are placed, not routed: `kibot.yaml` sets `ignore_unconnected` until routing is done. DRC is otherwise clean of errors; the warnings left are silkscreen overlaps (display digits side by side, references over bodies).
+- The lights board replaces the earlier hand-drawn design (Arduino on board, LED1642 drivers, no tracks).
 - The Korry footprint: LED on pads 1/2 and 9/10, DPDT on 3–8 at 2.5 mm pitch, plus two 1×10 mm Edge.Cuts slots at x = ±9.5. It is untested on hardware; check it against the panel's Korry cut-out before relying on it.
-- File format: the board file is still KiCad 8; saving it from KiCad 9 upgrades it. The generated schematic is KiCad 9.

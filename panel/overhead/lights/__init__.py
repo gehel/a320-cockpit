@@ -157,5 +157,5 @@ PANEL = Panel(
     height=panel_y,
     components=components,
     # Integral lighting: 8 strings of 4 LEDs on 12 V
-    backlight=Backlight(strings=8, leds_per_string=4),
+    backlight=Backlight(),
 )

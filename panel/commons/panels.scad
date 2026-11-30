@@ -192,6 +192,19 @@ module display_hole(digits=3) {
     rounded_square(x=digits*display_digit_pitch+2+tolerance, y=display_height+tolerance, r=1);
 }
 
+// A countersunk M3 hole, for a flat head screw through the faceplate into the PCB's standoff
+screw_dia=3.4;
+screw_head_dia=6.6;
+
+module screw_hole() {
+    color("grey") union() {
+        down(1)
+            cylinder(h=backplate_thickness+2, d=screw_dia);
+        translate([0, 0, backplate_thickness-(screw_head_dia-screw_dia)/2])
+            cylinder(h=(screw_head_dia-screw_dia)/2+0.01, d1=screw_dia, d2=screw_head_dia);
+    }
+}
+
 module line(from, to) {
     up(backplate_thickness)
     color("white")

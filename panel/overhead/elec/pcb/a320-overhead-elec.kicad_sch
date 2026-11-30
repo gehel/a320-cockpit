@@ -3400,6 +3400,89 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "a320:Korry_Switch"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -4452,6 +4535,18 @@
 		)
 		(uuid "195072a3-7dd9-5518-822f-fd7c362b54c2")
 	)
+	(text "Mounting"
+		(exclude_from_sim no)
+		(at 25.4 480.816 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "07da1c57-f39c-5d2a-a712-c791e38feede")
+	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x04_Odd_Even")
 		(at 45.72 40.64 0)
@@ -5471,8 +5566,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3c8c8316-1aff-5b59-b957-b5da4f10cf5d")
-		(property "Reference" "C9"
+		(uuid "2d0c89ea-e600-5cb8-90ad-3aeb0f907b19")
+		(property "Reference" "C10"
 			(at 157.48 35.91 0)
 			(effects
 				(font
@@ -5516,15 +5611,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5caab58b-39ae-5ed4-82b6-abde75253e78")
+			(uuid "efb8a647-4208-57d1-ba60-901a4c837013")
 		)
 		(pin "2"
-			(uuid "a37eec01-0ee9-51cb-90d9-faf9e72a92ec")
+			(uuid "21d8f060-e1ae-5881-81e2-96068f590a09")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "C9")
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -5539,7 +5634,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bccd006c-6450-5558-bc7b-468185506875")
+		(uuid "23ed8df2-fcbc-518c-a990-cd18b858bcb1")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -5549,7 +5644,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8d2b6466-e714-5cc1-907f-8dc3fde3fc58")
+		(uuid "7c2bee87-f755-5c98-8403-32a794bec5d0")
 		(property "Reference" "#PWR008"
 			(at 157.48 40.99 0)
 			(effects
@@ -5595,7 +5690,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b79e0e3b-439e-5242-98f3-954d6a3ee7c7")
+			(uuid "251f8c9c-06e3-52d0-9025-37d9bb641d6a")
 		)
 		(instances
 			(project "a320-overhead-elec"
@@ -5615,7 +5710,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c78b097e-5199-5697-b08d-6876952cd737")
+		(uuid "20632fc1-7f09-5d11-81c8-7fc82b32dcc2")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5625,7 +5720,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "01ffc954-ad1e-54b6-9d2d-c5e35e957d46")
+		(uuid "ab6d2731-5948-5755-89e5-c112f3af2561")
 		(property "Reference" "#PWR009"
 			(at 157.48 63.69 0)
 			(effects
@@ -5671,7 +5766,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "53bb1e77-07e1-55c6-97fd-6f4bc928217c")
+			(uuid "d5bb6b6d-becd-50c0-b46e-77276a556f4e")
 		)
 		(instances
 			(project "a320-overhead-elec"
@@ -5690,8 +5785,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2d0c89ea-e600-5cb8-90ad-3aeb0f907b19")
-		(property "Reference" "C10"
+		(uuid "48dc00f2-9fa2-582c-84b0-03407dec1b61")
+		(property "Reference" "C11"
 			(at 170.18 35.91 0)
 			(effects
 				(font
@@ -5735,15 +5830,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "efb8a647-4208-57d1-ba60-901a4c837013")
+			(uuid "25e4c553-92ca-53b2-a6be-1df8aa1b8bbc")
 		)
 		(pin "2"
-			(uuid "21d8f060-e1ae-5881-81e2-96068f590a09")
+			(uuid "4f15cb10-080d-5b85-bf1c-18bdeff0bb13")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "C10")
+					(reference "C11")
 					(unit 1)
 				)
 			)
@@ -5758,7 +5853,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "23ed8df2-fcbc-518c-a990-cd18b858bcb1")
+		(uuid "f6f81fc4-9214-53db-a194-31db311adc9a")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -5768,7 +5863,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7c2bee87-f755-5c98-8403-32a794bec5d0")
+		(uuid "27ac139d-f9fa-5c43-a69f-1f26fee14f3a")
 		(property "Reference" "#PWR010"
 			(at 170.18 40.99 0)
 			(effects
@@ -5814,7 +5909,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "251f8c9c-06e3-52d0-9025-37d9bb641d6a")
+			(uuid "b26e48e9-320e-53bb-b36e-390ff71d581e")
 		)
 		(instances
 			(project "a320-overhead-elec"
@@ -5834,7 +5929,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "20632fc1-7f09-5d11-81c8-7fc82b32dcc2")
+		(uuid "933969c0-a1f2-537f-baab-b9a487f7c914")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5844,7 +5939,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ab6d2731-5948-5755-89e5-c112f3af2561")
+		(uuid "f44c4584-5ece-5165-b5bd-6b6bd607c11f")
 		(property "Reference" "#PWR011"
 			(at 170.18 63.69 0)
 			(effects
@@ -5890,7 +5985,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d5bb6b6d-becd-50c0-b46e-77276a556f4e")
+			(uuid "a9aeca92-f33a-5cea-8431-e95927657e7f")
 		)
 		(instances
 			(project "a320-overhead-elec"
@@ -15955,7 +16050,7 @@
 		(dnp no)
 		(uuid "3a43658c-3424-5a42-b73c-8324de9c34f3")
 		(property "Reference" "U6"
-			(at 316.95 253.08 0)
+			(at 317.5 253.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15963,7 +16058,7 @@
 			)
 		)
 		(property "Value" "TLC5917"
-			(at 316.95 309.53 0)
+			(at 317.5 309.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16448,17 +16543,71 @@
 		)
 		(uuid "3625e225-15be-5d1c-a78a-0615195ba050")
 	)
-	(no_connect
-		(at 327.66 284.48)
-		(uuid "053e67b8-28f0-53d5-b1b3-18161e0e66cc")
+	(wire
+		(pts
+			(xy 327.66 284.48)
+			(xy 330.2 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9f1f4b4-c9bd-53d8-b1d5-29599a7dc9ed")
 	)
-	(no_connect
-		(at 327.66 287.02)
-		(uuid "fa212705-b187-506a-8846-91b30ac7952d")
+	(label "BACKLIGHT_6"
+		(at 330.2 284.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b015b59f-5244-5a0c-b873-5bccb8a63807")
 	)
-	(no_connect
-		(at 327.66 292.1)
-		(uuid "022fdd34-b604-55ad-b255-50980314923b")
+	(wire
+		(pts
+			(xy 327.66 287.02)
+			(xy 330.2 287.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1698d450-00a5-5aec-94d5-fa264bfdd2a7")
+	)
+	(label "BACKLIGHT_7"
+		(at 330.2 287.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "535b7181-e00c-5df2-89d5-d273c7ddd225")
+	)
+	(wire
+		(pts
+			(xy 327.66 292.1)
+			(xy 330.2 292.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d768571-b624-52e0-a389-685ea5ecfd64")
+	)
+	(label "LED_SERIAL_4"
+		(at 330.2 292.1 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ae520617-a62c-5b1b-a160-c71e651cd86e")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -16839,6 +16988,833 @@
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
 					(reference "#PWR079")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Driver_LED:TLC5917")
+		(at 403.86 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e4bd83d4-30ec-5ea0-a8ce-8c5b3d28aac8")
+		(property "Reference" "U7"
+			(at 403.31 253.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TLC5917"
+			(at 403.31 309.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-16_W7.62mm"
+			(at 403.86 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 403.86 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 403.86 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "884a636d-0701-5824-b758-d16fe87f48ea")
+		)
+		(pin "2"
+			(uuid "93d40101-55cf-574e-bd50-d9d30c31548f")
+		)
+		(pin "3"
+			(uuid "f2a1a576-2dc1-56da-8adc-c9071fd84339")
+		)
+		(pin "4"
+			(uuid "d0bb6c71-6cab-592e-91f9-e7d04d56087f")
+		)
+		(pin "5"
+			(uuid "da1d6b31-b58d-5112-b6ce-02678234bffe")
+		)
+		(pin "6"
+			(uuid "8cf45dc1-0e49-5dbf-a1ef-450e360d5f2f")
+		)
+		(pin "7"
+			(uuid "14f93c4e-3881-5f6b-ae99-a5a9f8c54767")
+		)
+		(pin "8"
+			(uuid "37ff18f2-497f-5bca-9b63-c675fffe0f42")
+		)
+		(pin "9"
+			(uuid "add98d78-152d-5fcc-be37-dcb1fea199a0")
+		)
+		(pin "10"
+			(uuid "56c3ae84-d266-52ae-9c7d-a0cb0aa1118a")
+		)
+		(pin "11"
+			(uuid "e181eb6c-84bc-5258-9491-cad16cafc412")
+		)
+		(pin "12"
+			(uuid "363c35c5-8279-5a7f-9fc4-6c1a193bd2e4")
+		)
+		(pin "13"
+			(uuid "40271ad7-5127-5089-98bc-39db8f33aebb")
+		)
+		(pin "14"
+			(uuid "b44c7d0e-4eb1-53a2-9f8e-a358e794e5a8")
+		)
+		(pin "15"
+			(uuid "a1b96f21-5403-529b-b627-feabc24a868f")
+		)
+		(pin "16"
+			(uuid "62abb075-9e5c-54af-8f8d-9d6018459a8f")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "U7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 393.7 269.24)
+			(xy 391.16 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d39bf769-bda9-5a82-881f-6025d9a96b14")
+	)
+	(label "LED_SERIAL_4"
+		(at 391.16 269.24 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5dcc8b52-d9c6-5522-8def-e7d605658be8")
+	)
+	(wire
+		(pts
+			(xy 393.7 271.78)
+			(xy 391.16 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ef42c1f-353d-5dac-a8b6-d1e3fc31f228")
+	)
+	(label "LED_CLK"
+		(at 391.16 271.78 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2fb81726-ba3e-5e15-a532-58af659689f5")
+	)
+	(wire
+		(pts
+			(xy 393.7 274.32)
+			(xy 391.16 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aafeb531-2114-5f8d-956f-ff336584859d")
+	)
+	(label "LED_LATCH"
+		(at 391.16 274.32 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d7d271b5-ea92-515e-9abe-94fe5f2a3f8f")
+	)
+	(wire
+		(pts
+			(xy 393.7 279.4)
+			(xy 391.16 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2eb0415-482d-5724-af13-2c85ec029040")
+	)
+	(label "BACKLIGHT_OE"
+		(at 391.16 279.4 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "89fb96fe-66c8-511c-be1f-9854ca444ec9")
+	)
+	(wire
+		(pts
+			(xy 393.7 287.02)
+			(xy 391.16 287.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66ce3cd7-2aa4-5ad0-a8d6-1459b1254ffd")
+	)
+	(label "U7_REXT"
+		(at 391.16 287.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "561f65a0-61c3-51aa-b076-12cdd36bad30")
+	)
+	(wire
+		(pts
+			(xy 403.86 264.16)
+			(xy 403.86 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39237e70-e619-5aae-8e64-9d593b83fbf0")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 403.86 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "05fcd641-9590-5d75-b0e1-e722cd3c8f44")
+		(property "Reference" "#PWR080"
+			(at 403.86 258.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 403.86 256.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 403.86 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 403.86 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 403.86 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b466be1f-b48c-5254-8d83-2808c8c2951f")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR080")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 403.86 297.18)
+			(xy 403.86 299.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed424ecd-e6df-5d12-9a6c-3f40568cdd22")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 403.86 299.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f95aefd2-9158-57d5-bfb8-bee963fa8ff9")
+		(property "Reference" "#PWR081"
+			(at 403.86 306.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 403.86 304.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 403.86 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 403.86 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 403.86 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f4ced4d8-646d-5e45-8aae-eeb1b2a98b69")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR081")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 414.02 269.24)
+			(xy 416.56 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36c09bd2-44b6-5943-b2af-5335c157ca6b")
+	)
+	(label "BACKLIGHT_8"
+		(at 416.56 269.24 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb21f6cf-9a5d-5f72-8e2f-809017c587e4")
+	)
+	(wire
+		(pts
+			(xy 414.02 271.78)
+			(xy 416.56 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "837c5701-33b4-5129-88e9-0c5c6030b115")
+	)
+	(label "BACKLIGHT_9"
+		(at 416.56 271.78 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4799797b-5f87-5695-b68c-865699f6d29a")
+	)
+	(no_connect
+		(at 414.02 274.32)
+		(uuid "4767bbe8-6a88-5e4a-9780-d10bf0a536c5")
+	)
+	(no_connect
+		(at 414.02 276.86)
+		(uuid "3fa10ab4-9a0b-5f66-98d1-7af1f1c97673")
+	)
+	(no_connect
+		(at 414.02 279.4)
+		(uuid "cb732f82-ea9d-5250-b635-e12c18c83dce")
+	)
+	(no_connect
+		(at 414.02 281.94)
+		(uuid "4f1974de-c307-508d-824e-ead35583619b")
+	)
+	(no_connect
+		(at 414.02 284.48)
+		(uuid "78df8ca8-a8f9-5968-bda7-99755ce73f7d")
+	)
+	(no_connect
+		(at 414.02 287.02)
+		(uuid "14bd9ba2-6ec3-5dd5-af6f-38b1a6e822ba")
+	)
+	(no_connect
+		(at 414.02 292.1)
+		(uuid "38873cef-e16d-50af-a0cb-0264723c9632")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 441.96 271.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fe2d96e2-402f-5a04-8ac1-f6c672331703")
+		(property "Reference" "R5"
+			(at 441.96 253.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.6k"
+			(at 441.96 287.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 441.96 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 441.96 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 441.96 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "758ccb17-3c84-54e0-ac9f-0e517b26b5c7")
+		)
+		(pin "2"
+			(uuid "efd296b0-1c24-5a7f-9d8b-aaddbc0562f7")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 441.96 267.97)
+			(xy 441.96 265.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7667d0c-dde5-525e-84ac-5058535859d7")
+	)
+	(label "U7_REXT"
+		(at 441.96 265.43 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf86dbfd-b36f-5f69-9cfe-cd6a935affe0")
+	)
+	(wire
+		(pts
+			(xy 441.96 275.59)
+			(xy 441.96 278.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e311f4e-753a-58f2-85fc-fbccf56224ca")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 441.96 278.13 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0e9307c2-8892-5e2e-86d1-e8bafa21682c")
+		(property "Reference" "#PWR082"
+			(at 441.96 284.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 441.96 282.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 441.96 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 441.96 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 441.96 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4674f838-019c-5078-9c34-76134bfcd354")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR082")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 452.12 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "90663736-e9c6-57ab-9a70-fb06abb3d712")
+		(property "Reference" "C7"
+			(at 452.12 251.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 452.12 282.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
+			(at 452.12 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 452.12 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 452.12 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b451e98e-5459-5874-ba44-1a7301b25b98")
+		)
+		(pin "2"
+			(uuid "3beb87ec-958d-5c52-a27b-3ca6a3b3cf81")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 452.12 262.89)
+			(xy 452.12 260.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52489771-ab45-59a7-9ec2-0534cb80b791")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 452.12 260.35 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e44c4368-8a40-5b3b-9967-3ea6f730caaf")
+		(property "Reference" "#PWR083"
+			(at 452.12 256.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 452.12 255.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 452.12 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 452.12 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "25dc4e8b-67ab-5059-9938-213144120bfa")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR083")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 452.12 270.51)
+			(xy 452.12 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5d913cc-c5e2-50b0-b23f-92cefe8e1cf7")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 452.12 273.05 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "98aca511-1093-5074-8e06-6e5557d8a4c9")
+		(property "Reference" "#PWR084"
+			(at 452.12 279.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 452.12 277.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 452.12 273.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 273.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 452.12 273.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a44a098c-a31b-5ce7-9f81-a8fb8990b2c7")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
@@ -18772,8 +19748,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e4bd83d4-30ec-5ea0-a8ce-8c5b3d28aac8")
-		(property "Reference" "U7"
+		(uuid "49f9ecc3-f998-5fe6-ba7d-16fcf5654d09")
+		(property "Reference" "U8"
 			(at 416.77 336.9 0)
 			(effects
 				(font
@@ -18817,81 +19793,81 @@
 			)
 		)
 		(pin "1"
-			(uuid "884a636d-0701-5824-b758-d16fe87f48ea")
+			(uuid "d313e7eb-5c1d-5230-a81d-fb276c29ac40")
 		)
 		(pin "2"
-			(uuid "93d40101-55cf-574e-bd50-d9d30c31548f")
+			(uuid "6b3c130e-2862-578a-88b9-6cd0e4ee0704")
 		)
 		(pin "3"
-			(uuid "f2a1a576-2dc1-56da-8adc-c9071fd84339")
+			(uuid "4266d247-5d43-5ece-953a-7f779f35e542")
 		)
 		(pin "4"
-			(uuid "d0bb6c71-6cab-592e-91f9-e7d04d56087f")
+			(uuid "3a7ae99f-2cf8-535c-befc-2aa978d29859")
 		)
 		(pin "5"
-			(uuid "da1d6b31-b58d-5112-b6ce-02678234bffe")
+			(uuid "e0eeb3c7-eeb2-5457-a1ba-f5e5094b40b4")
 		)
 		(pin "6"
-			(uuid "8cf45dc1-0e49-5dbf-a1ef-450e360d5f2f")
+			(uuid "aa151fbf-b7ae-5575-8464-8f48829a4afe")
 		)
 		(pin "7"
-			(uuid "14f93c4e-3881-5f6b-ae99-a5a9f8c54767")
+			(uuid "a8af175f-251f-5d81-93c4-af311b59474f")
 		)
 		(pin "8"
-			(uuid "37ff18f2-497f-5bca-9b63-c675fffe0f42")
+			(uuid "9931f55b-1e00-5e4d-8256-a928db293e08")
 		)
 		(pin "9"
-			(uuid "add98d78-152d-5fcc-be37-dcb1fea199a0")
+			(uuid "dfe85b7e-48ee-53c0-a00e-4c022f971315")
 		)
 		(pin "10"
-			(uuid "56c3ae84-d266-52ae-9c7d-a0cb0aa1118a")
+			(uuid "7fe97e08-2cb4-566a-bcaf-0ac1813e1b6c")
 		)
 		(pin "11"
-			(uuid "e181eb6c-84bc-5258-9491-cad16cafc412")
+			(uuid "6db27d76-46be-574d-95bd-7375f172fa86")
 		)
 		(pin "12"
-			(uuid "363c35c5-8279-5a7f-9fc4-6c1a193bd2e4")
+			(uuid "277681d3-ddb4-5e9b-9633-224260fb34cb")
 		)
 		(pin "13"
-			(uuid "40271ad7-5127-5089-98bc-39db8f33aebb")
+			(uuid "238e0500-ef35-578f-86d0-09920ac6bb6e")
 		)
 		(pin "14"
-			(uuid "b44c7d0e-4eb1-53a2-9f8e-a358e794e5a8")
+			(uuid "8ee56721-6745-52ee-a4b1-42ba126bbfae")
 		)
 		(pin "15"
-			(uuid "a1b96f21-5403-529b-b627-feabc24a868f")
+			(uuid "4863de85-e9b3-5bec-bc08-fc5f86ce4d61")
 		)
 		(pin "16"
-			(uuid "62abb075-9e5c-54af-8f8d-9d6018459a8f")
+			(uuid "627f72df-09c8-5d14-8758-4811d4d10c2f")
 		)
 		(pin "17"
-			(uuid "34a6e9fd-3e23-581c-b36e-e51f05223813")
+			(uuid "8f0425b1-7ae3-5b6f-a4c2-d48103fce3bf")
 		)
 		(pin "18"
-			(uuid "3a474d9f-d14c-5496-9580-e19e81d7f4b7")
+			(uuid "32bcf6a0-ec7b-51ff-96de-97e4e0845555")
 		)
 		(pin "19"
-			(uuid "bb552886-ac49-5d0b-bf39-1af6d46be6da")
+			(uuid "51387fab-f798-529c-a0ce-156b3af99a8f")
 		)
 		(pin "20"
-			(uuid "a8ff6d9b-152d-59e8-9601-f2d1bbfa24c9")
+			(uuid "8b8440d9-9bb3-54a4-9dcc-11020caa418b")
 		)
 		(pin "21"
-			(uuid "c3ab7c95-c47f-524c-9575-656a936ad992")
+			(uuid "42abddf7-a9ce-544b-a365-8d3523286b51")
 		)
 		(pin "22"
-			(uuid "8b540730-2bde-5d84-97fe-b9e61c30b366")
+			(uuid "b6f74b6f-7458-5814-92db-fc45c04666b3")
 		)
 		(pin "23"
-			(uuid "25b0bf56-887c-5a17-93d5-8c0cdb8d80b3")
+			(uuid "9c2e9d99-860b-55c8-9111-f1c4a807b113")
 		)
 		(pin "24"
-			(uuid "0345e304-5e93-5aec-a1a8-c8442e84aa61")
+			(uuid "ead04f5a-3685-5895-a03c-a1dca6438d28")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "U7")
+					(reference "U8")
 					(unit 1)
 				)
 			)
@@ -18906,9 +19882,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a2762f8-7535-52b2-af55-81940891b2e4")
+		(uuid "f66f2791-a784-5496-b0f2-063c5eb572f8")
 	)
-	(label "U7_ISET"
+	(label "U8_ISET"
 		(at 401.32 353.06 180)
 		(fields_autoplaced yes)
 		(effects
@@ -18917,7 +19893,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8d4da364-9287-583a-8518-d050d84519d3")
+		(uuid "ac3a8053-9fe3-5a66-8982-86820dd6ce3a")
 	)
 	(wire
 		(pts
@@ -18928,7 +19904,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d8d879f0-7280-59dc-835c-71000c71ca2d")
+		(uuid "8d1f5a15-f782-5d77-a7e2-3627329b72e9")
 	)
 	(label "DISP_CS"
 		(at 401.32 388.62 180)
@@ -18939,7 +19915,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d216d9dd-a8c3-5061-8314-225314049e06")
+		(uuid "7a61fef8-c2a5-514f-9d57-36e3eea357eb")
 	)
 	(wire
 		(pts
@@ -18950,7 +19926,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e2eb0415-482d-5724-af13-2c85ec029040")
+		(uuid "6168c937-2e8f-5733-b8ef-3f4ba5ceae01")
 	)
 	(label "DISP_CLK"
 		(at 401.32 391.16 180)
@@ -18961,7 +19937,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "89fb96fe-66c8-511c-be1f-9854ca444ec9")
+		(uuid "4c293bcd-7135-5fd0-811d-33c50c2b5995")
 	)
 	(wire
 		(pts
@@ -18972,7 +19948,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ed424ecd-e6df-5d12-9a6c-3f40568cdd22")
+		(uuid "3940f062-6a3c-543f-9f28-2fc400ddba49")
 	)
 	(label "DISP_DIN"
 		(at 401.32 393.7 180)
@@ -18983,7 +19959,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "68eb9c0e-973f-5034-a731-6ea2ad6bd4a0")
+		(uuid "d4b92852-9ca4-523f-bb9f-5623f7d4fee1")
 	)
 	(wire
 		(pts
@@ -18994,7 +19970,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ad682441-8fc4-59ca-a494-22d83583d744")
+		(uuid "4cc81d09-1cd9-532b-8323-f01bccb5bff9")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -19004,8 +19980,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "079097ef-e726-52c5-a4a3-30b9edb4976a")
-		(property "Reference" "#PWR080"
+		(uuid "d3b80b3f-629f-5bdf-aa55-8c6206127314")
+		(property "Reference" "#PWR085"
 			(at 414.02 341.98 0)
 			(effects
 				(font
@@ -19050,12 +20026,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8ab7f48a-c25d-5afd-a26a-a1700ad29ee8")
+			(uuid "af30c954-aa09-51e5-bdaf-dd30f384ae07")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR080")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -19070,7 +20046,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aafeb531-2114-5f8d-956f-ff336584859d")
+		(uuid "ca9d8a66-ba8f-50a4-a917-468563005dba")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -19080,8 +20056,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ffd22e19-b4e7-5af5-aca4-240222b00a1a")
-		(property "Reference" "#PWR081"
+		(uuid "c69e6fef-1b97-547f-bbd3-fe6349e3f8ed")
+		(property "Reference" "#PWR086"
 			(at 414.02 407.86 0)
 			(effects
 				(font
@@ -19126,12 +20102,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5476f54e-1ca1-582e-a912-778547fc429c")
+			(uuid "cd214114-b33c-5b64-af34-5947d7d1e7e4")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR081")
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)
@@ -19146,7 +20122,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "964a726c-2e17-5167-9a0a-b3e104799aa2")
+		(uuid "20dd0dd9-9416-5fe8-bca3-fdcd5e8d67de")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -19156,8 +20132,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a77959dc-8233-5243-a1da-839f629bb7da")
-		(property "Reference" "#PWR082"
+		(uuid "6ed930ad-b5ea-5dc9-92fe-1f7c382be1a9")
+		(property "Reference" "#PWR087"
 			(at 414.02 407.86 0)
 			(effects
 				(font
@@ -19202,12 +20178,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "713568dd-7ec9-58fe-a725-664af348d993")
+			(uuid "be887b5f-8123-5dea-bb23-81c19625594b")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR082")
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -19222,7 +20198,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a51b7045-2479-5e64-bdc2-7cb185142eb0")
+		(uuid "2da4fc77-f74e-5c02-8bbc-ed9a15b1f602")
 	)
 	(label "DISP_0_SEG_A"
 		(at 426.72 353.06 0)
@@ -19233,7 +20209,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b2152843-590d-58d0-8475-7b5fc4649e4a")
+		(uuid "ef3d7009-1108-55ec-b812-f837bca28745")
 	)
 	(wire
 		(pts
@@ -19244,7 +20220,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "39237e70-e619-5aae-8e64-9d593b83fbf0")
+		(uuid "886f4f42-c9cc-534a-8183-85d63f477557")
 	)
 	(label "DISP_0_SEG_B"
 		(at 426.72 355.6 0)
@@ -19255,7 +20231,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6db22040-f11e-50a4-b670-a787933d3eff")
+		(uuid "a8fe3a5d-d278-5d38-93eb-3006b8b508fe")
 	)
 	(wire
 		(pts
@@ -19266,7 +20242,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bf78005c-0bb7-524b-b6f6-d1931c9df012")
+		(uuid "90ccb64a-5e4a-5a45-acf3-61aebc2da577")
 	)
 	(label "DISP_0_SEG_C"
 		(at 426.72 358.14 0)
@@ -19277,7 +20253,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1ced90bb-ce06-5ea2-9afe-0f4fe5707772")
+		(uuid "9e90aecc-035f-5740-9c82-c5580d964c03")
 	)
 	(wire
 		(pts
@@ -19288,7 +20264,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f3bd55d2-0547-5270-8720-b88a20d8b6a9")
+		(uuid "92f8d88b-a103-57d3-9b04-676afa724476")
 	)
 	(label "DISP_0_SEG_D"
 		(at 426.72 360.68 0)
@@ -19299,7 +20275,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ee2c1086-ce78-55ff-9653-749c948f2f97")
+		(uuid "a3ab5b03-c3f4-5f13-a416-aefc2ebf5057")
 	)
 	(wire
 		(pts
@@ -19310,7 +20286,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5583a7df-cc91-5462-892f-949791f53557")
+		(uuid "f37f4086-adda-53e7-8f3f-adc11143526e")
 	)
 	(label "DISP_0_SEG_E"
 		(at 426.72 363.22 0)
@@ -19321,7 +20297,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cc2bd1d1-ba51-5466-b288-470d253f407f")
+		(uuid "870c796e-5200-533a-b18e-a181a00ddf1d")
 	)
 	(wire
 		(pts
@@ -19332,7 +20308,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "66ce3cd7-2aa4-5ad0-a8d6-1459b1254ffd")
+		(uuid "15d100e7-adbf-5a4e-9666-64b67151c2e2")
 	)
 	(label "DISP_0_SEG_F"
 		(at 426.72 365.76 0)
@@ -19343,7 +20319,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "561f65a0-61c3-51aa-b076-12cdd36bad30")
+		(uuid "af4e3e87-3aad-5854-94ea-1c81ab2c428d")
 	)
 	(wire
 		(pts
@@ -19354,7 +20330,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "143a7109-bae9-5396-b541-ca02d92c0daa")
+		(uuid "167bf542-8bd6-5872-83fd-f2aac839fd9c")
 	)
 	(label "DISP_0_SEG_G"
 		(at 426.72 368.3 0)
@@ -19365,7 +20341,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2f17aaab-5cf7-503e-bf85-4bd072266d62")
+		(uuid "70780248-6520-5b42-9a78-dcccf805aba6")
 	)
 	(wire
 		(pts
@@ -19376,7 +20352,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "51be6d77-24e7-5036-be8a-9570158143d6")
+		(uuid "dd3ce420-4f4b-5b10-8b6d-9975695c2015")
 	)
 	(label "DISP_0_SEG_DP"
 		(at 426.72 370.84 0)
@@ -19387,7 +20363,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cefb20c8-0e20-5ea8-bae1-915aa91bf3ec")
+		(uuid "76027cd2-5ac7-519e-9776-6b1459d828d6")
 	)
 	(wire
 		(pts
@@ -19398,7 +20374,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d39bf769-bda9-5a82-881f-6025d9a96b14")
+		(uuid "94971d3a-67c4-5cfc-912c-b54f63a1998b")
 	)
 	(label "DISP_0_DIG_0"
 		(at 426.72 373.38 0)
@@ -19409,7 +20385,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5dcc8b52-d9c6-5522-8def-e7d605658be8")
+		(uuid "c6e8434c-e3c4-5f76-86f8-5f512e064ac9")
 	)
 	(wire
 		(pts
@@ -19420,7 +20396,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c0dfc2c2-7221-5ea0-931e-620170e788fa")
+		(uuid "3810bea0-fd26-5550-8153-ca4bfe410385")
 	)
 	(label "DISP_0_DIG_1"
 		(at 426.72 375.92 0)
@@ -19431,7 +20407,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2d75f54f-9150-54e4-9393-8c38e9652b77")
+		(uuid "c90303e1-c71e-5488-9f6d-03f8bb212c73")
 	)
 	(wire
 		(pts
@@ -19442,7 +20418,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "837c5701-33b4-5129-88e9-0c5c6030b115")
+		(uuid "cbfee381-e461-58af-8f17-53aaa68e3d29")
 	)
 	(label "DISP_0_DIG_2"
 		(at 426.72 378.46 0)
@@ -19453,7 +20429,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4799797b-5f87-5695-b68c-865699f6d29a")
+		(uuid "0d1f725e-20d0-5c92-a4e2-47ae4b1716a1")
 	)
 	(wire
 		(pts
@@ -19464,7 +20440,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "82b89d1e-d9ca-5923-bc3d-cacdbf8d1df0")
+		(uuid "3d906670-597d-5d56-af2b-d1310e93317a")
 	)
 	(label "DISP_0_DIG_3"
 		(at 426.72 381 0)
@@ -19475,7 +20451,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7c7e69c1-9061-5ba7-943b-f28e72517ed3")
+		(uuid "6f2a6927-1202-5d9a-91a6-49611070e201")
 	)
 	(wire
 		(pts
@@ -19486,7 +20462,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3ef42c1f-353d-5dac-a8b6-d1e3fc31f228")
+		(uuid "79d868e9-547f-506d-8e70-b171cfd55a02")
 	)
 	(label "DISP_0_DIG_4"
 		(at 426.72 383.54 0)
@@ -19497,7 +20473,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2fb81726-ba3e-5e15-a532-58af659689f5")
+		(uuid "3081bb6e-ed52-50f4-b35d-673a39fe0f9e")
 	)
 	(wire
 		(pts
@@ -19508,7 +20484,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "849cb140-4219-53f7-937d-44c53fd5351a")
+		(uuid "378e74fb-4ab6-5db4-8fb4-dbf39ec162a1")
 	)
 	(label "DISP_0_DIG_5"
 		(at 426.72 386.08 0)
@@ -19519,19 +20495,19 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2a880e66-54f3-5710-9425-3993e3e02d54")
+		(uuid "1a623cf3-a599-5754-aeb5-de6c6d080429")
 	)
 	(no_connect
 		(at 424.18 388.62)
-		(uuid "5061bf07-3e5f-5053-85f2-a7f927eb5014")
+		(uuid "e154cbed-b4a0-5691-a6c7-3b593e49b64c")
 	)
 	(no_connect
 		(at 424.18 391.16)
-		(uuid "3fa10ab4-9a0b-5f66-98d1-7af1f1c97673")
+		(uuid "82590f4e-3cdd-5f03-b908-e6cce940a09d")
 	)
 	(no_connect
 		(at 424.18 393.7)
-		(uuid "bf6e7181-23a8-5767-91a6-9160ffedee05")
+		(uuid "c96f9596-f5c0-56ca-b9ac-a4fc45c7461b")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -19541,8 +20517,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fe2d96e2-402f-5a04-8ac1-f6c672331703")
-		(property "Reference" "R5"
+		(uuid "e6860e84-8747-57a5-aee3-1e1031b6d3cd")
+		(property "Reference" "R6"
 			(at 452.12 335.2 0)
 			(effects
 				(font
@@ -19586,15 +20562,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "758ccb17-3c84-54e0-ac9f-0e517b26b5c7")
+			(uuid "77858d9d-923a-579d-a18f-2b6dca59d2db")
 		)
 		(pin "2"
-			(uuid "efd296b0-1c24-5a7f-9d8b-aaddbc0562f7")
+			(uuid "7ee81df9-8046-5137-8694-1d08eedf5ebf")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "R5")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -19609,9 +20585,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c7667d0c-dde5-525e-84ac-5058535859d7")
+		(uuid "2a562d55-aef4-5f0a-b2a1-c46a8f1e54ac")
 	)
-	(label "U7_ISET"
+	(label "U8_ISET"
 		(at 452.12 346.71 90)
 		(fields_autoplaced yes)
 		(effects
@@ -19620,7 +20596,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bf86dbfd-b36f-5f69-9cfe-cd6a935affe0")
+		(uuid "0ed74605-0a7b-5a72-b3e5-2368c913015d")
 	)
 	(wire
 		(pts
@@ -19631,7 +20607,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1e311f4e-753a-58f2-85fc-fbccf56224ca")
+		(uuid "449ba35d-6c8c-5d3d-9d00-fe4fd3842441")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -19641,8 +20617,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0e9307c2-8892-5e2e-86d1-e8bafa21682c")
-		(property "Reference" "#PWR083"
+		(uuid "0420ad8c-c817-5eaf-ad5c-c711a4872ada")
+		(property "Reference" "#PWR088"
 			(at 452.12 365.95 0)
 			(effects
 				(font
@@ -19687,12 +20663,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4674f838-019c-5078-9c34-76134bfcd354")
+			(uuid "f83e8d2f-ed1f-5d85-a9fa-84adfe6cbf50")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR083")
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -19706,8 +20682,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "90663736-e9c6-57ab-9a70-fb06abb3d712")
-		(property "Reference" "C7"
+		(uuid "f6b45051-2293-58b3-accd-0d06a6e743c4")
+		(property "Reference" "C8"
 			(at 462.28 335.63 0)
 			(effects
 				(font
@@ -19751,15 +20727,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "b451e98e-5459-5874-ba44-1a7301b25b98")
+			(uuid "11793394-d884-577e-b254-0e301ebfdc2d")
 		)
 		(pin "2"
-			(uuid "3beb87ec-958d-5c52-a27b-3ca6a3b3cf81")
+			(uuid "b40aaaff-6bcc-5b7a-929d-9f9009212d2d")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "C7")
+					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -19774,7 +20750,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "52489771-ab45-59a7-9ec2-0534cb80b791")
+		(uuid "a7a2683c-f019-5096-988b-dcf20cf7c374")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -19784,8 +20760,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e44c4368-8a40-5b3b-9967-3ea6f730caaf")
-		(property "Reference" "#PWR084"
+		(uuid "061e7154-9971-5b64-b47c-b18029d96101")
+		(property "Reference" "#PWR089"
 			(at 462.28 340.71 0)
 			(effects
 				(font
@@ -19830,12 +20806,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "25dc4e8b-67ab-5059-9938-213144120bfa")
+			(uuid "14e6d4c8-33c0-582d-8579-83246ba6391f")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR084")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -19850,7 +20826,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b5d913cc-c5e2-50b0-b23f-92cefe8e1cf7")
+		(uuid "402aa4d1-f619-5023-b279-079647cdf3ed")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -19860,8 +20836,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "98aca511-1093-5074-8e06-6e5557d8a4c9")
-		(property "Reference" "#PWR085"
+		(uuid "0c60f5c5-58bc-533d-91f7-1c47f18d2f7c")
+		(property "Reference" "#PWR090"
 			(at 462.28 363.41 0)
 			(effects
 				(font
@@ -19906,12 +20882,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a44a098c-a31b-5ce7-9f81-a8fb8990b2c7")
+			(uuid "ea84d152-8f93-5af1-b84e-a6fc04e9b87e")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR085")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -19925,8 +20901,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f6b45051-2293-58b3-accd-0d06a6e743c4")
-		(property "Reference" "C8"
+		(uuid "3c8c8316-1aff-5b59-b957-b5da4f10cf5d")
+		(property "Reference" "C9"
 			(at 474.98 335.63 0)
 			(effects
 				(font
@@ -19970,15 +20946,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "11793394-d884-577e-b254-0e301ebfdc2d")
+			(uuid "5caab58b-39ae-5ed4-82b6-abde75253e78")
 		)
 		(pin "2"
-			(uuid "b40aaaff-6bcc-5b7a-929d-9f9009212d2d")
+			(uuid "a37eec01-0ee9-51cb-90d9-faf9e72a92ec")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "C8")
+					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -19993,7 +20969,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a7a2683c-f019-5096-988b-dcf20cf7c374")
+		(uuid "bccd006c-6450-5558-bc7b-468185506875")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -20003,8 +20979,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "061e7154-9971-5b64-b47c-b18029d96101")
-		(property "Reference" "#PWR086"
+		(uuid "8d2b6466-e714-5cc1-907f-8dc3fde3fc58")
+		(property "Reference" "#PWR091"
 			(at 474.98 340.71 0)
 			(effects
 				(font
@@ -20049,12 +21025,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "14e6d4c8-33c0-582d-8579-83246ba6391f")
+			(uuid "b79e0e3b-439e-5242-98f3-954d6a3ee7c7")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR086")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -20069,7 +21045,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "402aa4d1-f619-5023-b279-079647cdf3ed")
+		(uuid "c78b097e-5199-5697-b08d-6876952cd737")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -20079,8 +21055,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0c60f5c5-58bc-533d-91f7-1c47f18d2f7c")
-		(property "Reference" "#PWR087"
+		(uuid "01ffc954-ad1e-54b6-9d2d-c5e35e957d46")
+		(property "Reference" "#PWR092"
 			(at 474.98 363.41 0)
 			(effects
 				(font
@@ -20125,12 +21101,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ea84d152-8f93-5af1-b84e-a6fc04e9b87e")
+			(uuid "53bb1e77-07e1-55c6-97fd-6f4bc928217c")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR087")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -20245,7 +21221,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "281ebb1a-b1e9-5824-b440-e75af505fcdd")
-		(property "Reference" "#PWR088"
+		(property "Reference" "#PWR093"
 			(at 62.15 440.96 0)
 			(effects
 				(font
@@ -20295,7 +21271,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR088")
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)
@@ -20422,7 +21398,7 @@
 		(dnp no)
 		(uuid "6c78e7b7-869f-56ff-a671-0a8be224a370")
 		(property "Reference" "D3"
-			(at 147.32 436.88 0)
+			(at 148.42 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20430,7 +21406,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 147.32 444.246 0)
+			(at 148.42 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20490,7 +21466,7 @@
 		)
 		(uuid "cab9961a-958d-56c9-b0ce-db8359cf1507")
 	)
-	(label "BACKLIGHT_0_2"
+	(label "BACKLIGHT_0"
 		(at 140.97 439.42 180)
 		(fields_autoplaced yes)
 		(effects
@@ -20533,7 +21509,7 @@
 		(dnp no)
 		(uuid "b6d0915a-2127-54cb-920f-db4230565119")
 		(property "Reference" "D4"
-			(at 201.76 436.88 0)
+			(at 195.875 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20541,7 +21517,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 201.76 444.246 0)
+			(at 195.875 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20601,7 +21577,7 @@
 		)
 		(uuid "9fda0ff8-6a4e-5936-8317-b54e19341d8a")
 	)
-	(label "BACKLIGHT_0"
+	(label "BACKLIGHT_1_0"
 		(at 194.31 439.42 180)
 		(fields_autoplaced yes)
 		(effects
@@ -20623,20 +21599,74 @@
 		)
 		(uuid "e75fcda6-af4c-5398-9c67-51daaa9e7535")
 	)
-	(label "BACKLIGHT_0_2"
-		(at 207.01 439.42 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+12V")
+		(at 207.01 439.42 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f5d8ab6d-16f8-5708-bb69-01a0be9d59cb")
+		(property "Reference" "#PWR094"
+			(at 212.01 440.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify left bottom)
 		)
-		(uuid "f55d753e-e7cc-5567-95c6-81945191aa1b")
+		(property "Value" "+12V"
+			(at 212.01 439.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 207.01 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 207.01 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 207.01 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "53cde9de-6b9d-5895-903e-4121a371c6e7")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR094")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 254 439.42 0)
+		(at 243.84 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20644,7 +21674,7 @@
 		(dnp no)
 		(uuid "ba96a0f4-6ca8-56ec-bbb4-14245e9d22af")
 		(property "Reference" "D5"
-			(at 249.215 436.88 0)
+			(at 243.84 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20652,7 +21682,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 249.215 444.246 0)
+			(at 243.84 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20660,7 +21690,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 254 439.42 0)
+			(at 243.84 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20669,7 +21699,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 254 439.42 0)
+			(at 243.84 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20678,7 +21708,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 254 439.42 0)
+			(at 243.84 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20703,8 +21733,8 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 439.42)
-			(xy 247.65 439.42)
+			(xy 240.03 439.42)
+			(xy 237.49 439.42)
 		)
 		(stroke
 			(width 0)
@@ -20712,8 +21742,8 @@
 		)
 		(uuid "35cd0a05-7c15-59bd-bf19-a80814d44b4d")
 	)
-	(label "BACKLIGHT_1_0"
-		(at 247.65 439.42 180)
+	(label "BACKLIGHT_1_1"
+		(at 237.49 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -20725,8 +21755,8 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 439.42)
-			(xy 260.35 439.42)
+			(xy 247.65 439.42)
+			(xy 250.19 439.42)
 		)
 		(stroke
 			(width 0)
@@ -20734,74 +21764,20 @@
 		)
 		(uuid "9dc74cc7-6975-5191-abbb-0a948d947228")
 	)
-	(symbol
-		(lib_id "power:+12V")
-		(at 260.35 439.42 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3a5dbea2-3859-5f5b-a592-86366e847524")
-		(property "Reference" "#PWR089"
-			(at 265.35 440.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(label "BACKLIGHT_1_0"
+		(at 250.19 439.42 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "+12V"
-			(at 265.35 439.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 260.35 439.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 260.35 439.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 260.35 439.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "962e43f6-c09e-51cf-a1b7-4fb79c4a5365")
-		)
-		(instances
-			(project "a320-overhead-elec"
-				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR089")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "e51ff28a-5307-5d64-8c20-bdecc7938d56")
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 299.72 439.42 0)
+		(at 297.18 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20809,7 +21785,7 @@
 		(dnp no)
 		(uuid "d7ba3472-b522-5de2-a5f8-7724b0d12538")
 		(property "Reference" "D6"
-			(at 299.72 436.88 0)
+			(at 298.28 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20817,7 +21793,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 299.72 444.246 0)
+			(at 298.28 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20825,7 +21801,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 299.72 439.42 0)
+			(at 297.18 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20834,7 +21810,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 299.72 439.42 0)
+			(at 297.18 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20843,7 +21819,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 299.72 439.42 0)
+			(at 297.18 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20868,8 +21844,8 @@
 	)
 	(wire
 		(pts
-			(xy 295.91 439.42)
 			(xy 293.37 439.42)
+			(xy 290.83 439.42)
 		)
 		(stroke
 			(width 0)
@@ -20877,8 +21853,8 @@
 		)
 		(uuid "efc6f311-4e97-5889-b718-9afe307bd5d5")
 	)
-	(label "BACKLIGHT_1_1"
-		(at 293.37 439.42 180)
+	(label "BACKLIGHT_1"
+		(at 290.83 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -20890,8 +21866,8 @@
 	)
 	(wire
 		(pts
+			(xy 300.99 439.42)
 			(xy 303.53 439.42)
-			(xy 306.07 439.42)
 		)
 		(stroke
 			(width 0)
@@ -20899,8 +21875,8 @@
 		)
 		(uuid "874e11cb-6ef8-5217-9982-005c7cfc1be1")
 	)
-	(label "BACKLIGHT_1_0"
-		(at 306.07 439.42 0)
+	(label "BACKLIGHT_1_1"
+		(at 303.53 439.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -20912,7 +21888,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 353.06 439.42 0)
+		(at 350.52 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20920,7 +21896,7 @@
 		(dnp no)
 		(uuid "2b682384-aaf5-5744-9641-ef8c7a459880")
 		(property "Reference" "D7"
-			(at 353.06 436.88 0)
+			(at 345.735 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20928,7 +21904,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 353.06 444.246 0)
+			(at 345.735 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20936,7 +21912,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 353.06 439.42 0)
+			(at 350.52 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20945,7 +21921,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 353.06 439.42 0)
+			(at 350.52 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20954,7 +21930,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 353.06 439.42 0)
+			(at 350.52 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20979,8 +21955,8 @@
 	)
 	(wire
 		(pts
-			(xy 349.25 439.42)
 			(xy 346.71 439.42)
+			(xy 344.17 439.42)
 		)
 		(stroke
 			(width 0)
@@ -20988,8 +21964,8 @@
 		)
 		(uuid "2d17727b-77f2-50b8-962f-5c5406c1c1e9")
 	)
-	(label "BACKLIGHT_1_2"
-		(at 346.71 439.42 180)
+	(label "BACKLIGHT_2_0"
+		(at 344.17 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21001,8 +21977,8 @@
 	)
 	(wire
 		(pts
+			(xy 354.33 439.42)
 			(xy 356.87 439.42)
-			(xy 359.41 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21010,20 +21986,74 @@
 		)
 		(uuid "3d044b05-f715-5da1-8fad-dbae3054d9aa")
 	)
-	(label "BACKLIGHT_1_1"
-		(at 359.41 439.42 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+12V")
+		(at 356.87 439.42 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "952c032b-5420-548c-93dc-e533ae2199af")
+		(property "Reference" "#PWR095"
+			(at 361.87 440.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify left bottom)
 		)
-		(uuid "cb31615f-12c9-5588-9fb9-96856b936ae6")
+		(property "Value" "+12V"
+			(at 361.87 439.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 356.87 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 356.87 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 356.87 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "81067a47-3ee9-507d-8ba4-f38d1f56ab5a")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR095")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 403.86 439.42 0)
+		(at 393.7 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21031,7 +22061,7 @@
 		(dnp no)
 		(uuid "265a7579-c631-5c87-9aa3-2ec575cbc249")
 		(property "Reference" "D8"
-			(at 404.96 436.88 0)
+			(at 393.7 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21039,7 +22069,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 404.96 444.246 0)
+			(at 393.7 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21047,7 +22077,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 403.86 439.42 0)
+			(at 393.7 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21056,7 +22086,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 403.86 439.42 0)
+			(at 393.7 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21065,7 +22095,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 403.86 439.42 0)
+			(at 393.7 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21090,8 +22120,8 @@
 	)
 	(wire
 		(pts
-			(xy 400.05 439.42)
-			(xy 397.51 439.42)
+			(xy 389.89 439.42)
+			(xy 387.35 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21099,8 +22129,8 @@
 		)
 		(uuid "4cb1f4e4-c750-5dd9-ad1e-454117970410")
 	)
-	(label "BACKLIGHT_1"
-		(at 397.51 439.42 180)
+	(label "BACKLIGHT_2_1"
+		(at 387.35 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21112,8 +22142,8 @@
 	)
 	(wire
 		(pts
-			(xy 407.67 439.42)
-			(xy 410.21 439.42)
+			(xy 397.51 439.42)
+			(xy 400.05 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21121,8 +22151,8 @@
 		)
 		(uuid "70c5b510-e976-537b-81de-d6b522e77d3c")
 	)
-	(label "BACKLIGHT_1_2"
-		(at 410.21 439.42 0)
+	(label "BACKLIGHT_2_0"
+		(at 400.05 439.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21134,7 +22164,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 457.2 439.42 0)
+		(at 447.04 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21142,7 +22172,7 @@
 		(dnp no)
 		(uuid "f5ed986f-c95e-5586-87dd-fc557d600eed")
 		(property "Reference" "D9"
-			(at 452.415 436.88 0)
+			(at 448.14 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21150,7 +22180,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 452.415 444.246 0)
+			(at 448.14 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21158,7 +22188,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 457.2 439.42 0)
+			(at 447.04 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21167,7 +22197,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 457.2 439.42 0)
+			(at 447.04 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21176,7 +22206,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 457.2 439.42 0)
+			(at 447.04 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21201,8 +22231,8 @@
 	)
 	(wire
 		(pts
-			(xy 453.39 439.42)
-			(xy 450.85 439.42)
+			(xy 443.23 439.42)
+			(xy 440.69 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21210,8 +22240,8 @@
 		)
 		(uuid "d4f97025-9e07-5a84-a1b0-9cc16a6fcd89")
 	)
-	(label "BACKLIGHT_2_0"
-		(at 450.85 439.42 180)
+	(label "BACKLIGHT_2"
+		(at 440.69 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21223,8 +22253,8 @@
 	)
 	(wire
 		(pts
-			(xy 461.01 439.42)
-			(xy 463.55 439.42)
+			(xy 450.85 439.42)
+			(xy 453.39 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21232,74 +22262,20 @@
 		)
 		(uuid "a810ea3f-1765-57a1-a737-47faae015574")
 	)
-	(symbol
-		(lib_id "power:+12V")
-		(at 463.55 439.42 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "cf4a1a1b-dd81-59a5-a880-75ccb08e5b4a")
-		(property "Reference" "#PWR090"
-			(at 468.55 440.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(label "BACKLIGHT_2_1"
+		(at 453.39 439.42 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "+12V"
-			(at 468.55 439.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 463.55 439.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 463.55 439.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 463.55 439.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "689af89c-e815-5bc9-849c-6e9fb456c160")
-		)
-		(instances
-			(project "a320-overhead-elec"
-				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR090")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "039ee1ac-c340-53e2-b6ab-19376e6971c3")
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 502.92 439.42 0)
+		(at 500.38 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21307,7 +22283,7 @@
 		(dnp no)
 		(uuid "abccc08d-e64c-55ab-ad6f-cb0e208e4c73")
 		(property "Reference" "D10"
-			(at 502.92 436.88 0)
+			(at 495.595 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21315,7 +22291,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 502.92 444.246 0)
+			(at 495.595 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21323,7 +22299,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 502.92 439.42 0)
+			(at 500.38 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21332,7 +22308,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 502.92 439.42 0)
+			(at 500.38 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21341,7 +22317,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 502.92 439.42 0)
+			(at 500.38 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21366,8 +22342,8 @@
 	)
 	(wire
 		(pts
-			(xy 499.11 439.42)
 			(xy 496.57 439.42)
+			(xy 494.03 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21375,8 +22351,8 @@
 		)
 		(uuid "b87ef0e3-557c-53d5-97bf-bdbc2e1d3eab")
 	)
-	(label "BACKLIGHT_2_1"
-		(at 496.57 439.42 180)
+	(label "BACKLIGHT_3_0"
+		(at 494.03 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21388,8 +22364,8 @@
 	)
 	(wire
 		(pts
+			(xy 504.19 439.42)
 			(xy 506.73 439.42)
-			(xy 509.27 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21397,20 +22373,74 @@
 		)
 		(uuid "b0d08788-f90b-58c7-a652-666c221e0085")
 	)
-	(label "BACKLIGHT_2_0"
-		(at 509.27 439.42 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+12V")
+		(at 506.73 439.42 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "451a4b88-f3e6-5934-83d8-b6c92f86f7ac")
+		(property "Reference" "#PWR096"
+			(at 511.73 440.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify left bottom)
 		)
-		(uuid "889f0027-795b-5781-abc2-1a20a3c3456c")
+		(property "Value" "+12V"
+			(at 511.73 439.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 506.73 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 506.73 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 506.73 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6858586e-7fc0-548f-9342-6e3218522c83")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR096")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 556.26 439.42 0)
+		(at 546.1 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21418,7 +22448,7 @@
 		(dnp no)
 		(uuid "33d80b73-9c6a-5d83-8e0c-6f0ed18bbdb9")
 		(property "Reference" "D11"
-			(at 556.26 436.88 0)
+			(at 546.1 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21426,7 +22456,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 556.26 444.246 0)
+			(at 546.1 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21434,7 +22464,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 556.26 439.42 0)
+			(at 546.1 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21443,7 +22473,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 556.26 439.42 0)
+			(at 546.1 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21452,7 +22482,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 556.26 439.42 0)
+			(at 546.1 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21477,8 +22507,8 @@
 	)
 	(wire
 		(pts
-			(xy 552.45 439.42)
-			(xy 549.91 439.42)
+			(xy 542.29 439.42)
+			(xy 539.75 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21486,8 +22516,8 @@
 		)
 		(uuid "37fc3e8b-db2c-51d6-a374-78aa0eb540cf")
 	)
-	(label "BACKLIGHT_2_2"
-		(at 549.91 439.42 180)
+	(label "BACKLIGHT_3_1"
+		(at 539.75 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21499,8 +22529,8 @@
 	)
 	(wire
 		(pts
-			(xy 560.07 439.42)
-			(xy 562.61 439.42)
+			(xy 549.91 439.42)
+			(xy 552.45 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21508,8 +22538,8 @@
 		)
 		(uuid "703a3b5c-af4a-5e5c-81ef-3a7741b640dc")
 	)
-	(label "BACKLIGHT_2_1"
-		(at 562.61 439.42 0)
+	(label "BACKLIGHT_3_0"
+		(at 552.45 439.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21521,7 +22551,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 609.6 439.42 0)
+		(at 596.9 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21529,7 +22559,7 @@
 		(dnp no)
 		(uuid "41a31218-34b4-5285-a2fb-a4d577770545")
 		(property "Reference" "D12"
-			(at 610.7 436.88 0)
+			(at 598 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21537,7 +22567,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 610.7 444.246 0)
+			(at 598 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21545,7 +22575,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 609.6 439.42 0)
+			(at 596.9 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21554,7 +22584,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 609.6 439.42 0)
+			(at 596.9 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21563,7 +22593,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 609.6 439.42 0)
+			(at 596.9 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21588,8 +22618,8 @@
 	)
 	(wire
 		(pts
-			(xy 605.79 439.42)
-			(xy 603.25 439.42)
+			(xy 593.09 439.42)
+			(xy 590.55 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21597,8 +22627,8 @@
 		)
 		(uuid "a6b7ab4e-9e2c-509c-9ae7-f6cd06557b19")
 	)
-	(label "BACKLIGHT_2"
-		(at 603.25 439.42 180)
+	(label "BACKLIGHT_3"
+		(at 590.55 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21610,8 +22640,8 @@
 	)
 	(wire
 		(pts
-			(xy 613.41 439.42)
-			(xy 615.95 439.42)
+			(xy 600.71 439.42)
+			(xy 603.25 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21619,8 +22649,8 @@
 		)
 		(uuid "89d189c5-0ae3-51fb-9a5b-64c95e229764")
 	)
-	(label "BACKLIGHT_2_2"
-		(at 615.95 439.42 0)
+	(label "BACKLIGHT_3_1"
+		(at 603.25 439.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21632,7 +22662,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 662.94 439.42 0)
+		(at 650.24 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21640,7 +22670,7 @@
 		(dnp no)
 		(uuid "7a1b69d7-8c01-5d13-a0e9-7347b51b1491")
 		(property "Reference" "D13"
-			(at 658.155 436.88 0)
+			(at 645.455 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21648,7 +22678,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 658.155 444.246 0)
+			(at 645.455 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21656,7 +22686,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 662.94 439.42 0)
+			(at 650.24 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21665,7 +22695,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 662.94 439.42 0)
+			(at 650.24 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21674,7 +22704,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 662.94 439.42 0)
+			(at 650.24 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21699,8 +22729,8 @@
 	)
 	(wire
 		(pts
-			(xy 659.13 439.42)
-			(xy 656.59 439.42)
+			(xy 646.43 439.42)
+			(xy 643.89 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21708,8 +22738,8 @@
 		)
 		(uuid "aff19ba5-6cc4-58f4-b6e3-49cd89f679e4")
 	)
-	(label "BACKLIGHT_3_0"
-		(at 656.59 439.42 180)
+	(label "BACKLIGHT_4_0"
+		(at 643.89 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21721,8 +22751,8 @@
 	)
 	(wire
 		(pts
-			(xy 666.75 439.42)
-			(xy 669.29 439.42)
+			(xy 654.05 439.42)
+			(xy 656.59 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21732,15 +22762,15 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 669.29 439.42 270)
+		(at 656.59 439.42 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "5d617836-d67f-57a0-9d18-f8545bbe2676")
-		(property "Reference" "#PWR091"
-			(at 674.29 440.96 0)
+		(property "Reference" "#PWR097"
+			(at 661.59 440.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21749,7 +22779,7 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 674.29 439.15 0)
+			(at 661.59 439.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21757,7 +22787,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 669.29 439.42 0)
+			(at 656.59 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21766,7 +22796,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 669.29 439.42 0)
+			(at 656.59 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21775,7 +22805,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 669.29 439.42 0)
+			(at 656.59 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21789,7 +22819,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR091")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -21797,7 +22827,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 706.12 439.42 0)
+		(at 695.96 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21805,7 +22835,7 @@
 		(dnp no)
 		(uuid "5df0ff32-e6a6-560c-b5a4-1a1214c3d4e2")
 		(property "Reference" "D14"
-			(at 706.12 436.88 0)
+			(at 695.96 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21813,7 +22843,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 706.12 444.246 0)
+			(at 695.96 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21821,7 +22851,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 706.12 439.42 0)
+			(at 695.96 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21830,7 +22860,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 706.12 439.42 0)
+			(at 695.96 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21839,7 +22869,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 706.12 439.42 0)
+			(at 695.96 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21864,8 +22894,8 @@
 	)
 	(wire
 		(pts
-			(xy 702.31 439.42)
-			(xy 699.77 439.42)
+			(xy 692.15 439.42)
+			(xy 689.61 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21873,8 +22903,8 @@
 		)
 		(uuid "7e1ec556-ebcb-573d-abc3-62f685a2f762")
 	)
-	(label "BACKLIGHT_3_1"
-		(at 699.77 439.42 180)
+	(label "BACKLIGHT_4_1"
+		(at 689.61 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21886,8 +22916,8 @@
 	)
 	(wire
 		(pts
-			(xy 709.93 439.42)
-			(xy 712.47 439.42)
+			(xy 699.77 439.42)
+			(xy 702.31 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21895,8 +22925,8 @@
 		)
 		(uuid "d4fc3cde-a07c-549b-b108-fd1d4eac2454")
 	)
-	(label "BACKLIGHT_3_0"
-		(at 712.47 439.42 0)
+	(label "BACKLIGHT_4_0"
+		(at 702.31 439.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21908,7 +22938,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 762 439.42 0)
+		(at 746.76 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21916,7 +22946,7 @@
 		(dnp no)
 		(uuid "53659d19-6638-5d93-bd25-0d6a6e365ff9")
 		(property "Reference" "D15"
-			(at 762 436.88 0)
+			(at 747.86 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21924,7 +22954,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 762 444.246 0)
+			(at 747.86 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21932,7 +22962,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 762 439.42 0)
+			(at 746.76 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21941,7 +22971,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 762 439.42 0)
+			(at 746.76 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21950,7 +22980,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 762 439.42 0)
+			(at 746.76 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21975,8 +23005,8 @@
 	)
 	(wire
 		(pts
-			(xy 758.19 439.42)
-			(xy 755.65 439.42)
+			(xy 742.95 439.42)
+			(xy 740.41 439.42)
 		)
 		(stroke
 			(width 0)
@@ -21984,8 +23014,8 @@
 		)
 		(uuid "114a740d-b322-5582-bdcf-b3ca3b5b2ee4")
 	)
-	(label "BACKLIGHT_3_2"
-		(at 755.65 439.42 180)
+	(label "BACKLIGHT_4"
+		(at 740.41 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21997,8 +23027,8 @@
 	)
 	(wire
 		(pts
-			(xy 765.81 439.42)
-			(xy 768.35 439.42)
+			(xy 750.57 439.42)
+			(xy 753.11 439.42)
 		)
 		(stroke
 			(width 0)
@@ -22006,8 +23036,8 @@
 		)
 		(uuid "fa785d42-1c8d-53c0-b673-b49581440fd8")
 	)
-	(label "BACKLIGHT_3_1"
-		(at 768.35 439.42 0)
+	(label "BACKLIGHT_4_1"
+		(at 753.11 439.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -22019,7 +23049,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 48.26 457.2 0)
+		(at 800.1 439.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -22027,7 +23057,7 @@
 		(dnp no)
 		(uuid "c2aaa0f3-ddbf-5232-a5e5-be5871d35973")
 		(property "Reference" "D16"
-			(at 49.36 454.66 0)
+			(at 795.315 436.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22035,7 +23065,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 49.36 462.026 0)
+			(at 795.315 444.246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22043,7 +23073,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 48.26 457.2 0)
+			(at 800.1 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22052,7 +23082,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 48.26 457.2 0)
+			(at 800.1 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22061,7 +23091,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 48.26 457.2 0)
+			(at 800.1 439.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22086,8 +23116,8 @@
 	)
 	(wire
 		(pts
-			(xy 44.45 457.2)
-			(xy 41.91 457.2)
+			(xy 796.29 439.42)
+			(xy 793.75 439.42)
 		)
 		(stroke
 			(width 0)
@@ -22095,8 +23125,8 @@
 		)
 		(uuid "37242f29-ffc3-519c-bba5-f3305862aa86")
 	)
-	(label "BACKLIGHT_3"
-		(at 41.91 457.2 180)
+	(label "BACKLIGHT_5_0"
+		(at 793.75 439.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -22108,8 +23138,8 @@
 	)
 	(wire
 		(pts
-			(xy 52.07 457.2)
-			(xy 54.61 457.2)
+			(xy 803.91 439.42)
+			(xy 806.45 439.42)
 		)
 		(stroke
 			(width 0)
@@ -22117,20 +23147,74 @@
 		)
 		(uuid "9e2665e1-28c6-5c9d-b8eb-2fe09a09521f")
 	)
-	(label "BACKLIGHT_3_2"
-		(at 54.61 457.2 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+12V")
+		(at 806.45 439.42 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d6ccf510-3535-51a3-ae88-6bd8f3324270")
+		(property "Reference" "#PWR098"
+			(at 811.45 440.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify left bottom)
 		)
-		(uuid "54d574ab-d810-5276-8a76-a8bda5321f8a")
+		(property "Value" "+12V"
+			(at 811.45 439.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 806.45 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 806.45 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 806.45 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8b9789f9-fae9-5bb2-9dfd-837140f8c5b7")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR098")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 101.6 457.2 0)
+		(at 50.8 457.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -22138,7 +23222,7 @@
 		(dnp no)
 		(uuid "4517852d-52c2-5ce5-a1c9-55a21f630bb3")
 		(property "Reference" "D17"
-			(at 96.815 454.66 0)
+			(at 50.8 454.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22146,7 +23230,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 96.815 462.026 0)
+			(at 50.8 462.026 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22154,7 +23238,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 101.6 457.2 0)
+			(at 50.8 457.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22163,7 +23247,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 101.6 457.2 0)
+			(at 50.8 457.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22172,7 +23256,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 101.6 457.2 0)
+			(at 50.8 457.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22197,8 +23281,8 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 457.2)
-			(xy 95.25 457.2)
+			(xy 46.99 457.2)
+			(xy 44.45 457.2)
 		)
 		(stroke
 			(width 0)
@@ -22206,8 +23290,8 @@
 		)
 		(uuid "ba194287-50eb-51f2-9154-8db1a674f1c0")
 	)
-	(label "BACKLIGHT_4_0"
-		(at 95.25 457.2 180)
+	(label "BACKLIGHT_5_1"
+		(at 44.45 457.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -22219,8 +23303,8 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 457.2)
-			(xy 107.95 457.2)
+			(xy 54.61 457.2)
+			(xy 57.15 457.2)
 		)
 		(stroke
 			(width 0)
@@ -22228,74 +23312,20 @@
 		)
 		(uuid "fb78c787-db4d-5383-bbe1-634b6c6eebfc")
 	)
-	(symbol
-		(lib_id "power:+12V")
-		(at 107.95 457.2 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "aab799c6-0c3e-54c5-a705-921ac4045076")
-		(property "Reference" "#PWR092"
-			(at 112.95 458.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(label "BACKLIGHT_5_0"
+		(at 57.15 457.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "+12V"
-			(at 112.95 456.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 107.95 457.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 107.95 457.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 107.95 457.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4143e439-094c-5868-b085-0a4e05d1a211")
-		)
-		(instances
-			(project "a320-overhead-elec"
-				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR092")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "5b5a9520-068a-50a9-94d1-2f17df51ae89")
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 147.32 457.2 0)
+		(at 101.6 457.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -22303,7 +23333,7 @@
 		(dnp no)
 		(uuid "0ac8229e-109b-5d95-bbc5-180890199a35")
 		(property "Reference" "D18"
-			(at 147.32 454.66 0)
+			(at 102.7 454.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22311,7 +23341,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 147.32 462.026 0)
+			(at 102.7 462.026 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22319,7 +23349,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 147.32 457.2 0)
+			(at 101.6 457.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22328,7 +23358,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 147.32 457.2 0)
+			(at 101.6 457.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22337,7 +23367,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 147.32 457.2 0)
+			(at 101.6 457.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22362,8 +23392,8 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 457.2)
-			(xy 140.97 457.2)
+			(xy 97.79 457.2)
+			(xy 95.25 457.2)
 		)
 		(stroke
 			(width 0)
@@ -22371,8 +23401,8 @@
 		)
 		(uuid "5468c522-5e8f-5357-a251-e14fdee5bc8d")
 	)
-	(label "BACKLIGHT_4_1"
-		(at 140.97 457.2 180)
+	(label "BACKLIGHT_5"
+		(at 95.25 457.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -22384,8 +23414,8 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 457.2)
-			(xy 153.67 457.2)
+			(xy 105.41 457.2)
+			(xy 107.95 457.2)
 		)
 		(stroke
 			(width 0)
@@ -22393,8 +23423,8 @@
 		)
 		(uuid "5fbfca07-90f5-557d-b6de-781b20db962a")
 	)
-	(label "BACKLIGHT_4_0"
-		(at 153.67 457.2 0)
+	(label "BACKLIGHT_5_1"
+		(at 107.95 457.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -22406,7 +23436,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 200.66 457.2 0)
+		(at 154.94 457.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -22414,6 +23444,171 @@
 		(dnp no)
 		(uuid "41f2b0b8-8bde-53c7-ae70-f870664ab5f9")
 		(property "Reference" "D19"
+			(at 150.155 454.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 150.155 462.026 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_THT:LED_D3.0mm"
+			(at 154.94 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 154.94 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 154.94 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "efd56df2-883c-5268-903f-03350851058f")
+		)
+		(pin "2"
+			(uuid "85c4bd9e-3fc5-567d-95e3-2af83ea8917e")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "D19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 151.13 457.2)
+			(xy 148.59 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "878b2171-b8e7-52da-b979-08daf4057bd5")
+	)
+	(label "BACKLIGHT_6_0"
+		(at 148.59 457.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ba9b5105-6b67-5e78-bcc8-ca9b38281ef4")
+	)
+	(wire
+		(pts
+			(xy 158.75 457.2)
+			(xy 161.29 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6def71ca-d445-5ae6-a76c-3e40d9c60acf")
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 161.29 457.2 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8121bed9-37ee-508b-bde7-3ccbbcda9fb4")
+		(property "Reference" "#PWR099"
+			(at 166.29 458.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+12V"
+			(at 166.29 456.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 161.29 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 161.29 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 161.29 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "68a58a9a-f850-5488-bf60-11f7ebdcd759")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR099")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 200.66 457.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "76d54866-873e-5fff-9c92-a295ddeccb76")
+		(property "Reference" "D20"
 			(at 200.66 454.66 0)
 			(effects
 				(font
@@ -22457,15 +23652,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "efd56df2-883c-5268-903f-03350851058f")
+			(uuid "59133b0f-d205-5876-866f-939ecbef0555")
 		)
 		(pin "2"
-			(uuid "85c4bd9e-3fc5-567d-95e3-2af83ea8917e")
+			(uuid "7790601e-0b01-5ed1-99de-77c6ff4c9eee")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "D19")
+					(reference "D20")
 					(unit 1)
 				)
 			)
@@ -22480,9 +23675,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "878b2171-b8e7-52da-b979-08daf4057bd5")
+		(uuid "d0552123-e765-57cb-83df-54c106339b1d")
 	)
-	(label "BACKLIGHT_4_2"
+	(label "BACKLIGHT_6_1"
 		(at 194.31 457.2 180)
 		(fields_autoplaced yes)
 		(effects
@@ -22491,7 +23686,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ba9b5105-6b67-5e78-bcc8-ca9b38281ef4")
+		(uuid "a44f9f19-0782-54fc-98c4-dc9f5e337526")
 	)
 	(wire
 		(pts
@@ -22502,9 +23697,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6def71ca-d445-5ae6-a76c-3e40d9c60acf")
+		(uuid "1d407863-a590-5faf-b444-37ac7734ba3a")
 	)
-	(label "BACKLIGHT_4_1"
+	(label "BACKLIGHT_6_0"
 		(at 207.01 457.2 0)
 		(fields_autoplaced yes)
 		(effects
@@ -22513,7 +23708,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6699359f-f5c9-55fd-b689-95ac629da3bc")
+		(uuid "1dbef1b8-e8b1-5b9b-ab56-5d21bcbb74f9")
 	)
 	(symbol
 		(lib_id "Device:LED")
@@ -22523,8 +23718,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "76d54866-873e-5fff-9c92-a295ddeccb76")
-		(property "Reference" "D20"
+		(uuid "0f45e949-94ae-5f7e-bc5a-e7397759dc91")
+		(property "Reference" "D21"
 			(at 252.56 454.66 0)
 			(effects
 				(font
@@ -22568,15 +23763,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "59133b0f-d205-5876-866f-939ecbef0555")
+			(uuid "24d6a45a-aa75-5e91-ba78-74b17d2845f4")
 		)
 		(pin "2"
-			(uuid "7790601e-0b01-5ed1-99de-77c6ff4c9eee")
+			(uuid "9c6748c8-f4b7-5443-bbe7-55d1df139bab")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "D20")
+					(reference "D21")
 					(unit 1)
 				)
 			)
@@ -22591,9 +23786,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d0552123-e765-57cb-83df-54c106339b1d")
+		(uuid "c6cf5230-da8a-5095-9c9d-c5b03ccbe67f")
 	)
-	(label "BACKLIGHT_4"
+	(label "BACKLIGHT_6"
 		(at 245.11 457.2 180)
 		(fields_autoplaced yes)
 		(effects
@@ -22602,7 +23797,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a44f9f19-0782-54fc-98c4-dc9f5e337526")
+		(uuid "6bbb7375-5401-52ad-a821-77eb30be63e9")
 	)
 	(wire
 		(pts
@@ -22613,9 +23808,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1d407863-a590-5faf-b444-37ac7734ba3a")
+		(uuid "381f59d9-8481-599a-ad57-b8976cd47287")
 	)
-	(label "BACKLIGHT_4_2"
+	(label "BACKLIGHT_6_1"
 		(at 257.81 457.2 0)
 		(fields_autoplaced yes)
 		(effects
@@ -22624,7 +23819,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1dbef1b8-e8b1-5b9b-ab56-5d21bcbb74f9")
+		(uuid "79267ad8-d4da-5ab8-8a2c-7905b0cf82c7")
 	)
 	(symbol
 		(lib_id "Device:LED")
@@ -22634,8 +23829,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0f45e949-94ae-5f7e-bc5a-e7397759dc91")
-		(property "Reference" "D21"
+		(uuid "c32ffef7-10d6-5eb9-b6d6-1a9c8b2928d0")
+		(property "Reference" "D22"
 			(at 300.015 454.66 0)
 			(effects
 				(font
@@ -22679,15 +23874,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "24d6a45a-aa75-5e91-ba78-74b17d2845f4")
+			(uuid "7174b6aa-f931-5f55-be4d-c247516dd88a")
 		)
 		(pin "2"
-			(uuid "9c6748c8-f4b7-5443-bbe7-55d1df139bab")
+			(uuid "4c4daba1-318f-55eb-a405-2d31f155ff08")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "D21")
+					(reference "D22")
 					(unit 1)
 				)
 			)
@@ -22702,9 +23897,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c6cf5230-da8a-5095-9c9d-c5b03ccbe67f")
+		(uuid "54e957db-11dd-530d-9969-21ed392d81a6")
 	)
-	(label "BACKLIGHT_5_0"
+	(label "BACKLIGHT_7_0"
 		(at 298.45 457.2 180)
 		(fields_autoplaced yes)
 		(effects
@@ -22713,7 +23908,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6bbb7375-5401-52ad-a821-77eb30be63e9")
+		(uuid "551599a9-1052-5ac0-a347-dc9d2a9b0868")
 	)
 	(wire
 		(pts
@@ -22724,7 +23919,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "381f59d9-8481-599a-ad57-b8976cd47287")
+		(uuid "2ebfdef2-7d59-5aec-aca3-fce04920f5d3")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -22734,8 +23929,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0c1d51a5-6123-5498-8c85-0eb33f8ca225")
-		(property "Reference" "#PWR093"
+		(uuid "f29020c5-0622-5806-b1a3-5d323926eb78")
+		(property "Reference" "#PWR100"
 			(at 316.15 458.74 0)
 			(effects
 				(font
@@ -22780,12 +23975,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "db7f8d86-d69f-506a-9536-ceb4fd6fbe1e")
+			(uuid "151f665d-7b66-5a2a-b6a5-49cee2a58a71")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR093")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -22799,8 +23994,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c32ffef7-10d6-5eb9-b6d6-1a9c8b2928d0")
-		(property "Reference" "D22"
+		(uuid "f41b6e8f-c1d6-5f90-a466-4d6092d2455e")
+		(property "Reference" "D23"
 			(at 350.52 454.66 0)
 			(effects
 				(font
@@ -22844,117 +24039,6 @@
 			)
 		)
 		(pin "1"
-			(uuid "7174b6aa-f931-5f55-be4d-c247516dd88a")
-		)
-		(pin "2"
-			(uuid "4c4daba1-318f-55eb-a405-2d31f155ff08")
-		)
-		(instances
-			(project "a320-overhead-elec"
-				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "D22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 346.71 457.2)
-			(xy 344.17 457.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54e957db-11dd-530d-9969-21ed392d81a6")
-	)
-	(label "BACKLIGHT_5_1"
-		(at 344.17 457.2 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "551599a9-1052-5ac0-a347-dc9d2a9b0868")
-	)
-	(wire
-		(pts
-			(xy 354.33 457.2)
-			(xy 356.87 457.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ebfdef2-7d59-5aec-aca3-fce04920f5d3")
-	)
-	(label "BACKLIGHT_5_0"
-		(at 356.87 457.2 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "558049de-5250-5ee3-8054-8e64755f049e")
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 403.86 457.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f41b6e8f-c1d6-5f90-a466-4d6092d2455e")
-		(property "Reference" "D23"
-			(at 403.86 454.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "LED"
-			(at 403.86 462.026 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 403.86 457.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 403.86 457.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 403.86 457.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
 			(uuid "d36a69f8-e0cc-546d-a4ef-ed1ccb9ebb6a")
 		)
 		(pin "2"
@@ -22971,8 +24055,8 @@
 	)
 	(wire
 		(pts
-			(xy 400.05 457.2)
-			(xy 397.51 457.2)
+			(xy 346.71 457.2)
+			(xy 344.17 457.2)
 		)
 		(stroke
 			(width 0)
@@ -22980,8 +24064,8 @@
 		)
 		(uuid "89feb764-89cf-5531-96ff-ca1eaee6f40f")
 	)
-	(label "BACKLIGHT_5_2"
-		(at 397.51 457.2 180)
+	(label "BACKLIGHT_7_1"
+		(at 344.17 457.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -22993,8 +24077,8 @@
 	)
 	(wire
 		(pts
-			(xy 407.67 457.2)
-			(xy 410.21 457.2)
+			(xy 354.33 457.2)
+			(xy 356.87 457.2)
 		)
 		(stroke
 			(width 0)
@@ -23002,8 +24086,8 @@
 		)
 		(uuid "44a12dc0-1f1f-5306-b52a-5cf1eb2627cb")
 	)
-	(label "BACKLIGHT_5_1"
-		(at 410.21 457.2 0)
+	(label "BACKLIGHT_7_0"
+		(at 356.87 457.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -23015,7 +24099,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 457.2 457.2 0)
+		(at 401.32 457.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -23023,7 +24107,7 @@
 		(dnp no)
 		(uuid "36673a0b-3896-5f6a-8d32-828b1e37287b")
 		(property "Reference" "D24"
-			(at 458.3 454.66 0)
+			(at 402.42 454.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23031,7 +24115,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 458.3 462.026 0)
+			(at 402.42 462.026 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23039,7 +24123,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 457.2 457.2 0)
+			(at 401.32 457.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23048,7 +24132,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 457.2 457.2 0)
+			(at 401.32 457.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23057,7 +24141,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 457.2 457.2 0)
+			(at 401.32 457.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23082,8 +24166,8 @@
 	)
 	(wire
 		(pts
-			(xy 453.39 457.2)
-			(xy 450.85 457.2)
+			(xy 397.51 457.2)
+			(xy 394.97 457.2)
 		)
 		(stroke
 			(width 0)
@@ -23091,8 +24175,8 @@
 		)
 		(uuid "52640247-9da4-561b-8a0d-cdde2b2dfc2c")
 	)
-	(label "BACKLIGHT_5"
-		(at 450.85 457.2 180)
+	(label "BACKLIGHT_7"
+		(at 394.97 457.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -23104,8 +24188,8 @@
 	)
 	(wire
 		(pts
-			(xy 461.01 457.2)
-			(xy 463.55 457.2)
+			(xy 405.13 457.2)
+			(xy 407.67 457.2)
 		)
 		(stroke
 			(width 0)
@@ -23113,8 +24197,8 @@
 		)
 		(uuid "34218d39-5268-5e83-af1c-418bc570e007")
 	)
-	(label "BACKLIGHT_5_2"
-		(at 463.55 457.2 0)
+	(label "BACKLIGHT_7_1"
+		(at 407.67 457.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -23123,6 +24207,1329 @@
 			(justify left bottom)
 		)
 		(uuid "fe9c3cc3-04a6-548d-828d-aae183bcd1a0")
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 457.2 457.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d09bf488-23b4-52a0-bd06-c6479e5d9939")
+		(property "Reference" "D25"
+			(at 452.415 454.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 452.415 462.026 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_THT:LED_D3.0mm"
+			(at 457.2 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 457.2 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 457.2 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a651651f-d460-5326-b857-71700c9470ab")
+		)
+		(pin "2"
+			(uuid "866581d4-e139-5e9d-8185-fa55ba93cdbf")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "D25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 453.39 457.2)
+			(xy 450.85 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8afbaf01-fb10-55a1-ba48-01518658e035")
+	)
+	(label "BACKLIGHT_8_0"
+		(at 450.85 457.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "081180aa-bacd-59c5-ab72-c830be200e1d")
+	)
+	(wire
+		(pts
+			(xy 461.01 457.2)
+			(xy 463.55 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af992ace-1847-599c-8a53-6a2b4abf58e7")
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 463.55 457.2 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "40042ab9-55eb-5080-97e2-2af6185180b2")
+		(property "Reference" "#PWR101"
+			(at 468.55 458.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+12V"
+			(at 468.55 456.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 463.55 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 463.55 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 463.55 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d875baa5-181f-5039-a271-f75da7b739f2")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 500.38 457.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4879f469-b3aa-558d-b4ee-08be97ef3a5e")
+		(property "Reference" "D26"
+			(at 500.38 454.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 500.38 462.026 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_THT:LED_D3.0mm"
+			(at 500.38 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 500.38 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 500.38 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1bcca9e4-5d26-5493-a299-f6056770c092")
+		)
+		(pin "2"
+			(uuid "84017eba-31dc-58c3-b6dd-2b1d53864489")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "D26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 496.57 457.2)
+			(xy 494.03 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8444d15-79eb-5ff3-87bb-e78bfd37e329")
+	)
+	(label "BACKLIGHT_8_1"
+		(at 494.03 457.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5360bb70-0dd3-55ae-af5f-db524507d572")
+	)
+	(wire
+		(pts
+			(xy 504.19 457.2)
+			(xy 506.73 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8905a97c-d014-5337-a3fb-1a116972608d")
+	)
+	(label "BACKLIGHT_8_0"
+		(at 506.73 457.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "57a5f966-4361-5bbc-94f4-8514307bfe89")
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 551.18 457.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0cb80fce-3545-55ac-8f2b-7cb485fc6de1")
+		(property "Reference" "D27"
+			(at 552.28 454.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 552.28 462.026 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_THT:LED_D3.0mm"
+			(at 551.18 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 551.18 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 551.18 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "365c7453-9103-567d-bb75-49e6ca1c6931")
+		)
+		(pin "2"
+			(uuid "4ce3fcef-cb30-5b7f-a974-2a0962b8150c")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "D27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 547.37 457.2)
+			(xy 544.83 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b60c9dd3-5c51-5ed8-a0ed-fce2e3ab9af9")
+	)
+	(label "BACKLIGHT_8"
+		(at 544.83 457.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c7b7cdc4-2cc4-5abb-bc2c-d062d35b6acf")
+	)
+	(wire
+		(pts
+			(xy 554.99 457.2)
+			(xy 557.53 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56c5a778-087b-53f0-9625-45c1f200ffe0")
+	)
+	(label "BACKLIGHT_8_1"
+		(at 557.53 457.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ef3ee263-7cbd-56ea-a334-6cee7dc9be26")
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 607.06 457.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5b4d01be-0439-531f-998e-e0fcd7307a43")
+		(property "Reference" "D28"
+			(at 602.275 454.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 602.275 462.026 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_THT:LED_D3.0mm"
+			(at 607.06 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 607.06 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 607.06 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "86202f34-a1bf-51cd-abd8-a100bf984b7a")
+		)
+		(pin "2"
+			(uuid "476da18a-bb55-5895-b2ec-ec889a6e236a")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "D28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 603.25 457.2)
+			(xy 600.71 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aafdcd50-a228-5655-a3c2-cd0853d3fc40")
+	)
+	(label "BACKLIGHT_9_0"
+		(at 600.71 457.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e0ce7fb0-0bd8-5602-9e92-5696b64f20e7")
+	)
+	(wire
+		(pts
+			(xy 610.87 457.2)
+			(xy 613.41 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa50293d-bdeb-5e40-850e-f688c711b59a")
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 613.41 457.2 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "50f03cf3-fd6b-53a2-8be4-573f0a909185")
+		(property "Reference" "#PWR102"
+			(at 618.41 458.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+12V"
+			(at 618.41 456.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 613.41 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 613.41 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 613.41 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5e130b27-e61f-5b74-8b03-368f85b5daea")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 650.24 457.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "beaeced6-cea4-52e3-97b4-e52dc3bd7b3f")
+		(property "Reference" "D29"
+			(at 650.24 454.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 650.24 462.026 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_THT:LED_D3.0mm"
+			(at 650.24 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 650.24 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 650.24 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "99a9f236-fa60-56de-abce-375fb03124bd")
+		)
+		(pin "2"
+			(uuid "4c70e384-0251-5901-b682-f782f2d21a9b")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "D29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 646.43 457.2)
+			(xy 643.89 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18ac407d-b3a6-583c-89a8-fc6a9f26382a")
+	)
+	(label "BACKLIGHT_9_1"
+		(at 643.89 457.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "44fa3f52-ddae-502f-9b6d-9965168ef20d")
+	)
+	(wire
+		(pts
+			(xy 654.05 457.2)
+			(xy 656.59 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4cc359f-1712-5184-b964-bacbedfccb8c")
+	)
+	(label "BACKLIGHT_9_0"
+		(at 656.59 457.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d30327b9-a6eb-5e72-9f49-482e9e731224")
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 703.58 457.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "350a3633-2c5c-54ec-b35b-3f24f413e22f")
+		(property "Reference" "D30"
+			(at 704.68 454.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 704.68 462.026 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_THT:LED_D3.0mm"
+			(at 703.58 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 703.58 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 703.58 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8f3c33e7-521b-560d-abee-5c480e7cd481")
+		)
+		(pin "2"
+			(uuid "28066633-ce12-5218-9771-881592a0cfeb")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "D30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 699.77 457.2)
+			(xy 697.23 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7eb52cd6-11a6-5fee-95b1-07ff15bc828c")
+	)
+	(label "BACKLIGHT_9"
+		(at 697.23 457.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "10bfba3a-79a5-53d6-83b6-abc3a0456a9e")
+	)
+	(wire
+		(pts
+			(xy 707.39 457.2)
+			(xy 709.93 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df843594-95a7-5187-bada-2e5507d039cd")
+	)
+	(label "BACKLIGHT_9_1"
+		(at 709.93 457.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a9e5d37c-1462-55fe-9ed1-3c2597c6351f")
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 27.94 492.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "b5d8e83e-a355-5354-8432-bf87f78cca05")
+		(property "Reference" "H1"
+			(at 27.94 490.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 27.94 496.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 27.94 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 27.94 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 27.94 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 38.1 492.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c3137c7-2cbb-566c-a3cd-5ccece62a2ae")
+		(property "Reference" "H2"
+			(at 38.1 490.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 38.1 496.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 38.1 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 38.1 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 38.1 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 48.26 492.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c0934b7d-8e14-5142-88fd-88bcb634ebb4")
+		(property "Reference" "H3"
+			(at 48.26 490.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 48.26 496.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 48.26 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 48.26 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 48.26 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 58.42 492.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "f82cec7c-3d05-500d-844f-7e8eb03f83db")
+		(property "Reference" "H4"
+			(at 58.42 490.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 58.42 496.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 58.42 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 58.42 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 58.42 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 68.58 492.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "8db628eb-0464-563c-8e4e-0efcf024a041")
+		(property "Reference" "H5"
+			(at 68.58 490.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 68.58 496.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 68.58 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 68.58 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 68.58 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "H5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 78.74 492.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "bf395f87-d740-5e81-a079-df56817a7b64")
+		(property "Reference" "H6"
+			(at 78.74 490.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 78.74 496.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 78.74 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 78.74 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 78.74 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "H6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 88.9 492.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "e11e2de9-6508-55d9-9639-b43ee25b3184")
+		(property "Reference" "H7"
+			(at 88.9 490.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 88.9 496.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 88.9 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 88.9 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 88.9 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "H7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 99.06 492.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ae22b02c-6b71-55ca-8a83-08a857791f6b")
+		(property "Reference" "H8"
+			(at 99.06 490.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 99.06 496.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 99.06 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 99.06 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 99.06 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "H8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 109.22 492.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "aad19c15-18b7-5034-9f53-a290af9b8792")
+		(property "Reference" "H9"
+			(at 109.22 490.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 109.22 496.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 109.22 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 109.22 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 109.22 492.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "H9")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

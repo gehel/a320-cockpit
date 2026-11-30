@@ -1,21 +1,138 @@
-"""Layout of a panel: how its faceplate is cut to fit the printer.
+"""Layout of a panel: where its board's parts go, and how its faceplate is cut to fit the printer.
 
 Coordinates are the faceplate's: millimetres from its bottom-left corner, y up.
 
-Faceplates wider than the printer's bed are cut in pieces, between holes and
-labels.
+The board's front faces the faceplate. The parts mounted through the faceplate
+(switches, Korrys, pots, selectors, display digits) sit there at the panel's
+positions, with the backlight LEDs and the mounting holes. Everything else
+(chips, resistors, capacitors, connectors) goes on the back, each part where
+it fits closest to the parts it connects to.
+
+Every board spans the same columns, as wide as the widest panel needs, and is
+as tall as its own parts need. Faceplates wider than the printer's bed are cut
+in pieces, between holes and labels; each piece gets its own screws to the
+board, which holds the pieces together.
 """
 
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from itertools import pairwise
 
-from panel.commons.geometry import Box
+from panel.commons import Component
+from panel.commons.electronics import FOOTPRINTS, Backlight, PanelCircuit
+from panel.commons.geometry import Box, Point, segment_distance
+from panel.commons.kicad.board import Placement
+from panel.commons.kicad.footprints import Footprints
+from panel.commons.kicad.schematic import POWER_NETS, Part
 
 PRINT_BED = (250.0, 210.0)  # Prusa MK3S
 PRINT_MARGIN = 3.0  # left free around a piece on the bed
+PLATE_MARGIN = 3.0  # faceplate edge to board edge
+EDGE_MARGIN = 1.0  # board edge to part keepouts
+CLEARANCE = 1.0  # between parts' keepouts
 CUT_CLEARANCE = 1.0  # faceplate cut to holes and labels
+SCREW_INSET = 5.0  # screw center to board edge or faceplate cut
+SCREW_PITCH = 160.0  # at most between screws along a piece's edge
+SCREW_SEARCH = 40.0  # how far a screw may move from its ideal spot
+SCREW_CLEARANCE = 4.0  # screw center to faceplate lines
+SCREW_DIA = 6.6  # the countersunk head, as screw_head_dia in panels.scad
+TEXT_SIZE = 1.5  # the board's silkscreen text, as in kicad.board
+GROWTH = 5.0  # board growth when the back parts don't fit
+GRID = 1.27  # back parts' positions
+CELL = 0.635  # occupancy grid
+ORIGIN = (50.0, 40.0)  # where the faceplate's top-left corner lands on the KiCad page
+
+# Footprints whose origin isn't their center: the offset from origin to center, in footprint coordinates
+ANCHORS = {FOOTPRINTS['digit']: (3.81, 5.08), FOOTPRINTS['led']: (1.27, 0.0)}
+
+
+class NoRoom(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Spot:
+    """Where a footprint's origin goes, in faceplate coordinates, and on which side."""
+
+    x: float
+    y: float
+    back: bool = False
+
+
+@dataclass
+class Layout:
+    board: Box
+    cuts: list[float]  # x of each faceplate cut, left to right
+    screws: list[Point]
+    leds: list[Point]
+    circuit: PanelCircuit
+    spots: dict[str, Spot]
+    keepouts: dict[str, Box]  # each part's, front and back
+    height: float  # the faceplate's
+    title: Point | None = None  # where the board's title goes, on the back
+
+    def texts(self) -> list[tuple[str, float, float, bool]]:
+        """The board's silkscreen texts: its title on the back."""
+        if self.title is None:
+            return []
+        return [(self.circuit.title, *board_point(self.title, self.height), True)]
+
+    def pieces(self, width: float) -> list[Box]:
+        """The faceplate pieces, left to right, each a little larger than the plate on its outer sides."""
+        edges = [-1.0, *self.cuts, width + 1]
+        return [Box(left, -1, right, self.height + 1) for left, right in pairwise(edges)]
+
+    def placements(self) -> dict[str, Placement]:
+        """The parts' places on the KiCad board: y down, the faceplate's top-left corner at ORIGIN."""
+        return {
+            ref: Placement(*board_point((spot.x, spot.y), self.height), spot.back) for ref, spot in self.spots.items()
+        }
+
+    def outline(self) -> tuple[float, float, float, float]:
+        left, top = board_point((self.board.min_x, self.board.max_y), self.height)
+        right, bottom = board_point((self.board.max_x, self.board.min_y), self.height)
+        return left, top, right, bottom
+
+
+def board_point(point: Point, height: float) -> Point:
+    """A faceplate point on the KiCad board."""
+    return round(ORIGIN[0] + point[0], 4), round(ORIGIN[1] + height - point[1], 4)
+
+
+def front_spot(part: Part) -> Spot:
+    assert part.position, part.ref
+    ax, ay = ANCHORS.get(part.footprint, (0.0, 0.0))
+    return Spot(part.position[0] - ax, part.position[1] + ay)
+
+
+def keepout(part: Part, spot: Spot, footprints: Footprints) -> Box:
+    """The area a part takes, in faceplate coordinates. Footprints are y down; a back one is flipped top to bottom."""
+    box = footprints[part.footprint].keepout
+    if spot.back:
+        return box.shift(spot.x, spot.y)
+    return Box(spot.x + box.min_x, spot.y - box.max_y, spot.x + box.max_x, spot.y - box.min_y)
+
+
+def front_span(parts: Sequence[Part], footprints: Footprints) -> Box | None:
+    """The area the front parts take, with the board's edge margin."""
+    boxes = [keepout(part, front_spot(part), footprints) for part in parts if part.position]
+    if not boxes:
+        return None
+    span = boxes[0]
+    for box in boxes[1:]:
+        span = span.union(box)
+    return span.grow(EDGE_MARGIN)
+
+
+def columns(spans: Sequence[Box | None], width: float) -> tuple[float, float]:
+    """The x range every board spans: the union of the panels' needs."""
+    found = [span for span in spans if span]
+    left = min((span.min_x for span in found), default=width / 2)
+    right = max((span.max_x for span in found), default=width / 2)
+    return max(PLATE_MARGIN, left), min(width - PLATE_MARGIN, right)
 
 
 def faceplate_cuts(width: float, height: float, keepouts: Sequence[Box]) -> list[float]:
@@ -38,3 +155,243 @@ def faceplate_cuts(width: float, height: float, keepouts: Sequence[Box]) -> list
         else:
             raise ValueError(f'no straight cut between the holes and labels for piece {i} of the faceplate')
     return cuts
+
+
+def _screws(
+    board: Box,
+    cuts: Sequence[float],
+    width: float,
+    faceplate: Sequence[Box],
+    lines: Sequence[tuple[Point, Point]],
+    parts: Sequence[Box],
+) -> list[Point]:
+    """Screws for each faceplate piece, near the corners of the board behind it, and along its long edges."""
+    edges = [0.0, *cuts, width]
+    head = SCREW_DIA / 2
+    mounting = 3.45 + CLEARANCE  # the mounting hole footprint's courtyard
+    screws: list[Point] = []
+    for left, right in pairwise(edges):
+        area = Box(
+            max(left, board.min_x) + SCREW_INSET,
+            board.min_y + SCREW_INSET,
+            min(right, board.max_x) - SCREW_INSET,
+            board.max_y - SCREW_INSET,
+        )
+        nx = max(2, math.ceil((area.max_x - area.min_x) / SCREW_PITCH) + 1)
+        ny = max(2, math.ceil((area.max_y - area.min_y) / SCREW_PITCH) + 1)
+        xs = [area.min_x + (area.max_x - area.min_x) * i / (nx - 1) for i in range(nx)]
+        ys = [area.min_y + (area.max_y - area.min_y) * j / (ny - 1) for j in range(ny)]
+        targets = [(x, y) for y in ys for x in xs if x in (xs[0], xs[-1]) or y in (ys[0], ys[-1])]
+        found = 0
+        for tx, ty in targets:
+            near = Box.around(tx, ty, SCREW_SEARCH + 10)
+            plate = [box for box in faceplate if box.overlaps(near)]
+            board_parts = [box for box in parts if box.overlaps(near)]
+            near_lines = [
+                line for line in lines if Box.around(*line[0], 0).union(Box.around(*line[1], 0)).overlaps(near)
+            ]
+            steps = int(SCREW_SEARCH)
+            candidates = sorted(
+                (
+                    (tx + dx, ty + dy)
+                    for dx in range(-steps, steps + 1)
+                    for dy in range(-steps, steps + 1)
+                    if dx * dx + dy * dy <= steps * steps
+                ),
+                key=lambda p: (p[0] - tx) ** 2 + (p[1] - ty) ** 2,
+            )
+            for x, y in candidates:
+                if not (area.min_x <= x <= area.max_x and area.min_y <= y <= area.max_y):
+                    continue
+                if any(math.hypot(x - sx, y - sy) < SCREW_PITCH / 4 for sx, sy in screws):
+                    continue
+                if any(box.overlaps(Box.around(x, y, head + CLEARANCE)) for box in plate):
+                    continue
+                if any(segment_distance(x, y, *line) < SCREW_CLEARANCE for line in near_lines):
+                    continue
+                if any(box.overlaps(Box.around(x, y, mounting)) for box in board_parts):
+                    continue
+                screws.append((x, y))
+                found += 1
+                break
+        if found < 3:
+            raise NoRoom(f'only {found} screws fit behind the faceplate piece from x = {left} to {right}')
+    return screws
+
+
+def _leds(board: Box, backlight: Backlight, obstacles: Sequence[Box], footprints: Footprints) -> list[Point]:
+    """Backlight LEDs on a grid over the board, each moved to the nearest free spot of its cell."""
+    led = Part('D', 'Device:LED', 'LED', FOOTPRINTS['led'], {}, position=(0, 0))
+    led_box = keepout(led, front_spot(led), footprints).grow(CLEARANCE)
+    inner = board.grow(-EDGE_MARGIN)
+    nx = max(1, round((board.max_x - board.min_x) / backlight.pitch))
+    ny = max(1, round((board.max_y - board.min_y) / backlight.pitch))
+    cell_x, cell_y = (board.max_x - board.min_x) / nx, (board.max_y - board.min_y) / ny
+    rows = []
+    for j in range(ny):
+        row = []
+        for i in range(nx):
+            cx, cy = board.min_x + (i + 0.5) * cell_x, board.min_y + (j + 0.5) * cell_y
+            cell = Box.around(cx, cy, cell_x / 2, cell_y / 2)
+            near = [box for box in obstacles if box.overlaps(cell.grow(5))]
+            candidates = sorted(
+                (
+                    (cx + dx / 2, cy + dy / 2)
+                    for dx in range(-int(cell_x), int(cell_x) + 1)
+                    for dy in range(-int(cell_y), int(cell_y) + 1)
+                ),
+                key=lambda p: (p[0] - cx) ** 2 + (p[1] - cy) ** 2,
+            )
+            for x, y in candidates:
+                box = led_box.shift(x, y)
+                if inner.contains(box) and not any(box.overlaps(other) for other in near):
+                    row.append((x, y))
+                    break
+        # Snake through the rows, so that each string's LEDs are neighbours
+        rows.append(row if j % 2 == 0 else row[::-1])
+    leds = [led for row in rows for led in row]
+    return leds[: len(leds) - len(leds) % backlight.leds_per_string]
+
+
+class _Occupancy:
+    """The board's static obstacles on a fine grid, with a summed-area table for quick area checks."""
+
+    def __init__(self, area: Box, obstacles: Sequence[Box]):
+        self.area = area
+        self.nx = int((area.max_x - area.min_x) / CELL) + 1
+        self.ny = int((area.max_y - area.min_y) / CELL) + 1
+        blocked = [[0] * self.nx for _ in range(self.ny)]
+        for box in obstacles:
+            i0, i1, j0, j1 = self._cells(box)
+            for j in range(max(0, j0), min(self.ny, j1)):
+                row = blocked[j]
+                for i in range(max(0, i0), min(self.nx, i1)):
+                    row[i] = 1
+        self.sums = [[0] * (self.nx + 1) for _ in range(self.ny + 1)]
+        for j in range(self.ny):
+            total = 0
+            for i in range(self.nx):
+                total += blocked[j][i]
+                self.sums[j + 1][i + 1] = self.sums[j][i + 1] + total
+
+    def _cells(self, box: Box) -> tuple[int, int, int, int]:
+        return (
+            math.floor((box.min_x - self.area.min_x) / CELL),
+            math.ceil((box.max_x - self.area.min_x) / CELL),
+            math.floor((box.min_y - self.area.min_y) / CELL),
+            math.ceil((box.max_y - self.area.min_y) / CELL),
+        )
+
+    def free(self, box: Box) -> bool:
+        if not self.area.contains(box):
+            return False
+        i0, i1, j0, j1 = self._cells(box)
+        i0, j0, i1, j1 = max(0, i0), max(0, j0), min(self.nx, i1), min(self.ny, j1)
+        s = self.sums
+        return s[j1][i1] - s[j0][i1] - s[j1][i0] + s[j0][i0] == 0
+
+
+class _Back:
+    """The back of the board, filling up: free spots for parts and text."""
+
+    def __init__(self, board: Box, front: Sequence[Box]):
+        self.area = board.grow(-EDGE_MARGIN)
+        self.occupancy = _Occupancy(self.area, [box.grow(CLEARANCE) for box in front])
+        self.placed: list[Box] = []
+
+    def find(self, box: Box, target: Point) -> Point | None:
+        """The grid point closest to `target` where `box` (relative to the point) fits, and take it."""
+        cx, cy = box.center
+        lo_x, hi_x = self.area.min_x - box.min_x, self.area.max_x - box.max_x
+        lo_y, hi_y = self.area.min_y - box.min_y, self.area.max_y - box.max_y
+        candidates = sorted(
+            (
+                (round(i * GRID, 4), round(j * GRID, 4))
+                for i in range(math.ceil(lo_x / GRID), math.floor(hi_x / GRID) + 1)
+                for j in range(math.ceil(lo_y / GRID), math.floor(hi_y / GRID) + 1)
+            ),
+            key=lambda p: ((p[0] + cx - target[0]) ** 2 + (p[1] + cy - target[1]) ** 2, p),
+        )
+        for x, y in candidates:
+            placed = box.shift(x, y)
+            grown = placed.grow(CLEARANCE)
+            if self.occupancy.free(placed) and not any(grown.overlaps(other) for other in self.placed):
+                self.placed.append(placed)
+                return x, y
+        return None
+
+
+def _place_back(
+    circuit: PanelCircuit, back: _Back, spots: dict[str, Spot], boxes: dict[str, Box], footprints: Footprints
+) -> None:
+    """Place the back parts, each where it fits closest to the parts it shares signals with."""
+    parts = [part for part in circuit.parts if part.footprint and not part.ref.startswith('#')]
+    by_net: dict[str, list[str]] = {}
+    for part in parts:
+        for net in part.nets.values():
+            by_net.setdefault(net, []).append(part.ref)
+    for part in parts:
+        if part.ref in spots:
+            continue
+        if part.near:
+            target = boxes[part.near].center
+        else:
+            others = {ref for net in part.nets.values() if net not in POWER_NETS for ref in by_net[net]}
+            centers = [boxes[ref].center for ref in sorted(others) if ref in boxes]
+            target = (
+                (sum(c[0] for c in centers) / len(centers), sum(c[1] for c in centers) / len(centers))
+                if centers
+                else back.area.center
+            )
+        box = footprints[part.footprint].keepout
+        spot = back.find(box, target)
+        if spot is None:
+            raise NoRoom(f'no room for {part.ref} ({part.footprint}) on the back of the board')
+        spots[part.ref] = Spot(*spot, back=True)
+        boxes[part.ref] = box.shift(*spot)
+
+
+def lay_out(
+    width: float,
+    height: float,
+    components: Sequence[Component],
+    board_columns: tuple[float, float],
+    build: Callable[[Sequence[Point], Sequence[Point]], PanelCircuit],
+    backlight: Backlight | None,
+    footprints: Footprints | None = None,
+) -> Layout:
+    """Lay out a panel: cut its faceplate, then size its board, put in the screws, the backlight and the back parts.
+
+    `build(leds, screws)` makes the panel's circuit with those backlight LEDs and mounting holes.
+    """
+    footprints = footprints or Footprints()
+    faceplate = [box for component in components for box in component.keepouts()]
+    lines = [line for component in components for line in component.segments()]
+    cuts = faceplate_cuts(width, height, faceplate)
+    front = [part for part in build((), ()).parts if part.position]
+    front_boxes = [keepout(part, front_spot(part), footprints) for part in front]
+    span = front_span(front, footprints) or Box(0, height / 2, width, height / 2)
+    bottom, top = max(PLATE_MARGIN, span.min_y), min(height - PLATE_MARGIN, span.max_y)
+    while True:
+        board = Box(board_columns[0], bottom, board_columns[1], top)
+        try:
+            screws = _screws(board, cuts, width, faceplate, lines, front_boxes)
+            screw_boxes = [Box.around(x, y, 3.45) for x, y in screws]
+            leds = _leds(board, backlight, front_boxes + screw_boxes, footprints) if backlight else []
+            circuit = build(leds, screws)
+            spots = {part.ref: front_spot(part) for part in circuit.parts if part.position}
+            boxes = {ref: keepout(part, spots[ref], footprints) for part in circuit.parts if (ref := part.ref) in spots}
+            back = _Back(board, list(boxes.values()))
+            _place_back(circuit, back, spots, boxes, footprints)
+            # The title, bottom left on the back, as KiCad prints the back mirrored
+            half_width = len(circuit.title) * TEXT_SIZE * 0.5
+            title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), (board.max_x, board.min_y))
+            return Layout(board, cuts, screws, leds, circuit, spots, boxes, height, title)
+        except NoRoom as error:
+            room_bottom, room_top = bottom - PLATE_MARGIN, height - PLATE_MARGIN - top
+            if room_bottom <= 0 and room_top <= 0:
+                raise NoRoom(f'{error}, and the board is as tall as the faceplate') from error
+            if room_top >= room_bottom:
+                top = min(top + GROWTH, height - PLATE_MARGIN)
+            else:
+                bottom = max(bottom - GROWTH, PLATE_MARGIN)

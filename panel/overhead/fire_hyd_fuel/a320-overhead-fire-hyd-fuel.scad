@@ -31,6 +31,17 @@ translate([156.2, 15.9]) korry_hole();
 translate([186.4, 15.9]) korry_hole();
 translate([231.7, 15.9]) korry_hole();
 translate([260.0, 15.9]) korry_hole();
+translate([13.0, 9.9]) screw_hole();
+translate([140.5, 30.9]) screw_hole();
+translate([15.0, 95.65]) screw_hole();
+translate([140.5, 95.65]) screw_hole();
+translate([39.0, 181.4]) screw_hole();
+translate([139.5, 181.4]) screw_hole();
+translate([293.0, 9.9]) screw_hole();
+translate([180.5, 95.65]) screw_hole();
+translate([293.0, 105.65]) screw_hole();
+translate([179.5, 181.4]) screw_hole();
+translate([270.0, 181.4]) screw_hole();
 }
 line([5, 133.0], [305, 133.0]);
 line([5, 67.3], [305, 67.3]);
