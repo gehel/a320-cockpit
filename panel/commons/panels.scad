@@ -19,9 +19,14 @@ pot_dia_big=12;
 display_digit_pitch=10.5;
 display_height=12;
 
-// Rotary selector (1P12T, 3/8" bushing), positions spread over selector_span degrees
-selector_dia=10;
+// Rotary selector: a Lorlin CK series 1P12T switch (the board's footprint), M10 x 0.75 bushing.
+// Its anti-rotation pin goes through a hole beside the bushing, in the gap between positions
+// 1 and 12: to the right, as the board's footprint is placed. Positions spread over selector_span degrees.
+selector_dia=10.3;
 selector_dia_big=16;
+selector_pin_dia=3.2;
+selector_pin_distance=9.5;
+selector_pin_angle=0;
 selector_span=90;
 
 tolerance=.1;
@@ -168,6 +173,8 @@ module selector_hole() {
             cylinder(h=backplate_thickness+2, d=selector_dia+tolerance);
         up(1)
             cylinder(h=backplate_thickness, d=selector_dia_big);
+        rotate(selector_pin_angle) translate([selector_pin_distance, 0]) down(1)
+            cylinder(h=backplate_thickness+2, d=selector_pin_dia+tolerance);
     }
 }
 

@@ -101,7 +101,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - Korry: 10×10 mm cut-out.
   - Toggle switch: 12 mm through-hole, counterbored to 20 mm from 1 mm up. Only 1 mm of plate remains for the switch nut to clamp.
   - Potentiometer: 7 mm through-hole with a 12 mm counterbore, same idea.
-  - Rotary selector: 10 mm through-hole with a 16 mm counterbore. Position labels spread over `selector_span` = 90°, with a tick each. The board's rotary footprint matches the Lorlin CK series, whose datasheet asks for a 10.3 mm hole (M10 × 0.75 bushing) and a 3.2 mm hole for the anti-rotation pin, 9.5 mm from the center: the faceplate doesn't follow it yet.
+  - Rotary selector: the Lorlin CK series the board's footprint matches. A 10.3 mm through-hole for its M10 × 0.75 bushing, with a 16 mm counterbore, and a 3.2 mm hole for its anti-rotation pin, 9.5 mm right of the center (`selector_pin_angle`): the pin sits in the gap between positions 1 and 12, which the footprint puts on the right. Position labels spread over `selector_span` = 90°, with a tick each; spans past 160° would reach the pin's hole.
   - 7-segment display: a window through the plate, `digits` × 10.5 mm + 2 mm wide and 12 mm high, for Kingbright SC39-11 digits (10.5 × 13.5 mm bodies) behind it. The label goes above, the unit to the right.
   - `tolerance` is added to through-holes only.
 - Coordinates are in millimetres, origin at the panel's bottom-left, Y up (OpenSCAD convention). KiCad uses Y down, so placing footprints from the same description needs a Y flip.

@@ -370,7 +370,8 @@ class RotarySelector(PositionedComponent):
 
     def _keepouts(self) -> list[Box]:
         span = self.span or 90
-        boxes = [Box.around(0, 0, 11), *_text(0, 19, self.text)]
+        # The counterbore, the ticks, and the anti-rotation pin's hole to the right
+        boxes = [Box.around(0, 0, 12), *_text(0, 19, self.text)]
         for i, position in enumerate(self.positions):
             angle = math.radians(90 + span / 2 - i * span / (len(self.positions) - 1))
             boxes += _text(15 * math.cos(angle), 15 * math.sin(angle), position, valign='center')
