@@ -108,6 +108,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - Each component also gives `keepouts()`, the boxes its hole and markings take (text sizes estimated with `CHAR_WIDTH` and `LINE_HEIGHT`; boxed labels count, open lines don't), and `segments()`, the lines it draws. Cuts stay out of keepouts; screws stay out of both.
 - `ScrewHole`: a countersunk M3 hole (`screw_hole()`, for a flat head screw into the board's standoff). `Panel.faceplate_components()` adds one at each of the layout's screws.
 - Physical dimensions all live at the top of `panels.scad`:
+  - `board_gap`: 12 mm from the board's front to the faceplate's back, set by the toggle switches (MobiFlight's 12 mm panel-mount toggle): the standoffs' length, and the height every front part must fit under.
   - Korry: 10×10 mm cut-out.
   - Toggle switch: 12 mm through-hole, counterbored to 20 mm from 1 mm up. Only 1 mm of plate remains for the switch nut to clamp.
   - Potentiometer: 7 mm through-hole with a 12 mm counterbore, same idea.
@@ -153,7 +154,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 1. **Faceplate cuts** (`faceplate_cuts`): straight vertical cuts, as close to equal pieces as possible, outside every keepout grown by 1 mm. Each piece fits `PRINT_BED` (Prusa MK3S, 250 × 210 mm) less `PRINT_MARGIN`: every panel is cut once.
 2. **Board size.** Every board spans the same columns (`board_columns()` in `panel.py`: the union of every panel's front parts), so the boards are all 290 mm wide. Each is as tall as its front parts need, grown 5 mm at a time while the rest doesn't fit, and stays 3 mm inside the faceplate.
-3. **Screws** (`_screws`): at least 3 per faceplate piece, near the corners of the board behind it (and every `SCREW_PITCH` along long edges), moved to the nearest spot clear of the faceplate's holes, labels and lines and of the board's front parts. The board holds the pieces together. The standoff length (switch body height) isn't derived.
+3. **Screws** (`_screws`): at least 3 per faceplate piece, near the corners of the board behind it (and every `SCREW_PITCH` along long edges), moved to the nearest spot clear of the faceplate's holes, labels and lines and of the board's front parts. The board holds the pieces together. The standoffs are `board_gap` (12 mm) long.
 4. **Backlight** (`_leds`): one LED per `pitch` cell, moved to the nearest free spot of its cell, chained into strings snaking through the rows. LEDs past a whole number of strings are dropped.
 5. **Back parts** (`_place_back`): everything without a position, flipped onto the back as KiCad flips footprints. In circuit order, each goes to the free 1.27 mm grid point closest to its `near` part, or to the centroid of the parts it shares signal nets with.
 6. **I/O map** (`_place_io`): the `io_blocks` on the back silkscreen, in 1 mm text. Each section starts as close to its cable's connector as it fits, and its next blocks go to its right as read from the back. Text only avoids what comes through from the front (pads, cutouts and screw heads: `silk_keepouts`), the back parts and the board edge, so it can sit behind a front part's body. If it doesn't fit, the board grows: ELEC is 5 mm taller for it. Then the board's title, if it fits.

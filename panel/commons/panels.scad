@@ -2,6 +2,9 @@ include <BOSL2/std.scad>
 
 
 backplate_thickness=3;
+// From the board's front to the faceplate's back, the standoffs' length: set by the toggle
+// switches (MobiFlight's 12 mm panel-mount toggle). Every part on the board's front fits under it.
+board_gap=12;
 outline_height=.4;
 outline_width=.4;
 outline_distance=3;
