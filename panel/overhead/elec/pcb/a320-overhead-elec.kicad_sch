@@ -1461,628 +1461,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R_Network08"
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "RN"
-				(at -12.7 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "R_Network08"
-				(at 10.16 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Resistor_THT:R_Array_SIP9"
-				(at 12.065 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "8 resistor network, star topology, bussed resistors, small symbol"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "R network star-topology"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "R?Array?SIP*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "R_Network08_0_1"
-				(rectangle
-					(start -11.43 -3.175)
-					(end 8.89 3.175)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -10.922 1.524)
-					(end -9.398 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -10.16 2.286)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -10.16 1.524)
-						(xy -10.16 2.286)
-						(xy -7.62 2.286)
-						(xy -7.62 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -10.16 -2.54)
-						(xy -10.16 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -8.382 1.524)
-					(end -6.858 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -7.62 2.286)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -7.62 1.524)
-						(xy -7.62 2.286)
-						(xy -5.08 2.286)
-						(xy -5.08 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -7.62 -2.54)
-						(xy -7.62 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -5.842 1.524)
-					(end -4.318 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -5.08 2.286)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 1.524)
-						(xy -5.08 2.286)
-						(xy -2.54 2.286)
-						(xy -2.54 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 -2.54)
-						(xy -5.08 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -3.302 1.524)
-					(end -1.778 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -2.54 2.286)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 1.524)
-						(xy -2.54 2.286)
-						(xy 0 2.286)
-						(xy 0 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 -2.54)
-						(xy -2.54 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.762 1.524)
-					(end 0.762 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 2.286)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.524)
-						(xy 0 2.286)
-						(xy 2.54 2.286)
-						(xy 2.54 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -2.54)
-						(xy 0 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 1.778 1.524)
-					(end 3.302 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.54 2.286)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 1.524)
-						(xy 2.54 2.286)
-						(xy 5.08 2.286)
-						(xy 5.08 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 -2.54)
-						(xy 2.54 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 4.318 1.524)
-					(end 5.842 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 5.08 2.286)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 5.08 1.524)
-						(xy 5.08 2.286)
-						(xy 7.62 2.286)
-						(xy 7.62 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 5.08 -2.54)
-						(xy 5.08 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 6.858 1.524)
-					(end 8.382 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 7.62 -2.54)
-						(xy 7.62 -3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_Network08_1_1"
-				(pin passive line
-					(at -10.16 5.08 270)
-					(length 2.54)
-					(name "common"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 -5.08 90)
-					(length 1.27)
-					(name "R1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 -5.08 90)
-					(length 1.27)
-					(name "R2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 90)
-					(length 1.27)
-					(name "R3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -2.54 -5.08 90)
-					(length 1.27)
-					(name "R4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -5.08 90)
-					(length 1.27)
-					(name "R5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -5.08 90)
-					(length 1.27)
-					(name "R6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -5.08 90)
-					(length 1.27)
-					(name "R7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -5.08 90)
-					(length 1.27)
-					(name "R8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Display_Character:SC39-11EWA"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -11477,16 +10855,16 @@
 		(uuid "90eab3e6-1c9f-553b-bbfe-2e2a2230cb7c")
 	)
 	(symbol
-		(lib_id "Device:R_Network08")
-		(at 109.22 170.18 0)
+		(lib_id "Device:R")
+		(at 99.06 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bfc7855e-5b57-500b-afa2-e43f7d2c6764")
-		(property "Reference" "RN1"
-			(at 107.95 154.02 0)
+		(uuid "4d1fa14b-0845-50c1-bc37-7279ec945f4e")
+		(property "Reference" "R1"
+			(at 99.06 155.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11494,24 +10872,15 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 107.95 200.48 0)
+			(at 99.06 198.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Array_SIP9"
-			(at 109.22 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 109.22 170.18 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11519,8 +10888,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "8 resistor network, star topology, bussed resistors, small symbol"
-			(at 109.22 170.18 0)
+		(property "Datasheet" "~"
+			(at 99.06 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11529,36 +10907,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5726cb2c-40dd-5512-b011-dde5d5fc00bd")
+			(uuid "be6e7b52-22ff-5c79-81ac-62a04827703c")
 		)
 		(pin "2"
-			(uuid "f77e6809-f4b1-590c-9428-e56baae1018a")
-		)
-		(pin "3"
-			(uuid "d6dfb0e6-f437-5be6-95a8-12e67374f61d")
-		)
-		(pin "4"
-			(uuid "2f589e6c-49b3-55f4-94b5-fba5059f9f70")
-		)
-		(pin "5"
-			(uuid "0d5d251a-59aa-56d3-a8bb-8dd93b80a639")
-		)
-		(pin "6"
-			(uuid "56266faf-f5cc-588c-ac8d-6c0d9bd948fe")
-		)
-		(pin "7"
-			(uuid "4b1e3b83-d4de-51b2-8607-4cbfe7d10c6f")
-		)
-		(pin "8"
-			(uuid "2838ecce-2bfd-5d5d-ad2e-eb67ab39a141")
-		)
-		(pin "9"
-			(uuid "4353c018-928d-5c41-b7df-7b5f4e450718")
+			(uuid "1f83514d-c36b-54ff-9d89-51c5b2d0b348")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "RN1")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -11566,26 +10923,26 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 165.1)
-			(xy 99.06 162.56)
+			(xy 99.06 166.37)
+			(xy 99.06 163.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e46042dd-8d1d-5889-886c-b5c6dc6be1aa")
+		(uuid "f1cd6d36-6bfa-5444-b50f-20c12404c352")
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 99.06 162.56 0)
+		(at 99.06 163.83 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "186c5072-231d-5b63-ac93-91c5b4c8c061")
+		(uuid "a228fb2e-5350-56df-83c0-ac7db635b3d1")
 		(property "Reference" "#PWR050"
-			(at 99.06 159.1 0)
+			(at 99.06 160.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11594,7 +10951,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 99.06 157.29 0)
+			(at 99.06 158.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11602,7 +10959,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 162.56 0)
+			(at 99.06 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11611,7 +10968,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 162.56 0)
+			(at 99.06 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11620,7 +10977,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 99.06 162.56 0)
+			(at 99.06 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11629,7 +10986,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e8fee266-61e6-58d0-9d17-369d270448de")
+			(uuid "0ce8fd27-540b-53fb-aa8f-76f8dc2ad440")
 		)
 		(instances
 			(project "a320-overhead-elec"
@@ -11642,17 +10999,17 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 175.26)
-			(xy 99.06 177.8)
+			(xy 99.06 173.99)
+			(xy 99.06 176.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "97526145-1cc2-57a9-a0f1-799df367d076")
+		(uuid "926521dc-5e65-5da8-a19a-4f0e2d01022c")
 	)
 	(label "COMMERCIAL_PUSH"
-		(at 99.06 177.8 270)
+		(at 99.06 176.53 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11660,189 +11017,35 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "16a78c80-a6e0-5221-bc52-d0cb5da7d55d")
-	)
-	(wire
-		(pts
-			(xy 101.6 175.26)
-			(xy 101.6 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e98e3be-3944-5c37-805b-b8e8df1704cd")
-	)
-	(label "GALY_CAB_PUSH"
-		(at 101.6 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4c6d047b-a0b2-5709-8da8-bb0a9875b8cd")
-	)
-	(wire
-		(pts
-			(xy 104.14 175.26)
-			(xy 104.14 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "01084d9a-be04-5267-87ef-b3fef6621b5e")
-	)
-	(label "IDG_1_PUSH"
-		(at 104.14 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dce76754-b709-5894-a96f-c08359e65f58")
-	)
-	(wire
-		(pts
-			(xy 106.68 175.26)
-			(xy 106.68 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34d24152-fda6-5f4d-8ee2-d9fb307e6f29")
-	)
-	(label "BAT_1_PUSH"
-		(at 106.68 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "531a1500-85b1-5891-8774-d56b89384b03")
-	)
-	(wire
-		(pts
-			(xy 109.22 175.26)
-			(xy 109.22 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8807fba0-bc40-5fd4-b701-efabfdedfe1d")
-	)
-	(label "BAT_2_PUSH"
-		(at 109.22 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9189ea99-3ccb-5019-9566-b09239f52dc7")
-	)
-	(wire
-		(pts
-			(xy 111.76 175.26)
-			(xy 111.76 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9476ad4d-38a4-5e41-a2b6-8e15f4837f48")
-	)
-	(label "AC_ESS_FEED_PUSH"
-		(at 111.76 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1323783f-a70b-5c80-856c-3d88c14b4315")
-	)
-	(wire
-		(pts
-			(xy 114.3 175.26)
-			(xy 114.3 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "979481dd-70aa-5447-9350-0a57e1a72675")
-	)
-	(label "BUS_TIE_PUSH"
-		(at 114.3 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "75a93c23-1074-5f75-a7a6-e17f6efa2fbf")
-	)
-	(wire
-		(pts
-			(xy 116.84 175.26)
-			(xy 116.84 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c215daa2-b59e-5e1f-9660-c1bc0e7b3b6a")
-	)
-	(label "GEN_1_PUSH"
-		(at 116.84 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7a3ab560-a231-5822-93d2-dd2b515f2957")
+		(uuid "8a6125d7-e6ef-5d3b-91ac-6b4d2e440c35")
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 127 170.18 0)
+		(lib_id "Device:R")
+		(at 109.22 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fefd8e04-a76f-5bc8-bde8-bc67b0390850")
-		(property "Reference" "C1"
-			(at 127 155.29 0)
+		(uuid "b93dbb0a-5bc9-5827-8f9d-e8958e008028")
+		(property "Reference" "R2"
+			(at 109.22 155.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "100n"
-			(at 127 186.34 0)
+		(property "Value" "10k"
+			(at 109.22 195.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
-			(at 127 170.18 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 109.22 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11851,7 +11054,1162 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 127 170.18 0)
+			(at 109.22 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 109.22 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1fc60396-6b5d-5a3c-a41f-ebb14df06457")
+		)
+		(pin "2"
+			(uuid "04b9f0e8-e225-57ba-97c4-78b10f70d61a")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 109.22 166.37)
+			(xy 109.22 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8439c1b0-a459-5486-85f2-9326572c25fa")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 109.22 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "04218b92-d4ee-54b3-a79f-7bef139b8750")
+		(property "Reference" "#PWR051"
+			(at 109.22 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 109.22 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 109.22 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c4549dc0-057c-5e77-b4e5-af08dd28e377")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 109.22 173.99)
+			(xy 109.22 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61f8a42a-9747-59e4-97b4-0994c6a2b627")
+	)
+	(label "GALY_CAB_PUSH"
+		(at 109.22 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5fa6697a-ece4-5bd4-97ac-98d3a75907a8")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 119.38 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b841534d-8a33-59ed-874c-90ed69c4c5ec")
+		(property "Reference" "R3"
+			(at 119.38 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 119.38 192.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 119.38 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 119.38 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 119.38 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a0835bc5-c42f-5bda-a0a9-9186235aeda4")
+		)
+		(pin "2"
+			(uuid "de234535-000c-5cb2-b103-1226a1b4129d")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 119.38 166.37)
+			(xy 119.38 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c9fa9fe-9a16-5b1d-bd97-a0684beeff85")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 119.38 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f373bf9a-6ca0-590b-993b-1bc03cc6544f")
+		(property "Reference" "#PWR052"
+			(at 119.38 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 119.38 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 119.38 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "85e83e44-adbe-5c88-a787-faf90017bed2")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 119.38 173.99)
+			(xy 119.38 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba3ba5b5-6522-5295-982e-7b86e8d800ae")
+	)
+	(label "IDG_1_PUSH"
+		(at 119.38 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dc07d85f-be58-5922-ac79-f3e1c2b14405")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 129.54 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "158b6652-e72f-5e15-91fb-2782da7c90b5")
+		(property "Reference" "R4"
+			(at 129.54 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 129.54 192.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 129.54 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 129.54 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 129.54 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4a1af73b-3297-5ad7-83e8-4d25246c14b1")
+		)
+		(pin "2"
+			(uuid "537baa37-23f9-5f64-9c9e-4ec6f0bbea91")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 129.54 166.37)
+			(xy 129.54 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e15b5318-1f49-5e2e-ac63-fa817f097a9e")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 129.54 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0054e771-eee7-5261-9bc1-216e0b3e3c07")
+		(property "Reference" "#PWR053"
+			(at 129.54 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 129.54 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 129.54 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0bc6c89a-44d7-5e46-b516-8e34666b5e35")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 129.54 173.99)
+			(xy 129.54 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1eb76e8f-20d1-5a03-a3b9-cd373f620d22")
+	)
+	(label "BAT_1_PUSH"
+		(at 129.54 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "349354ca-9c0f-5c86-a335-787304310c3a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 139.7 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fe2d96e2-402f-5a04-8ac1-f6c672331703")
+		(property "Reference" "R5"
+			(at 139.7 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 139.7 192.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 139.7 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 139.7 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 139.7 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "758ccb17-3c84-54e0-ac9f-0e517b26b5c7")
+		)
+		(pin "2"
+			(uuid "efd296b0-1c24-5a7f-9d8b-aaddbc0562f7")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 139.7 166.37)
+			(xy 139.7 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7667d0c-dde5-525e-84ac-5058535859d7")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 139.7 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "797c1c76-315e-55a5-81b4-2404cb949f9d")
+		(property "Reference" "#PWR054"
+			(at 139.7 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 139.7 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 139.7 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "54b1b30b-e216-5332-9132-f404848e6b15")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 139.7 173.99)
+			(xy 139.7 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e311f4e-753a-58f2-85fc-fbccf56224ca")
+	)
+	(label "BAT_2_PUSH"
+		(at 139.7 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b6a32356-9241-5569-9d09-70b3e1e272ac")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e6860e84-8747-57a5-aee3-1e1031b6d3cd")
+		(property "Reference" "R6"
+			(at 149.86 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 149.86 199.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 149.86 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 149.86 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "77858d9d-923a-579d-a18f-2b6dca59d2db")
+		)
+		(pin "2"
+			(uuid "7ee81df9-8046-5137-8694-1d08eedf5ebf")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 149.86 166.37)
+			(xy 149.86 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a562d55-aef4-5f0a-b2a1-c46a8f1e54ac")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 149.86 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "969fc089-5ad9-5f86-a61d-6a230bb63ee2")
+		(property "Reference" "#PWR055"
+			(at 149.86 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 149.86 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 149.86 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e5cf9018-4cc8-5ba5-ac63-5204eed39e05")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR055")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 149.86 173.99)
+			(xy 149.86 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "449ba35d-6c8c-5d3d-9d00-fe4fd3842441")
+	)
+	(label "AC_ESS_FEED_PUSH"
+		(at 149.86 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "895da9ab-5d7d-5a42-b806-9bc1b8265b8a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 160.02 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "305bd1ea-5e71-5f27-9b15-f1024897c74d")
+		(property "Reference" "R7"
+			(at 160.02 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 160.02 194.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 160.02 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 160.02 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 160.02 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4a98d226-a14f-53d3-8640-9a149e4e2a34")
+		)
+		(pin "2"
+			(uuid "97cb298a-c745-5c5b-b5b3-6daa6422d4ff")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 160.02 166.37)
+			(xy 160.02 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea56ef7a-6236-5e93-9965-43559ac7f018")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 160.02 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2fc10a54-27a7-5357-b758-8794eb9f8c08")
+		(property "Reference" "#PWR056"
+			(at 160.02 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 160.02 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 160.02 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "973d770c-bf0e-5283-9cdf-5479560b52d1")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR056")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 160.02 173.99)
+			(xy 160.02 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f6aa9d4-425f-514a-825b-e604e83723ec")
+	)
+	(label "BUS_TIE_PUSH"
+		(at 160.02 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5c4cbd90-8026-510e-9807-eeab613e9bd7")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 170.18 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c5f1f27a-206e-52cf-9bd7-4c85e0b17e0d")
+		(property "Reference" "R8"
+			(at 170.18 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 170.18 192.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 170.18 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 170.18 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 170.18 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "18d226af-bc04-5e8e-a25b-946b356e3be9")
+		)
+		(pin "2"
+			(uuid "a19ea8cf-de2c-5435-9dd9-19ad50043b6b")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 170.18 166.37)
+			(xy 170.18 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e0a99ee-b599-5c1a-a7d5-61b0b1b398ff")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 170.18 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a72094da-c001-565f-88bd-6cda74263b52")
+		(property "Reference" "#PWR057"
+			(at 170.18 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 170.18 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 170.18 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "26f96c7b-009a-5dfc-a4eb-9ef6e31279dc")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR057")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 170.18 173.99)
+			(xy 170.18 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efdf838f-bb10-5c33-a3d9-d138db6761ce")
+	)
+	(label "GEN_1_PUSH"
+		(at 170.18 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7b7c7ea8-6823-5365-a07d-cca6f97f2c6a")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 180.34 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fefd8e04-a76f-5bc8-bde8-bc67b0390850")
+		(property "Reference" "C1"
+			(at 180.34 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 180.34 186.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
+			(at 180.34 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 180.34 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11860,7 +12218,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 127 170.18 0)
+			(at 180.34 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11885,8 +12243,8 @@
 	)
 	(wire
 		(pts
-			(xy 127 166.37)
-			(xy 127 163.83)
+			(xy 180.34 166.37)
+			(xy 180.34 163.83)
 		)
 		(stroke
 			(width 0)
@@ -11896,15 +12254,15 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 127 163.83 0)
+		(at 180.34 163.83 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "60049c71-2c6e-5267-a083-ae270674afc5")
-		(property "Reference" "#PWR051"
-			(at 127 160.37 0)
+		(property "Reference" "#PWR058"
+			(at 180.34 160.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11913,7 +12271,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 127 158.56 0)
+			(at 180.34 158.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11921,7 +12279,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 163.83 0)
+			(at 180.34 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11930,7 +12288,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 163.83 0)
+			(at 180.34 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11939,7 +12297,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 127 163.83 0)
+			(at 180.34 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11953,7 +12311,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR051")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -11961,8 +12319,8 @@
 	)
 	(wire
 		(pts
-			(xy 127 173.99)
-			(xy 127 176.53)
+			(xy 180.34 173.99)
+			(xy 180.34 176.53)
 		)
 		(stroke
 			(width 0)
@@ -11972,15 +12330,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 127 176.53 0)
+		(at 180.34 176.53 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "1c1d1bd8-01d3-595a-8999-fa5e3bcf6f94")
-		(property "Reference" "#PWR052"
-			(at 127 183.07 0)
+		(property "Reference" "#PWR059"
+			(at 180.34 183.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11989,7 +12347,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 127 181.26 0)
+			(at 180.34 181.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11997,7 +12355,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 176.53 0)
+			(at 180.34 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12006,7 +12364,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 176.53 0)
+			(at 180.34 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12015,7 +12373,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 127 176.53 0)
+			(at 180.34 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12029,7 +12387,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR052")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -12037,7 +12395,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74HC165")
-		(at 170.18 187.96 0)
+		(at 220.98 187.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12045,7 +12403,7 @@
 		(dnp no)
 		(uuid "06f32b2e-ac8d-5675-85e6-d2d17d33d5aa")
 		(property "Reference" "U2"
-			(at 169.63 154.02 0)
+			(at 221.53 154.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12053,7 +12411,7 @@
 			)
 		)
 		(property "Value" "74HC165"
-			(at 169.63 225.71 0)
+			(at 221.53 225.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12061,7 +12419,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-16_W7.62mm"
-			(at 170.18 187.96 0)
+			(at 220.98 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12070,7 +12428,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
-			(at 170.18 187.96 0)
+			(at 220.98 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12079,7 +12437,7 @@
 			)
 		)
 		(property "Description" "Shift Register, 8-bit, Parallel Load"
-			(at 170.18 187.96 0)
+			(at 220.98 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12146,8 +12504,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 172.72)
-			(xy 154.94 172.72)
+			(xy 208.28 172.72)
+			(xy 205.74 172.72)
 		)
 		(stroke
 			(width 0)
@@ -12157,15 +12515,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 154.94 172.72 270)
+		(at 205.74 172.72 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "252e9ff6-5df6-5d72-9c29-e714f3268523")
-		(property "Reference" "#PWR053"
-			(at 149.94 174.26 0)
+		(property "Reference" "#PWR060"
+			(at 200.74 174.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12174,7 +12532,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 149.94 172.45 0)
+			(at 200.74 172.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12182,7 +12540,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 172.72 0)
+			(at 205.74 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12191,7 +12549,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 172.72 0)
+			(at 205.74 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12200,7 +12558,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 154.94 172.72 0)
+			(at 205.74 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12214,7 +12572,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR053")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -12222,8 +12580,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 175.26)
-			(xy 154.94 175.26)
+			(xy 208.28 175.26)
+			(xy 205.74 175.26)
 		)
 		(stroke
 			(width 0)
@@ -12232,7 +12590,7 @@
 		(uuid "0d8facf2-c644-5628-8c01-0d3d6149cdcb")
 	)
 	(label "APU_GEN_PUSH"
-		(at 154.94 175.26 180)
+		(at 205.74 175.26 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12244,8 +12602,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 177.8)
-			(xy 154.94 177.8)
+			(xy 208.28 177.8)
+			(xy 205.74 177.8)
 		)
 		(stroke
 			(width 0)
@@ -12254,7 +12612,7 @@
 		(uuid "d1277f4a-9326-55f6-bf38-2410bf6232d5")
 	)
 	(label "EXT_PWR_PUSH"
-		(at 154.94 177.8 180)
+		(at 205.74 177.8 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12266,8 +12624,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 180.34)
-			(xy 154.94 180.34)
+			(xy 208.28 180.34)
+			(xy 205.74 180.34)
 		)
 		(stroke
 			(width 0)
@@ -12276,7 +12634,7 @@
 		(uuid "a48f534c-59cb-5783-a115-0ebec015c841")
 	)
 	(label "GEN_2_PUSH"
-		(at 154.94 180.34 180)
+		(at 205.74 180.34 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12288,8 +12646,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 182.88)
-			(xy 154.94 182.88)
+			(xy 208.28 182.88)
+			(xy 205.74 182.88)
 		)
 		(stroke
 			(width 0)
@@ -12298,7 +12656,7 @@
 		(uuid "0320f0c3-6f33-5f15-9cc7-d829e3af46b1")
 	)
 	(label "IDG_2_PUSH"
-		(at 154.94 182.88 180)
+		(at 205.74 182.88 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12310,8 +12668,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 185.42)
-			(xy 154.94 185.42)
+			(xy 208.28 185.42)
+			(xy 205.74 185.42)
 		)
 		(stroke
 			(width 0)
@@ -12319,21 +12677,75 @@
 		)
 		(uuid "3da10376-78eb-511e-803b-6197493dc419")
 	)
-	(label "IN_A_12_UNUSED"
-		(at 154.94 185.42 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+5V")
+		(at 205.74 185.42 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a74fcc56-fe66-50a5-930a-8a824fde0710")
+		(property "Reference" "#PWR061"
+			(at 200.74 186.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify right bottom)
 		)
-		(uuid "a1c9dbb8-8c8d-5a04-bcca-e79e3e9c2001")
+		(property "Value" "+5V"
+			(at 200.74 185.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 205.74 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 205.74 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9670d69a-49cf-52ef-b54f-deb6ac61a5ff")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR061")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
-			(xy 157.48 187.96)
-			(xy 154.94 187.96)
+			(xy 208.28 187.96)
+			(xy 205.74 187.96)
 		)
 		(stroke
 			(width 0)
@@ -12341,21 +12753,75 @@
 		)
 		(uuid "e7c8b8ec-010b-52ae-9a8f-8cf1f6df2913")
 	)
-	(label "IN_A_13_UNUSED"
-		(at 154.94 187.96 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+5V")
+		(at 205.74 187.96 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5a2d610-b64d-53a1-bf52-30206e65483a")
+		(property "Reference" "#PWR062"
+			(at 200.74 189.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify right bottom)
 		)
-		(uuid "06e87b0c-2f91-5fc9-9bd9-d03293e99883")
+		(property "Value" "+5V"
+			(at 200.74 187.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 205.74 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 205.74 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0aabd570-0a99-59b0-82d4-1bde8cf5b2c0")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR062")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
-			(xy 157.48 190.5)
-			(xy 154.94 190.5)
+			(xy 208.28 190.5)
+			(xy 205.74 190.5)
 		)
 		(stroke
 			(width 0)
@@ -12363,21 +12829,75 @@
 		)
 		(uuid "ca94404f-fe7a-56bd-ac54-d6216023a880")
 	)
-	(label "IN_A_14_UNUSED"
-		(at 154.94 190.5 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+5V")
+		(at 205.74 190.5 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cc2350d4-7284-51f9-854c-669da66b0256")
+		(property "Reference" "#PWR063"
+			(at 200.74 192.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify right bottom)
 		)
-		(uuid "ac6acb0e-67df-51ed-96c9-ef2aec572e5e")
+		(property "Value" "+5V"
+			(at 200.74 190.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 205.74 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 205.74 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "badd5320-1994-5fb1-bd28-c026bf01b7c6")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR063")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
-			(xy 157.48 193.04)
-			(xy 154.94 193.04)
+			(xy 208.28 193.04)
+			(xy 205.74 193.04)
 		)
 		(stroke
 			(width 0)
@@ -12385,21 +12905,75 @@
 		)
 		(uuid "d24e556c-5d0b-5f53-99b0-3d93d44f9b7f")
 	)
-	(label "IN_A_15_UNUSED"
-		(at 154.94 193.04 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+5V")
+		(at 205.74 193.04 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "048935a0-2d20-59de-b633-0938430267fb")
+		(property "Reference" "#PWR064"
+			(at 200.74 194.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify right bottom)
 		)
-		(uuid "293bd941-96d6-5ec4-ad62-d6e9dff6ed24")
+		(property "Value" "+5V"
+			(at 200.74 192.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 205.74 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 205.74 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b8378770-7637-5e22-a404-c8ccb0d8c99d")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR064")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
-			(xy 157.48 198.12)
-			(xy 154.94 198.12)
+			(xy 208.28 198.12)
+			(xy 205.74 198.12)
 		)
 		(stroke
 			(width 0)
@@ -12408,7 +12982,7 @@
 		(uuid "9b8d3c53-a066-59a4-9447-db420a559083")
 	)
 	(label "IN_A_LATCH"
-		(at 154.94 198.12 180)
+		(at 205.74 198.12 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12420,8 +12994,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 203.2)
-			(xy 154.94 203.2)
+			(xy 208.28 203.2)
+			(xy 205.74 203.2)
 		)
 		(stroke
 			(width 0)
@@ -12430,7 +13004,7 @@
 		(uuid "d5c2f2d5-70f0-5c24-98b8-1a86f8ed3f1e")
 	)
 	(label "IN_A_CLK"
-		(at 154.94 203.2 180)
+		(at 205.74 203.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12442,8 +13016,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 205.74)
-			(xy 154.94 205.74)
+			(xy 208.28 205.74)
+			(xy 205.74 205.74)
 		)
 		(stroke
 			(width 0)
@@ -12453,15 +13027,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 154.94 205.74 270)
+		(at 205.74 205.74 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "3591ef29-3584-59f8-84eb-e8c84b779912")
-		(property "Reference" "#PWR054"
-			(at 149.94 207.28 0)
+		(property "Reference" "#PWR065"
+			(at 200.74 207.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12470,7 +13044,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 149.94 205.47 0)
+			(at 200.74 205.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12478,7 +13052,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 205.74 0)
+			(at 205.74 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12487,7 +13061,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 205.74 0)
+			(at 205.74 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12496,7 +13070,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 154.94 205.74 0)
+			(at 205.74 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12510,7 +13084,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR054")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -12518,8 +13092,8 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 165.1)
-			(xy 170.18 162.56)
+			(xy 220.98 165.1)
+			(xy 220.98 162.56)
 		)
 		(stroke
 			(width 0)
@@ -12529,15 +13103,15 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 170.18 162.56 0)
+		(at 220.98 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "627f7d02-870b-5855-bcde-5e46a103e52e")
-		(property "Reference" "#PWR055"
-			(at 170.18 159.1 0)
+		(property "Reference" "#PWR066"
+			(at 220.98 159.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12546,7 +13120,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 170.18 157.29 0)
+			(at 220.98 157.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12554,7 +13128,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 162.56 0)
+			(at 220.98 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12563,7 +13137,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 162.56 0)
+			(at 220.98 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12572,7 +13146,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 170.18 162.56 0)
+			(at 220.98 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12586,7 +13160,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR055")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -12594,8 +13168,8 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 213.36)
-			(xy 170.18 215.9)
+			(xy 220.98 213.36)
+			(xy 220.98 215.9)
 		)
 		(stroke
 			(width 0)
@@ -12605,15 +13179,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 170.18 215.9 0)
+		(at 220.98 215.9 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "55960974-046f-5114-82b9-b3401c3acf9f")
-		(property "Reference" "#PWR056"
-			(at 170.18 222.44 0)
+		(property "Reference" "#PWR067"
+			(at 220.98 222.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12622,7 +13196,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 170.18 220.63 0)
+			(at 220.98 220.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12630,7 +13204,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 215.9 0)
+			(at 220.98 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12639,7 +13213,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 215.9 0)
+			(at 220.98 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12648,7 +13222,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 170.18 215.9 0)
+			(at 220.98 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12662,7 +13236,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR056")
+					(reference "#PWR067")
 					(unit 1)
 				)
 			)
@@ -12670,8 +13244,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 172.72)
-			(xy 185.42 172.72)
+			(xy 233.68 172.72)
+			(xy 236.22 172.72)
 		)
 		(stroke
 			(width 0)
@@ -12680,7 +13254,7 @@
 		(uuid "13331588-81ee-555a-a5c1-5800651cae87")
 	)
 	(label "IN_A_SERIAL_1"
-		(at 185.42 172.72 0)
+		(at 236.22 172.72 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12691,20 +13265,20 @@
 		(uuid "83f014db-dd50-5cb0-a287-25b3e1f1a794")
 	)
 	(no_connect
-		(at 182.88 175.26)
+		(at 233.68 175.26)
 		(uuid "016bd10c-f072-5ce9-a482-c69f606a1d83")
 	)
 	(symbol
-		(lib_id "Device:R_Network08")
-		(at 220.98 170.18 0)
+		(lib_id "Device:R")
+		(at 261.62 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9a063e16-5afc-5b63-8171-1128af0337ac")
-		(property "Reference" "RN2"
-			(at 219.71 154.02 0)
+		(uuid "adfe2ded-771c-5d75-90c6-fdd23b78baf6")
+		(property "Reference" "R9"
+			(at 261.62 155.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12712,355 +13286,15 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 219.71 198.28 0)
+			(at 261.62 194.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Array_SIP9"
-			(at 220.98 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 220.98 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "8 resistor network, star topology, bussed resistors, small symbol"
-			(at 220.98 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "453c3b18-b8ac-5273-b87c-4ae23240bf52")
-		)
-		(pin "2"
-			(uuid "05c06edd-ec11-5a5e-b8ce-b3bab9f42486")
-		)
-		(pin "3"
-			(uuid "17b9e306-8d28-5151-9f01-1df2f0e1026a")
-		)
-		(pin "4"
-			(uuid "32985fb5-49ec-54ff-b6ce-3762367433eb")
-		)
-		(pin "5"
-			(uuid "e7f65afb-40de-5416-98c3-74944883d6ff")
-		)
-		(pin "6"
-			(uuid "b8918f17-f707-5d9c-a6b4-a8e83e9ba7c0")
-		)
-		(pin "7"
-			(uuid "677109ce-2c47-5817-9ac7-d6cbb827416b")
-		)
-		(pin "8"
-			(uuid "2d094dde-d906-5848-aa90-4ed763b11b7b")
-		)
-		(pin "9"
-			(uuid "4cd0df15-19f3-57a5-8f3f-c8eaf7f833b0")
-		)
-		(instances
-			(project "a320-overhead-elec"
-				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "RN2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 210.82 165.1)
-			(xy 210.82 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3156ecb2-ef3e-5335-bd20-b1618a36e255")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 210.82 162.56 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "02863ccb-c4a5-5d9e-a979-64ca130a2170")
-		(property "Reference" "#PWR057"
-			(at 210.82 159.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5V"
-			(at 210.82 157.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 210.82 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 210.82 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0179fe8d-6a87-5291-8344-829a423d1ee3")
-		)
-		(instances
-			(project "a320-overhead-elec"
-				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR057")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 210.82 175.26)
-			(xy 210.82 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f25db2b3-59c8-5f06-bd74-d9056de70052")
-	)
-	(label "APU_GEN_PUSH"
-		(at 210.82 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4304e48c-4970-51d2-9088-63e0064cd1a4")
-	)
-	(wire
-		(pts
-			(xy 213.36 175.26)
-			(xy 213.36 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "01e47259-1422-5e95-9052-e2446d330a88")
-	)
-	(label "EXT_PWR_PUSH"
-		(at 213.36 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b0876c8d-10ac-57ca-a418-f65756b9465f")
-	)
-	(wire
-		(pts
-			(xy 215.9 175.26)
-			(xy 215.9 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cee4e769-3229-5d42-959d-f6cb3ac1ee36")
-	)
-	(label "GEN_2_PUSH"
-		(at 215.9 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b06abe51-0b7b-5f4c-8876-add0310be293")
-	)
-	(wire
-		(pts
-			(xy 218.44 175.26)
-			(xy 218.44 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "673fa0fc-d9e2-524a-be21-fb1e3ca86e26")
-	)
-	(label "IDG_2_PUSH"
-		(at 218.44 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f849bb78-7843-5e9b-b4ef-f45a2fd929f1")
-	)
-	(wire
-		(pts
-			(xy 220.98 175.26)
-			(xy 220.98 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb8078f0-4787-5c81-8d76-de8940ffb8cb")
-	)
-	(label "IN_A_12_UNUSED"
-		(at 220.98 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c2bfccdc-9015-5f0a-8bb3-9418be8d08a3")
-	)
-	(wire
-		(pts
-			(xy 223.52 175.26)
-			(xy 223.52 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdc7128d-c50b-53be-a3ce-16aada016ae8")
-	)
-	(label "IN_A_13_UNUSED"
-		(at 223.52 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a25caa69-4274-503d-9e5a-c6eb28f23026")
-	)
-	(wire
-		(pts
-			(xy 226.06 175.26)
-			(xy 226.06 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cd71c21d-3061-59ce-869c-817570611928")
-	)
-	(label "IN_A_14_UNUSED"
-		(at 226.06 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "db3d0d5c-423e-57ad-ab4f-4e4dd2954a6e")
-	)
-	(wire
-		(pts
-			(xy 228.6 175.26)
-			(xy 228.6 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "67af22a3-412c-569b-856e-a09f93524495")
-	)
-	(label "IN_A_15_UNUSED"
-		(at 228.6 177.8 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cace0551-eec2-5126-afe6-35122fcfae69")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 238.76 170.18 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "2914d17a-182c-51e0-baba-6c96a26ed408")
-		(property "Reference" "C2"
-			(at 238.76 155.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100n"
-			(at 238.76 186.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
-			(at 238.76 170.18 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 261.62 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13069,7 +13303,667 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 238.76 170.18 0)
+			(at 261.62 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 261.62 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "36f03e81-73aa-5cc6-8e22-7be45888f949")
+		)
+		(pin "2"
+			(uuid "5abd3136-71cf-5e9f-b78a-abbc171a6968")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 261.62 166.37)
+			(xy 261.62 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a260410-2b52-5270-8fc8-52793fc12a11")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 261.62 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2e44b0c2-57d8-5b3a-a729-e976dc5f4c65")
+		(property "Reference" "#PWR068"
+			(at 261.62 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 261.62 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 261.62 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 261.62 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3025ff1d-456f-5f83-a6f3-f3e758b59c13")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR068")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 261.62 173.99)
+			(xy 261.62 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab329738-8a8e-5eca-9cdf-d5e7941c643d")
+	)
+	(label "APU_GEN_PUSH"
+		(at 261.62 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5f6f6fe5-e6fc-5f18-b364-aaf6f094f5ee")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 271.78 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c6971fb1-9fd8-5b8f-84fc-00b018217e79")
+		(property "Reference" "R10"
+			(at 271.78 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 271.78 194.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 271.78 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 271.78 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 271.78 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a1d9a6e7-3254-5890-9f4d-444daf49ba84")
+		)
+		(pin "2"
+			(uuid "cb063483-c47a-5c2d-98b8-b649e0794b0e")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 271.78 166.37)
+			(xy 271.78 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c16ac920-d262-5694-a783-7bc5e2b3f1e8")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 271.78 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5791d17-adaa-5c2a-9ee3-d12f8c7d106d")
+		(property "Reference" "#PWR069"
+			(at 271.78 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 271.78 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 271.78 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 271.78 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "61e330c4-d659-5501-af74-8fb08cc15c1f")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR069")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 271.78 173.99)
+			(xy 271.78 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f23b6080-8cea-5877-b18b-dd1d641f4f7f")
+	)
+	(label "EXT_PWR_PUSH"
+		(at 271.78 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "02b51dbb-064b-5402-bce3-d10e0ab1d0d3")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 281.94 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "250cba29-95a6-5240-99c0-140ff9c98b30")
+		(property "Reference" "R11"
+			(at 281.94 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 281.94 192.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 281.94 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 281.94 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 281.94 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d09614f8-bfa0-53f5-9338-e10d0e5afa39")
+		)
+		(pin "2"
+			(uuid "5841ce4f-2239-5375-855e-99addcd431af")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 281.94 166.37)
+			(xy 281.94 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56c03417-65f8-5117-86de-fe404af6e0b9")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 281.94 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d6c4e3e0-103b-50d1-9ba9-43ebc3f2799d")
+		(property "Reference" "#PWR070"
+			(at 281.94 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 281.94 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 281.94 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 281.94 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d5da95ae-7e88-5de0-96a0-58436dbebdcc")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR070")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 281.94 173.99)
+			(xy 281.94 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "371b76b8-55e0-5036-a551-b6446f19ce3c")
+	)
+	(label "GEN_2_PUSH"
+		(at 281.94 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "26b34f44-fb2a-56b1-ac70-5899a34de2cf")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 292.1 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b21360da-d267-5e3a-a382-070c61690d99")
+		(property "Reference" "R12"
+			(at 292.1 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 292.1 192.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 292.1 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 292.1 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 292.1 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0650a0f3-761e-5f06-bbc4-9cf9d171b14d")
+		)
+		(pin "2"
+			(uuid "ae13adcd-1f47-5d35-b2cb-be944c0bb645")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 292.1 166.37)
+			(xy 292.1 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c51ef897-4f6a-5eeb-9983-a37e00738246")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 292.1 163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4bf53a14-7be5-5ddc-972d-24c197ca1782")
+		(property "Reference" "#PWR071"
+			(at 292.1 160.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 292.1 158.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 292.1 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "dbfad2a6-bb88-5f9d-912a-d1369fbede29")
+		)
+		(instances
+			(project "a320-overhead-elec"
+				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
+					(reference "#PWR071")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 292.1 173.99)
+			(xy 292.1 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7df426a1-dad3-518a-8908-4ec79f324ca3")
+	)
+	(label "IDG_2_PUSH"
+		(at 292.1 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e47001c8-b62e-5185-b6df-bb612f02942a")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 304.8 170.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2914d17a-182c-51e0-baba-6c96a26ed408")
+		(property "Reference" "C2"
+			(at 304.8 155.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 304.8 186.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
+			(at 304.8 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 304.8 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13078,7 +13972,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 238.76 170.18 0)
+			(at 304.8 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13103,8 +13997,8 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 166.37)
-			(xy 238.76 163.83)
+			(xy 304.8 166.37)
+			(xy 304.8 163.83)
 		)
 		(stroke
 			(width 0)
@@ -13114,15 +14008,15 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 238.76 163.83 0)
+		(at 304.8 163.83 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "c0179cf4-d2f7-5866-ab2c-19a4b132a012")
-		(property "Reference" "#PWR058"
-			(at 238.76 160.37 0)
+		(property "Reference" "#PWR072"
+			(at 304.8 160.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13131,7 +14025,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 238.76 158.56 0)
+			(at 304.8 158.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13139,7 +14033,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 238.76 163.83 0)
+			(at 304.8 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13148,7 +14042,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 163.83 0)
+			(at 304.8 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13157,7 +14051,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 238.76 163.83 0)
+			(at 304.8 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13171,7 +14065,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR058")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -13179,8 +14073,8 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 173.99)
-			(xy 238.76 176.53)
+			(xy 304.8 173.99)
+			(xy 304.8 176.53)
 		)
 		(stroke
 			(width 0)
@@ -13190,15 +14084,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 238.76 176.53 0)
+		(at 304.8 176.53 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "65044b9c-9c72-5902-87a3-08411a0afd1d")
-		(property "Reference" "#PWR059"
-			(at 238.76 183.07 0)
+		(property "Reference" "#PWR073"
+			(at 304.8 183.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13207,7 +14101,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 238.76 181.26 0)
+			(at 304.8 181.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13215,7 +14109,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 238.76 176.53 0)
+			(at 304.8 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13224,7 +14118,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 176.53 0)
+			(at 304.8 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13233,7 +14127,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 238.76 176.53 0)
+			(at 304.8 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13247,7 +14141,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR059")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -13492,7 +14386,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "46939ee0-c706-5f8d-b7ae-6430e29e8265")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR074"
 			(at 50.8 258.16 0)
 			(effects
 				(font
@@ -13542,7 +14436,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR060")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -13568,7 +14462,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e75d0aae-3df9-518f-84e7-6f16a68b4970")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR075"
 			(at 50.8 306.26 0)
 			(effects
 				(font
@@ -13618,7 +14512,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR061")
+					(reference "#PWR075")
 					(unit 1)
 				)
 			)
@@ -13830,8 +14724,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4d1fa14b-0845-50c1-bc37-7279ec945f4e")
-		(property "Reference" "R1"
+		(uuid "64cf7047-8fd2-5a1a-8a2d-ae4e0f36e54b")
+		(property "Reference" "R13"
 			(at 91.44 253.92 0)
 			(effects
 				(font
@@ -13875,15 +14769,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "be6e7b52-22ff-5c79-81ac-62a04827703c")
+			(uuid "86485134-9404-5be0-b7d0-f3e1c17dbecb")
 		)
 		(pin "2"
-			(uuid "1f83514d-c36b-54ff-9d89-51c5b2d0b348")
+			(uuid "4408d500-2196-5df2-8d02-c556a404584e")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "R1")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -13898,7 +14792,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f1cd6d36-6bfa-5444-b50f-20c12404c352")
+		(uuid "c8776a6b-6105-5c16-8069-3bf27b52c5bf")
 	)
 	(label "U3_REXT"
 		(at 91.44 265.43 90)
@@ -13909,7 +14803,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f2070391-0a8e-5f09-a083-ad29a004a6ab")
+		(uuid "b89aff19-c570-501d-afbd-58bab04d1b40")
 	)
 	(wire
 		(pts
@@ -13920,7 +14814,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "926521dc-5e65-5da8-a19a-4f0e2d01022c")
+		(uuid "01f24912-9b16-5664-8b02-c7d5f776822b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13930,8 +14824,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "68bb8660-b296-5628-8107-3c392618ee92")
-		(property "Reference" "#PWR062"
+		(uuid "bb90774d-7b47-51fd-a283-952b00a8e3ca")
+		(property "Reference" "#PWR076"
 			(at 91.44 284.67 0)
 			(effects
 				(font
@@ -13976,12 +14870,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9577b1cb-2b96-555b-9048-5bd198b93c90")
+			(uuid "16dbf10d-8c07-559b-a3e7-0a68b65d7af8")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR062")
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -14074,7 +14968,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "567784d6-98c5-551f-840f-65b212ae15b1")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR077"
 			(at 101.6 256.89 0)
 			(effects
 				(font
@@ -14124,7 +15018,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR063")
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
@@ -14150,7 +15044,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b8940d8e-2f63-5f77-9260-58c99a62ca04")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR078"
 			(at 101.6 279.59 0)
 			(effects
 				(font
@@ -14200,7 +15094,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR064")
+					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -14445,7 +15339,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5a5828a5-1022-5b27-a74b-d8af84a509a5")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR079"
 			(at 139.7 258.16 0)
 			(effects
 				(font
@@ -14495,7 +15389,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR065")
+					(reference "#PWR079")
 					(unit 1)
 				)
 			)
@@ -14521,7 +15415,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ce5c34be-76ce-5699-bbb3-c53bb447f57e")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR080"
 			(at 139.7 306.26 0)
 			(effects
 				(font
@@ -14571,7 +15465,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR066")
+					(reference "#PWR080")
 					(unit 1)
 				)
 			)
@@ -14783,8 +15677,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b93dbb0a-5bc9-5827-8f9d-e8958e008028")
-		(property "Reference" "R2"
+		(uuid "66060366-5ba7-5b79-963f-7415147b3dbf")
+		(property "Reference" "R14"
 			(at 182.88 253.92 0)
 			(effects
 				(font
@@ -14828,15 +15722,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "1fc60396-6b5d-5a3c-a41f-ebb14df06457")
+			(uuid "a69c0653-9078-5011-9e34-becd9699dba9")
 		)
 		(pin "2"
-			(uuid "04b9f0e8-e225-57ba-97c4-78b10f70d61a")
+			(uuid "dbe234bd-83ab-5b5d-b434-1b9b02d16e23")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "R2")
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -14851,7 +15745,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8439c1b0-a459-5486-85f2-9326572c25fa")
+		(uuid "005607e4-d13a-5924-b064-970e467ccf34")
 	)
 	(label "U4_REXT"
 		(at 182.88 265.43 90)
@@ -14862,7 +15756,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "90da86f7-32fe-5821-9019-416df34fad0e")
+		(uuid "c32e1a64-4cfb-5435-9be2-3c0e91b964e2")
 	)
 	(wire
 		(pts
@@ -14873,7 +15767,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "61f8a42a-9747-59e4-97b4-0994c6a2b627")
+		(uuid "6352ea50-bf86-59dc-9b6c-3c76921791ad")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14883,8 +15777,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e635e309-e917-56fb-b878-06a244077965")
-		(property "Reference" "#PWR067"
+		(uuid "70663654-e159-54fc-bfb4-06909480dfde")
+		(property "Reference" "#PWR081"
 			(at 182.88 284.67 0)
 			(effects
 				(font
@@ -14929,12 +15823,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2f35576c-ca70-5143-a4c0-6569255c30f1")
+			(uuid "d6e22bf4-fcd6-5366-9bb1-8b9debbaf94d")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR067")
+					(reference "#PWR081")
 					(unit 1)
 				)
 			)
@@ -15027,7 +15921,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5b10a643-7c9f-5bff-bcf8-3964e36277ea")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR082"
 			(at 193.04 256.89 0)
 			(effects
 				(font
@@ -15077,7 +15971,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR068")
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)
@@ -15103,7 +15997,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a0c25c63-201f-5374-8faa-91b0bfa4da8c")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR083"
 			(at 193.04 279.59 0)
 			(effects
 				(font
@@ -15153,7 +16047,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR069")
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -15398,7 +16292,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d259cca2-3333-52eb-904d-3db43ad4074b")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR084"
 			(at 231.14 258.16 0)
 			(effects
 				(font
@@ -15448,7 +16342,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR070")
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
@@ -15474,7 +16368,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "34046fe4-29d3-5c9c-990c-59db5b8a5af2")
-		(property "Reference" "#PWR071"
+		(property "Reference" "#PWR085"
 			(at 231.14 306.26 0)
 			(effects
 				(font
@@ -15524,7 +16418,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR071")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -15664,8 +16558,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b841534d-8a33-59ed-874c-90ed69c4c5ec")
-		(property "Reference" "R3"
+		(uuid "40f09795-3f10-5acc-9428-3ced5cb71e54")
+		(property "Reference" "R15"
 			(at 269.24 253.92 0)
 			(effects
 				(font
@@ -15709,15 +16603,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "a0835bc5-c42f-5bda-a0a9-9186235aeda4")
+			(uuid "5b0cf74b-7423-5c5f-9955-fad0398d840e")
 		)
 		(pin "2"
-			(uuid "de234535-000c-5cb2-b103-1226a1b4129d")
+			(uuid "22c3cfe2-bfc8-53d2-99ca-8b874941ab89")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "R3")
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -15732,7 +16626,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9c9fa9fe-9a16-5b1d-bd97-a0684beeff85")
+		(uuid "cfe94e00-5619-53ed-8c50-515e9ad5c571")
 	)
 	(label "U5_REXT"
 		(at 269.24 265.43 90)
@@ -15743,7 +16637,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d52d50f3-dccb-50c0-8903-b45620cff116")
+		(uuid "9707d4bf-1561-5931-ab02-d0c660c278f0")
 	)
 	(wire
 		(pts
@@ -15754,7 +16648,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba3ba5b5-6522-5295-982e-7b86e8d800ae")
+		(uuid "45d489c8-9340-5d73-8c4c-61ecaa7291c7")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -15764,8 +16658,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0d09bb08-cb8c-580b-8281-f44ada866de4")
-		(property "Reference" "#PWR072"
+		(uuid "50d04802-1e12-5ab7-a714-8653edd2aa79")
+		(property "Reference" "#PWR086"
 			(at 269.24 284.67 0)
 			(effects
 				(font
@@ -15810,12 +16704,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a6a6fb22-d197-51e6-8bb3-d096138d2451")
+			(uuid "eecad555-e72c-5710-8cfd-c6ce6c4ced51")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR072")
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)
@@ -15908,7 +16802,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "719a0908-26e2-5d07-a28c-9208d026fade")
-		(property "Reference" "#PWR073"
+		(property "Reference" "#PWR087"
 			(at 279.4 256.89 0)
 			(effects
 				(font
@@ -15958,7 +16852,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR073")
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -15984,7 +16878,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0cf1fe10-7a29-5f86-8fe6-6fa562ca1ac6")
-		(property "Reference" "#PWR074"
+		(property "Reference" "#PWR088"
 			(at 279.4 279.59 0)
 			(effects
 				(font
@@ -16034,7 +16928,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR074")
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -16279,7 +17173,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e53548b2-25e6-52d3-9de2-f1c6a81a1a08")
-		(property "Reference" "#PWR075"
+		(property "Reference" "#PWR089"
 			(at 317.5 258.16 0)
 			(effects
 				(font
@@ -16329,7 +17223,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR075")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -16355,7 +17249,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "18a4cb76-276e-59c8-99e1-1b10d0198c2f")
-		(property "Reference" "#PWR076"
+		(property "Reference" "#PWR090"
 			(at 317.5 306.26 0)
 			(effects
 				(font
@@ -16405,7 +17299,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR076")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -16617,8 +17511,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "158b6652-e72f-5e15-91fb-2782da7c90b5")
-		(property "Reference" "R4"
+		(uuid "8f797b75-ca27-579e-bec8-77f55886e198")
+		(property "Reference" "R16"
 			(at 355.6 253.92 0)
 			(effects
 				(font
@@ -16662,15 +17556,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "4a1af73b-3297-5ad7-83e8-4d25246c14b1")
+			(uuid "02db63d6-abfa-5630-a951-c61f47a558d2")
 		)
 		(pin "2"
-			(uuid "537baa37-23f9-5f64-9c9e-4ec6f0bbea91")
+			(uuid "c0a92b86-d1c3-536f-9fce-70540007afde")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "R4")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -16685,7 +17579,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e15b5318-1f49-5e2e-ac63-fa817f097a9e")
+		(uuid "9d3e24d0-6d77-5cba-8dd8-1e79f5e76b74")
 	)
 	(label "U6_REXT"
 		(at 355.6 265.43 90)
@@ -16696,7 +17590,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f37ded72-5dde-5933-b365-84a32cd8a78a")
+		(uuid "c6cc70d2-c624-5534-bb26-ca59593b2f60")
 	)
 	(wire
 		(pts
@@ -16707,7 +17601,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1eb76e8f-20d1-5a03-a3b9-cd373f620d22")
+		(uuid "fb72e39e-c17c-5973-8abe-db9269a1b0b6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -16717,8 +17611,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2b924e32-9636-51ce-b17e-c4361a741de4")
-		(property "Reference" "#PWR077"
+		(uuid "93720288-37be-5977-af39-b6242cd218fc")
+		(property "Reference" "#PWR091"
 			(at 355.6 284.67 0)
 			(effects
 				(font
@@ -16763,12 +17657,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1ba0c7b4-4e76-5c34-a55f-91caecf1f1bd")
+			(uuid "d676b7e9-abb9-535d-a996-6d796bfeb8b1")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR077")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -16861,7 +17755,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "28d9f19c-291e-57d1-9f62-a2ddab114446")
-		(property "Reference" "#PWR078"
+		(property "Reference" "#PWR092"
 			(at 365.76 256.89 0)
 			(effects
 				(font
@@ -16911,7 +17805,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR078")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -16937,7 +17831,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f553a906-c9e6-57f9-a37a-7ca972621bc9")
-		(property "Reference" "#PWR079"
+		(property "Reference" "#PWR093"
 			(at 365.76 279.59 0)
 			(effects
 				(font
@@ -16987,7 +17881,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR079")
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)
@@ -17232,7 +18126,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "05fcd641-9590-5d75-b0e1-e722cd3c8f44")
-		(property "Reference" "#PWR080"
+		(property "Reference" "#PWR094"
 			(at 403.86 258.16 0)
 			(effects
 				(font
@@ -17282,7 +18176,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR080")
+					(reference "#PWR094")
 					(unit 1)
 				)
 			)
@@ -17308,7 +18202,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f95aefd2-9158-57d5-bfb8-bee963fa8ff9")
-		(property "Reference" "#PWR081"
+		(property "Reference" "#PWR095"
 			(at 403.86 306.26 0)
 			(effects
 				(font
@@ -17358,7 +18252,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR081")
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -17426,8 +18320,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fe2d96e2-402f-5a04-8ac1-f6c672331703")
-		(property "Reference" "R5"
+		(uuid "c48a92e5-e853-5113-a522-cd9e77bb5884")
+		(property "Reference" "R17"
 			(at 441.96 253.92 0)
 			(effects
 				(font
@@ -17471,15 +18365,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "758ccb17-3c84-54e0-ac9f-0e517b26b5c7")
+			(uuid "f0d8c4ba-b3e3-58f3-a870-77a62c0586fb")
 		)
 		(pin "2"
-			(uuid "efd296b0-1c24-5a7f-9d8b-aaddbc0562f7")
+			(uuid "6c403cac-bdc9-5204-981a-8565e625331a")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "R5")
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -17494,7 +18388,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c7667d0c-dde5-525e-84ac-5058535859d7")
+		(uuid "7a0eb371-3440-5cac-9c6e-7af115114f0f")
 	)
 	(label "U7_REXT"
 		(at 441.96 265.43 90)
@@ -17505,7 +18399,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bf86dbfd-b36f-5f69-9cfe-cd6a935affe0")
+		(uuid "f2a841f7-7d66-5147-b043-464740425387")
 	)
 	(wire
 		(pts
@@ -17516,7 +18410,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1e311f4e-753a-58f2-85fc-fbccf56224ca")
+		(uuid "2fede339-a027-5481-adfd-a5197bcb0ae9")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -17526,8 +18420,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0e9307c2-8892-5e2e-86d1-e8bafa21682c")
-		(property "Reference" "#PWR082"
+		(uuid "1232adf5-954b-5fdc-9abc-226cd1932942")
+		(property "Reference" "#PWR096"
 			(at 441.96 284.67 0)
 			(effects
 				(font
@@ -17572,12 +18466,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4674f838-019c-5078-9c34-76134bfcd354")
+			(uuid "80fa0295-1acb-5d7a-b4c2-a5a0f171611f")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR082")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
@@ -17670,7 +18564,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e44c4368-8a40-5b3b-9967-3ea6f730caaf")
-		(property "Reference" "#PWR083"
+		(property "Reference" "#PWR097"
 			(at 452.12 256.89 0)
 			(effects
 				(font
@@ -17720,7 +18614,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR083")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -17746,7 +18640,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "98aca511-1093-5074-8e06-6e5557d8a4c9")
-		(property "Reference" "#PWR084"
+		(property "Reference" "#PWR098"
 			(at 452.12 279.59 0)
 			(effects
 				(font
@@ -17796,7 +18690,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR084")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -19963,7 +20857,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d3b80b3f-629f-5bdf-aa55-8c6206127314")
-		(property "Reference" "#PWR085"
+		(property "Reference" "#PWR099"
 			(at 414.02 341.98 0)
 			(effects
 				(font
@@ -20013,7 +20907,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR085")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -20039,7 +20933,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c69e6fef-1b97-547f-bbd3-fe6349e3f8ed")
-		(property "Reference" "#PWR086"
+		(property "Reference" "#PWR100"
 			(at 414.02 407.86 0)
 			(effects
 				(font
@@ -20089,7 +20983,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR086")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -20115,7 +21009,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "6ed930ad-b5ea-5dc9-92fe-1f7c382be1a9")
-		(property "Reference" "#PWR087"
+		(property "Reference" "#PWR101"
 			(at 414.02 407.86 0)
 			(effects
 				(font
@@ -20165,7 +21059,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR087")
+					(reference "#PWR101")
 					(unit 1)
 				)
 			)
@@ -20499,8 +21393,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e6860e84-8747-57a5-aee3-1e1031b6d3cd")
-		(property "Reference" "R6"
+		(uuid "7c1c1ded-6274-5fd9-8f9f-c54d49c73072")
+		(property "Reference" "R18"
 			(at 452.12 335.2 0)
 			(effects
 				(font
@@ -20544,15 +21438,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "77858d9d-923a-579d-a18f-2b6dca59d2db")
+			(uuid "eb8b542d-89b5-5744-bf48-94008121414f")
 		)
 		(pin "2"
-			(uuid "7ee81df9-8046-5137-8694-1d08eedf5ebf")
+			(uuid "1f36e7eb-f70c-53c2-a44c-c0dff3ca96cd")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "R6")
+					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -20567,7 +21461,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2a562d55-aef4-5f0a-b2a1-c46a8f1e54ac")
+		(uuid "40d79332-1886-5cfc-9feb-0146f0de9b56")
 	)
 	(label "U8_ISET"
 		(at 452.12 346.71 90)
@@ -20578,7 +21472,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0ed74605-0a7b-5a72-b3e5-2368c913015d")
+		(uuid "3cd4a635-61c8-5a6c-9d6b-8536ac09017a")
 	)
 	(wire
 		(pts
@@ -20589,7 +21483,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "449ba35d-6c8c-5d3d-9d00-fe4fd3842441")
+		(uuid "5d263c2b-b170-50c4-be00-8eeed6421ae0")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -20599,8 +21493,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0420ad8c-c817-5eaf-ad5c-c711a4872ada")
-		(property "Reference" "#PWR088"
+		(uuid "ac2269d7-5620-505d-a83d-78fc3e052e2a")
+		(property "Reference" "#PWR102"
 			(at 452.12 365.95 0)
 			(effects
 				(font
@@ -20645,12 +21539,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f83e8d2f-ed1f-5d85-a9fa-84adfe6cbf50")
+			(uuid "fa909887-ea39-5da8-9f21-bd12b0e5ab53")
 		)
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR088")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -20743,7 +21637,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "061e7154-9971-5b64-b47c-b18029d96101")
-		(property "Reference" "#PWR089"
+		(property "Reference" "#PWR103"
 			(at 462.28 340.71 0)
 			(effects
 				(font
@@ -20793,7 +21687,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR089")
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -20819,7 +21713,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0c60f5c5-58bc-533d-91f7-1c47f18d2f7c")
-		(property "Reference" "#PWR090"
+		(property "Reference" "#PWR104"
 			(at 462.28 363.41 0)
 			(effects
 				(font
@@ -20869,7 +21763,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR090")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -20962,7 +21856,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8d2b6466-e714-5cc1-907f-8dc3fde3fc58")
-		(property "Reference" "#PWR091"
+		(property "Reference" "#PWR105"
 			(at 474.98 340.71 0)
 			(effects
 				(font
@@ -21012,7 +21906,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR091")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -21038,7 +21932,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "01ffc954-ad1e-54b6-9d2d-c5e35e957d46")
-		(property "Reference" "#PWR092"
+		(property "Reference" "#PWR106"
 			(at 474.98 363.41 0)
 			(effects
 				(font
@@ -21088,7 +21982,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR092")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
@@ -21203,7 +22097,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "281ebb1a-b1e9-5824-b440-e75af505fcdd")
-		(property "Reference" "#PWR093"
+		(property "Reference" "#PWR107"
 			(at 62.15 440.96 0)
 			(effects
 				(font
@@ -21253,7 +22147,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR093")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -21590,7 +22484,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f5d8ab6d-16f8-5708-bb69-01a0be9d59cb")
-		(property "Reference" "#PWR094"
+		(property "Reference" "#PWR108"
 			(at 212.01 440.96 0)
 			(effects
 				(font
@@ -21640,7 +22534,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR094")
+					(reference "#PWR108")
 					(unit 1)
 				)
 			)
@@ -21977,7 +22871,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "952c032b-5420-548c-93dc-e533ae2199af")
-		(property "Reference" "#PWR095"
+		(property "Reference" "#PWR109"
 			(at 361.87 440.96 0)
 			(effects
 				(font
@@ -22027,7 +22921,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR095")
+					(reference "#PWR109")
 					(unit 1)
 				)
 			)
@@ -22364,7 +23258,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "451a4b88-f3e6-5934-83d8-b6c92f86f7ac")
-		(property "Reference" "#PWR096"
+		(property "Reference" "#PWR110"
 			(at 511.73 440.96 0)
 			(effects
 				(font
@@ -22414,7 +23308,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR096")
+					(reference "#PWR110")
 					(unit 1)
 				)
 			)
@@ -22751,7 +23645,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5d617836-d67f-57a0-9d18-f8545bbe2676")
-		(property "Reference" "#PWR097"
+		(property "Reference" "#PWR111"
 			(at 661.59 440.96 0)
 			(effects
 				(font
@@ -22801,7 +23695,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR097")
+					(reference "#PWR111")
 					(unit 1)
 				)
 			)
@@ -23138,7 +24032,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d6ccf510-3535-51a3-ae88-6bd8f3324270")
-		(property "Reference" "#PWR098"
+		(property "Reference" "#PWR112"
 			(at 811.45 440.96 0)
 			(effects
 				(font
@@ -23188,7 +24082,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR098")
+					(reference "#PWR112")
 					(unit 1)
 				)
 			)
@@ -23525,7 +24419,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8121bed9-37ee-508b-bde7-3ccbbcda9fb4")
-		(property "Reference" "#PWR099"
+		(property "Reference" "#PWR113"
 			(at 166.29 458.74 0)
 			(effects
 				(font
@@ -23575,7 +24469,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR099")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -23912,7 +24806,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f29020c5-0622-5806-b1a3-5d323926eb78")
-		(property "Reference" "#PWR100"
+		(property "Reference" "#PWR114"
 			(at 316.15 458.74 0)
 			(effects
 				(font
@@ -23962,7 +24856,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR100")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -24299,7 +25193,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "40042ab9-55eb-5080-97e2-2af6185180b2")
-		(property "Reference" "#PWR101"
+		(property "Reference" "#PWR115"
 			(at 468.55 458.74 0)
 			(effects
 				(font
@@ -24349,7 +25243,7 @@
 		(instances
 			(project "a320-overhead-elec"
 				(path "/0e6249c9-c9ff-565a-af80-c9ad691cf680"
-					(reference "#PWR101")
+					(reference "#PWR115")
 					(unit 1)
 				)
 			)

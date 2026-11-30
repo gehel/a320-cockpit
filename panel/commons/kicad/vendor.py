@@ -22,7 +22,7 @@ STOCK = {
     'Connector': ['Barrel_Jack_Switch'],
     'Connector_Generic': ['Conn_01x02', 'Conn_02x03_Odd_Even', 'Conn_02x04_Odd_Even', 'Conn_02x05_Odd_Even'],
     'Converter_DCDC': ['OKI-78SR-5_1.5-W36-C'],
-    'Device': ['C', 'C_Polarized', 'LED', 'R', 'R_Network08', 'R_Potentiometer_MountingPin'],
+    'Device': ['C', 'C_Polarized', 'LED', 'R', 'R_Potentiometer_MountingPin'],
     'Display_Character': ['SC39-11EWA'],
     'Driver_LED': ['MAX7219', 'TLC5917'],
     'Mechanical': ['MountingHole'],
@@ -43,7 +43,7 @@ STOCK_FOOTPRINTS = {
     'LED_THT': ['LED_D3.0mm'],
     'MountingHole': ['MountingHole_3.2mm_M3'],
     'Package_DIP': ['DIP-16_W7.62mm', 'DIP-24_W7.62mm'],
-    'Resistor_THT': ['R_Array_SIP9', 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'],
+    'Resistor_THT': ['R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'],
 }
 
 

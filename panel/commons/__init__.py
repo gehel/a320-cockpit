@@ -337,8 +337,16 @@ class Potentiometer(PositionedComponent):
         ]
 
 
+# Ways of the rotary switches a selector can use: the switch has as many ways as the selector has positions
+SELECTOR_WAYS = (3, 12)
+
+
 class RotarySelector(PositionedComponent):
-    """A rotary selector: a 1P12T switch with its stop set to the number of positions, one input each."""
+    """A rotary selector: a Lorlin CK rotary switch with as many ways as positions, one input each.
+
+    The switch's fixed stop keeps it on the panel's positions. Only the 3-way
+    (4 poles, one used) and 12-way (1 pole) switches are modelled.
+    """
 
     def __init__(
         self,
@@ -350,8 +358,9 @@ class RotarySelector(PositionedComponent):
         span: float | None = None,
     ) -> None:
         super().__init__(id, x, y)
-        if not 2 <= len(positions) <= 12:
-            raise ValueError(f'{id}: a rotary selector has 2 to 12 positions, not {len(positions)}')
+        if len(positions) not in SELECTOR_WAYS:
+            ways = ' or '.join(str(count) for count in SELECTOR_WAYS)
+            raise ValueError(f'{id}: a rotary selector has {ways} positions, not {len(positions)}')
         self.positions = list(positions)
         self.text = text
         self.span = span  # degrees between the first and last positions

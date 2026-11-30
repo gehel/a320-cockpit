@@ -50,12 +50,11 @@ FOOTPRINTS = {
     'toggle': 'a320:ToggleSwitch_MTS-102_SPDT',
     'korry': 'a320:Korry Switch',
     'pot': 'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical',
-    'rotary': 'a320:rotary_switch_1P12T',
+    'rotary': 'a320:rotary_switch_Lorlin_CK',
     'dip16': 'Package_DIP:DIP-16_W7.62mm',
     'dip24': 'Package_DIP:DIP-24_W7.62mm',
     'digit': 'a320:Sx39-1xxxxx',  # KiCad's, with a 3D model
-    'resistor_network': 'Resistor_THT:R_Array_SIP9',
-    'resistor': 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',
+    'resistor': 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',  # 1/4 W
     'capacitor': 'Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm',
     'electrolytic': 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm',
     'led': 'LED_THT:LED_D3.0mm',
@@ -67,6 +66,8 @@ RIBBON_SIZES = (6, 8, 10)
 # Dimming lines, on PWM pins of the controller (the pots go to analog pins)
 PWM_LINES = ('ANNUN_OE', 'BACKLIGHT_OE')
 
+# Pull-up resistor of each used 74HC165 input (1/4 W)
+PULL_UP = '10k'
 # 74HC165: parallel inputs D0..D7, serial in (DS), out (Q7), load (~PL), clock (CP), enable (~CE)
 SR_INPUTS = ('11', '12', '13', '14', '3', '4', '5', '6')
 # TLC5917: outputs OUT0..OUT7
@@ -90,6 +91,8 @@ DIGIT_PITCH = 10.5  # mm, as the faceplate's display_digit_pitch
 SILK_LINES = 12  # at most, in a block of the I/O map printed on the board
 DIGIT_SEGMENTS = {'A': '10', 'B': '9', 'C': '7', 'D': '5', 'E': '4', 'F': '2', 'G': '1', 'DP': '6'}
 DIGIT_CATHODES = ('3', '8')
+# Lorlin CK rotary switch symbol by number of ways: each has a fixed stop on its last way
+ROTARY_SWITCHES = {3: 'a320:SW_Rotary_4x3', 12: 'Switch:SW_Rotary_1x12'}
 # Toggle switch type by (positions, momentary)
 SWITCH_TYPES = {(2, False): 'ON-ON', (2, True): 'ON-(ON)', (3, False): 'ON-OFF-ON', (3, True): '(ON)-OFF-(ON)'}
 
@@ -182,7 +185,7 @@ def _contacts(component: Component) -> list[tuple[str, str]]:
     if isinstance(component, KorrySwitch):
         return [('PUSH', '4')]
     if isinstance(component, RotarySelector):
-        # Positions on pins 1 to n, common on 13
+        # Positions on pins 1 to n, common on 13: the 1P12T's pole, or the first pole of a multi-pole switch
         return [(position, str(i + 1)) for i, position in enumerate(component.positions)]
     return []
 
@@ -256,7 +259,7 @@ def panel_circuit(
             parts.append(
                 Part(
                     refs.next('SW'),
-                    'Switch:SW_Rotary_1x12',
+                    ROTARY_SWITCHES[len(component.positions)],
                     component.id,
                     FOOTPRINTS['rotary'],
                     nets,
@@ -338,27 +341,28 @@ def panel_circuit(
                 '16': '+5V',
                 '8': 'GND',
             }
-            network = {'1': '+5V'}
+            pull_ups: list[str] = []
             for bit, pin in enumerate(SR_INPUTS):
                 if remaining:
                     net, component_id, signal = remaining.pop(0)
                     assignments.append(Assignment(prefix, 8 * module + bit, component_id, signal))
+                    pull_ups.append(net)
                 else:
-                    net = f'{prefix}_{8 * module + bit}_UNUSED'
+                    net = '+5V'  # An unused input reads as released
                 nets[pin] = net
-                network[str(bit + 2)] = net
             parts.append(Part(ref, '74xx:74HC165', '74HC165', FOOTPRINTS['dip16'], nets, 'Input shift registers'))
-            parts.append(
-                Part(
-                    refs.next('RN'),
-                    'Device:R_Network08',
-                    '10k',
-                    FOOTPRINTS['resistor_network'],
-                    network,
-                    'Input shift registers',
-                    near=ref,
+            for net in pull_ups:
+                parts.append(
+                    Part(
+                        refs.next('R'),
+                        'Device:R',
+                        PULL_UP,
+                        FOOTPRINTS['resistor'],
+                        {'1': '+5V', '2': net},
+                        'Input shift registers',
+                        near=ref,
+                    )
                 )
-            )
             parts.append(_decoupling(refs, 'Input shift registers', ref))
 
     # LED drivers: Korry LEDs first, then the backlight, each group with its own dimming line

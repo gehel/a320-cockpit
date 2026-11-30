@@ -1,4 +1,4 @@
-(footprint "rotary_switch_1P12T"
+(footprint "rotary_switch_Lorlin_CK"
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -201,7 +201,7 @@
 		(uuid "e1076e1a-219c-4ee4-8ff8-3d2d7b134276")
 	)
 	(embedded_fonts no)
-	(model "../a320.3dshapes/rotary_switch_1P12T.wrl"
+	(model "../a320.3dshapes/rotary_switch_Lorlin_CK.wrl"
 		(offset
 			(xyz 0 0 0)
 		)

@@ -48,7 +48,9 @@ def test_project_libraries_are_loaded(libraries: Libraries) -> None:
 
 
 def _circuit() -> Circuit:
-    inputs = {pin: f'IN{bit}' for bit, pin in enumerate(['11', '12', '13', '14', '3', '4', '5', '6'])}
+    # One input, pulled up; the others tied high
+    inputs = {pin: '+5V' for pin in ['12', '13', '14', '3', '4', '5', '6']}
+    inputs['11'] = 'IN0'
     return Circuit(
         'test',
         'Test',
@@ -69,7 +71,7 @@ def _circuit() -> Circuit:
                 },
                 section='Chips',
             ),
-            Part('RN1', 'Device:R_Network08', '10k', nets={'1': '+5V', **{str(b + 2): f'IN{b}' for b in range(8)}}),
+            Part('R1', 'Device:R', '10k', nets={'1': '+5V', '2': 'IN0'}),
             Part(
                 'J1',
                 'Connector_Generic:Conn_02x05_Odd_Even',
@@ -150,7 +152,7 @@ def _board_circuit() -> Circuit:
     circuit = _circuit()
     footprints = {
         'U1': 'Package_DIP:DIP-16_W7.62mm',
-        'RN1': 'Resistor_THT:R_Array_SIP9',
+        'R1': 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',
         'J1': 'Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical',
     }
     for part in circuit.parts:
@@ -175,7 +177,7 @@ def _board_nets(path: Path) -> tuple[dict[str, set[tuple[str, str]]], dict[str, 
 def test_written_board_has_the_circuit_connectivity(tmp_path: Path, libraries: Libraries) -> None:
     circuit = _board_circuit()
     board = Board(
-        {'U1': Placement(20, 20), 'RN1': Placement(40, 20, back=True), 'J1': Placement(60, 20, back=True)},
+        {'U1': Placement(20, 20), 'R1': Placement(40, 20, back=True), 'J1': Placement(60, 20, back=True)},
         (0, 0, 80, 40),
         [Text('TEST', 40, 35, back=True), Text('A\nB', 70, 5, back=True, size=1, thickness=0.15, block=True)],
     )
@@ -191,9 +193,9 @@ def test_written_board_has_the_circuit_connectivity(tmp_path: Path, libraries: L
     }
     # Footprints link to their symbols, and back ones are flipped onto the back layers
     assert child(footprints['U1'], 'path') == ['path', f'/{symbol_uuid("test", "U1")}']
-    assert child(footprints['RN1'], 'layer') == ['layer', 'B.Cu']
-    pad_2 = next(pad for pad in children(footprints['RN1'], 'pad') if pad[1] == '2')
-    assert child(pad_2, 'at') == ['at', '2.54', '0']
+    assert child(footprints['R1'], 'layer') == ['layer', 'B.Cu']
+    pad_2 = next(pad for pad in children(footprints['R1'], 'pad') if pad[1] == '2')
+    assert child(pad_2, 'at') == ['at', '10.16', '0']
     assert 'B.Cu' not in dumps(footprints['U1']) and 'F.SilkS' not in dumps(footprints['J1'])
     # Texts on the back read mirrored; a block is anchored at the start of its first line
     title, block = children(parse(path.read_text()), 'gr_text')
@@ -216,7 +218,7 @@ def test_text_extent_grows_with_lines_and_size() -> None:
 
 
 def test_board_writing_is_deterministic(tmp_path: Path, libraries: Libraries) -> None:
-    board = Board({'U1': Placement(20, 20), 'RN1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
+    board = Board({'U1': Placement(20, 20), 'R1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
     write_board(_board_circuit(), board, tmp_path / 'a.kicad_pcb', libraries=libraries)
     write_board(_board_circuit(), board, tmp_path / 'b.kicad_pcb', libraries=libraries)
     text = (tmp_path / 'a.kicad_pcb').read_text()
@@ -237,7 +239,7 @@ def test_footprints_give_pads_and_keepouts() -> None:
 
 
 def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Libraries) -> None:
-    board = Board({'U1': Placement(20, 20), 'RN1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
+    board = Board({'U1': Placement(20, 20), 'R1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
     path = tmp_path / 'test.kicad_pcb'
     write_board(_board_circuit(), board, path, libraries=libraries)
     tree = parse(path.read_text())

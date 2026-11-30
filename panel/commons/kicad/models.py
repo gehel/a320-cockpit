@@ -141,8 +141,8 @@ def models() -> dict[Path, str]:
         KICAD_LIB / 'a320.3dshapes' / 'SC39-11.wrl': vrml(
             sc39_digit(pads('a320:Sx39-1xxxxx')), 'Kingbright SC39-11, after its datasheet'
         ),
-        KICAD_LIB / 'a320.3dshapes' / 'rotary_switch_1P12T.wrl': vrml(
-            lorlin_ck_rotary(pads('a320:rotary_switch_1P12T')),
+        KICAD_LIB / 'a320.3dshapes' / 'rotary_switch_Lorlin_CK.wrl': vrml(
+            lorlin_ck_rotary(pads('a320:rotary_switch_Lorlin_CK')),
             'Lorlin CK series rotary switch with PCB pins, after its datasheet',
         ),
         KICAD_LIB / 'arduino-library.3dshapes' / 'Clone_Mega2560_Pro_Socket.wrl': vrml(

@@ -4,7 +4,15 @@ from itertools import pairwise
 import pytest
 
 from panel.commons import FlipSwitch, KorrySwitch, Potentiometer, RotarySelector, SevenSegmentDisplay
-from panel.commons.electronics import Backlight, PanelCircuit, io_blocks, panel_circuit
+from panel.commons.electronics import (
+    FOOTPRINTS,
+    PULL_UP,
+    SR_INPUTS,
+    Backlight,
+    PanelCircuit,
+    io_blocks,
+    panel_circuit,
+)
 from panel.overhead.lights import PANEL
 
 
@@ -36,10 +44,15 @@ def test_input_chains_follow_mobiflight() -> None:
 def test_each_input_is_pulled_up() -> None:
     board = PANEL.circuit()
     nets = board.nets()
-    for chip in _parts(board, '74xx:74HC165'):
-        for pin in ('11', '12', '13', '14', '3', '4', '5', '6'):
-            refs = {ref for ref, _ in nets[chip.nets[pin]]}
-            assert any(ref.startswith('RN') for ref in refs), (chip.ref, pin)
+    pull_ups = {part.ref: part for part in _parts(board, 'Device:R') if part.value == PULL_UP}
+    used = [chip.nets[pin] for chip in _parts(board, '74xx:74HC165') for pin in SR_INPUTS]
+    for net in used:
+        if net == '+5V':  # An unused input, tied high
+            continue
+        (pull_up,) = [ref for ref, _ in nets[net] if ref in pull_ups]
+        assert pull_ups[pull_up].nets == {'1': '+5V', '2': net}
+        assert pull_ups[pull_up].footprint == FOOTPRINTS['resistor']  # 1/4 W, axial
+    assert len(pull_ups) == len([a for a in board.assignments if a.device.startswith('IN_')])
 
 
 def test_led_drivers_dim_korrys_and_backlight_separately() -> None:
@@ -130,14 +143,21 @@ def test_board_layout_hints() -> None:
     nears = {part.ref: part.near for part in board.parts if part.near}
     chips = {part.ref for part in board.parts if part.ref.startswith('U')}
     assert set(nears.values()) <= chips | {'J1', 'J2'}
-    assert nears['RN1'] == 'U1'
+    assert nears['R1'] == 'U1'  # The pull-up of the Korry's push contact
 
 
 def test_rotary_selector_has_one_input_per_position() -> None:
     board = panel_circuit('t', 'T', [RotarySelector('PACK FLOW', 0, 0, ['LO', 'NORM', 'HI'])])
-    (selector,) = _parts(board, 'Switch:SW_Rotary_1x12')
+    (selector,) = _parts(board, 'a320:SW_Rotary_4x3')  # 3 ways: the stop leaves no other position
     assert selector.nets == {'1': 'PACK_FLOW_LO', '2': 'PACK_FLOW_NORM', '3': 'PACK_FLOW_HI', '13': 'GND'}
     assert [a.signal for a in board.assignments] == ['LO', 'NORM', 'HI']
+
+
+def test_twelve_position_selector_uses_a_single_pole_switch() -> None:
+    positions = [str(n) for n in range(12)]
+    board = panel_circuit('t', 'T', [RotarySelector('S', 0, 0, positions)])
+    (selector,) = _parts(board, 'Switch:SW_Rotary_1x12')
+    assert selector.nets['12'] == 'S_11' and selector.nets['13'] == 'GND'
 
 
 def test_korry_lights_follow_the_legends() -> None:
@@ -156,8 +176,10 @@ def test_korry_lights_follow_the_legends() -> None:
 
 
 def test_rotary_selector_positions_are_checked() -> None:
-    with pytest.raises(ValueError, match='2 to 12 positions'):
+    with pytest.raises(ValueError, match='3 or 12 positions'):
         RotarySelector('S', 0, 0, ['ONLY'])
+    with pytest.raises(ValueError, match='3 or 12 positions'):
+        RotarySelector('S', 0, 0, ['A', 'B', 'C', 'D'])  # A 1P12T would turn past D
 
 
 def test_displays_have_their_own_lines() -> None:
