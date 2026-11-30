@@ -258,8 +258,8 @@ def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Librarie
     assert child(segment, 'net') == ['net', codes['/IN0']] and codes['/IN0'] != '0'
 
 
-# Footprints left without a 3D model: a hole, and the Korry, whose dimensions are unknown
-NO_MODEL = {'MountingHole:MountingHole_3.2mm_M3', 'a320:Korry Switch'}
+# Footprints left without a 3D model: a hole
+NO_MODEL = {'MountingHole:MountingHole_3.2mm_M3'}
 
 
 def _kicad_models() -> Path | None:

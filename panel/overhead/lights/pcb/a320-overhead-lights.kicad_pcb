@@ -7035,6 +7035,17 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
+		(model "../a320.3dshapes/Korry_Switch.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "a320:Korry Switch"
 		(layer "F.Cu")
@@ -7548,6 +7559,17 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
+		(model "../a320.3dshapes/Korry_Switch.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "a320:Korry Switch"
 		(layer "F.Cu")
@@ -8061,6 +8083,17 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
+		(model "../a320.3dshapes/Korry_Switch.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "a320:Korry Switch"
 		(layer "F.Cu")
@@ -8574,6 +8607,17 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
+		(model "../a320.3dshapes/Korry_Switch.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "a320:Korry Switch"
 		(layer "F.Cu")
@@ -9087,6 +9131,17 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
+		(model "../a320.3dshapes/Korry_Switch.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "a320:Korry Switch"
 		(layer "F.Cu")
@@ -9600,6 +9655,17 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
+		(model "../a320.3dshapes/Korry_Switch.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "a320:Korry Switch"
 		(layer "F.Cu")
@@ -10113,6 +10179,17 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
+		(model "../a320.3dshapes/Korry_Switch.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "a320:Korry Switch"
 		(layer "F.Cu")
@@ -10626,6 +10703,17 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
+		(model "../a320.3dshapes/Korry_Switch.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "a320:Korry Switch"
 		(layer "F.Cu")
@@ -11139,6 +11227,17 @@
 			(pintype "passive")
 		)
 		(embedded_fonts no)
+		(model "../a320.3dshapes/Korry_Switch.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical"
 		(layer "F.Cu")

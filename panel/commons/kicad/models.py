@@ -9,10 +9,14 @@ tenths of an inch, with y up.
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from panel.commons import PANELS_SCAD
 from panel.commons.kicad.symbols import KICAD_LIB
+
+KORRY_SCAD = KICAD_LIB.parents[2] / 'parts' / 'korry-switch' / 'korry.scad'
 
 VRML_UNIT = 2.54  # mm
 
@@ -117,6 +121,60 @@ def lorlin_ck_rotary(pads: list[tuple[float, float]]) -> list[Mesh]:
     ]
 
 
+def scad_settings(*paths: Path) -> dict[str, float]:
+    """The numbers OpenSCAD files set at their top level (`name = 1.5;`): vectors and expressions are left out."""
+    pattern = re.compile(r'^(\w+)\s*=\s*(-?[\d.]+)\s*;', re.MULTILINE)
+    return {name: float(value) for path in paths for name, value in pattern.findall(path.read_text())}
+
+
+def korry(pads: list[tuple[float, float]], scad: dict[str, float]) -> list[Mesh]:
+    """Our Korry pushbutton at rest, as parts/korry-switch/korry.scad draws it with `scad`, its settings.
+
+    The housing around the hollow button, its clips through the board, and the
+    legend on the button's face, split by the divider. The button and its tabs
+    are drawn without their rounded corners.
+    """
+    button_x = (scad['korry_width'] + scad['tolerance']) / 2 - scad['button_clearance']  # half sizes
+    button_y = (scad['korry_heigth'] + scad['tolerance']) / 2 - scad['button_clearance']
+    wall = scad['button_wall']
+    bottom = scad['led_flange_height'] + scad['korry_gap'] + scad['push_travel'] - scad['button_preload']
+    top = scad['board_gap'] + scad['backplate_thickness'] + scad['button_protrusion']
+    legend = top - scad['legend_depth']
+    legend_x, legend_y = button_x - scad['legend_rim'], button_y - scad['legend_rim']
+    divider = scad['button_divider'] / 2
+
+    housing_top = scad['board_gap'] - scad['housing_clearance']
+    lip = housing_top - scad['housing_lip']
+    opening_x, opening_y = button_x + scad['button_clearance'], button_y + scad['button_clearance']
+    bore_y = opening_y + scad['button_tab'] + scad['button_clearance']
+    housing_x, housing_y = scad['korry_slot_x'] + 0.5, bore_y + scad['housing_wall']
+    clip = scad['korry_slot_x'] - scad['korry_slot_width'] / 2 + 0.05
+    clip_y = scad['korry_slot_length'] / 2 - 0.2
+    clip_bottom = -(scad['pcb_thickness'] + scad['clip_play'] + scad['clip_hook_height'])
+
+    def block(xs: tuple[float, float], ys: tuple[float, float], zs: tuple[float, float], color: Color) -> Mesh:
+        """A box between two values on each axis, in either order."""
+        (x0, x1), (y0, y1) = sorted(xs), sorted(ys)
+        return box(x0, y0, zs[0], x1, y1, zs[1], color)
+
+    meshes = []
+    for side in (1, -1):
+        meshes += [
+            # The housing: its sides, its upper and lower walls, the lip over the button's tabs, a clip
+            block((side * opening_x, side * housing_x), (-housing_y, housing_y), (0, housing_top), BLACK),
+            block((-opening_x, opening_x), (side * bore_y, side * housing_y), (0, housing_top), BLACK),
+            block((-opening_x, opening_x), (side * opening_y, side * bore_y), (lip, housing_top), BLACK),
+            block((side * clip, side * (clip + scad['clip_thickness'])), (-clip_y, clip_y), (clip_bottom, 0), BLACK),
+            # The button's walls, and a half of its legend
+            block((side * (button_x - wall), side * button_x), (-button_y, button_y), (bottom, top), GREY),
+            block((wall - button_x, button_x - wall), (side * (button_y - wall), side * button_y), (bottom, top), GREY),
+            block((-legend_x, legend_x), (side * divider, side * legend_y), (legend, legend + 0.2), WHITE),
+        ]
+    # The divider, between the legend's halves
+    meshes.append(block((wall - button_x, button_x - wall), (-divider, divider), (bottom, legend + 0.2), GREY))
+    return meshes + pins(pads)
+
+
 def mega2560_pro_socket(pads: list[tuple[float, float]]) -> list[Mesh]:
     """Mega 2560 Pro (Embed) on female headers: 8.5 mm headers, a 54.8 x 38.1 mm module, its chip and USB port."""
     meshes = [box(x - 1.27, y - 1.27, 0, x + 1.27, y + 1.27, 8.5, BLACK) for x, y in pads]
@@ -144,6 +202,10 @@ def models() -> dict[Path, str]:
         KICAD_LIB / 'a320.3dshapes' / 'rotary_switch_Lorlin_CK.wrl': vrml(
             lorlin_ck_rotary(pads('a320:rotary_switch_Lorlin_CK')),
             'Lorlin CK series rotary switch with PCB pins, after its datasheet',
+        ),
+        KICAD_LIB / 'a320.3dshapes' / 'Korry_Switch.wrl': vrml(
+            korry(pads('a320:Korry Switch'), scad_settings(PANELS_SCAD, KORRY_SCAD)),
+            'Korry pushbutton, as parts/korry-switch/korry.scad draws it',
         ),
         KICAD_LIB / 'arduino-library.3dshapes' / 'Clone_Mega2560_Pro_Socket.wrl': vrml(
             mega2560_pro_socket(pads('arduino-library:Clone_Mega2560_Pro_Socket')),

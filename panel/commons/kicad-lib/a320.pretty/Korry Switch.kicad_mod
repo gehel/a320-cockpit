@@ -478,4 +478,15 @@
 		(uuid "6b6e9189-3d34-4498-acc5-301283e87511")
 	)
 	(embedded_fonts no)
+	(model "../a320.3dshapes/Korry_Switch.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
