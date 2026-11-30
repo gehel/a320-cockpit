@@ -1,17 +1,21 @@
 """Checks that apply to every panel."""
 
+import math
+import re
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
 from schematic_nets import read_nets
 
-from panel.commons import scad
+from panel.commons import PANELS_SCAD, scad
 from panel.commons.electronics import DIGIT, io_blocks, io_map
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import write_schematic
-from panel.commons.layout import PLATE_MARGIN, PRINT_BED, PRINT_MARGIN, silk_keepouts
+from panel.commons.kicad.sexpr import Node, child, children, number, parse, text
+from panel.commons.layout import ORIGIN, PLATE_MARGIN, PRINT_BED, PRINT_MARGIN, silk_keepouts
 from panel.commons.panel import Panel, all_panels
 
 PANELS = all_panels()
@@ -135,3 +139,142 @@ def test_parts_carry_their_datasheets(panel: Panel) -> None:
     board = panel.board.read_text()
     for part in pots + power:
         assert board.count(f'"{part.datasheet}"') >= 1
+
+
+# Alignment of the faceplate's holes with the parts behind them. Both sides are read back from the
+# committed files, independently of the generators: the holes from the faceplate's .scad, the parts
+# from the board's .kicad_pcb, with each part's center taken from its footprint's own drawing.
+
+# The footprint behind each kind of hole: <kind>_hole() in the faceplate
+HOLE_FOOTPRINTS = {
+    'korry': 'a320:Korry Switch',
+    'switch': 'a320:ToggleSwitch_MTS-102_SPDT',
+    'pot': 'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical',
+    'selector': 'a320:rotary_switch_Lorlin_CK',
+    'screw': 'MountingHole:MountingHole_3.2mm_M3',
+    'display': 'a320:Sx39-1xxxxx',  # one digit per position in the window
+}
+ALIGNMENT_TOLERANCE = 0.01  # mm
+HOLE_PATTERN = re.compile(r'^translate\(\[(-?[\d.]+), (-?[\d.]+)\]\) (\w+)_hole\(([^)]*)\);$', re.MULTILINE)
+
+
+def _scad_setting(name: str) -> float:
+    """A dimension set at the top of panels.scad."""
+    found = re.search(rf'^{name}\s*=\s*(-?[\d.]+);', PANELS_SCAD.read_text(), re.MULTILINE)
+    assert found, name
+    return float(found.group(1))
+
+
+def _holes(panel: Panel) -> list[tuple[str, float, float, str]]:
+    """The faceplate's holes: kind, center on the KiCad board (mm, y down), arguments."""
+    return [
+        (kind, ORIGIN[0] + float(x), ORIGIN[1] + panel.height - float(y), arguments)
+        for x, y, kind, arguments in HOLE_PATTERN.findall(panel.faceplate.read_text())
+    ]
+
+
+def _point(node: list[Node], name: str) -> tuple[float, float]:
+    """The x and y of a node's child, such as (at x y) or (center x y)."""
+    found = child(node, name)
+    assert found, name
+    return number(found[1]), number(found[2])
+
+
+def _layer(node: list[Node]) -> str:
+    found = child(node, 'layer')
+    assert found
+    return text(found[1])
+
+
+def _footprint_center(footprint: list[Node]) -> tuple[float, float]:
+    """The center of a part on the board: its footprint's largest outline, else its pads.
+
+    A switch, pot or rotary switch draws its body or shaft as a circle or a
+    rectangle around its center; a display digit draws neither, and its pads
+    surround its window.
+    """
+    outlines: list[tuple[float, float, float]] = []  # (area, x, y), in footprint coordinates
+    for node in children(footprint, 'fp_circle'):
+        if _layer(node) in ('F.SilkS', 'F.Fab'):
+            (cx, cy), (ex, ey) = _point(node, 'center'), _point(node, 'end')
+            outlines.append((math.pi * ((ex - cx) ** 2 + (ey - cy) ** 2), cx, cy))
+    for node in children(footprint, 'fp_rect'):
+        if _layer(node) in ('F.SilkS', 'F.Fab'):
+            (sx, sy), (ex, ey) = _point(node, 'start'), _point(node, 'end')
+            outlines.append((abs((ex - sx) * (ey - sy)), (sx + ex) / 2, (sy + ey) / 2))
+    if outlines:
+        _, x, y = max(outlines)
+    else:
+        pads = [_point(pad, 'at') for pad in children(footprint, 'pad')]
+        x = (min(px for px, _ in pads) + max(px for px, _ in pads)) / 2
+        y = (min(py for _, py in pads) + max(py for _, py in pads)) / 2
+    return _on_board(footprint, x, y)
+
+
+def _on_board(footprint: list[Node], x: float, y: float) -> tuple[float, float]:
+    """A point of a footprint, on the board: KiCad turns footprints counterclockwise, with y down."""
+    at = child(footprint, 'at')
+    assert at
+    angle = math.radians(number(at[3]) if len(at) > 3 else 0)
+    return (
+        number(at[1]) + x * math.cos(angle) + y * math.sin(angle),
+        number(at[2]) - x * math.sin(angle) + y * math.cos(angle),
+    )
+
+
+def _front_footprints(panel: Panel, lib_id: str) -> list[list[Node]]:
+    """The board's footprints of a library id, checked to be on the front, facing the faceplate."""
+    board = parse(panel.board.read_text())
+    found = [node for node in children(board, 'footprint') if text(node[1]) == lib_id]
+    for node in found:
+        assert _layer(node) == 'F.Cu', (lib_id, _point(node, 'at'))
+    return found
+
+
+def _close(a: tuple[float, float], b: tuple[float, float]) -> bool:
+    return math.dist(a, b) <= ALIGNMENT_TOLERANCE
+
+
+@pytest.mark.parametrize('kind', ['korry', 'switch', 'pot', 'selector', 'screw'])
+def test_each_hole_has_its_part_behind_it(panel: Panel, kind: str) -> None:
+    """Every hole of a kind has its part centered behind it, and every such part has its hole."""
+    holes = [(x, y) for hole_kind, x, y, _ in _holes(panel) if hole_kind == kind]
+    centers = [_footprint_center(node) for node in _front_footprints(panel, HOLE_FOOTPRINTS[kind])]
+    assert len(centers) == len(holes)
+    for hole in holes:
+        matching = [center for center in centers if _close(center, hole)]
+        assert len(matching) == 1, (kind, hole, matching)
+        centers.remove(matching[0])
+
+
+def test_display_digits_sit_behind_their_window(panel: Panel) -> None:
+    """Each window shows as many digits as it is made for, centered in it, one digit pitch apart."""
+    pitch = _scad_setting('display_digit_pitch')
+    height = _scad_setting('display_height')
+    digits = [_footprint_center(node) for node in _front_footprints(panel, HOLE_FOOTPRINTS['display'])]
+    windows = [(x, y, arguments) for kind, x, y, arguments in _holes(panel) if kind == 'display']
+    for x, y, arguments in windows:
+        count_match = re.fullmatch(r'digits=(\d+)', arguments)
+        assert count_match, arguments
+        count = int(count_match.group(1))
+        width = count * pitch + 2
+        shown = sorted((dx, dy) for dx, dy in digits if abs(dx - x) < width / 2 and abs(dy - y) < height / 2)
+        assert len(shown) == count, (x, y)
+        assert all(math.isclose(dy, y, abs_tol=ALIGNMENT_TOLERANCE) for _, dy in shown)
+        gaps = [right[0] - left[0] for left, right in pairwise(shown)]
+        assert all(math.isclose(gap, pitch, abs_tol=ALIGNMENT_TOLERANCE) for gap in gaps)
+        assert math.isclose(sum(dx for dx, _ in shown) / count, x, abs_tol=ALIGNMENT_TOLERANCE)
+    assert len(digits) == sum(int(arguments.split('=')[1]) for _, _, arguments in windows)
+
+
+def test_selector_pin_hole_faces_the_switch_stop(panel: Panel) -> None:
+    """The faceplate's hole for the rotary switch's anti-rotation pin is on the side of the gap
+    between its positions 1 and 12, where the switch has its pin."""
+    pin_angle = _scad_setting('selector_pin_angle')  # counterclockwise from +x, faceplate y up
+    for node in _front_footprints(panel, HOLE_FOOTPRINTS['selector']):
+        pads = {text(pad[1]): pad for pad in children(node, 'pad')}
+        first, last = (_on_board(node, *_point(pads[pad_number], 'at')) for pad_number in ('1', '12'))
+        cx, cy = _footprint_center(node)
+        gap_x, gap_y = (first[0] + last[0]) / 2 - cx, (first[1] + last[1]) / 2 - cy
+        gap_angle = math.degrees(math.atan2(-gap_y, gap_x))  # back to y up
+        assert math.isclose((gap_angle - pin_angle + 180) % 360 - 180, 0, abs_tol=1), _point(node, 'at')
