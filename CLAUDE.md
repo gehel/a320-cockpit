@@ -32,8 +32,10 @@ Shared and standalone pieces:
   - `panels.scad` and the BOSL2 submodule: the OpenSCAD module library;
   - `kicad-lib/`: the shared KiCad libraries;
   - `controller/`: the controller board, the Arduino that every panel connects to.
-- `parts/`: printed parts that don't belong to a single panel: `korry-switch/` (drawsvg experiment for Korry cap faces, with its own `requirements.txt`, not part of the poetry env) and `support-mcdu-throttle.FCStd` (FreeCAD model of the MCDU/throttle support).
+- `parts/`: printed parts that don't belong to a single panel: `korry-switch/` and `support-mcdu-throttle.FCStd` (FreeCAD model of the MCDU/throttle support).
+  - `korry-switch/korry.scad`: the Korry pushbutton the boards' footprint takes, our own design, parametric, for a 5.8 × 5.8 mm self-locking switch and two flush 3 mm LEDs. A hollow button (no light guide: the LEDs shine through it onto a legend printed on a transparent sheet, glued in a recess on its face; a divider separates the two legends; a socket in the divider sits on the switch's stem; its walls reach down around the LEDs, notched over them) and a housing (clipped into the footprint's slots with hooks under the board, up to just under the faceplate; its lip stops tabs on the button), so the Korry stays on the board without the faceplate. It includes `panels.scad` for the hole's size and `board_gap`. The switch's dimensions are the XKB5858's (LCSC C2884726): measure the real ones before printing. Opened, it shows the Korry assembled (a section, at rest or `pushed`); its `part`, a Customizer choice, gives the button (face up) or the housing (top down) as printed: `openscad --hardwarnings --backend=manifold -D 'part="button"' -o korry-button.stl parts/korry-switch/korry.scad`. It is one file because a file that includes BOSL2 can't be `use`d under `--hardwarnings` (BOSL2's top level then warns), and an included file's settings can't be reassigned without a warning: `-D` reassigns them without one. Asserts check its clearances when it renders.
   - `korry-switch/previous/`: a bought Korry model (RDDesigns) whose license forbids redistribution, kept locally for reference and gitignored: never commit it.
+  - `korry-switch/korry/`: a drawsvg experiment for the caps' faces, with its own `requirements.txt`, not part of the poetry env.
 
 ## Commands
 
@@ -229,4 +231,4 @@ An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with a port
 
 - The boards are placed, not routed: `kibot.yaml` sets `ignore_unconnected` until routing is done. DRC is otherwise clean of errors; the warnings left are silkscreen overlaps (display digits side by side, references over bodies).
 - The lights board replaces the earlier hand-drawn design (Arduino on board, LED1642 drivers, no tracks).
-- The Korry footprint: LED on pads 1/2 and 9/10, DPDT on 3–8 at 2.5 mm pitch, plus two 1×10 mm Edge.Cuts slots at x = ±9.5. It is untested on hardware; check it against the panel's Korry cut-out before relying on it.
+- The Korry footprint: LED on pads 1/2 and 9/10, DPDT on 3–8 at 2.5 mm pitch, plus two 1×10 mm Edge.Cuts slots at x = ±9.5, for the housing's clips. It is tested on hardware, with 5.8 × 5.8 mm self-locking switches: an 8 × 8 mm switch would not fit between the LEDs.
