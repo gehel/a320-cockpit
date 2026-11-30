@@ -33,6 +33,7 @@ Shared and standalone pieces:
   - `kicad-lib/`: the shared KiCad libraries;
   - `controller/`: the controller board, the Arduino that every panel connects to.
 - `parts/`: printed parts that don't belong to a single panel: `korry-switch/` (drawsvg experiment for Korry cap faces, with its own `requirements.txt`, not part of the poetry env) and `support-mcdu-throttle.FCStd` (FreeCAD model of the MCDU/throttle support).
+  - `korry-switch/previous/`: a bought Korry model (RDDesigns) whose license forbids redistribution, kept locally for reference and gitignored: never commit it.
 
 ## Commands
 

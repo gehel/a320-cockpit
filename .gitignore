@@ -28,6 +28,9 @@ fp-info-cache
 *.dsn
 *.ses
 
+# Bought models whose license forbids redistribution: kept locally for reference, never committed
+parts/korry-switch/previous/
+
 # CAD and slicer exports, FreeCAD backups
 *.stl
 *.3mf
