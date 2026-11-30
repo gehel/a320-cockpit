@@ -14,8 +14,10 @@ from panel.commons import (
     SevenSegmentDisplay,
     header,
     main_panel,
+    scad,
     write_scad,
 )
+from panel.commons.geometry import Box
 
 
 def test_shared_files_exist() -> None:
@@ -105,3 +107,23 @@ def test_seven_segment_display() -> None:
     display = SevenSegmentDisplay('BAT 1', 101.5, 79, digits=3, text='BAT 1', unit='V')
     assert display.hole() == 'translate([101.5, 79]) display_hole(digits=3);'
     assert display.outline() == 'translate([101.5, 79]) display_outline(digits=3, text="BAT 1", unit="V");'
+
+
+def test_keepouts_cover_holes_and_labels() -> None:
+    korry = KorrySwitch('K', 100, 50, text='WING')
+    hole, text = korry.keepouts()
+    assert hole == Box(93.5, 43.5, 106.5, 56.5)
+    assert text.min_y == 58 and text.center[0] == 100
+    assert Line('L', (0, 0), (10, 0)).keepouts() == []
+    box = Polyline('B', [(0, 0), (10, 0), (10, 5), (0, 5)], closed=True)
+    assert box.keepouts() == [Box(0, 0, 10, 5)]
+    assert Polyline('P', [(0, 0), (10, 0), (10, 5)]).keepouts() == []
+
+
+def test_faceplate_piece_is_the_plate_within_a_region(tmp_path: Path) -> None:
+    components = [Line('L', (0, 0), (100, 0))]
+    whole = scad(tmp_path / 'p.scad', components, 100, 50)
+    piece = scad(tmp_path / 'p.scad', components, 100, 50, Box(-1, -1, 50, 51))
+    assert piece.startswith(header(tmp_path / 'p.scad') + 'intersection() {\nunion() {\n')
+    assert whole.removeprefix(header(tmp_path / 'p.scad')) in piece
+    assert piece.endswith('translate([-1, -1, -1]) cube([51, 52, 20]);\n}\n')

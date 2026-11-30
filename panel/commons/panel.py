@@ -5,12 +5,17 @@ from __future__ import annotations
 import importlib
 import pkgutil
 from dataclasses import dataclass, field
+from itertools import pairwise
 from pathlib import Path
 
 from panel.commons import Component, write_scad
 from panel.commons.electronics import Backlight, PanelCircuit, io_map, panel_circuit
+from panel.commons.geometry import Box
 from panel.commons.kicad.project import write_project
 from panel.commons.kicad.schematic import root_uuid, write_schematic
+from panel.commons.layout import faceplate_cuts
+
+PIECE_NAMES = {2: ('left', 'right'), 3: ('left', 'center', 'right')}
 
 
 @dataclass
@@ -33,7 +38,27 @@ class Panel:
 
     @property
     def faceplate(self) -> Path:
+        """The whole faceplate, to preview it."""
         return self.directory / f'{self.project}.scad'
+
+    def cuts(self) -> list[float]:
+        """Where the faceplate is cut, left to right, for its pieces to fit the printer's bed."""
+        keepouts = [box for component in self.components for box in component.keepouts()]
+        return faceplate_cuts(self.width, self.height, keepouts)
+
+    def piece_regions(self) -> list[Box]:
+        """The faceplate pieces, left to right, each a little larger than the plate on its outer sides."""
+        edges = [-1.0, *self.cuts(), self.width + 1]
+        return [Box(left, -1, right, self.height + 1) for left, right in pairwise(edges)]
+
+    @property
+    def pieces(self) -> list[Path]:
+        """The faceplate's pieces, left to right, each fitting the printer's bed."""
+        count = len(self.cuts()) + 1
+        if count == 1:
+            return [self.directory / 'print' / f'{self.project}.scad']
+        names = PIECE_NAMES.get(count, [str(n) for n in range(1, count + 1)])
+        return [self.directory / 'print' / f'{self.project}-{name}.scad' for name in names]
 
     @property
     def pcb_dir(self) -> Path:
@@ -51,8 +76,11 @@ class Panel:
         return panel_circuit(self.project, self.title, self.components, self.backlight, f'python -m {self.module}')
 
     def generate(self) -> None:
-        """Write the faceplate, the board's schematic, its MobiFlight I/O map and the KiCad project files."""
+        """Write the faceplate and its pieces, the board's schematic, its MobiFlight I/O map and the project."""
         write_scad(self.faceplate, self.components, self.width, self.height)
+        pieces = self.pieces
+        for path, region in zip(pieces, self.piece_regions(), strict=True):
+            write_scad(path, self.components, self.width, self.height, region if len(pieces) > 1 else None)
         board = self.circuit()
         write_schematic(board, self.schematic)
         self.io_map.write_text(io_map(board))

@@ -1,10 +1,17 @@
+import math
 import os
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from pathlib import Path
 
+from panel.commons.geometry import Box, Point
+
 COMMONS_DIR = Path(__file__).resolve().parent
 PANELS_SCAD = COMMONS_DIR / 'panels.scad'
+
+# Approximate size of a faceplate font character, as fractions of the text size
+CHAR_WIDTH = 0.72
+LINE_HEIGHT = 1.4
 
 
 def header(scad_file: Path) -> str:
@@ -14,6 +21,25 @@ def header(scad_file: Path) -> str:
 
 $fn=100;
 """
+
+
+def _text(x: float, y: float, text: str | None, size: float = 2, halign: str = 'center', valign: str = 'baseline'):
+    """The area a line of faceplate text covers, approximately."""
+    if not text:
+        return []
+    width = len(text) * size * CHAR_WIDTH
+    left = {'left': x, 'center': x - width / 2, 'right': x - width}[halign]
+    bottom = {'baseline': y, 'center': y - size / 2, 'top': y - size}[valign]
+    return [Box(left, bottom, left + width, bottom + size)]
+
+
+def _vertical_text(x: float, y: float, text: str | None, size: float = 2, halign: str = 'left'):
+    """The area of text written top to bottom, centered on y, approximately."""
+    if not text:
+        return []
+    height = len(text) * size * LINE_HEIGHT
+    left = x if halign == 'left' else x - size / 2
+    return [Box(left, y - height / 2, left + size, y + height / 2)]
 
 
 class Component:
@@ -26,8 +52,9 @@ class Component:
     def outline(self) -> str:
         return ''
 
-
-Point = tuple[float, float]
+    def keepouts(self) -> list[Box]:
+        """The faceplate areas taken by the component's hole and markings, approximately."""
+        return []
 
 
 def _point(point: Point) -> str:
@@ -55,6 +82,13 @@ class Polyline(Component):
     def outline(self) -> str:
         points = ', '.join(_point(point) for point in self.points)
         return f'polyline([{points}], closed=true);' if self.closed else f'polyline([{points}]);'
+
+    def keepouts(self) -> list[Box]:
+        """A box around a label: keep cuts out of it."""
+        if not self.closed:
+            return []
+        xs, ys = [x for x, _ in self.points], [y for _, y in self.points]
+        return [Box(min(xs), min(ys), max(xs), max(ys))]
 
 
 class Arrow(Component):
@@ -114,6 +148,13 @@ class PositionedComponent(Component, ABC):
         else:
             return ''
 
+    def _keepouts(self) -> list[Box]:
+        """Keepouts relative to the component's position."""
+        return []
+
+    def keepouts(self) -> list[Box]:
+        return [box.shift(self.x, self.y) for box in self._keepouts()]
+
 
 class KorrySwitch(PositionedComponent):
     def __init__(
@@ -146,6 +187,14 @@ class KorrySwitch(PositionedComponent):
 
     def _hole(self) -> str:
         return 'korry_hole()'
+
+    def _keepouts(self) -> list[Box]:
+        right = (
+            _vertical_text(9, 0, self.text_right)
+            if self.text_right_direction == 'ttb'
+            else _text(9, 0, self.text_right, halign='left', valign='center')
+        )
+        return [Box.around(0, 0, 6.5), *_text(0, 8, self.text), *right]
 
 
 class FlipSwitch(PositionedComponent):
@@ -200,6 +249,25 @@ class FlipSwitch(PositionedComponent):
     def _hole(self) -> str:
         return 'switch_hole()'
 
+    def _keepouts(self) -> list[Box]:
+        vertical = self.text_right_direction == 'ttb'
+        right = [
+            *(
+                _vertical_text(13, 0, self.text_right)
+                if vertical
+                else _text(13, 0, self.text_right, 2, 'left', 'center')
+            ),
+            *_text(13, 8, self.text_right_up, 2, 'left', 'center'),
+            *_text(13, -8, self.text_right_down, 2, 'left', 'center'),
+        ]
+        return [
+            Box.around(0, 0, 11.5),
+            *_text(0, 16, self.text_top_1),
+            *_text(0, 13, self.text_top_2),
+            *right,
+            *_text(0, -13, self.text_bottom, valign='top'),
+        ]
+
 
 class Potentiometer(PositionedComponent):
     def __init__(
@@ -233,6 +301,15 @@ class Potentiometer(PositionedComponent):
     def _hole(self) -> str:
         return 'pot_hole()'
 
+    def _keepouts(self) -> list[Box]:
+        return [
+            Box.around(0, 0, 10),
+            *_text(0, 12, self.text_top_1),
+            *_text(0, 9, self.text_top_2),
+            *_text(-9, -9, self.text_bottom_left),
+            *_text(9, -9, self.text_bottom_right),
+        ]
+
 
 class RotarySelector(PositionedComponent):
     """A rotary selector: a 1P12T switch with its stop set to the number of positions, one input each."""
@@ -265,6 +342,14 @@ class RotarySelector(PositionedComponent):
     def _hole(self) -> str:
         return 'selector_hole()'
 
+    def _keepouts(self) -> list[Box]:
+        span = self.span or 90
+        boxes = [Box.around(0, 0, 11), *_text(0, 19, self.text)]
+        for i, position in enumerate(self.positions):
+            angle = math.radians(90 + span / 2 - i * span / (len(self.positions) - 1))
+            boxes += _text(15 * math.cos(angle), 15 * math.sin(angle), position, valign='center')
+        return boxes
+
 
 class SevenSegmentDisplay(PositionedComponent):
     """A 7-segment display behind a window, one digit module per digit, driven by a MAX7219."""
@@ -296,6 +381,10 @@ class SevenSegmentDisplay(PositionedComponent):
     def _hole(self) -> str:
         return f'display_hole(digits={self.digits})'
 
+    def _keepouts(self) -> list[Box]:
+        half = (self.digits * 10.5 + 2) / 2 + 1.5
+        return [Box.around(0, 0, half, 7.5), *_text(0, 9, self.text), *_text(half + 1, 4, self.unit, halign='left')]
+
 
 class Label(PositionedComponent):
     def __init__(
@@ -325,6 +414,12 @@ class Label(PositionedComponent):
     def _hole(self) -> str:
         return ''
 
+    def _keepouts(self) -> list[Box]:
+        size = self.size or 2
+        if self.direction == 'ttb':
+            return _vertical_text(0, 0, self.text, size, halign='center')
+        return _text(0, 0, self.text, size, valign='center')
+
 
 def main_panel(x: int, y: int, components: Sequence[Component]) -> str:
 
@@ -338,13 +433,26 @@ def main_panel(x: int, y: int, components: Sequence[Component]) -> str:
     return '\n'.join([head, '\n'.join([c.hole() for c in components if c.hole()]), '}'])
 
 
-def scad(file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int) -> str:
-    """The OpenSCAD source of a faceplate, to be written to `file`."""
+def scad(
+    file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int, region: Box | None = None
+) -> str:
+    """The OpenSCAD source of a faceplate, or of the piece of it within `region`, to be written to `file`."""
     outlines = '\n'.join([c.outline() for c in components if c.outline()])
-    return header(Path(file)) + main_panel(panel_x, panel_y, components) + '\n' + outlines
+    body = main_panel(panel_x, panel_y, components) + '\n' + outlines
+    if region is None:
+        return header(Path(file)) + body
+    width, height = region.max_x - region.min_x, region.max_y - region.min_y
+    return (
+        header(Path(file))
+        + 'intersection() {\nunion() {\n'
+        + body
+        + f'\n}}\ntranslate([{region.min_x}, {region.min_y}, -1]) cube([{width}, {height}, 20]);\n}}\n'
+    )
 
 
-def write_scad(file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int):
+def write_scad(
+    file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int, region: Box | None = None
+):
     file = Path(file)
     file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(scad(file, components, panel_x, panel_y))
+    file.write_text(scad(file, components, panel_x, panel_y, region))

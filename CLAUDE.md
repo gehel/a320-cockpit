@@ -16,7 +16,8 @@ The tree is organized by panel, following the cockpit's own grouping (`panel/<ar
 
 - `__init__.py`: the panel description, a `Panel` named `PANEL`: size, components with their electrical details, backlight.
 - `__main__.py`: `PANEL.generate()`, run as `python -m panel.<area>.<panel>`.
-- `<project>.scad`: the faceplate, generated.
+- `<project>.scad`: the whole faceplate, generated, to preview it.
+- `print/`: the faceplate's pieces (`<project>-left.scad`, `-right.scad`), generated, each fitting the Prusa MK3S bed: what gets printed.
 - `pcb/`: the KiCad project for the PCB mounted behind the faceplate. The schematic and `io-map.md` (the MobiFlight input and output numbers) are generated; the board layout is not.
 
 Shared and standalone pieces:
@@ -25,6 +26,7 @@ Shared and standalone pieces:
   - `__init__.py`: the components and the faceplate generator;
   - `panel.py`: `Panel`, which generates a panel's files, and `all_panels()`, which finds every `PANEL`;
   - `electronics.py`: the panel board's electronics;
+  - `layout.py`: the faceplate cuts;
   - `geometry.py`: `Box` and other plane geometry;
   - `kicad/`: the KiCad schematic and board writers;
   - `panels.scad` and the BOSL2 submodule: the OpenSCAD module library;
@@ -39,23 +41,23 @@ make install      # BOSL2 submodule + poetry install (package-mode = false: depe
 make check        # lint (ruff check + ruff format --check), typecheck (mypy), test (pytest with coverage)
 make format       # ruff format + safe fixes
 make generate     # run every panel generator: python -m panel.<area>.<panel>, from the repo root
-make faceplates   # render every faceplate .scad to build/faceplates/**.stl (OpenSCAD in Docker)
+make faceplates   # render every faceplate piece (print/*.scad) to build/faceplates/**.stl (OpenSCAD in Docker)
 make pcbs         # KiBot: ERC, DRC and all outputs for every panel/**/pcb/ into build/pcb/<area>/<panel>/
 poetry run pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # a single test
 ```
 
-pytest turns warnings into errors. `tests/test_panels.py` runs on every panel `all_panels()` finds. It checks that the committed faceplate, schematic and `io-map.md` match what the description generates: after changing a description or the generator, run `make generate` and commit the result. Never edit a generated `.scad` or `.kicad_sch` by hand.
+pytest turns warnings into errors. `tests/test_panels.py` runs on every panel `all_panels()` finds. It checks that the committed faceplate and its pieces, schematic and `io-map.md` match what the description generates, and that the pieces fit the printer: after changing a description or the generator, run `make generate` and commit the result. Never edit a generated `.scad` or `.kicad_sch` by hand.
 
 Ruff and mypy skip the BOSL2 submodule. Ruff's formatter removes blank lines inside a bracketed list, so the panel descriptions group their components with `# …` comments instead.
 
-`Panel.generate()` writes the faceplate next to the description, and the schematic, `io-map.md` and project files to `pcb/`. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
+`Panel.generate()` writes the faceplate next to the description, its pieces to `print/`, and the schematic, `io-map.md` and project files to `pcb/`. Imports are absolute (`from panel.commons import …`), so run it from the repo root.
 
 [BOSL2](https://github.com/BelfrySCAD/BOSL2) is a git submodule at `panel/commons/BOSL2`, pinned to a release tag. `panels.scad` includes it with a path relative to itself, so no OpenSCAD library path setup is needed. Clone with `--recurse-submodules`, or run `git submodule update --init`.
 
 `make faceplates` runs OpenSCAD from a pinned Docker image (`OPENSCAD_IMAGE` in the Makefile), the same one CI uses. With a local OpenSCAD 2025 or later, use `make faceplates OPENSCAD=openscad`. The render command it runs is:
 
 ```bash
-openscad --hardwarnings --backend=manifold -o lights.stl panel/overhead/lights/a320-overhead-lights.scad
+openscad --hardwarnings --backend=manifold -o lights-left.stl panel/overhead/lights/print/a320-overhead-lights-left.scad
 ```
 
 - **`--hardwarnings`:** without it, a missing library is only a warning. OpenSCAD then silently drops every call into it and exports a blank plate.
@@ -92,7 +94,9 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - Each component emits two OpenSCAD snippets: `hole()`, which is cut from the backplate, and `outline()`, which adds raised markings.
 - The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, `selector_hole`/`selector_outline`, `display_hole`/`display_outline`, plus `label`, `line`, `polyline`, `arrow` and `arc_line`. A new component type, or a new label slot, needs changes on both sides.
 - Synoptics, the flow diagrams some panels print in green, are drawn as raised lines like the separators: `Polyline` (brackets, and boxes when closed), `Arrow` (arrowhead at the end point), `Arc` (hops over crossing lines, and full circles for valves). `Label(direction='ttb')` writes vertical text, like the panel names down both sides.
-- `write_scad` writes three parts: the `include` header, then `difference() { rounded plate; all holes }`, then all outlines. Outlines are 0.4 mm white text and strokes on top of the 3 mm grey plate.
+- `write_scad` writes three parts: the `include` header, then `difference() { rounded plate; all holes }`, then all outlines. Outlines are 0.4 mm white text and strokes on top of the 3 mm grey plate. With a `region`, it writes a piece: the same plate, intersected with the region.
+- Each component also gives `keepouts()`, the boxes its hole and markings take (text sizes estimated with `CHAR_WIDTH` and `LINE_HEIGHT`; boxed labels count, open lines don't). Cuts stay out of keepouts.
+- **Pieces.** `faceplate_cuts` (`panel/commons/layout.py`) cuts a faceplate wider than the printer's bed (`PRINT_BED`, the Prusa MK3S's 250 × 210 mm, less `PRINT_MARGIN`) in pieces as equal as it can: straight vertical cuts, outside every keepout grown by 1 mm. Every panel is cut once, near its middle. `Panel.piece_regions()` gives the pieces' regions.
 - Physical dimensions all live at the top of `panels.scad`:
   - Korry: 10×10 mm cut-out.
   - Toggle switch: 12 mm through-hole, counterbored to 20 mm from 1 mm up. Only 1 mm of plate remains for the switch nut to clamp.
