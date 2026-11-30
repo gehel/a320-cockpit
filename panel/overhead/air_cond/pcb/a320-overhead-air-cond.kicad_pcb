@@ -17919,10 +17919,106 @@
 		(layer "Edge.Cuts")
 		(uuid "a54705b1-b5f3-5e44-a1d5-5dc23e739b7a")
 	)
-	(gr_text "A320 overhead AIR COND panel"
-		(at 325.59 117.71 0)
+	(gr_text "INPUTS A\n0 PACK FLOW LO\n1 PACK FLOW NORM\n2 PACK FLOW HI\n3 HOT AIR PUSH\n4 PACK 1 PUSH\n5 PACK 2 PUSH\n6 ENG 1 BLEED PUSH\n7 RAM AIR PUSH\n8 APU BLEED PUSH\n9 X BLEED SHUT\n10 X BLEED AUTO\n11 X BLEED OPEN"
+		(at 165.57 102.47 0)
 		(layer "B.SilkS")
 		(uuid "b643d3c9-7404-584c-8e4c-1d2cd601cab4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "INPUTS A\n12 ENG 2 BLEED PUSH"
+		(at 145.25 102.47 0)
+		(layer "B.SilkS")
+		(uuid "a642ae96-8dae-57c2-bd5f-9c2ab305a55f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "OUTPUTS\n0 HOT AIR FAULT\n1 HOT AIR OFF\n2 PACK 1 FAULT\n3 PACK 1 OFF\n4 PACK 2 FAULT\n5 PACK 2 OFF\n6 ENG 1 BLEED FAULT\n7 ENG 1 BLEED OFF\n8 RAM AIR ON\n9 APU BLEED FAULT\n10 APU BLEED ON\n11 ENG 2 BLEED FAULT"
+		(at 290.03 102.47 0)
+		(layer "B.SilkS")
+		(uuid "d341b7cf-9e4f-5e26-a162-42a4b7684db2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "OUTPUTS\n12 ENG 2 BLEED OFF\n16-25 BACKLIGHT"
+		(at 291.3 92.31 0)
+		(layer "B.SilkS")
+		(uuid "d434f36d-e8d4-591c-bcbc-eddc5c29a01f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "ANALOG\nPOT_A COCKPIT\nPOT_B FWD CABIN\nPOT_C AFT CABIN"
+		(at 241.77 74.53 0)
+		(layer "B.SilkS")
+		(uuid "64edebef-3eb3-5f69-ae11-292490bd9333")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "J1 INPUTS CABLE\n1 +5V\n2 GND\n3 IN_A_CLK\n4 IN_A_LATCH\n5 IN_A_DATA\n6 GND"
+		(at 171.92 85.96 0)
+		(layer "B.SilkS")
+		(uuid "44964548-8026-5ead-94dd-aa18a3b1be70")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "J2 OUTPUTS CABLE\n1 +5V\n2 GND\n3 LED_CLK\n4 LED_LATCH\n5 LED_DATA\n6 ANNUN_OE\n7 BACKLIGHT_OE\n8 POT_A\n9 POT_B\n10 POT_C"
+		(at 295.11 71.99 0)
+		(layer "B.SilkS")
+		(uuid "d24fffe4-ffa9-50b1-8e0b-1e72a1fc65db")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "J3 12V CABLE\n1 +12V\n2 GND"
+		(at 208.75 75.8 0)
+		(layer "B.SilkS")
+		(uuid "3e0fcfeb-8fc9-55a2-9687-b35292861952")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "A320 overhead AIR COND panel"
+		(at 317.97 143.11 0)
+		(layer "B.SilkS")
+		(uuid "7cbbfa37-577f-5b6c-800c-d33fc58f7265")
 		(effects
 			(font
 				(size 1.5 1.5)

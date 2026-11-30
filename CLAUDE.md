@@ -110,7 +110,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 ## Panel electronics (`panel/commons/electronics.py`)
 
-`panel_circuit(project, title, components, backlight, generator, leds, screws)` turns a panel description into a `PanelCircuit`: parts, nets and the MobiFlight assignments. `leds` and `screws` are the backlight LEDs' and mounting holes' positions, from the layout. `io_map` renders the assignments as Markdown.
+`panel_circuit(project, title, components, backlight, generator, leds, screws)` turns a panel description into a `PanelCircuit`: parts, nets and the MobiFlight assignments. `leds` and `screws` are the backlight LEDs' and mounting holes' positions, from the layout. `io_map` renders the assignments as Markdown. `io_blocks` renders them for the board's back silkscreen, in blocks of at most `SILK_LINES` entries (`SilkBlock`: a title, the entries, the connector to sit next to): inputs per chain, outputs (the backlight strings on one line), displays, pots and cable pinouts.
 
 - **Cables to the controller.** Each panel has up to three cables, carrying only the lines it uses (`PanelCircuit.cables`, `Cable`):
   - Input ribbon: +5 V, ground, then each used 74HC165 chain's clock, latch and data (`IN_A_*`, `IN_B_*`), then the MAX7219 chain's (`DISP_DIN`, `DISP_CLK`, `DISP_CS`) if the panel has displays.
@@ -145,6 +145,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 3. **Screws** (`_screws`): at least 3 per faceplate piece, near the corners of the board behind it (and every `SCREW_PITCH` along long edges), moved to the nearest spot clear of the faceplate's holes, labels and lines and of the board's front parts. The board holds the pieces together. The standoff length (switch body height) isn't derived.
 4. **Backlight** (`_leds`): one LED per `pitch` cell, moved to the nearest free spot of its cell, chained into strings snaking through the rows. LEDs past a whole number of strings are dropped.
 5. **Back parts** (`_place_back`): everything without a position, flipped onto the back as KiCad flips footprints. In circuit order, each goes to the free 1.27 mm grid point closest to its `near` part, or to the centroid of the parts it shares signal nets with.
+6. **I/O map** (`_place_io`): the `io_blocks` on the back silkscreen, in 1 mm text. Each section starts as close to its cable's connector as it fits, and its next blocks go to its right as read from the back. Text only avoids what comes through from the front (pads, cutouts and screw heads: `silk_keepouts`), the back parts and the board edge, so it can sit behind a front part's body. If it doesn't fit, the board grows: ELEC is 5 mm taller for it. Then the board's title, if it fits.
 
 - Keepouts are a footprint's courtyard plus its silkscreen and board cutouts (`Footprint.keepout`: the Korry's 22 × 20 mm body and slots are larger than its courtyard). All parts are through-hole, so every keepout blocks both sides. Parts keep 1 mm (`CLEARANCE`) from each other and from the board edge.
 - `ANCHORS` gives the center of footprints whose origin isn't (digits, LEDs), so that a `position` is the part's center.
@@ -167,7 +168,8 @@ Write KiCad 9 schematics and boards from a `Circuit`: a list of `Part`s (referen
   - Each footprint is embedded with its pads on the circuit's nets: local labels as `/NAME`, power nets as they are, unconnected pins named as KiCad names them (`unconnected-(U1-~{Q7}-Pad7)`, the pin name left out when it is the number). Its `path` links it to its symbol (`symbol_uuid`), so KiCad's parity check passes.
   - Back footprints are flipped top to bottom, as KiCad does: then they match their library copy.
   - UUIDs are `uuid5` of the project and the element: an unchanged board is written identically.
-  - The outline is an Edge.Cuts rectangle; texts go on the silkscreen.
+  - The outline is an Edge.Cuts rectangle.
+  - `Text`s go on the silkscreen, centered, or as `block`s anchored at the start of their first line as read. The back is read mirrored, so a back block (KiCad's `justify left top mirror`) grows left of its anchor and down. `text_extent` estimates a block's size from KiCad's stroke font as measured: 1.0 × size per character, 1.62 × size per line.
   - `routing`, the board being replaced: its `setup`, tracks, vias and zones are kept, their net codes renumbered by net name.
 - `project.py`: `write_project` points a project at the generated root sheet and writes `sym-lib-table`/`fp-lib-table` for the shared libraries. A new project starts from `empty.kicad_pro` and `empty.kicad_pcb`, saved by KiCad 9's `pcbnew`: KiBot crashes on minimal hand-written ones.
 - `tests/schematic_nets.py` rebuilds connectivity from a written schematic's geometry, independently of the writer. Tests compare it to the `Circuit`. KiCad's own netlist export (`kicad.kicad-cli sch export netlist`) gives the same nets.
@@ -206,7 +208,7 @@ An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with a port
 
 - Port pins (`port_pins`): only the lines a panel uses get a pin, in port order: chain and display lines on digital pins from D22 up (then D14–D21), dimming lines on PWM pins from D2 up, pots on analog pins from A0 up. D0/D1 (USB serial) aren't used. `pin-map.md` lists the pins left free, for inputs MobiFlight can't read through shift registers, such as encoders.
 - Power: the Arduino runs from USB, and its 5V pin is left unconnected. A 12 V barrel jack feeds the panels' 12 V connectors and a Murata OKI-78SR-5/1.5 switching regulator. The regulator powers the ribbons' +5 V, because four panels' Korry LEDs draw about 0.9 A, more than USB can supply. If the 12 V supply is off while USB is on, the Arduino drives unpowered chips.
-- Board (`board()`): the ports' connectors in a row along the top edge, port by port with `P1` to `P4` on the silkscreen; below them the 12 V jack (opening on the bottom edge), the regulator, its capacitors and the Arduino; an M3 hole in each corner. The vendored Arduino footprint has two mirrored-text DRC warnings of its own.
+- Board (`board()`): the ports' connectors in a row along the top edge, port by port with `P1` to `P4` on the silkscreen; below them the 12 V jack (opening on the bottom edge), the regulator, its capacitors and the Arduino; an M3 hole in each corner. The pin map is printed on the back, right of the Arduino, a block per port (`pin_blocks`) reading P1 to P4 from the back. The vendored Arduino footprint has two mirrored-text DRC warnings of its own.
 
 ## PCB notes
 

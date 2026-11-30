@@ -79,6 +79,7 @@ RSET = '27k'
 # Kingbright SC39-11 single digit, common cathode: segment pins and the two cathode pins
 DIGIT = 'Display_Character:SC39-11EWA'
 DIGIT_PITCH = 10.5  # mm, as the faceplate's display_digit_pitch
+SILK_LINES = 12  # at most, in a block of the I/O map printed on the board
 DIGIT_SEGMENTS = {'A': '10', 'B': '9', 'C': '7', 'D': '5', 'E': '4', 'F': '2', 'G': '1', 'DP': '6'}
 DIGIT_CATHODES = ('3', '8')
 # Toggle switch type by (positions, momentary)
@@ -551,6 +552,61 @@ def _decoupling(refs: _Refs, section: str, near: str) -> Part:
 
 def _modules(count: int) -> str:
     return f'{count} module' if count == 1 else f'{count} modules'
+
+
+@dataclass(frozen=True)
+class SilkBlock:
+    """A block of the I/O map printed on the board's back, next to the connector of its cable."""
+
+    lines: tuple[str, ...]  # a title, then the entries
+    near: str  # the connector's reference
+
+
+def io_blocks(circuit: PanelCircuit, max_lines: int = SILK_LINES) -> list[SilkBlock]:
+    """The I/O map in short blocks of text for the silkscreen: MobiFlight numbers, pots and cable pinouts.
+
+    A section longer than `max_lines` entries is split in several blocks, each with the section's title.
+    """
+    connectors = {
+        cable.name: part.ref
+        for cable in circuit.cables
+        for part in circuit.parts
+        if part.lib_id == cable.lib_id and part.value == f'{cable.name} cable'
+    }
+    by_device: dict[str, list[Assignment]] = {}
+    for assignment in circuit.assignments:
+        by_device.setdefault(assignment.device, []).append(assignment)
+
+    sections: list[tuple[str, list[str], str]] = []  # title, entries, cable
+    for chain in INPUT_CHAINS:
+        entries = [f'{a.number} {a.component} {a.signal}' for a in by_device.get(f'IN_{chain}', [])]
+        if entries:
+            sections.append((f'INPUTS {chain}', entries, 'Inputs'))
+    leds = by_device.get('LED', [])
+    entries = [f'{a.number} {a.component} {a.signal}' for a in leds if a.component != 'Backlight']
+    backlight = [a.number for a in leds if a.component == 'Backlight']
+    if backlight:
+        entries.append(f'{backlight[0]}-{backlight[-1]} BACKLIGHT')
+    if entries:
+        sections.append(('OUTPUTS', entries, 'Outputs'))
+    digits: dict[str, list[int]] = {}
+    for a in by_device.get('DISPLAY', []):
+        digits.setdefault(a.component, []).append(a.number)
+    if digits:
+        entries = [f'{n[0] // 8}: {" ".join(str(d % 8) for d in n)} {component}' for component, n in digits.items()]
+        sections.append(('DISPLAYS', entries, 'Inputs'))
+    analog = [f'{a.device} {a.component}' for a in circuit.assignments if a.device in POTS]
+    if analog:
+        sections.append(('ANALOG', analog, 'Outputs'))
+    for cable in circuit.cables:
+        entries = [f'{pin} {line}' for pin, line in cable.pinout.items()]
+        sections.append((f'{connectors[cable.name]} {cable.name.upper()} CABLE', entries, cable.name))
+
+    blocks = []
+    for title, entries, cable_name in sections:
+        for start in range(0, len(entries), max_lines):
+            blocks.append(SilkBlock((title, *entries[start : start + max_lines]), connectors[cable_name]))
+    return blocks
 
 
 def io_map(circuit: PanelCircuit) -> str:

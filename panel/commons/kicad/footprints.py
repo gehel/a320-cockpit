@@ -46,8 +46,9 @@ class Footprint:
             )
         return pads
 
-    def _extent(self, layer: str) -> Box | None:
-        points: list[tuple[float, float]] = []
+    def _shapes(self, layer: str) -> list[Box]:
+        """The bounding box of each graphic shape on a layer."""
+        boxes = []
         for shape in self.tree:
             kind = head(shape)
             if not isinstance(shape, list) or not kind or not kind.startswith('fp_'):
@@ -55,6 +56,7 @@ class Footprint:
             layer_node = child(shape, 'layer')
             if layer_node is None or text(layer_node[1]) != layer:
                 continue
+            points: list[tuple[float, float]] = []
             if kind == 'fp_circle':
                 center, end = child(shape, 'center'), child(shape, 'end')
                 assert center and end
@@ -70,10 +72,19 @@ class Footprint:
                     point = child(shape, key)
                     if point:
                         points.append((number(point[1]), number(point[2])))
-        if not points:
+            if points:  # text has none
+                xs, ys = [p[0] for p in points], [p[1] for p in points]
+                boxes.append(Box(min(xs), min(ys), max(xs), max(ys)))
+        return boxes
+
+    def _extent(self, layer: str) -> Box | None:
+        boxes = self._shapes(layer)
+        if not boxes:
             return None
-        xs, ys = [p[0] for p in points], [p[1] for p in points]
-        return Box(min(xs), min(ys), max(xs), max(ys))
+        box = boxes[0]
+        for other in boxes[1:]:
+            box = box.union(other)
+        return box
 
     @cached_property
     def courtyard(self) -> Box:
@@ -94,6 +105,12 @@ class Footprint:
             if extent is not None:
                 box = box.union(extent)
         return box
+
+    @cached_property
+    def through(self) -> list[Box]:
+        """What the footprint takes on the other side of the board: its pads and its board cutouts."""
+        pads = [Box.around(pad.x, pad.y, max(pad.width, pad.height) / 2) for pad in self.pads]
+        return pads + self._shapes('Edge.Cuts')
 
 
 class Footprints:

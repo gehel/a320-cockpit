@@ -82,3 +82,13 @@ def test_board_parts_fit_without_overlapping() -> None:
 def test_schematic_has_the_circuit_connectivity() -> None:
     nets, _ = read_nets(PCB_DIR / f'{PROJECT}.kicad_sch')
     assert nets == {net: set(pins) for net, pins in circuit().nets().items()}
+
+
+def test_pin_map_is_printed_on_the_back() -> None:
+    controller = circuit()
+    texts = [text for text in board(controller).texts if text.back]
+    printed = '\n'.join(text.text for text in texts)
+    for (number, line), pin in port_pins().items():
+        assert f'{line} {pin}' in printed, (number, line)
+    # Read from the back, P1 comes first: rightmost from the front
+    assert [text.text.split()[0] for text in sorted(texts, key=lambda t: -t.x)] == ['P1', 'P2', 'P3', 'P4']

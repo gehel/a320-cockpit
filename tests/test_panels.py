@@ -6,12 +6,12 @@ import pytest
 from schematic_nets import read_nets
 
 from panel.commons import scad
-from panel.commons.electronics import DIGIT, io_map
+from panel.commons.electronics import DIGIT, io_blocks, io_map
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import write_schematic
-from panel.commons.layout import PLATE_MARGIN, PRINT_BED, PRINT_MARGIN
+from panel.commons.layout import PLATE_MARGIN, PRINT_BED, PRINT_MARGIN, silk_keepouts
 from panel.commons.panel import Panel, all_panels
 
 PANELS = all_panels()
@@ -104,3 +104,21 @@ def test_board_parts_do_not_overlap(panel: Panel) -> None:
 def test_schematic_has_the_circuit_connectivity(panel: Panel) -> None:
     nets, _ = read_nets(panel.schematic)
     assert nets == {net: set(pins) for net, pins in panel.circuit().nets().items()}
+
+
+def test_io_map_is_printed_clear_of_parts_and_pads(panel: Panel) -> None:
+    layout = panel.layout()
+    footprints = Footprints()
+    texts = [area for _, _, area in layout.io]
+    lines = [line for block, _, _ in layout.io for line in block.lines]
+    assert len(lines) == sum(len(block.lines) for block in io_blocks(layout.circuit))
+    back = [box for ref, box in layout.keepouts.items() if layout.spots[ref].back]
+    through = [
+        box
+        for part in layout.circuit.parts
+        if part.ref in layout.spots and not layout.spots[part.ref].back
+        for box in silk_keepouts(part, layout.spots[part.ref], footprints)
+    ]
+    for i, area in enumerate(texts):
+        assert layout.board.contains(area)
+        assert not [box for box in back + through + texts[i + 1 :] if box.overlaps(area)]

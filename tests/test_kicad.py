@@ -6,7 +6,7 @@ import pytest
 from schematic_nets import read_nets
 
 from panel.commons.geometry import Box
-from panel.commons.kicad.board import Board, Placement, board_net, write_board
+from panel.commons.kicad.board import Board, Placement, Text, board_net, text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.project import EMPTY_BOARD, write_project
 from panel.commons.kicad.schematic import Circuit, Part, symbol_uuid, write_schematic
@@ -175,7 +175,7 @@ def test_written_board_has_the_circuit_connectivity(tmp_path: Path, libraries: L
     board = Board(
         {'U1': Placement(20, 20), 'RN1': Placement(40, 20, back=True), 'J1': Placement(60, 20, back=True)},
         (0, 0, 80, 40),
-        [('TEST', 40, 35, True)],
+        [Text('TEST', 40, 35, back=True), Text('A\nB', 70, 5, back=True, size=1, thickness=0.15, block=True)],
     )
     path = tmp_path / 'test.kicad_pcb'
     write_board(circuit, board, path, libraries=libraries)
@@ -193,6 +193,24 @@ def test_written_board_has_the_circuit_connectivity(tmp_path: Path, libraries: L
     pad_2 = next(pad for pad in children(footprints['RN1'], 'pad') if pad[1] == '2')
     assert child(pad_2, 'at') == ['at', '2.54', '0']
     assert 'B.Cu' not in dumps(footprints['U1']) and 'F.SilkS' not in dumps(footprints['J1'])
+    # Texts on the back read mirrored; a block is anchored at the start of its first line
+    title, block = children(parse(path.read_text()), 'gr_text')
+    assert child(title, 'effects') == [
+        'effects',
+        ['font', ['size', '1.5', '1.5'], ['thickness', '0.3']],
+        ['justify', 'mirror'],
+    ]
+    assert block[1] == 'A\nB' and child(block, 'layer') == ['layer', 'B.SilkS']
+    assert child(block, 'effects') == [
+        'effects',
+        ['font', ['size', '1', '1'], ['thickness', '0.15']],
+        ['justify', 'left', 'top', 'mirror'],
+    ]
+
+
+def test_text_extent_grows_with_lines_and_size() -> None:
+    assert text_extent(['AB', 'ABCD'], 1) == (4, 2 * 1.62)
+    assert text_extent(['AB'], 2) == (4, 1.62 * 2)
 
 
 def test_board_writing_is_deterministic(tmp_path: Path, libraries: Libraries) -> None:

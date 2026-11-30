@@ -18,13 +18,13 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import pairwise
 
 from panel.commons import Component
-from panel.commons.electronics import FOOTPRINTS, Backlight, PanelCircuit
+from panel.commons.electronics import FOOTPRINTS, Backlight, PanelCircuit, SilkBlock, io_blocks
 from panel.commons.geometry import Box, Point, segment_distance
-from panel.commons.kicad.board import Placement
+from panel.commons.kicad.board import Placement, Text, text_extent
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import POWER_NETS, Part
 
@@ -39,7 +39,10 @@ SCREW_PITCH = 160.0  # at most between screws along a piece's edge
 SCREW_SEARCH = 40.0  # how far a screw may move from its ideal spot
 SCREW_CLEARANCE = 4.0  # screw center to faceplate lines
 SCREW_DIA = 6.6  # the countersunk head, as screw_head_dia in panels.scad
-TEXT_SIZE = 1.5  # the board's silkscreen text, as in kicad.board
+TEXT_SIZE = 1.5  # the board's title on the silkscreen, as in kicad.board
+IO_TEXT_SIZE = 1.0  # the I/O map on the silkscreen: the smallest text boards are commonly made with
+IO_TEXT_THICKNESS = 0.15
+SILK_CLEARANCE = 0.5  # silkscreen to pads and cutouts
 GROWTH = 5.0  # board growth when the back parts don't fit
 GRID = 1.27  # back parts' positions
 CELL = 0.635  # occupancy grid
@@ -72,13 +75,25 @@ class Layout:
     spots: dict[str, Spot]
     keepouts: dict[str, Box]  # each part's, front and back
     height: float  # the faceplate's
+    io: list[tuple[SilkBlock, Point, Box]] = field(default_factory=list)  # each block, its anchor and its area
     title: Point | None = None  # where the board's title goes, on the back
 
-    def texts(self) -> list[tuple[str, float, float, bool]]:
-        """The board's silkscreen texts: its title on the back."""
-        if self.title is None:
-            return []
-        return [(self.circuit.title, *board_point(self.title, self.height), True)]
+    def texts(self) -> list[Text]:
+        """The board's silkscreen texts, on the back: its I/O map and its title."""
+        texts = [
+            Text(
+                '\n'.join(block.lines),
+                *board_point(anchor, self.height),
+                back=True,
+                size=IO_TEXT_SIZE,
+                thickness=IO_TEXT_THICKNESS,
+                block=True,
+            )
+            for block, anchor, _ in self.io
+        ]
+        if self.title is not None:
+            texts.append(Text(self.circuit.title, *board_point(self.title, self.height), back=True))
+        return texts
 
     def pieces(self, width: float) -> list[Box]:
         """The faceplate pieces, left to right, each a little larger than the plate on its outer sides."""
@@ -108,12 +123,24 @@ def front_spot(part: Part) -> Spot:
     return Spot(part.position[0] - ax, part.position[1] + ay)
 
 
-def keepout(part: Part, spot: Spot, footprints: Footprints) -> Box:
-    """The area a part takes, in faceplate coordinates. Footprints are y down; a back one is flipped top to bottom."""
-    box = footprints[part.footprint].keepout
+def _place(box: Box, spot: Spot) -> Box:
+    """A box of a footprint (y down) in faceplate coordinates: a back footprint is flipped top to bottom."""
     if spot.back:
         return box.shift(spot.x, spot.y)
     return Box(spot.x + box.min_x, spot.y - box.max_y, spot.x + box.max_x, spot.y - box.min_y)
+
+
+def keepout(part: Part, spot: Spot, footprints: Footprints) -> Box:
+    """The area a part takes, in faceplate coordinates."""
+    return _place(footprints[part.footprint].keepout, spot)
+
+
+def silk_keepouts(part: Part, spot: Spot, footprints: Footprints) -> list[Box]:
+    """What silkscreen on the other side of the board must avoid: the part's pads and cutouts, or the screw's head."""
+    footprint = footprints[part.footprint]
+    if part.footprint == FOOTPRINTS['screw']:
+        return [_place(footprint.keepout, spot)]
+    return [_place(box, spot).grow(SILK_CLEARANCE) for box in footprint.through]
 
 
 def front_span(parts: Sequence[Part], footprints: Footprints) -> Box | None:
@@ -292,15 +319,22 @@ class _Occupancy:
 
 
 class _Back:
-    """The back of the board, filling up: free spots for parts and text."""
+    """The back of the board, filling up: free spots for parts and text.
 
-    def __init__(self, board: Box, front: Sequence[Box]):
+    Parts stay clear of the front parts' keepouts: through-hole pins come out on
+    both sides. Text only stays clear of what comes through: pads, cutouts and
+    screw heads.
+    """
+
+    def __init__(self, board: Box, front: Sequence[Box], through: Sequence[Box]):
         self.area = board.grow(-EDGE_MARGIN)
         self.occupancy = _Occupancy(self.area, [box.grow(CLEARANCE) for box in front])
+        self.silk = _Occupancy(self.area, through)
         self.placed: list[Box] = []
 
-    def find(self, box: Box, target: Point) -> Point | None:
+    def find(self, box: Box, target: Point, text: bool = False) -> Point | None:
         """The grid point closest to `target` where `box` (relative to the point) fits, and take it."""
+        occupancy = self.silk if text else self.occupancy
         cx, cy = box.center
         lo_x, hi_x = self.area.min_x - box.min_x, self.area.max_x - box.max_x
         lo_y, hi_y = self.area.min_y - box.min_y, self.area.max_y - box.max_y
@@ -315,7 +349,7 @@ class _Back:
         for x, y in candidates:
             placed = box.shift(x, y)
             grown = placed.grow(CLEARANCE)
-            if self.occupancy.free(placed) and not any(grown.overlaps(other) for other in self.placed):
+            if occupancy.free(placed) and not any(grown.overlaps(other) for other in self.placed):
                 self.placed.append(placed)
                 return x, y
         return None
@@ -351,6 +385,25 @@ def _place_back(
         boxes[part.ref] = box.shift(*spot)
 
 
+def _place_io(blocks: Sequence[SilkBlock], back: _Back, boxes: dict[str, Box]) -> list[tuple[SilkBlock, Point, Box]]:
+    """Print the I/O map on the back: each section next to its cable's connector, its blocks side by side."""
+    placed: list[tuple[SilkBlock, Point, Box]] = []
+    for block in blocks:
+        width, height = text_extent(block.lines, IO_TEXT_SIZE)
+        # Read on the back, a block grows from its anchor to the left of the board's front, and down
+        area = Box(-width, -height, 0, 0).grow(0.5)
+        if placed and placed[-1][0].lines[0] == block.lines[0]:
+            previous = placed[-1][2]
+            target = (previous.min_x - CLEARANCE - width / 2, previous.max_y - height / 2)
+        else:
+            target = boxes[block.near].center
+        anchor = back.find(area, target, text=True)
+        if anchor is None:
+            raise NoRoom(f'no room for the I/O map block {block.lines[0]} on the back of the board')
+        placed.append((block, anchor, area.shift(*anchor)))
+    return placed
+
+
 def lay_out(
     width: float,
     height: float,
@@ -381,12 +434,19 @@ def lay_out(
             circuit = build(leds, screws)
             spots = {part.ref: front_spot(part) for part in circuit.parts if part.position}
             boxes = {ref: keepout(part, spots[ref], footprints) for part in circuit.parts if (ref := part.ref) in spots}
-            back = _Back(board, list(boxes.values()))
+            through = [
+                box
+                for part in circuit.parts
+                if part.ref in spots
+                for box in silk_keepouts(part, spots[part.ref], footprints)
+            ]
+            back = _Back(board, list(boxes.values()), through)
             _place_back(circuit, back, spots, boxes, footprints)
+            io = _place_io(io_blocks(circuit), back, boxes)
             # The title, bottom left on the back, as KiCad prints the back mirrored
             half_width = len(circuit.title) * TEXT_SIZE * 0.5
-            title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), (board.max_x, board.min_y))
-            return Layout(board, cuts, screws, leds, circuit, spots, boxes, height, title)
+            title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), (board.max_x, board.min_y), text=True)
+            return Layout(board, cuts, screws, leds, circuit, spots, boxes, height, io, title)
         except NoRoom as error:
             room_bottom, room_top = bottom - PLATE_MARGIN, height - PLATE_MARGIN - top
             if room_bottom <= 0 and room_top <= 0:

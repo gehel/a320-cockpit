@@ -22948,10 +22948,130 @@
 		(layer "Edge.Cuts")
 		(uuid "05e4f208-de0c-5bf9-858a-b016efc726b0")
 	)
-	(gr_text "A320 overhead lights panel"
-		(at 326.86 128.09 0)
+	(gr_text "INPUTS A\n0 WING ANTI ICE PUSH\n1 ENG 1 ANTI ICE PUSH\n2 ENG 2 ANTI ICE PUSH\n3 PROBE/WINDOW HEAT PUSH\n4 MAN V/S CTL A\n5 MAN V/S CTL C\n6 MODE SEL PUSH\n7 DITCHING PUSH\n8 STROBE A\n9 STROBE C\n10 BEACON C\n11 EXT LT WING C"
+		(at 326.86 86.18 0)
 		(layer "B.SilkS")
 		(uuid "4042a5b9-4bdd-5e6d-ac4e-7720ef3cece3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "INPUTS A\n12 NAV & LOGO A\n13 NAV & LOGO C\n14 APU MASTER SW PUSH\n15 ICE IND & STBY COMPASS C\n16 DOME A\n17 DOME C\n18 ANN LT A\n19 ANN LT C\n20 RUNWAY TURN OFF C\n21 LAND L A\n22 LAND L C\n23 LAND R A"
+		(at 124.93 81.1 0)
+		(layer "B.SilkS")
+		(uuid "cfb181ee-2946-59de-9e0e-a5f17551c1eb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "INPUTS A\n24 LAND R C\n25 NOSE A\n26 NOSE C\n27 APU START PUSH\n28 SEAT BELTS C\n29 NO SMOKING A\n30 NO SMOKING C\n31 EMER EXIT LT LIGHT PUSH"
+		(at 95.72 86.18 0)
+		(layer "B.SilkS")
+		(uuid "323e82f7-e399-54c7-bb19-606d4ae884da")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "INPUTS B\n0 EMER EXIT LT A\n1 EMER EXIT LT C"
+		(at 216.37 79.83 0)
+		(layer "B.SilkS")
+		(uuid "3680bb22-5daf-52f0-9378-8a8ad2ed1ec3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "OUTPUTS\n0 WING ANTI ICE FAULT\n1 WING ANTI ICE ON\n2 ENG 1 ANTI ICE FAULT\n3 ENG 1 ANTI ICE ON\n4 ENG 2 ANTI ICE FAULT\n5 ENG 2 ANTI ICE ON\n6 PROBE/WINDOW HEAT ON\n7 MODE SEL FAULT\n8 MODE SEL MAN\n9 DITCHING ON\n10 APU MASTER SW FAULT\n11 APU MASTER SW ON"
+		(at 126.2 112.85 0)
+		(layer "B.SilkS")
+		(uuid "08b5333d-5b2b-5d14-8768-6e0d34dbbe11")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "OUTPUTS\n12 APU START AVAIL\n13 APU START ON\n14 EMER EXIT LT LIGHT OFF\n16-25 BACKLIGHT"
+		(at 102.07 117.93 0)
+		(layer "B.SilkS")
+		(uuid "57ab6b19-1576-5813-bf24-f7ba9267cca7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "ANALOG\nPOT_A LDG ELEV\nPOT_B OVHD INTEG LT"
+		(at 300.19 74.75 0)
+		(layer "B.SilkS")
+		(uuid "6daea926-7191-5900-af66-082896fbaac9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "J1 INPUTS CABLE\n1 +5V\n2 GND\n3 IN_A_CLK\n4 IN_A_LATCH\n5 IN_A_DATA\n6 IN_B_CLK\n7 IN_B_LATCH\n8 IN_B_DATA"
+		(at 236.69 142.06 0)
+		(layer "B.SilkS")
+		(uuid "bc433f17-b8a2-53ad-a767-5b31650cf91d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "J2 OUTPUTS CABLE\n1 +5V\n2 GND\n3 LED_CLK\n4 LED_LATCH\n5 LED_DATA\n6 ANNUN_OE\n7 BACKLIGHT_OE\n8 POT_A\n9 POT_B\n10 GND"
+		(at 323.05 112.85 0)
+		(layer "B.SilkS")
+		(uuid "c55ffab2-1270-5e33-af43-3efbb8b1eff7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "J3 12V CABLE\n1 +12V\n2 GND"
+		(at 196.05 123.01 0)
+		(layer "B.SilkS")
+		(uuid "4ae4b2a9-8c39-575f-a614-1bd8d54dd107")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "A320 overhead lights panel"
+		(at 326.86 158.57 0)
+		(layer "B.SilkS")
+		(uuid "15a01813-029f-5ae1-ba5f-5f3afbbf4b35")
 		(effects
 			(font
 				(size 1.5 1.5)

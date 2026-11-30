@@ -4,7 +4,7 @@ from itertools import pairwise
 import pytest
 
 from panel.commons import FlipSwitch, KorrySwitch, Potentiometer, RotarySelector, SevenSegmentDisplay
-from panel.commons.electronics import Backlight, PanelCircuit, panel_circuit
+from panel.commons.electronics import Backlight, PanelCircuit, io_blocks, panel_circuit
 from panel.overhead.lights import PANEL
 
 
@@ -194,3 +194,26 @@ def test_displays_spread_over_drivers_without_splitting() -> None:
     first, second = _parts(board, 'Driver_LED:MAX7219')
     assert first.nets['24'] == second.nets['1'] == 'DISP_SERIAL_1'
     assert {a.number // 8 for a in board.assignments if a.component == 'D2'} == {1}
+
+
+def test_io_map_blocks_for_the_silkscreen() -> None:
+    board = PANEL.circuit()
+    blocks = io_blocks(board, max_lines=12)
+    titles = [block.lines[0] for block in blocks]
+    # 32 inputs on chain A make three blocks of at most 12
+    assert titles[:4] == ['INPUTS A'] * 3 + ['INPUTS B']
+    assert [len(block.lines) for block in blocks[:3]] == [13, 13, 9]
+    assert blocks[0].lines[1] == '0 WING ANTI ICE PUSH'
+    outputs = [line for block in blocks if block.lines[0] == 'OUTPUTS' for line in block.lines[1:]]
+    assert outputs[-1] == '16-25 BACKLIGHT'  # the strings, on one line
+    connectors = {part.value: part.ref for part in board.parts if part.section == 'Cables' and part.ref[0] == 'J'}
+    near = {block.lines[0]: block.near for block in blocks}
+    assert near['INPUTS A'] == connectors['Inputs cable'] and near['OUTPUTS'] == connectors['Outputs cable']
+    assert near[f'{connectors["12V cable"]} 12V CABLE'] == connectors['12V cable']
+    assert ('ANALOG', 'POT_A LDG ELEV', 'POT_B OVHD INTEG LT') in [block.lines for block in blocks]
+
+
+def test_display_digits_in_the_io_map_blocks() -> None:
+    board = panel_circuit('t', 'T', [SevenSegmentDisplay('V', 0, 0, digits=3)])
+    (block,) = [block for block in io_blocks(board) if block.lines[0] == 'DISPLAYS']
+    assert block.lines[1:] == ('0: 2 1 0 V',)

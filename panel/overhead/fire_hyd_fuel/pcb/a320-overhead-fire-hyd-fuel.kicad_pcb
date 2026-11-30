@@ -34207,10 +34207,130 @@
 		(layer "Edge.Cuts")
 		(uuid "7f56eccb-c0e4-551f-a073-06d5d1e21bcf")
 	)
-	(gr_text "A320 overhead FIRE, HYD and FUEL panel"
-		(at 317.97 207.44 0)
+	(gr_text "INPUTS A\n0 ENG 1 AGENT 1 PUSH\n1 ENG 1 FIRE PUSH\n2 ENG 1 AGENT 2 PUSH\n3 ENG 1 TEST PUSH\n4 APU FIRE PUSH\n5 APU AGENT PUSH\n6 APU TEST PUSH\n7 ENG 2 AGENT 1 PUSH\n8 ENG 2 FIRE PUSH\n9 ENG 2 AGENT 2 PUSH\n10 ENG 2 TEST PUSH\n11 ENG 1 PUMP PUSH"
+		(at 155.41 128.7 0)
 		(layer "B.SilkS")
 		(uuid "105135a4-398c-5c4d-b7d4-676c5cd76d09")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "INPUTS A\n12 RAT MAN ON PUSH\n13 BLUE ELEC PUMP PUSH\n14 PTU PUSH\n15 ENG 2 PUMP PUSH\n16 YELLOW ELEC PUMP PUSH\n17 X FEED PUSH\n18 L TK PUMP 1 PUSH\n19 L TK PUMP 2 PUSH\n20 CTR TK L XFR PUSH\n21 MODE SEL PUSH\n22 CTR TK R XFR PUSH\n23 R TK PUMP 1 PUSH"
+		(at 132.55 108.38 0)
+		(layer "B.SilkS")
+		(uuid "acad4180-ed6d-559a-8d65-b14ce697dace")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "INPUTS A\n24 R TK PUMP 2 PUSH"
+		(at 105.88 108.38 0)
+		(layer "B.SilkS")
+		(uuid "5711b040-f1a5-546f-8951-ee077de8395d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "OUTPUTS\n0 ENG 1 AGENT 1 SQUIB\n1 ENG 1 AGENT 1 DISCH\n2 ENG 1 FIRE FIRE\n3 ENG 1 AGENT 2 SQUIB\n4 ENG 1 AGENT 2 DISCH\n5 APU FIRE FIRE\n6 APU AGENT SQUIB\n7 APU AGENT DISCH\n8 ENG 2 AGENT 1 SQUIB\n9 ENG 2 AGENT 1 DISCH\n10 ENG 2 FIRE FIRE\n11 ENG 2 AGENT 2 SQUIB"
+		(at 146.52 166.8 0)
+		(layer "B.SilkS")
+		(uuid "70bc262d-19a0-5ddb-a31f-a434f33968ca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "OUTPUTS\n12 ENG 2 AGENT 2 DISCH\n13 ENG 1 PUMP FAULT\n14 ENG 1 PUMP OFF\n15 BLUE ELEC PUMP FAULT\n16 BLUE ELEC PUMP OFF\n17 PTU FAULT\n18 PTU OFF\n19 ENG 2 PUMP FAULT\n20 ENG 2 PUMP OFF\n21 YELLOW ELEC PUMP FAULT\n22 YELLOW ELEC PUMP ON\n23 X FEED OPEN"
+		(at 122.39 168.07 0)
+		(layer "B.SilkS")
+		(uuid "9755cd03-9801-5ab0-9239-0af6f6718624")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "OUTPUTS\n24 X FEED ON\n25 L TK PUMP 1 FAULT\n26 L TK PUMP 1 OFF\n27 L TK PUMP 2 FAULT\n28 L TK PUMP 2 OFF\n29 CTR TK L XFR FAULT\n30 CTR TK L XFR OFF\n31 MODE SEL FAULT\n32 MODE SEL MAN\n33 CTR TK R XFR FAULT\n34 CTR TK R XFR OFF\n35 R TK PUMP 1 FAULT"
+		(at 94.45 168.07 0)
+		(layer "B.SilkS")
+		(uuid "99956cdb-e6da-5ded-970b-d9478bfb67bc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "OUTPUTS\n36 R TK PUMP 1 OFF\n37 R TK PUMP 2 FAULT\n38 R TK PUMP 2 OFF\n40-58 BACKLIGHT"
+		(at 89.37 151.56 0)
+		(layer "B.SilkS")
+		(uuid "8c1eba3f-89bc-5ab4-8464-71c98e50db16")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "J1 INPUTS CABLE\n1 +5V\n2 GND\n3 IN_A_CLK\n4 IN_A_LATCH\n5 IN_A_DATA\n6 GND"
+		(at 157.95 114.73 0)
+		(layer "B.SilkS")
+		(uuid "53364e33-bbb9-57db-b8de-1b900631f422")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "J2 OUTPUTS CABLE\n1 +5V\n2 GND\n3 LED_CLK\n4 LED_LATCH\n5 LED_DATA\n6 ANNUN_OE\n7 BACKLIGHT_OE\n8 GND"
+		(at 132.55 137.59 0)
+		(layer "B.SilkS")
+		(uuid "537de1d8-1f30-51f5-856f-dfc7db43f5e3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "J3 12V CABLE\n1 +12V\n2 GND"
+		(at 230.34 152.83 0)
+		(layer "B.SilkS")
+		(uuid "cc22648a-5302-58eb-b8d5-846e18a13602")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top mirror)
+		)
+	)
+	(gr_text "A320 overhead FIRE, HYD and FUEL panel"
+		(at 317.97 218.87 0)
+		(layer "B.SilkS")
+		(uuid "35221201-89ae-5b98-a1a9-f07879e5bec9")
 		(effects
 			(font
 				(size 1.5 1.5)

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import copy
 import uuid
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -35,13 +36,41 @@ class Placement:
     back: bool = False
 
 
+# KiCad's stroke font, as measured: a character's width and the line pitch, as fractions of the text size
+CHAR_WIDTH = 1.0
+LINE_PITCH = 1.62
+
+
+@dataclass(frozen=True)
+class Text:
+    """Silkscreen text, on the front or the back.
+
+    A block is anchored at the start of its first line, as read on its side:
+    on the back, the board is read mirrored, so a block grows to the left of
+    its anchor (in board coordinates) and down. Other texts are centered.
+    """
+
+    text: str  # lines separated by '\n'
+    x: float  # board coordinates, in mm, y down
+    y: float
+    back: bool = False
+    size: float = 1.5
+    thickness: float = 0.3
+    block: bool = False
+
+
+def text_extent(lines: Sequence[str], size: float) -> tuple[float, float]:
+    """The width and height a block of lines takes, approximately."""
+    return max((len(line) for line in lines), default=0) * size * CHAR_WIDTH, len(lines) * size * LINE_PITCH
+
+
 @dataclass
 class Board:
     """A board to write: the placements of the circuit's parts, its outline, and some silkscreen text."""
 
     placements: dict[str, Placement]
     outline: tuple[float, float, float, float]  # left, top, right, bottom
-    texts: list[tuple[str, float, float, bool]] = field(default_factory=list)  # text, x, y, back
+    texts: list[Text] = field(default_factory=list)
     paper: str = 'A3'
 
 
@@ -235,16 +264,18 @@ class _Writer:
                 ['uuid', self._uuid('outline')],
             ]
         )
-        for i, (label, x, y, back) in enumerate(self.board.texts):
-            effects: list[Node] = ['effects', ['font', ['size', '1.5', '1.5'], ['thickness', '0.3']]]
-            if back:
-                effects.append(['justify', 'mirror'])
+        for i, label in enumerate(self.board.texts):
+            size = _fmt(label.size)
+            effects: list[Node] = ['effects', ['font', ['size', size, size], ['thickness', _fmt(label.thickness)]]]
+            justify = (['left', 'top'] if label.block else []) + (['mirror'] if label.back else [])
+            if justify:
+                effects.append(['justify', *justify])
             doc.append(
                 [
                     'gr_text',
-                    QStr(label),
-                    ['at', _fmt(x), _fmt(y), '0'],
-                    ['layer', QStr('B.SilkS' if back else 'F.SilkS')],
+                    QStr(label.text),
+                    ['at', _fmt(label.x), _fmt(label.y), '0'],
+                    ['layer', QStr('B.SilkS' if label.back else 'F.SilkS')],
                     ['uuid', self._uuid(f'text/{i}')],
                     effects,
                 ]

@@ -10,7 +10,8 @@ regulator on the 12 V input instead: the Korry LEDs of four panels draw about
 0.9 A, more than USB can supply.
 
 The board has the ports' connectors in a row along its top edge, port by
-port, and below them the 12 V input, its regulator and the Arduino.
+port, and below them the 12 V input, its regulator and the Arduino. The pin
+map is printed on the back, right of the Arduino.
 """
 
 from __future__ import annotations
@@ -21,11 +22,11 @@ from functools import cache
 from pathlib import Path
 
 from panel.commons.electronics import FOOTPRINTS, POTS, PWM_LINES, Cable
-from panel.commons.kicad.board import Board, Placement
+from panel.commons.kicad.board import Board, Placement, Text, text_extent
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import POWER_NETS, Circuit, Part
 from panel.commons.kicad.symbols import Libraries
-from panel.commons.layout import ORIGIN
+from panel.commons.layout import IO_TEXT_SIZE, IO_TEXT_THICKNESS, ORIGIN
 
 PROJECT = 'a320-controller'
 PCB_DIR = Path(__file__).resolve().parent / 'pcb'
@@ -142,7 +143,7 @@ def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
     footprints = footprints or Footprints()
     parts = {part.ref: part for part in circuit.parts}
     places: dict[str, tuple[float, float]] = {}
-    texts: list[tuple[str, float, float]] = []
+    labels: list[tuple[str, float]] = []
 
     def put(ref: str, x: float, y: float) -> tuple[float, float]:
         """Put a part's keepout's top-left corner at (x, y): its size."""
@@ -160,10 +161,9 @@ def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
                 width, height = put(part.ref, x, MARGIN)
                 x += width + GAP
                 bottom = max(bottom, MARGIN + height)
-        texts.append((f'P{port.number}', (start + x - GAP) / 2, 0.0))
+        labels.append((f'P{port.number}', (start + x - GAP) / 2))
         x += PORT_GAP - GAP
     right = x - PORT_GAP
-    texts = [(text, tx, bottom + 2) for text, tx, _ in texts]
 
     # Power and the Arduino, below
     top = bottom + 5
@@ -173,6 +173,15 @@ def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
         width, height = put(ref, x, top)
         rows.append((ref, height))
         x += width + GAP
+
+    # The pin map on the back, right of the Arduino. Read from the back, the board is mirrored:
+    # P1 comes first, rightmost from the front. A block grows left of its anchor, and down.
+    blocks: list[tuple[list[str], float]] = []
+    for lines in reversed(pin_blocks()):
+        block_width, block_height = text_extent(lines, IO_TEXT_SIZE)
+        blocks.append((lines, x + block_width))
+        rows.append(('', block_height))
+        x += block_width + GAP
     right = max(right, x - GAP)
     height = top + max(h for _, h in rows) + MARGIN
     width = right + CORNER
@@ -189,8 +198,32 @@ def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
     return Board(
         {ref: Placement(round(ox + px, 4), round(oy + py, 4)) for ref, (px, py) in places.items()},
         (ox, oy, round(ox + width, 4), round(oy + height, 4)),
-        [(text, round(ox + tx, 4), round(oy + ty, 4), False) for text, tx, ty in texts],
+        [Text(label, round(ox + lx, 4), round(oy + bottom + 2, 4)) for label, lx in labels]
+        + [
+            Text(
+                '\n'.join(lines),
+                round(ox + bx, 4),
+                round(oy + top, 4),
+                back=True,
+                size=IO_TEXT_SIZE,
+                thickness=IO_TEXT_THICKNESS,
+                block=True,
+            )
+            for lines, bx in blocks
+        ],
     )
+
+
+def pin_blocks() -> list[list[str]]:
+    """The pin map in short blocks for the silkscreen, a block per port: each line and its Arduino pin."""
+    pins = port_pins()
+    blocks = []
+    for port in ports():
+        name = port.panel.removeprefix('A320 overhead ').removesuffix(' panel').upper()
+        lines = [f'P{port.number} {name}']
+        lines += [f'{line} {pins[port.number, line]}' for cable in port.cables for line in cable.signals]
+        blocks.append(lines)
+    return blocks
 
 
 def pin_map() -> str:
