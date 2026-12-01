@@ -33,7 +33,7 @@ jobs:
           if-no-files-found: error
           retention-days: ${{ github.event_name == 'push' && 90 || 14 }}
 
-      # The Korry's button and housing: rendering also runs korry.scad's clearance asserts
+      # The Korry's button, housing and spacer: rendering also runs korry.scad's clearance asserts
       - name: Render the printed parts
         run: make parts
 

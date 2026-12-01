@@ -130,9 +130,10 @@ def scad_settings(*paths: Path) -> dict[str, float]:
 def korry(pads: list[tuple[float, float]], scad: dict[str, float]) -> list[Mesh]:
     """Our Korry pushbutton at rest, as parts/korry-switch/korry.scad draws it with `scad`, its settings.
 
-    The housing's walls, the button's shoulder and body, the rim around its face
-    and the legend on it, split by the divider. What the housing hides (its
-    spacer, the switch, the LEDs) is left out, and the rounded corners are square.
+    The housing's walls and its tabs in the slots, the button's shoulder and
+    body, the rim around its face and the legend on it, split by the divider.
+    What the housing hides (the spacer, the switch, the LEDs) is left out, and
+    the rounded corners are square.
     """
     hole_x = (scad['korry_width'] + scad['tolerance']) / 2  # half sizes: the faceplate's hole
     hole_y = (scad['korry_heigth'] + scad['tolerance']) / 2
@@ -148,6 +149,8 @@ def korry(pads: list[tuple[float, float]], scad: dict[str, float]) -> list[Mesh]
     housing_top = gap - scad['housing_clearance']
     bore_x, bore_y = shoulder_x + scad['button_clearance'], shoulder_y + scad['button_clearance']
     housing_x, housing_y = bore_x + scad['housing_wall'], bore_y + scad['housing_wall']
+    tab = scad['korry_slot_width'] / 2 - scad['tab_clearance']  # half sizes, square ended
+    tab_y = scad['korry_slot_length'] / 2 + tab
 
     def block(xs: tuple[float, float], ys: tuple[float, float], zs: tuple[float, float], color: Color) -> Mesh:
         """A box between two values on each axis, in either order."""
@@ -162,9 +165,15 @@ def korry(pads: list[tuple[float, float]], scad: dict[str, float]) -> list[Mesh]
     ]
     for side in (1, -1):
         meshes += [
-            # The housing's sides, and its upper and lower walls
+            # The housing's sides, its upper and lower walls, and a tab
             block((side * bore_x, side * housing_x), (-housing_y, housing_y), (0, housing_top), BLACK),
             block((-bore_x, bore_x), (side * bore_y, side * housing_y), (0, housing_top), BLACK),
+            block(
+                (side * (scad['korry_slot_x'] - tab), side * (scad['korry_slot_x'] + tab)),
+                (-tab_y, tab_y),
+                (-scad['tab_depth'], 0),
+                BLACK,
+            ),
             # The rim around the legend's recess, and a half of the legend
             block((side * legend_x, side * button_x), (-button_y, button_y), (legend, top), GREY),
             block((-legend_x, legend_x), (side * legend_y, side * button_y), (legend, top), GREY),

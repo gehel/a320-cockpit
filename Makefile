@@ -33,8 +33,8 @@ OPENSCAD ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR
 FACEPLATES := $(shell find panel -path '*/print/*.scad')
 STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES))
 
-# Printed parts that don't belong to a panel: the Korry's button and housing, each a `part` of korry.scad
-KORRY_PARTS := button housing
+# Printed parts that don't belong to a panel: the Korry's button, housing and spacer, each a `part` of korry.scad
+KORRY_PARTS := button housing spacer
 PART_STLS := $(patsubst %,build/parts/korry-%.stl,$(KORRY_PARTS))
 
 # KiBot with KiCad 9, from a pinned Docker image (the one CI uses)
@@ -98,7 +98,7 @@ build/faceplates/%.stl: panel/%.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
 	$(OPENSCAD) --hardwarnings --backend=manifold -o $@ $<
 
-parts: $(PART_STLS)  ## Render the printed parts (the Korry's button and housing) to build/parts/
+parts: $(PART_STLS)  ## Render the printed parts (the Korry's button, housing and spacer) to build/parts/
 
 build/parts/korry-%.stl: parts/korry-switch/korry.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
