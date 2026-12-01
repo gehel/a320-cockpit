@@ -14,7 +14,7 @@ from panel.commons.controller import (
     port_pins,
     ports,
 )
-from panel.commons.electronics import FOOTPRINTS, POTS, PWM_LINES
+from panel.commons.electronics import POTS, PWM_LINES
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
@@ -62,12 +62,11 @@ def test_dimming_lines_are_on_pwm_pins_and_pots_on_analog_pins() -> None:
             assert pin.startswith('A')
 
 
-def test_port_connectors_mirror_the_panel_cables_through_series_resistors() -> None:
-    """Each line from its Arduino pin, through its own resistor, to its pin of the port's connector: the shared
-    dimming lines through one each, to every port."""
+def test_port_connectors_mirror_the_panel_cables() -> None:
+    """Each line straight from its Arduino pin to its pin of the port's connector: the shared dimming lines to every
+    port, the rails to every port's power."""
     controller = circuit()
     nets = controller.nets()
-    parts = {part.ref: part for part in controller.parts}
     connectors = iter(part for part in controller.parts if part.section == 'Ports')
     for port in ports():
         for cable in port.cables:
@@ -75,29 +74,35 @@ def test_port_connectors_mirror_the_panel_cables_through_series_resistors() -> N
             assert connector.lib_id == cable.lib_id
             for pin, line in cable.pinout.items():
                 if line not in cable.signals:
-                    assert connector.nets[pin] == line  # power
+                    assert connector.nets[pin] == line  # a rail
                     continue
                 net = connector.nets[pin]
                 assert net == (line if line in PWM_LINES else f'P{port.number}_{line}')
-                (resistor,) = [ref for ref, n in nets[net] if parts[ref].lib_id == 'Device:R']
-                assert parts[resistor].value == '4.7k' and parts[resistor].footprint == FOOTPRINTS['resistor']
-                assert parts[resistor].nets['2'] == net
-                assert ('A1', port_pins()[port.number, line]) in nets[parts[resistor].nets['1']]
+                assert ('A1', port_pins()[port.number, line]) in nets[net]
 
 
-def test_the_arduino_runs_from_usb_and_the_12v_input_is_protected() -> None:
+def test_the_arduino_powers_the_panels_logic_and_the_regulator_their_lights() -> None:
     controller = circuit()
     parts = {part.ref: part for part in controller.parts}
+    nets = controller.nets()
     libraries = Libraries()
     arduino = parts['A1']
-    five_volts = [pin.number for pin in libraries[arduino.lib_id].pins if pin.name.startswith('5V')]
-    assert five_volts and not [pin for pin in five_volts if pin in arduino.nets]  # never the panels' 5 V
-    # Jack, resettable fuse, Schottky diode (anode in), then the 12 V rail, a TVS diode across it
+    five_volts = [pin.number for pin in libraries[arduino.lib_id].pins if pin.name == '5V']
+    assert five_volts and {arduino.nets[pin] for pin in five_volts} == {'+5V'}  # from the PC's USB
+    assert parts['U1'].nets['1'] == '+12V' and parts['U1'].nets['3'] == '+5VL'
+    # Each port's ribbons carry the Arduino's 5 V, its power cable the regulator's and the 12 V
+    for part in controller.parts:
+        if part.section == 'Ports':
+            rails = {line for line in part.nets.values() if line in ('+5V', '+5VL', '+12V')}
+            assert rails == ({'+12V', '+5VL'} if part.value.endswith(' Power') else {'+5V'}), part.value
+    assert {ref for ref, _ in nets['+5V']} - {'A1', '#FLG3'} <= {
+        p.ref for p in controller.parts if p.section == 'Ports'
+    }
+    # The 12 V input: jack, resettable fuse, Schottky diode (anode in), then the rail, a TVS diode across it
     jack = next(part for part in controller.parts if part.value == '12V in')
     assert parts['F1'].nets == {'1': jack.nets['1'], '2': '12V_FUSED'}
     assert parts['D1'].nets == {'2': '12V_FUSED', '1': '+12V'}
     assert parts['D2'].lib_id == 'Device:D_TVS' and set(parts['D2'].nets.values()) == {'+12V', 'GND'}
-    assert parts['U1'].nets['1'] == '+12V' and parts['U1'].nets['3'] == '+5V'
 
 
 def test_generated_files_are_up_to_date(tmp_path: Path) -> None:
@@ -134,13 +139,12 @@ def test_schematic_has_the_circuit_connectivity() -> None:
 
 
 def test_connectors_sit_by_their_pins() -> None:
-    """Each port's connectors and resistors on its pins' side of the Arduino, its pins' header."""
+    """Each port's connectors on its pins' side of the Arduino, its pins' header."""
     controller = circuit()
     layout = board(controller)
     arduino_y = layout.placements['A1'].y
     for port in ports():
         refs = [p.ref for p in controller.parts if p.value.startswith(f'P{port.number} ')]
-        refs += [p.ref for p in controller.parts if p.fields.get('Port') == f'P{port.number}']
         above = port_header(port.number) == 1
         assert all((layout.placements[ref].y < arduino_y) == above for ref in refs), port.number
 

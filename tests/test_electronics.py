@@ -100,7 +100,32 @@ def test_ribbons_grow_with_the_lines() -> None:
     assert len(inputs.lines) == 6
     assert outputs.signals == ['LED_CLK', 'LED_LATCH', 'LED_DATA', 'ANNUN_OE', 'BACKLIGHT_OE', 'POT_A', 'POT_B']
     assert outputs.lib_id == 'Connector_Generic:Conn_02x05_Odd_Even'
-    assert power.lines == ('+12V', 'GND')
+    assert power.lines == ('+12V', '+5VL', 'GND') and power.lib_id == 'Connector_Generic:Conn_01x03'
+
+
+def test_logic_runs_from_the_arduino_and_lights_from_the_led_supply() -> None:
+    """The chips, buttons and pots on the ribbons' +5V, the Arduino's; the Korry LEDs and the display drivers, which
+    feed their segments, on the power cable's +5VL."""
+    board = panel_circuit(
+        't',
+        'T',
+        [KorrySwitch('K', 0, 0), Potentiometer('P', 0, 0), SevenSegmentDisplay('V', 0, 0, digits=2)],
+        Backlight(),
+        leds=[(0, 0), (10, 0), (20, 0)],
+    )
+    rail = {'74xx:74HC165': '16', 'Driver_LED:TLC5917': '16', 'Driver_LED:MAX7219': '19'}
+    supplies = {part.lib_id: part.nets[rail[part.lib_id]] for part in board.parts if part.lib_id in rail}
+    assert supplies == {'74xx:74HC165': '+5V', 'Driver_LED:TLC5917': '+5V', 'Driver_LED:MAX7219': '+5VL'}
+    (korry,) = _parts(board, 'a320:Korry_Switch')
+    assert {korry.nets['2'], korry.nets['10']} == {'+5VL'}
+    (pot,) = _parts(board, 'Device:R_Potentiometer_MountingPin')
+    assert pot.nets['3'] == '+5V'
+    pull_ups = [part for part in board.parts if part.value == '10k' and part.lib_id == 'Device:R']
+    assert pull_ups and {part.nets['1'] for part in pull_ups} == {'+5V'}
+    # The ribbons carry +5V, the power cable +5VL and +12V
+    inputs, outputs, power = board.cables
+    assert inputs.lines[0] == outputs.lines[0] == '+5V' and '+5VL' not in inputs.lines + outputs.lines
+    assert power.lines == ('+12V', '+5VL', 'GND')
 
 
 def test_momentary_switch_type() -> None:
@@ -143,7 +168,7 @@ def test_board_layout_hints() -> None:
     assert positions == {'SW1': (50, 40), 'DS1': (94.75, 40), 'DS2': (105.25, 40), 'H1': (5, 5)}
     nears = {part.ref: part.near for part in board.parts if part.near}
     chips = {part.ref for part in board.parts if part.ref.startswith('U')}
-    assert set(nears.values()) <= chips | {'J1', 'J2', 'SW1'}
+    assert set(nears.values()) <= chips | {'J1', 'J2', 'J3', 'SW1'}
     # Each resistor sits next to the part it supports, drawn off the pin it's wired to: the Korry's pull-up on its
     # push contact, the LED driver's on R-EXT, the display driver's on ISET
     resistors = {part.ref: part for part in board.parts if part.lib_id == 'Device:R'}
@@ -177,7 +202,7 @@ def test_korry_lights_follow_the_legends() -> None:
         ],
     )
     fire, test = _parts(board, 'a320:Korry_Switch')
-    assert fire.nets == {'4': 'ENG_1_FIRE_PUSH', '3': 'GND', '1': 'ENG_1_FIRE_FIRE', '2': '+5V'}
+    assert fire.nets == {'4': 'ENG_1_FIRE_PUSH', '3': 'GND', '1': 'ENG_1_FIRE_FIRE', '2': '+5VL'}
     assert test.nets == {'4': 'TEST_PUSH', '3': 'GND'}
     assert [(a.component, a.signal) for a in board.assignments if a.device == 'LED'] == [('ENG 1 FIRE', 'FIRE')]
 
@@ -245,7 +270,7 @@ def test_io_map_blocks_for_the_silkscreen() -> None:
     assert {block.near: block.lines[0] for block in pinouts} == {
         ref: f'{ref} {value.removesuffix(" cable").upper()} CABLE' for value, ref in connectors.items()
     }
-    assert pinouts[-1].lines == (f'{connectors["12V cable"]} 12V CABLE', '1 +12V', '2 GND')
+    assert pinouts[-1].lines == (f'{connectors["Power cable"]} POWER CABLE', '1 +12V', '2 +5VL', '3 GND')
 
 
 def test_display_digits_in_the_io_map_blocks() -> None:

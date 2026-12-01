@@ -42,7 +42,7 @@ POTS = ('POT_A', 'POT_B', 'POT_C')
 # under many brands, has no manufacturer's datasheet; generic resistors, capacitors, LEDs and headers have none.
 DATASHEETS = {
     'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical': 'https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf',
-    'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical': 'https://www.jst-mfg.com/product/pdf/eng/eXH.pdf',
+    'Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical': 'https://www.jst-mfg.com/product/pdf/eng/eXH.pdf',
     'Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal': 'https://gct.co/files/drawings/dcj200-10.pdf',
 }
 
@@ -58,7 +58,7 @@ FOOTPRINTS = {
     'capacitor': 'Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm',
     'electrolytic': 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm',
     'led': 'LED_THT:LED_D3.0mm',
-    'power': 'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical',
+    'power': 'Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical',
     'screw': 'MountingHole:MountingHole_3.2mm_M3',
 }
 # Ribbon connectors: 2-row IDC headers, by pin count
@@ -109,6 +109,12 @@ class Backlight:
     leds_per_string: int = 3
 
 
+# The supply rails. +5V is the Arduino's, from the PC's USB, on the ribbons: the panels' chips, buttons and pots, so
+# that the Arduino's pins meet chips it powers itself, and the pots share its ADC's reference. +5VL is the controller's
+# regulator's, on the power cable: the Korry LEDs, and the display drivers, which feed their segments' current.
+RAILS = ('+5V', '+5VL', '+12V', 'GND')
+
+
 @dataclass(frozen=True)
 class Cable:
     """A cable to the controller board: the line on each of its connector's pins, pin 1 first."""
@@ -122,17 +128,17 @@ class Cable:
 
     @property
     def signals(self) -> list[str]:
-        return [line for line in self.lines if line not in ('+5V', '+12V', 'GND')]
+        return [line for line in self.lines if line not in RAILS]
 
     @property
     def lib_id(self) -> str:
-        if len(self.lines) == 2:
-            return 'Connector_Generic:Conn_01x02'
+        if self == POWER:
+            return f'Connector_Generic:Conn_01x{len(self.lines):02d}'
         return f'Connector_Generic:Conn_02x{len(self.lines) // 2:02d}_Odd_Even'
 
     @property
     def footprint(self) -> str:
-        if len(self.lines) == 2:
+        if self == POWER:
             return FOOTPRINTS['power']
         return f'Connector_IDC:IDC-Header_2x{len(self.lines) // 2:02d}_P2.54mm_Vertical'
 
@@ -146,7 +152,8 @@ def ribbon(name: str, signals: Sequence[str]) -> Cable:
     return Cable(name, tuple(lines + ['GND'] * (size - len(lines))))
 
 
-POWER = Cable('12V', ('+12V', 'GND'))
+# The power cable: the backlight's 12 V and the LEDs' 5 V, from the controller's power input
+POWER = Cable('Power', ('+12V', '+5VL', 'GND'))
 
 
 @dataclass(frozen=True)
@@ -244,7 +251,7 @@ def panel_circuit(
             nets['3'] = 'GND'
             for legend, anode in zip(component.legends, KORRY_ANODES, strict=True):
                 if legend:
-                    nets[anode] = '+5V'
+                    nets[anode] = '+5VL'
             parts.append(
                 Part(
                     refs.next('SW'),
@@ -428,7 +435,7 @@ def panel_circuit(
         cables.append(ribbon('Inputs', input_lines))
     if output_lines:
         cables.append(ribbon('Outputs', output_lines))
-    if backlight:
+    if backlight or any('+5VL' in part.nets.values() for part in parts):
         cables.append(POWER)
     connectors = {}
     for cable in cables:
@@ -448,19 +455,20 @@ def panel_circuit(
         )
     )
     rails = ['+5V', 'GND']
-    if backlight:
-        parts.append(
-            Part(
-                refs.next('C'),
-                'Device:C_Polarized',
-                '10u',
-                FOOTPRINTS['electrolytic'],
-                {'1': '+12V', '2': 'GND'},
-                'Cables',
-                near=connectors[POWER.name],
+    if POWER in cables:
+        for rail in ('+12V', '+5VL'):
+            parts.append(
+                Part(
+                    refs.next('C'),
+                    'Device:C_Polarized',
+                    '10u',
+                    FOOTPRINTS['electrolytic'],
+                    {'1': rail, '2': 'GND'},
+                    'Cables',
+                    near=connectors[POWER.name],
+                )
             )
-        )
-        rails.append('+12V')
+            rails.append(rail)
     for position in screws:
         parts.append(
             Part(
@@ -511,7 +519,7 @@ def _displays(
             '13': 'DISP_CLK',
             '12': 'DISP_CS',
             '18': f'{ref}_ISET',
-            '19': '+5V',
+            '19': '+5VL',  # it feeds the segments' current
             '4': 'GND',
             '9': 'GND',
         }
@@ -548,29 +556,29 @@ def _displays(
                 'Device:R',
                 RSET,
                 FOOTPRINTS['resistor'],
-                {'1': f'{ref}_ISET', '2': '+5V'},
+                {'1': f'{ref}_ISET', '2': '+5VL'},
                 'Displays',
                 near=ref,
                 attached=(ref, '18'),
             )
         )
-        parts.append(_decoupling(refs, 'Displays', ref))
+        parts.append(_decoupling(refs, 'Displays', ref, rail='+5VL'))
         parts.append(
             Part(
                 refs.next('C'),
                 'Device:C_Polarized',
                 '10u',
                 FOOTPRINTS['electrolytic'],
-                {'1': '+5V', '2': 'GND'},
+                {'1': '+5VL', '2': 'GND'},
                 'Displays',
                 near=ref,
             )
         )
 
 
-def _decoupling(refs: _Refs, section: str, near: str) -> Part:
+def _decoupling(refs: _Refs, section: str, near: str, rail: str = '+5V') -> Part:
     return Part(
-        refs.next('C'), 'Device:C', '100n', FOOTPRINTS['capacitor'], {'1': '+5V', '2': 'GND'}, section, near=near
+        refs.next('C'), 'Device:C', '100n', FOOTPRINTS['capacitor'], {'1': rail, '2': 'GND'}, section, near=near
     )
 
 

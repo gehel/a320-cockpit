@@ -156,7 +156,7 @@ def test_schematic_has_the_circuit_connectivity(panel: Panel) -> None:
 
 
 # The pinouts that don't fit beside their connector, left out: io-map.md has them
-MISSING_PINOUTS = {'panel.overhead.calls': {'J2 OUTPUTS CABLE'}}
+MISSING_PINOUTS = {'panel.overhead.calls': {'J2 OUTPUTS CABLE', 'J3 POWER CABLE'}}
 
 
 def test_cable_pinouts_are_printed_beside_their_connectors_clear_of_parts_and_pads(panel: Panel) -> None:
@@ -185,7 +185,7 @@ def test_parts_carry_their_datasheets(panel: Panel) -> None:
     """Parts drawn with a generic symbol get their own datasheet, in the schematic and on the board."""
     circuit = panel.circuit()
     pots = [part for part in circuit.parts if part.lib_id == 'Device:R_Potentiometer_MountingPin']
-    power = [part for part in circuit.parts if part.value == '12V cable']
+    power = [part for part in circuit.parts if part.value == 'Power cable']
     for part in pots + power:
         assert part.datasheet and part.datasheet.startswith('https://')
         assert f'(property "Datasheet" "{part.datasheet}"' in ' '.join(panel.schematic.read_text().split())

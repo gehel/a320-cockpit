@@ -20,7 +20,7 @@ from panel.commons.kicad.symbols import KICAD_LIB, flatten
 STOCK = {
     '74xx': ['74HC165'],
     'Connector': ['Barrel_Jack_Switch'],
-    'Connector_Generic': ['Conn_01x02', 'Conn_02x03_Odd_Even', 'Conn_02x04_Odd_Even', 'Conn_02x05_Odd_Even'],
+    'Connector_Generic': ['Conn_01x03', 'Conn_02x03_Odd_Even', 'Conn_02x04_Odd_Even', 'Conn_02x05_Odd_Even'],
     'Converter_DCDC': ['OKI-78SR-5_1.5-W36-C'],
     'Device': ['C', 'C_Polarized', 'D_TVS', 'LED', 'Polyfuse', 'R', 'R_Potentiometer_MountingPin'],
     'Diode': ['1N5822'],
@@ -28,7 +28,7 @@ STOCK = {
     'Driver_LED': ['MAX7219', 'TLC5917'],
     'Mechanical': ['MountingHole'],
     'Switch': ['SW_Rotary_1x12', 'SW_SPDT'],
-    'power': ['+12V', '+5V', 'GND', 'PWR_FLAG'],
+    'power': ['+12V', '+5V', '+5VL', 'GND', 'PWR_FLAG'],
 }
 
 STOCK_FOOTPRINTS = {
@@ -39,7 +39,7 @@ STOCK_FOOTPRINTS = {
         'IDC-Header_2x04_P2.54mm_Vertical',
         'IDC-Header_2x05_P2.54mm_Vertical',
     ],
-    'Connector_JST': ['JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical'],
+    'Connector_JST': ['JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical'],
     'Converter_DCDC': ['Converter_DCDC_Murata_OKI-78SR_Vertical'],
     'Diode_THT': ['D_DO-15_P10.16mm_Horizontal', 'D_DO-201AD_P15.24mm_Horizontal'],
     'Fuse': ['Fuse_BelFuse_0ZRE0150FF_L23.4mm_W5.3mm'],

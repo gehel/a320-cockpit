@@ -27,7 +27,7 @@ from panel.commons.geometry import Box
 from panel.commons.kicad.sexpr import Node, QStr, dumps
 from panel.commons.kicad.symbols import Libraries, LibSymbol, Pin
 
-POWER_NETS = ('+5V', '+12V', 'GND')
+POWER_NETS = ('+5V', '+5VL', '+12V', 'GND')
 SCHEMATIC_VERSION = '20250114'  # KiCad 9
 
 GRID = 2.54
