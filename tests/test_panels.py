@@ -16,6 +16,7 @@ from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import write_schematic
 from panel.commons.kicad.sexpr import Node, child, children, number, parse, text
 from panel.commons.layout import (
+    LABEL_REACH,
     ORIGIN,
     PRINT_BED,
     PRINT_MARGIN,
@@ -166,7 +167,7 @@ def test_cable_pinouts_are_printed_beside_their_connectors_clear_of_parts_and_pa
         panel.module, set()
     )
     for block, _, area in layout.pinouts:
-        assert area.grow(1).overlaps(layout.keepouts[block.near]), block.lines[0]  # right beside it
+        assert area.grow(LABEL_REACH).overlaps(layout.keepouts[block.near]), block.lines[0]  # right beside it
     texts = [area for _, _, area in layout.pinouts]
     back = [box for ref, box in layout.keepouts.items() if layout.spots[ref].back]
     through = [

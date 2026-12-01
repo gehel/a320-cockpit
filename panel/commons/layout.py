@@ -52,6 +52,7 @@ TEXT_SIZE = 1.5  # the board's title on the silkscreen, as in kicad.board
 IO_TEXT_SIZE = 1.0  # the pinouts and the I/O map on the silkscreen: the smallest text boards are commonly made with
 IO_TEXT_THICKNESS = 0.15
 SILK_CLEARANCE = 0.5  # silkscreen to pads and cutouts
+LABEL_REACH = 5.0  # at most between a connector and its pinout, when they can't be placed together
 GROWTH = 5.0  # board growth when the back parts don't fit
 GRID = 1.27  # back parts' positions
 CELL = 0.635  # occupancy grid
@@ -495,6 +496,28 @@ def _place_back(
     return labels
 
 
+def _label_beside(
+    blocks: dict[str, SilkBlock], back: BackSide, boxes: dict[str, Box]
+) -> list[tuple[SilkBlock, Point, Box]]:
+    """With the parts placed, each connector's pinout at the free spot closest to it, if that's within LABEL_REACH:
+    for those that didn't fit with their connector."""
+    labels = []
+    for ref, block in blocks.items():
+        box = boxes[ref]
+        width, height = text_extent(block.lines, IO_TEXT_SIZE)
+        # Read on the back, a block grows from its anchor to the left of the board's front, and down
+        text = Box(-width, -height, 0, 0).grow(0.5)
+        anchor = back.find(text, box.center, text=True)
+        if anchor is None:
+            continue
+        area = text.shift(*anchor)
+        if area.grow(LABEL_REACH).overlaps(box):
+            labels.append((block, anchor, area))
+        else:
+            back.placed.remove(area)
+    return labels
+
+
 def lay_out(
     plate: Box,
     components: Sequence[Component],
@@ -520,7 +543,8 @@ def lay_out(
 
     def attempt(board: Box, pinouts: str) -> Layout:
         """The layout on `board`, with the cables' pinouts beside their connectors on its back: 'all', or NoRoom;
-        those that 'fit'; or 'none'. NoRoom if a part doesn't fit."""
+        those that 'fit' with their connector, the others close to it once the parts are placed; all of them close to
+        their connector 'after' the parts; or 'none'. NoRoom if a part doesn't fit."""
         screws = _screws(board, cuts, plate, faceplate, lines, front_boxes)
         screw_boxes = [Box.around(x, y, 3.45) for x, y in screws]
         supports = _place_supports(build((), screws), board, footprints)
@@ -543,7 +567,11 @@ def lay_out(
             spots[ref], boxes[ref] = spot, box
             back.placed.append(box)
         blocks = {block.near: block for block in cable_blocks(circuit)} if pinouts != 'none' else {}
-        labels = _place_back(circuit, back, spots, boxes, footprints, blocks, strict=pinouts == 'all')
+        together = blocks if pinouts in ('all', 'fit') else {}
+        labels = _place_back(circuit, back, spots, boxes, footprints, together, strict=pinouts == 'all')
+        if pinouts in ('fit', 'after'):
+            placed = {block.near for block, _, _ in labels}
+            labels += _label_beside({ref: block for ref, block in blocks.items() if ref not in placed}, back, boxes)
         # The title, bottom left on the back, as KiCad prints the back mirrored
         half_width = len(circuit.title) * TEXT_SIZE * 0.5
         title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), (board.max_x, board.min_y), text=True)
@@ -565,7 +593,8 @@ def lay_out(
                     bottom = max(bottom - GROWTH, area.min_y)
 
     # The smallest board the parts fit on, then grown for the pinouts. If they don't all fit even on a board as tall
-    # as the faceplate, the smallest board takes those that fit: io-map.md has them all.
+    # as the faceplate, the smallest board takes those that fit: io-map.md has them all. A pinout placed with its
+    # connector can take the room a later part needs: then the parts go first.
     bare, bottom, top = grow(max(area.min_y, span.min_y), min(area.max_y, span.max_y), 'none')
     try:
         return grow(bottom, top, 'all')[0]
@@ -574,4 +603,4 @@ def lay_out(
     try:
         return attempt(bare.board, 'fit')
     except NoRoom:
-        return bare
+        return attempt(bare.board, 'after')
