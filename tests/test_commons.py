@@ -13,6 +13,7 @@ from panel.commons import (
     Line,
     Polyline,
     Potentiometer,
+    RailHole,
     RotarySelector,
     ScrewHole,
     SevenSegmentDisplay,
@@ -72,8 +73,9 @@ def test_label_has_no_hole() -> None:
 
 
 def test_main_panel_cuts_only_components_with_holes() -> None:
-    scad = main_panel(310, 130, [KorrySwitch('K', 20, 100), Label('L', 0, 0, text='x'), Line('S', (0, 0), (1, 1))])
-    assert 'rounded_square(x=310, y=130, r=3, center=false  );' in scad
+    components = [KorrySwitch('K', 20, 100), Label('L', 0, 0, text='x'), Line('S', (0, 0), (1, 1))]
+    scad = main_panel(Box(-10, 0, 320, 130), components)
+    assert 'translate([-10, 0])\nlinear_extrude(backplate_thickness)\nrounded_square(x=330, y=130, r=3' in scad
     assert scad.count('_hole()') == 1
     assert scad.rstrip().endswith('}')
 
@@ -88,7 +90,7 @@ def test_header_includes_panels_scad_relative_to_the_written_file(tmp_path: Path
 
 def test_write_scad_accepts_a_string_and_creates_directories(tmp_path: Path) -> None:
     scad_file = tmp_path / 'nested' / 'dir' / 'out.scad'
-    write_scad(str(scad_file), [KorrySwitch('K', 20, 100, text='K')], 50, 40)
+    write_scad(str(scad_file), [KorrySwitch('K', 20, 100, text='K')], Box(0, 0, 50, 40))
 
     scad = scad_file.read_text()
     assert scad.startswith('include <')
@@ -134,8 +136,8 @@ def test_keepouts_cover_holes_and_labels() -> None:
 
 def test_faceplate_piece_is_the_plate_within_a_region(tmp_path: Path) -> None:
     components = [Line('L', (0, 0), (100, 0))]
-    whole = scad(tmp_path / 'p.scad', components, 100, 50)
-    piece = scad(tmp_path / 'p.scad', components, 100, 50, Box(-1, -1, 50, 51))
+    whole = scad(tmp_path / 'p.scad', components, Box(0, 0, 100, 50))
+    piece = scad(tmp_path / 'p.scad', components, Box(0, 0, 100, 50), Box(-1, -1, 50, 51))
     assert piece.startswith(header(tmp_path / 'p.scad') + 'intersection() {\nunion() {\n')
     assert whole.removeprefix(header(tmp_path / 'p.scad')) in piece
     assert piece.endswith('translate([-1, -1, -1]) cube([51, 52, 20]);\n}\n')
@@ -146,3 +148,10 @@ def test_screw_hole() -> None:
     assert screw.hole() == 'translate([10, 20]) screw_hole();'
     assert screw.outline() == ''
     assert screw.keepouts() == [Box(6.5, 16.5, 13.5, 23.5)]
+
+
+def test_rail_hole_is_a_screw_hole_of_its_own_kind() -> None:
+    rail = RailHole('RAIL 1', -2.5, 7.5)
+    assert rail.hole() == 'translate([-2.5, 7.5]) rail_hole();'
+    assert rail.keepouts() == ScrewHole('SCREW', -2.5, 7.5).keepouts()
+    assert re.search(r'^module rail_hole\(\)', PANELS_SCAD.read_text(), re.MULTILINE)

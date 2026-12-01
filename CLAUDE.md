@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-3D-printed panels and their backing PCBs for a home A320 cockpit simulator. The overhead panel's center column is described (see Panels below). A 3 mm OpenSCAD faceplate holds toggle switches, potentiometers, rotary selectors and Korry pushbuttons, and a PCB fixed behind it carries them.
+3D-printed panels and their backing PCBs for a home A320 cockpit simulator. The overhead panel's center column is described (see Panels below). A 3 mm OpenSCAD faceplate holds toggle switches, potentiometers, rotary selectors and Korry pushbuttons, and a PCB fixed behind it carries them. The panels stack on two rails, aluminium profiles behind their sides.
 
 The goal is one abstract Python description per panel (a list of positioned components with labels, e.g. `panel/overhead/lights/__init__.py`) that generates as much as possible of both the faceplate and the KiCad project. Today the faceplate (cut in pieces that fit the printer), the schematic and the board's placement are generated; the board is routed by hand in KiCad.
 
@@ -107,9 +107,10 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 - Each component emits two OpenSCAD snippets: `hole()`, which is cut from the backplate, and `outline()`, which adds raised markings.
 - The Python keyword arguments map one to one onto a module pair in `panels.scad`: `korry_hole`/`korry_outline`, `switch_hole`/`switch_outline`, `pot_hole`/`pot_outline`, `selector_hole`/`selector_outline`, `display_hole`/`display_outline`, plus `label`, `line`, `polyline`, `arrow` and `arc_line`. A new component type, or a new label slot, needs changes on both sides.
 - Synoptics, the flow diagrams some panels print in green, are drawn as raised lines like the separators: `Polyline` (brackets, and boxes when closed), `Arrow` (arrowhead at the end point), `Arc` (hops over crossing lines, and full circles for valves). `Label(direction='ttb')` writes vertical text, like the panel names down both sides.
-- `write_scad` writes three parts: the `include` header, then `difference() { rounded plate; all holes }`, then all outlines. Outlines are 0.4 mm white text and strokes on top of the 3 mm grey plate. With a `region`, it writes a piece: the same plate, intersected with the region.
+- `write_scad` writes three parts: the `include` header, then `difference() { rounded plate; all holes }` (the plate is `Panel.plate`, strips included), then all outlines. Outlines are 0.4 mm white text and strokes on top of the 3 mm grey plate. With a `region`, it writes a piece: the same plate, intersected with the region.
 - Each component also gives `keepouts()`, the boxes its hole and markings take (text sizes estimated with `CHAR_WIDTH` and `LINE_HEIGHT`; boxed labels count, open lines don't), and `segments()`, the lines it draws. Cuts stay out of keepouts; screws stay out of both.
-- `ScrewHole`: a countersunk M3 hole (`screw_hole()`, for a flat head screw into the board's standoff). `Panel.faceplate_components()` adds one at each of the layout's screws.
+- `ScrewHole`: a countersunk M3 hole (`screw_hole()`, for a flat head screw into the board's standoff). `Panel.faceplate_components()` adds one at each of the layout's screws, and a `RailHole` (`rail_hole()`, the same hole) at each of its rail screws.
+- Rails: the panels are mounted on two 1515 aluminium profiles (15 × 15 mm, M3 slots, `RAIL` in `layout.py`), flush with the faceplates' sides; each faceplate is screwed into both, M3 countersunk screws into T-nuts in the profiles' front slots. The faceplate is the panel as drawn plus a `RAIL_STRIP` (10 mm) strip down each side: 330 mm wide for a panel drawn 310 mm wide. Its rail holes sit on the slots, 7.5 mm in from the side, near each corner and at most `RAIL_PITCH` (120 mm) apart, moved up or down to miss holes, labels and lines (`rail_screws`). The boards stay `RAIL_CLEARANCE` (2 mm) clear of the rails (`board_area`), and the panels must all be drawn as wide: `board_columns()` refuses otherwise.
 - Physical dimensions all live at the top of `panels.scad`:
   - `board_gap`: 12 mm from the board's front to the faceplate's back, set by the toggle switches (MobiFlight's 12 mm panel-mount toggle): the standoffs' length, and the height every front part must fit under.
   - Korry: 15×15 mm cut-out, wide enough for a hollow button: the footprint's LEDs, 5 mm off center, shine straight through it. `KORRY_SIZE` and `OUTLINE_DISTANCE` in `panel/commons/__init__.py` repeat it for the keepouts, and a test checks they match.
@@ -118,7 +119,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
   - Rotary selector: the Lorlin CK series the board's footprint matches. A 10.3 mm through-hole for its M10 × 0.75 bushing, with a 16 mm counterbore, and a 3.2 mm hole for its anti-rotation pin, 9.5 mm right of the center (`selector_pin_angle`): the pin sits in the gap between positions 1 and 12, which the footprint puts on the right. Position labels spread over `selector_span` = 90°, with a tick each; spans past 160° would reach the pin's hole.
   - 7-segment display: a window through the plate, `digits` × 10.5 mm + 2 mm wide and 12 mm high, for Kingbright SC39-11 digits (10.5 × 13.5 mm bodies) behind it. The label goes above, the unit to the right.
   - `tolerance` is added to through-holes only.
-- Coordinates are in millimetres, origin at the panel's bottom-left, Y up (OpenSCAD convention). KiCad uses Y down, so placing footprints from the same description needs a Y flip.
+- Coordinates are in millimetres, origin at the bottom-left corner of the panel as drawn, Y up (OpenSCAD convention): the strips over the rails reach past it, the faceplate spans x = -10 to 320. KiCad uses Y down, so placing footprints from the same description needs a Y flip.
 - The overhead lights faceplate was first written by hand, and the user is happy with it; keep new panels in the same style.
 - `write_scad` computes the `include` of `panels.scad` relative to the file it writes, because OpenSCAD resolves includes from the including file's directory. Library paths are resolved from the source files (`PANELS_SCAD`, `KICAD_LIB`), never from the working directory.
 
@@ -153,18 +154,19 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 ## Board layout (`panel/commons/layout.py`)
 
-`lay_out` places a panel's board, in faceplate coordinates (mm, y up), in this order:
+`lay_out` places a panel's board, in panel coordinates (mm, y up), in this order:
 
-1. **Faceplate cuts** (`faceplate_cuts`): straight vertical cuts, as close to equal pieces as possible, outside every keepout grown by 1 mm. Each piece fits `PRINT_BED` (Prusa MK3S, 250 × 210 mm) less `PRINT_MARGIN`: every panel is cut once.
-2. **Board size.** Every board spans the same columns (`board_columns()` in `panel.py`: the union of every panel's front parts), so the boards are all 290 mm wide. Each is as tall as its front parts need, grown 5 mm at a time while the rest doesn't fit, and stays 3 mm inside the faceplate.
-3. **Screws** (`_screws`): at least 3 per faceplate piece, near the corners of the board behind it (and every `SCREW_PITCH` along long edges), moved to the nearest spot clear of the faceplate's holes, labels and lines and of the board's front parts. The board holds the pieces together. The standoffs are `board_gap` (12 mm) long.
-4. **Backlight** (`_leds`): one LED per `pitch` cell, moved to the nearest free spot of its cell, chained into strings snaking through the rows. LEDs past a whole number of strings are dropped.
-5. **Back parts** (`_place_back`): everything without a position, flipped onto the back as KiCad flips footprints. In circuit order, each goes to the free 1.27 mm grid point closest to its `near` part, or to the centroid of the parts it shares signal nets with.
-6. **I/O map** (`_place_io`): the `io_blocks` on the back silkscreen, in 1 mm text. Each section starts as close to its cable's connector as it fits, and its next blocks go to its right as read from the back. Text only avoids what comes through from the front (pads, cutouts and screw heads: `silk_keepouts`), the back parts and the board edge, so it can sit behind a front part's body. If it doesn't fit, the board grows: ELEC is 5 mm taller for it. Then the board's title, if it fits.
+1. **Faceplate cuts** (`faceplate_cuts`): straight vertical cuts through the whole plate, strips included, as close to equal pieces as possible, outside every keepout grown by 1 mm. Each piece fits `PRINT_BED` (Prusa MK3S, 250 × 210 mm) less `PRINT_MARGIN`: every panel is cut once.
+2. **Rail screws** (`rail_screws`): down each side, on the rails' slots (see Faceplate generation). Each piece is screwed to the rail behind its outer side.
+3. **Board size.** Every board spans the same columns (`board_columns()` in `panel.py`: the union of every panel's front parts), so the boards are all 290 mm wide; they must stay clear of the rails. Each is as tall as its front parts need, grown 5 mm at a time while the rest doesn't fit, and stays 3 mm inside the faceplate's top and bottom.
+4. **Screws** (`_screws`): at least 3 per faceplate piece, near the corners of the board behind it (and every `SCREW_PITCH` along long edges), moved to the nearest spot clear of the faceplate's holes, labels and lines and of the board's front parts. The board holds the pieces together. The standoffs are `board_gap` (12 mm) long.
+5. **Backlight** (`_leds`): one LED per `pitch` cell, moved to the nearest free spot of its cell, chained into strings snaking through the rows. LEDs past a whole number of strings are dropped.
+6. **Back parts** (`_place_back`): everything without a position, flipped onto the back as KiCad flips footprints. In circuit order, each goes to the free 1.27 mm grid point closest to its `near` part, or to the centroid of the parts it shares signal nets with.
+7. **I/O map** (`_place_io`): the `io_blocks` on the back silkscreen, in 1 mm text. Each section starts as close to its cable's connector as it fits, and its next blocks go to its right as read from the back. Text only avoids what comes through from the front (pads, cutouts and screw heads: `silk_keepouts`), the back parts and the board edge, so it can sit behind a front part's body. If it doesn't fit, the board grows: ELEC is 5 mm taller for it. Then the board's title, if it fits.
 
 - Keepouts are a footprint's courtyard plus its silkscreen and board cutouts (`Footprint.keepout`: the Korry's 22 × 20 mm body and slots are larger than its courtyard). All parts are through-hole, so every keepout blocks both sides. Parts keep 1 mm (`CLEARANCE`) from each other and from the board edge.
 - `ANCHORS` gives the center of footprints whose origin isn't (digits, LEDs), so that a `position` is the part's center.
-- `Layout.placements()` converts to KiCad coordinates: y down, the faceplate's top-left corner at `ORIGIN` = (50, 40) on the A3 page. `Layout.pieces()` gives the pieces' regions for `write_scad`.
+- `Layout.placements()` converts to KiCad coordinates: y down, the top-left corner of the panel as drawn at `ORIGIN` = (50, 40) on the A3 page. `Layout.pieces()` gives the pieces' regions for `write_scad`.
 
 ## KiCad writers (`panel/commons/kicad/`)
 
@@ -204,7 +206,7 @@ Shared by every board; `README.md` there lists sources and licenses.
 
 ## Panels
 
-The overhead panel's center column, top to bottom, every panel 310 mm wide:
+The overhead panel's center column, top to bottom, every panel drawn 310 mm wide, on a 330 mm faceplate (the strips over the rails):
 
 | Package | Panels | Size (mm) |
 | --- | --- | --- |

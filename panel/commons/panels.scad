@@ -215,6 +215,12 @@ module screw_hole() {
     }
 }
 
+// The same hole down a side of the faceplate, for a screw into a T-nut in the slot of the rail
+// behind it: a 1515 aluminium profile (15 x 15 mm, M3 slots), which the panels are mounted on
+module rail_hole() {
+    screw_hole();
+}
+
 module line(from, to) {
     up(backplate_thickness)
     color("white")

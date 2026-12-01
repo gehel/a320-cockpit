@@ -10,12 +10,21 @@ from schematic_nets import read_nets
 
 from panel.commons import PANELS_SCAD, scad
 from panel.commons.electronics import DIGIT, io_blocks, io_map
-from panel.commons.geometry import Box
+from panel.commons.geometry import Box, segment_distance
 from panel.commons.kicad.board import write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import write_schematic
 from panel.commons.kicad.sexpr import Node, child, children, number, parse, text
-from panel.commons.layout import ORIGIN, PLATE_MARGIN, PRINT_BED, PRINT_MARGIN, silk_keepouts
+from panel.commons.layout import (
+    ORIGIN,
+    PRINT_BED,
+    PRINT_MARGIN,
+    RAIL,
+    RAIL_CLEARANCE,
+    RAIL_STRIP,
+    board_area,
+    silk_keepouts,
+)
 from panel.commons.panel import Panel, all_panels
 
 PANELS = all_panels()
@@ -39,10 +48,10 @@ def test_generated_files_are_up_to_date(panel: Panel, tmp_path: Path) -> None:
     """The committed files match the description: run `make generate` after changing it."""
     layout = panel.layout()
     components = panel.faceplate_components()
-    assert scad(panel.faceplate, components, panel.width, panel.height) == panel.faceplate.read_text()
-    pieces = layout.pieces(panel.width) if len(panel.pieces) > 1 else [None]
+    assert scad(panel.faceplate, components, panel.plate) == panel.faceplate.read_text()
+    pieces = layout.pieces() if len(panel.pieces) > 1 else [None]
     for path, region in zip(panel.pieces, pieces, strict=True):
-        assert scad(path, components, panel.width, panel.height, region) == path.read_text()
+        assert scad(path, components, panel.plate, region) == path.read_text()
     assert sorted(panel.pieces) == sorted((panel.directory / 'print').glob('*.scad'))
     circuit = panel.circuit()
     write_schematic(circuit, tmp_path / panel.schematic.name)
@@ -54,8 +63,8 @@ def test_generated_files_are_up_to_date(panel: Panel, tmp_path: Path) -> None:
 
 def test_faceplate_pieces_fit_the_printer(panel: Panel) -> None:
     bed = Box(0, 0, PRINT_BED[0] - 2 * PRINT_MARGIN, PRINT_BED[1] - 2 * PRINT_MARGIN)
-    plate = Box(0, 0, panel.width, panel.height)
-    for piece in panel.layout().pieces(panel.width):
+    plate = panel.plate
+    for piece in panel.layout().pieces():
         left, right = max(piece.min_x, plate.min_x), min(piece.max_x, plate.max_x)
         bottom, top = max(piece.min_y, plate.min_y), min(piece.max_y, plate.max_y)
         assert Box(0, 0, right - left, top - bottom).union(bed) == bed
@@ -70,7 +79,7 @@ def test_faceplate_cuts_miss_holes_and_labels(panel: Panel) -> None:
 def test_each_faceplate_piece_is_screwed_to_the_board(panel: Panel) -> None:
     layout = panel.layout()
     keepouts = [box for component in panel.components for box in component.keepouts()]
-    for piece in layout.pieces(panel.width):
+    for piece in layout.pieces():
         screws = [(x, y) for x, y in layout.screws if piece.min_x < x < piece.max_x]
         assert len(screws) >= 3
         for x, y in screws:
@@ -81,7 +90,30 @@ def test_each_faceplate_piece_is_screwed_to_the_board(panel: Panel) -> None:
 def test_boards_share_their_columns_and_fit_behind_the_faceplate(panel: Panel) -> None:
     board = panel.layout().board
     assert (board.min_x, board.max_x) == (PANELS[0].layout().board.min_x, PANELS[0].layout().board.max_x)
-    assert Box(0, 0, panel.width, panel.height).grow(-PLATE_MARGIN).contains(board)
+    assert board_area(panel.plate).contains(board)
+
+
+def test_panels_are_all_as_wide_as_the_rails_are_apart() -> None:
+    assert len({panel.width for panel in PANELS}) == 1
+    assert {(panel.plate.min_x, panel.plate.max_x) for panel in PANELS} == {(-RAIL_STRIP, PANELS[0].width + RAIL_STRIP)}
+
+
+def test_faceplate_is_screwed_to_both_rails_clear_of_the_board(panel: Panel) -> None:
+    layout, plate = panel.layout(), panel.plate
+    keepouts = [box for component in panel.components for box in component.keepouts()]
+    lines = [line for component in panel.components for line in component.segments()]
+    for x, rail in (
+        (plate.min_x + RAIL / 2, Box(plate.min_x, plate.min_y, plate.min_x + RAIL, plate.max_y)),
+        (plate.max_x - RAIL / 2, Box(plate.max_x - RAIL, plate.min_y, plate.max_x, plate.max_y)),
+    ):
+        screws = [(sx, sy) for sx, sy in layout.rails if sx == x]
+        assert len(screws) >= 2
+        assert not rail.grow(RAIL_CLEARANCE).overlaps(layout.board)
+        for _, y in screws:
+            assert plate.min_y + RAIL / 2 <= y <= plate.max_y - RAIL / 2
+            assert not [box for box in keepouts if box.overlaps(Box.around(x, y, 3.3))]
+            assert not [line for line in lines if segment_distance(x, y, *line) < 3.3]
+    assert len(layout.rails) == len([kind for kind, *_ in _holes(panel) if kind == 'rail'])
 
 
 def test_board_parts_do_not_overlap(panel: Panel) -> None:

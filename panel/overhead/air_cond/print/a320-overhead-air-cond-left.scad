@@ -5,8 +5,9 @@ intersection() {
 union() {
 difference() {
 color("grey")
+translate([-10, 0])
 linear_extrude(backplate_thickness)
-rounded_square(x=310, y=112, r=3, center=false  );
+rounded_square(x=330, y=112, r=3, center=false  );
 
 translate([30.2, 84.3]) selector_hole();
 translate([108.6, 81.3]) pot_hole();
@@ -28,6 +29,10 @@ translate([176.5, 11.205]) screw_hole();
 translate([293.0, 11.205]) screw_hole();
 translate([176.5, 93.895]) screw_hole();
 translate([293.0, 93.895]) screw_hole();
+translate([-2.5, 7.5]) rail_hole();
+translate([-2.5, 104.5]) rail_hole();
+translate([312.5, 7.5]) rail_hole();
+translate([312.5, 104.5]) rail_hole();
 }
 translate([9.5, 57]) label(text="AIR COND", size=4, direction="ttb");
 translate([300.5, 57]) label(text="AIR COND", size=4, direction="ttb");
@@ -99,5 +104,5 @@ translate([156.6, 20.8]) korry_outline();
 translate([202.9, 20.8]) selector_outline(positions=["SHUT", "AUTO", "OPEN"], span=130);
 translate([244.8, 20.8]) korry_outline();
 }
-translate([-1.0, -1, -1]) cube([142.5, 114, 20]);
+translate([-11.0, -1, -1]) cube([152.5, 114, 20]);
 }

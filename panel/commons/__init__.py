@@ -479,24 +479,30 @@ class ScrewHole(PositionedComponent):
         return [Box.around(0, 0, 3.5)]
 
 
-def main_panel(x: int, y: int, components: Sequence[Component]) -> str:
+class RailHole(ScrewHole):
+    """The same hole down a side of the faceplate, for a screw into the rail behind it: a 1515 aluminium profile."""
 
+    def _hole(self) -> str:
+        return 'rail_hole()'
+
+
+def main_panel(plate: Box, components: Sequence[Component]) -> str:
+    """The plate, less the components' holes."""
     head = (
         'difference() {\n'
         'color("grey")\n'
+        f'translate([{plate.min_x:g}, {plate.min_y:g}])\n'
         'linear_extrude(backplate_thickness)\n'
-        f'rounded_square(x={x}, y={y}, r=3, center=false  );\n'
+        f'rounded_square(x={plate.max_x - plate.min_x:g}, y={plate.max_y - plate.min_y:g}, r=3, center=false  );\n'
     )
 
     return '\n'.join([head, '\n'.join([c.hole() for c in components if c.hole()]), '}'])
 
 
-def scad(
-    file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int, region: Box | None = None
-) -> str:
+def scad(file: str | Path, components: Sequence[Component], plate: Box, region: Box | None = None) -> str:
     """The OpenSCAD source of a faceplate, or of the piece of it within `region`, to be written to `file`."""
     outlines = '\n'.join([c.outline() for c in components if c.outline()])
-    body = main_panel(panel_x, panel_y, components) + '\n' + outlines
+    body = main_panel(plate, components) + '\n' + outlines
     if region is None:
         return header(Path(file)) + body
     width, height = region.max_x - region.min_x, region.max_y - region.min_y
@@ -508,9 +514,7 @@ def scad(
     )
 
 
-def write_scad(
-    file: str | Path, components: Sequence[Component], panel_x: int, panel_y: int, region: Box | None = None
-):
+def write_scad(file: str | Path, components: Sequence[Component], plate: Box, region: Box | None = None):
     file = Path(file)
     file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(scad(file, components, panel_x, panel_y, region))
+    file.write_text(scad(file, components, plate, region))

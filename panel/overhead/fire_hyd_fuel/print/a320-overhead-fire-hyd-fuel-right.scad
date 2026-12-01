@@ -5,8 +5,9 @@ intersection() {
 union() {
 difference() {
 color("grey")
+translate([-10, 0])
 linear_extrude(backplate_thickness)
-rounded_square(x=310, y=203, r=3, center=false  );
+rounded_square(x=330, y=203, r=3, center=false  );
 
 translate([22.9, 174.3]) korry_hole();
 translate([65.3, 160.7]) korry_hole();
@@ -45,6 +46,12 @@ translate([186.0, 75.65]) screw_hole();
 translate([293.0, 105.65]) screw_hole();
 translate([202.0, 159.4]) screw_hole();
 translate([270.0, 181.4]) screw_hole();
+translate([-2.5, 7.5]) rail_hole();
+translate([-2.5, 101.5]) rail_hole();
+translate([-2.5, 195.5]) rail_hole();
+translate([312.5, 7.5]) rail_hole();
+translate([312.5, 101.5]) rail_hole();
+translate([312.5, 195.5]) rail_hole();
 }
 line([5, 133.0], [305, 133.0]);
 line([5, 67.3], [305, 67.3]);
@@ -168,5 +175,5 @@ translate([231.7, 30.5]) label(text="1", size=2.5);
 translate([260.0, 15.9]) korry_outline();
 translate([260.0, 30.5]) label(text="2", size=2.5);
 }
-translate([167.0, -1, -1]) cube([144.0, 205, 20]);
+translate([167.0, -1, -1]) cube([154.0, 205, 20]);
 }

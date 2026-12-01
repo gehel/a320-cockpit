@@ -3,8 +3,9 @@ include <../../commons/panels.scad>
 $fn=100;
 difference() {
 color("grey")
+translate([-10, 0])
 linear_extrude(backplate_thickness)
-rounded_square(x=310, y=99, r=3, center=false  );
+rounded_square(x=330, y=99, r=3, center=false  );
 
 translate([33.2, 80.1]) korry_hole();
 translate([33.2, 50.6]) korry_hole();
@@ -30,6 +31,10 @@ translate([293.0, 13.899999999999999]) screw_hole();
 translate([112.0, 67.1]) screw_hole();
 translate([190.0, 67.1]) screw_hole();
 translate([293.0, 86.1]) screw_hole();
+translate([-2.5, 7.5]) rail_hole();
+translate([-2.5, 91.5]) rail_hole();
+translate([312.5, 7.5]) rail_hole();
+translate([312.5, 91.5]) rail_hole();
 }
 translate([8.5, 51.3]) label(text="ELEC", size=4, direction="ttb");
 translate([300.4, 51.3]) label(text="ELEC", size=4, direction="ttb");
