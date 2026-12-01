@@ -2,19 +2,49 @@
 
 3D-printed panels and their PCBs for a home A320 cockpit simulator, driven by [MobiFlight](https://www.mobiflight.com/).
 
-Each panel board reads its switches through 74HC165 shift registers and lights its Korry LEDs and backlight through TLC5917 LED drivers, both supported by MobiFlight. Two ribbon cables, sized to the lines each panel uses, and a power cable connect it to the controller board, an Arduino Mega 2560 Pro with a port for each panel. The Arduino runs from the PC's USB and powers the panels' logic, so neither can power the other through the lines between them; a regulator on the controller's 12 V input powers their Korry LEDs and displays, on the power cable with the backlight's 12 V.
+Each panel is described once, in Python, as a list of positioned components. Its faceplate (OpenSCAD), its schematic and its board's placement (KiCad) are generated from that description; the boards are then routed by hand in KiCad.
 
-The overhead panel's forward lanes are done. The center lane has four panels: FIRE, HYD and FUEL stacked, ELEC, AIR COND, and the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS). The side lanes, narrower, have the rest of the forward overhead in four panels: ADIRS and FLT CTL; EVAC, EMER ELEC PWR, GPWS and RCDR; OXYGEN, CALLS and WIPER on the left; FLT CTL, CARGO SMOKE, VENTILATION, ENG and WIPER on the right. Each lane's faceplates (330 mm wide in the center, 170 mm each side) screw onto two 1515 aluminium profiles, one down each side. The aft overhead and the 3rd audio control panel are planned, their sizes only estimated so far:
+## Status
+
+The overhead panel's forward lanes are described: their faceplates and schematics are generated, and their boards have their parts placed but aren't routed yet.
+
+- The center lane has four panels: FIRE, HYD and FUEL stacked; ELEC; AIR COND; and the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS).
+- The side lanes, narrower, have the rest of the forward overhead in four panels. On the left: ADIRS and FLT CTL; EVAC, EMER ELEC PWR, GPWS and RCDR; OXYGEN, CALLS, RAIN RPLNT and WIPER. On the right: FLT CTL, CARGO SMOKE, VENTILATION, ENG MAN START, WIPER and RAIN RPLNT.
+- The aft overhead and the 3rd audio control panel are planned, their sizes only estimated so far. `TODO.md` lists what's left.
+
+Each lane's faceplates (330 mm wide in the center, 170 mm on each side) screw onto two 1515 aluminium profiles, one down each side:
 
 ![The overhead's lanes: the built panels and the planned ones, to scale](panel/overhead/overview.svg)
 
+## How it works
+
+Each panel board reads its switches through 74HC165 shift registers, and drives its Korry LEDs and backlight through TLC5917 LED drivers and its 7-segment displays through MAX7219s, all chips that MobiFlight supports. Its pots go straight to the Arduino's analog inputs.
+
+The controller board, an Arduino Mega 2560 Pro, has a port for each of the center lane's panels; the side lanes' aren't wired yet. Each panel connects to its port with up to three cables: an input ribbon and an output ribbon, each sized to the lines the panel uses, and a power cable.
+
+The Arduino runs from the PC's USB and powers the panels' logic and pots: the Arduino's pins only meet chips it powers itself, and the pots share its ADC's reference. A 12 V supply on the controller powers the backlight and, through a regulator, the Korry LEDs and displays, on each panel's power cable.
+
+## Layout
+
 Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/`:
 
-- `__init__.py`: the panel described as positioned components (toggle switches, Korry pushbuttons, potentiometers, rotary selectors, displays, labels, lines) and its backlight. The faceplate and the board are generated from it.
+- `__init__.py`: the panel described as positioned components (toggle switches, Korry pushbuttons, potentiometers, rotary selectors, displays, labels, lines) and its backlight.
 - `<name>.scad`: the faceplate, in OpenSCAD, and `print/`, what gets printed: the center lane's panels are wider than the Prusa MK3S bed, so each is printed in two pieces, held together by the board they are screwed to; the side lanes' print whole.
-- `pcb/`: the KiCad project for the board mounted behind the faceplate: the schematic, the board with its parts placed (switches at the faceplate's holes, backlight LEDs spread over the board, chips on the back, mounting holes), and `io-map.md`, the MobiFlight input and output numbers of the panel, also printed on the controller board's back; each cable's pinout is printed beside its connector. The boards are routed by hand in KiCad; regenerating them keeps the routing.
+- `pcb/`: the KiCad project for the board mounted behind the faceplate: the schematic, the board with its parts placed (switches behind the faceplate's holes, backlight LEDs spread over the board, chips on the back, mounting holes), and `io-map.md`, the panel's MobiFlight input and output numbers and its cables' pinouts. The numbers are also printed on the controller board's back, and each pinout on this board's back, beside its connector.
 
-`panel/commons/` holds what the panels share: the generator code, the OpenSCAD module library (with [BOSL2](https://github.com/BelfrySCAD/BOSL2) as a submodule), the KiCad libraries, and the controller board (`controller/`, with `pcb/pin-map.md` listing the Arduino pin behind each cable line). `parts/` holds printed parts that don't belong to a single panel.
+`panel/commons/` holds what the panels share: the generator code, the OpenSCAD module library (with [BOSL2](https://github.com/BelfrySCAD/BOSL2) as a submodule), the KiCad libraries (`kicad-lib/README.md` lists their sources and licenses), and the controller board (`controller/`, with `pcb/pin-map.md` listing the Arduino pin behind each cable line).
+
+`parts/` holds the printed parts that don't belong to a single panel: the Korry pushbutton (`korry-switch/korry.scad`, our own design: a button, a housing and a spacer around an 8 × 8 mm self-locking switch and two 3 mm LEDs), and the MCDU and throttle support (FreeCAD).
+
+## Hardware
+
+Each board's BoM comes with `make pcbs`. Besides those parts, you need:
+
+- for each lane, two 1515 aluminium profiles, with M3 T-nuts and countersunk screws for the faceplates' rail holes;
+- for each board, 12 mm M3 standoffs: a countersunk screw through the faceplate, a screw through the board;
+- for each Korry, its three printed parts, and its legend printed on a transparent sheet, glued in the button's face (the switch and LEDs are on the board's BoM, as one part);
+- for each panel, two IDC ribbon cables and a 3-wire JST XH cable to the controller;
+- for the controller, a 12 V supply with a barrel plug.
 
 ## Building
 
@@ -27,11 +57,18 @@ make install     # Python toolchain and dependencies, and the BOSL2 submodule
 make check       # ruff, mypy and pytest
 make generate    # generate the faceplates, schematics, boards and the overhead's overview
 make faceplates  # render the faceplate pieces to build/faceplates/
+make parts       # render the Korry's printed parts to build/parts/
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 ```
 
 `make help` lists every target.
 
+## Changing a panel
+
+Edit its `__init__.py`, run `make generate` (or `.venv/bin/python -m panel.overhead.lights`, from the repo root, for one panel), and commit the generated files with it. The tests check that the committed faceplate, schematic, board and `io-map.md` match the description, and that the faceplate's holes line up with the board's parts.
+
+To route a board, open its `pcb/` project in KiCad 9, route and save, then run `make generate` again before committing: regenerating keeps the routing, and writes the file as the tests expect it.
+
 ## CI
 
-Every pull request and every push to `main` runs the Python checks, renders the faceplates and checks and builds the PCBs with KiBot. Each run keeps its STLs and PCB outputs (gerbers, PDFs, BoM) as artifacts.
+Every pull request and every push to `main` runs the Python checks, renders the faceplates and the printed parts, and checks and builds the PCBs with KiBot. Each run keeps its STLs and PCB outputs (gerbers, PDFs, BoM) as artifacts.
