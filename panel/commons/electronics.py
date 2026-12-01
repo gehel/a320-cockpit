@@ -88,7 +88,7 @@ RSET = '27k'
 # Kingbright SC39-11 single digit, common cathode: segment pins and the two cathode pins
 DIGIT = 'Display_Character:SC39-11EWA'
 DIGIT_PITCH = 10.5  # mm, as the faceplate's display_digit_pitch
-SILK_LINES = 12  # at most, in a block of the I/O map printed on the board
+SILK_LINES = 12  # at most, in a block of text printed on a board's back
 DIGIT_SEGMENTS = {'A': '10', 'B': '9', 'C': '7', 'D': '5', 'E': '4', 'F': '2', 'G': '1', 'DP': '6'}
 DIGIT_CATHODES = ('3', '8')
 # Lorlin CK rotary switch symbol by number of ways: each has a fixed stop on its last way
@@ -570,17 +570,27 @@ def _modules(count: int) -> str:
 
 @dataclass(frozen=True)
 class SilkBlock:
-    """A block of the I/O map printed on the board's back, next to the connector of its cable."""
+    """A block of text printed on a board's back: a cable's pinout next to its connector, or a part of the I/O map."""
 
     lines: tuple[str, ...]  # a title, then the entries
-    near: str  # the connector's reference
+    near: str  # the connector of the cable it's about, on the panel's board
 
 
-def io_blocks(circuit: PanelCircuit, max_lines: int = SILK_LINES) -> list[SilkBlock]:
-    """The I/O map in short blocks of text for the silkscreen: MobiFlight numbers, pots and cable pinouts.
+def map_blocks(circuit: PanelCircuit, max_lines: int = SILK_LINES) -> list[SilkBlock]:
+    """The MobiFlight I/O map in short blocks of text for the silkscreen: inputs, outputs, displays and pots.
 
     A section longer than `max_lines` entries is split in several blocks, each with the section's title.
     """
+    return [block for block in _silk_blocks(circuit, max_lines) if not block.lines[0].endswith(' CABLE')]
+
+
+def cable_blocks(circuit: PanelCircuit, max_lines: int = SILK_LINES) -> list[SilkBlock]:
+    """Each cable's pinout, for the silkscreen next to its connector on the panel's board."""
+    return [block for block in _silk_blocks(circuit, max_lines) if block.lines[0].endswith(' CABLE')]
+
+
+def _silk_blocks(circuit: PanelCircuit, max_lines: int) -> list[SilkBlock]:
+    """The I/O map's sections, then the cables' pinouts, in blocks of at most `max_lines` entries."""
     connectors = {
         cable.name: part.ref
         for cable in circuit.cables

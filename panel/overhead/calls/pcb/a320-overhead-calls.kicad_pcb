@@ -202,7 +202,7 @@
 	(footprint "Connector_IDC:IDC-Header_2x03_P2.54mm_Vertical"
 		(layer "B.Cu")
 		(uuid "3075afd7-7a0e-52b2-b65f-8e31c0162ebb")
-		(at 123.66 120.44)
+		(at 123.66 125.52)
 		(descr "Through hole IDC box header, 2x03, 2.54mm pitch, DIN 41651 / IEC 60603-13, double rows, https://docs.google.com/spreadsheets/d/16SsEcesNF15N3Lb4niX7dcUr-NY5_MFPQhobNuNppn4/edit#gid=0")
 		(tags "Through hole vertical IDC box header THT 2x03 2.54mm double row")
 		(property "Reference" "J1"
@@ -563,7 +563,7 @@
 	(footprint "Connector_IDC:IDC-Header_2x04_P2.54mm_Vertical"
 		(layer "B.Cu")
 		(uuid "371842a9-f679-5cc4-ad1e-6397c112e324")
-		(at 123.66 140.76)
+		(at 123.66 145.84)
 		(descr "Through hole IDC box header, 2x04, 2.54mm pitch, DIN 41651 / IEC 60603-13, double rows, https://docs.google.com/spreadsheets/d/16SsEcesNF15N3Lb4niX7dcUr-NY5_MFPQhobNuNppn4/edit#gid=0")
 		(tags "Through hole vertical IDC box header THT 2x04 2.54mm double row")
 		(property "Reference" "J2"
@@ -944,7 +944,7 @@
 	(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 		(layer "B.Cu")
 		(uuid "b1b0b028-4a23-5d03-9623-8392198075e2")
-		(at 123.66 83.61)
+		(at 128.74 83.61)
 		(descr "JST XH series connector, B2B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf), generated with kicad-footprint-generator")
 		(tags "connector JST XH vertical")
 		(property "Reference" "J3"
@@ -1185,7 +1185,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 		(layer "B.Cu")
 		(uuid "b775eda8-edc4-5be5-9e2a-59dfdefe01af")
-		(at 113.5 119.17)
+		(at 133.82 122.98)
 		(descr "CP, Radial series, Radial, pin pitch=2.00mm, diameter=5mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.00mm diameter 5mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C5"
@@ -2381,7 +2381,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 		(layer "B.Cu")
 		(uuid "73b5e0c9-4538-5ecb-a9ae-66ef2c615f3d")
-		(at 132.55 83.61)
+		(at 137.63 77.26)
 		(descr "CP, Radial series, Radial, pin pitch=2.00mm, diameter=5mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.00mm diameter 5mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C6"
@@ -9625,7 +9625,7 @@
 	(footprint "Package_DIP:DIP-16_W7.62mm"
 		(layer "B.Cu")
 		(uuid "b206562f-22da-504d-a265-0d4fed786323")
-		(at 63.97 117.9)
+		(at 63.97 119.17)
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "U2"
@@ -9966,7 +9966,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "785bc807-487f-535a-a6f4-fd957f9338f4")
-		(at 63.97 122.98)
+		(at 63.97 124.25)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R9"
@@ -10250,7 +10250,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "cad6735d-4ea1-595b-b282-bb1060d22a4b")
-		(at 63.97 128.06)
+		(at 63.97 129.33)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R11"
@@ -10392,7 +10392,7 @@
 	(footprint "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
 		(layer "B.Cu")
 		(uuid "b2e4f60d-d6f1-5b03-bccf-ff4ecd082663")
-		(at 66.51 96.31)
+		(at 66.51 97.58)
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3.0*1.6mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3.0mm width 1.6mm Capacitor")
 		(property "Reference" "C2"
@@ -14020,8 +14020,8 @@
 		(layer "Edge.Cuts")
 		(uuid "86d72bc2-4c09-517e-bec7-5e6a9f660a9b")
 	)
-	(gr_text "INPUTS A\n0 MASK MAN ON PUSH\n1 PASSENGER PUSH\n2 CREW SUPPLY PUSH\n3 CALLS MECH PUSH\n4 CALLS FWD PUSH\n5 CALLS AFT PUSH\n6 CALLS EMER PUSH\n7 CAPT RAIN RPLNT PUSH\n8 CAPT WIPER OFF\n9 CAPT WIPER SLOW\n10 CAPT WIPER FAST"
-		(at 166.84 105.2 0)
+	(gr_text "J1 INPUTS CABLE\n1 +5V\n2 GND\n3 IN_A_CLK\n4 IN_A_LATCH\n5 IN_A_DATA\n6 GND"
+		(at 117.98 114.83 0)
 		(layer "B.SilkS")
 		(uuid "4d18f3af-7edb-544c-9754-35512abbd6f4")
 		(effects
@@ -14032,8 +14032,8 @@
 			(justify left top mirror)
 		)
 	)
-	(gr_text "OUTPUTS\n0 PASSENGER SYS ON\n1 CREW SUPPLY OFF\n2 CALLS EMER CALL\n3 CALLS EMER ON\n8-11 BACKLIGHT"
-		(at 109.69 120.44 0)
+	(gr_text "J3 12V CABLE\n1 +12V\n2 GND"
+		(at 124.79 79.71 0)
 		(layer "B.SilkS")
 		(uuid "c9506cc0-d564-5512-a531-bb372559527d")
 		(effects
@@ -14044,46 +14044,10 @@
 			(justify left top mirror)
 		)
 	)
-	(gr_text "J1 INPUTS CABLE\n1 +5V\n2 GND\n3 IN_A_CLK\n4 IN_A_LATCH\n5 IN_A_DATA\n6 GND"
-		(at 104.61 106.47 0)
+	(gr_text "A320 overhead OXYGEN, CALLS and WIPER panel"
+		(at 142.71 109.01 0)
 		(layer "B.SilkS")
 		(uuid "8fa64457-e06a-5f8a-83de-55c8bae26c1e")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "J2 OUTPUTS CABLE\n1 +5V\n2 GND\n3 LED_CLK\n4 LED_LATCH\n5 LED_DATA\n6 ANNUN_OE\n7 BACKLIGHT_OE\n8 GND"
-		(at 160.49 75.99 0)
-		(layer "B.SilkS")
-		(uuid "fadab569-91e4-5ba5-915a-f7a959ce185e")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "J3 12V CABLE\n1 +12V\n2 GND"
-		(at 131.28 72.18 0)
-		(layer "B.SilkS")
-		(uuid "a3d404dc-9eee-52ba-959e-4967b55a6b17")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "A320 overhead OXYGEN, CALLS and WIPER panel"
-		(at 117.31 149.65 0)
-		(layer "B.SilkS")
-		(uuid "dfb25ec1-ebbd-5ce2-9766-42584d2aeaf0")
 		(effects
 			(font
 				(size 1.5 1.5)

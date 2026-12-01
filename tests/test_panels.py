@@ -9,7 +9,7 @@ import pytest
 from schematic_nets import read_nets
 
 from panel.commons import PANELS_SCAD, scad
-from panel.commons.electronics import DIGIT, io_blocks, io_map
+from panel.commons.electronics import DIGIT, cable_blocks, io_map
 from panel.commons.geometry import Box, segment_distance
 from panel.commons.kicad.board import write_board
 from panel.commons.kicad.footprints import Footprints
@@ -143,12 +143,20 @@ def test_schematic_has_the_circuit_connectivity(panel: Panel) -> None:
     assert nets == {net: set(pins) for net, pins in panel.circuit().nets().items()}
 
 
-def test_io_map_is_printed_clear_of_parts_and_pads(panel: Panel) -> None:
+# The pinouts that don't fit beside their connector, left out: io-map.md has them
+MISSING_PINOUTS = {'panel.overhead.calls': {'J2 OUTPUTS CABLE'}}
+
+
+def test_cable_pinouts_are_printed_beside_their_connectors_clear_of_parts_and_pads(panel: Panel) -> None:
     layout = panel.layout()
     footprints = Footprints()
-    texts = [area for _, _, area in layout.io]
-    lines = [line for block, _, _ in layout.io for line in block.lines]
-    assert len(lines) == sum(len(block.lines) for block in io_blocks(layout.circuit))
+    printed = {block.lines[0] for block, _, _ in layout.pinouts}
+    assert printed == {block.lines[0] for block in cable_blocks(layout.circuit)} - MISSING_PINOUTS.get(
+        panel.module, set()
+    )
+    for block, _, area in layout.pinouts:
+        assert area.grow(1).overlaps(layout.keepouts[block.near]), block.lines[0]  # right beside it
+    texts = [area for _, _, area in layout.pinouts]
     back = [box for ref, box in layout.keepouts.items() if layout.spots[ref].back]
     through = [
         box

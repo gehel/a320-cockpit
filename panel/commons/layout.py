@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 
 from panel.commons import Component
-from panel.commons.electronics import FOOTPRINTS, Backlight, PanelCircuit, SilkBlock, io_blocks
+from panel.commons.electronics import FOOTPRINTS, Backlight, PanelCircuit, SilkBlock, cable_blocks
 from panel.commons.geometry import Box, Point, segment_distance
 from panel.commons.kicad.board import Placement, Text, text_extent
 from panel.commons.kicad.footprints import Footprints
@@ -48,7 +48,7 @@ SCREW_SEARCH = 40.0  # how far a screw may move from its ideal spot
 SCREW_CLEARANCE = 4.0  # screw center to faceplate lines
 SCREW_DIA = 6.6  # the countersunk head, as screw_head_dia in panels.scad
 TEXT_SIZE = 1.5  # the board's title on the silkscreen, as in kicad.board
-IO_TEXT_SIZE = 1.0  # the I/O map on the silkscreen: the smallest text boards are commonly made with
+IO_TEXT_SIZE = 1.0  # the pinouts and the I/O map on the silkscreen: the smallest text boards are commonly made with
 IO_TEXT_THICKNESS = 0.15
 SILK_CLEARANCE = 0.5  # silkscreen to pads and cutouts
 GROWTH = 5.0  # board growth when the back parts don't fit
@@ -84,11 +84,11 @@ class Layout:
     keepouts: dict[str, Box]  # each part's, front and back
     plate: Box  # the faceplate
     rails: list[Point]  # the screws into the rails, down each side of the faceplate
-    io: list[tuple[SilkBlock, Point, Box]] = field(default_factory=list)  # each block, its anchor and its area
+    pinouts: list[tuple[SilkBlock, Point, Box]] = field(default_factory=list)  # each block, its anchor and its area
     title: Point | None = None  # where the board's title goes, on the back
 
     def texts(self) -> list[Text]:
-        """The board's silkscreen texts, on the back: its I/O map and its title."""
+        """The board's silkscreen texts, on the back: its cables' pinouts and its title."""
         texts = [
             Text(
                 '\n'.join(block.lines),
@@ -98,7 +98,7 @@ class Layout:
                 thickness=IO_TEXT_THICKNESS,
                 block=True,
             )
-            for block, anchor, _ in self.io
+            for block, anchor, _ in self.pinouts
         ]
         if self.title is not None:
             texts.append(Text(self.circuit.title, *board_point(self.title, self.plate.max_y), back=True))
@@ -387,12 +387,16 @@ class _Back:
         self.silk = _Occupancy(self.area, through)
         self.placed: list[Box] = []
 
-    def find(self, box: Box, target: Point, text: bool = False) -> Point | None:
-        """The grid point closest to `target` where `box` (relative to the point) fits, and take it."""
+    def find(self, box: Box, target: Point, text: bool = False, label: Box | None = None) -> Point | None:
+        """The grid point closest to `target` where `box` (relative to the point) fits, and take it.
+
+        A `label` goes with it, also relative to the point: text, beside it.
+        """
         occupancy = self.silk if text else self.occupancy
+        whole = box.union(label) if label else box
         cx, cy = box.center
-        lo_x, hi_x = self.area.min_x - box.min_x, self.area.max_x - box.max_x
-        lo_y, hi_y = self.area.min_y - box.min_y, self.area.max_y - box.max_y
+        lo_x, hi_x = self.area.min_x - whole.min_x, self.area.max_x - whole.max_x
+        lo_y, hi_y = self.area.min_y - whole.min_y, self.area.max_y - whole.max_y
         candidates = sorted(
             (
                 (round(i * GRID, 4), round(j * GRID, 4))
@@ -404,21 +408,39 @@ class _Back:
         for x, y in candidates:
             placed = box.shift(x, y)
             grown = placed.grow(CLEARANCE)
-            if occupancy.free(placed) and not any(grown.overlaps(other) for other in self.placed):
-                self.placed.append(placed)
-                return x, y
+            if not occupancy.free(placed) or any(grown.overlaps(other) for other in self.placed):
+                continue
+            if label:
+                text_box = label.shift(x, y)
+                if not self.silk.free(text_box) or any(text_box.grow(CLEARANCE).overlaps(o) for o in self.placed):
+                    continue
+                self.placed.append(text_box)
+            self.placed.append(placed)
+            return x, y
         return None
 
 
 def _place_back(
-    circuit: PanelCircuit, back: _Back, spots: dict[str, Spot], boxes: dict[str, Box], footprints: Footprints
-) -> None:
-    """Place the back parts, each where it fits closest to the parts it shares signals with."""
+    circuit: PanelCircuit,
+    back: _Back,
+    spots: dict[str, Spot],
+    boxes: dict[str, Box],
+    footprints: Footprints,
+    pinouts: dict[str, SilkBlock],
+    strict: bool = True,
+) -> list[tuple[SilkBlock, Point, Box]]:
+    """Place the back parts, each where it fits closest to the parts it shares signals with.
+
+    A connector in `pinouts` is placed with its pinout beside it, on its left as seen from the front: on its right
+    as read from the back. If they don't fit together, NoRoom, or the connector goes alone if not `strict`. The
+    pinouts, as placed: each block, its anchor and its area.
+    """
     parts = [part for part in circuit.parts if part.footprint and not part.ref.startswith('#')]
     by_net: dict[str, list[str]] = {}
     for part in parts:
         for net in part.nets.values():
             by_net.setdefault(net, []).append(part.ref)
+    labels = []
     for part in parts:
         if part.ref in spots:
             continue
@@ -433,30 +455,24 @@ def _place_back(
                 else back.area.center
             )
         box = footprints[part.footprint].keepout
-        spot = back.find(box, target)
+        block = pinouts.get(part.ref)
+        text = None
+        if block:
+            # Read on the back, a block grows from its anchor to the left of the board's front, and down
+            width, height = text_extent(block.lines, IO_TEXT_SIZE)
+            anchor = (box.min_x - CLEARANCE, box.max_y)
+            text = Box(anchor[0] - width, anchor[1] - height, *anchor).grow(0.5)
+        spot = back.find(box, target, label=text)
+        if spot is None and text and not strict:
+            block = text = None
+            spot = back.find(box, target)
         if spot is None:
             raise NoRoom(f'no room for {part.ref} ({part.footprint}) on the back of the board')
         spots[part.ref] = Spot(*spot, back=True)
         boxes[part.ref] = box.shift(*spot)
-
-
-def _place_io(blocks: Sequence[SilkBlock], back: _Back, boxes: dict[str, Box]) -> list[tuple[SilkBlock, Point, Box]]:
-    """Print the I/O map on the back: each section next to its cable's connector, its blocks side by side."""
-    placed: list[tuple[SilkBlock, Point, Box]] = []
-    for block in blocks:
-        width, height = text_extent(block.lines, IO_TEXT_SIZE)
-        # Read on the back, a block grows from its anchor to the left of the board's front, and down
-        area = Box(-width, -height, 0, 0).grow(0.5)
-        if placed and placed[-1][0].lines[0] == block.lines[0]:
-            previous = placed[-1][2]
-            target = (previous.min_x - CLEARANCE - width / 2, previous.max_y - height / 2)
-        else:
-            target = boxes[block.near].center
-        anchor = back.find(area, target, text=True)
-        if anchor is None:
-            raise NoRoom(f'no room for the I/O map block {block.lines[0]} on the back of the board')
-        placed.append((block, anchor, area.shift(*anchor)))
-    return placed
+        if block and text:
+            labels.append((block, (anchor[0] + spot[0], anchor[1] + spot[1]), text.shift(*spot)))
+    return labels
 
 
 def lay_out(
@@ -481,34 +497,53 @@ def lay_out(
     front_boxes = [keepout(part, front_spot(part), footprints) for part in front]
     area = board_area(plate)
     span = front_span(front, footprints) or Box.around(*plate.center, 0)
-    bottom, top = max(area.min_y, span.min_y), min(area.max_y, span.max_y)
-    while True:
-        board = Box(board_columns[0], bottom, board_columns[1], top)
-        try:
-            screws = _screws(board, cuts, plate, faceplate, lines, front_boxes)
-            screw_boxes = [Box.around(x, y, 3.45) for x, y in screws]
-            leds = _leds(board, backlight, front_boxes + screw_boxes, footprints) if backlight else []
-            circuit = build(leds, screws)
-            spots = {part.ref: front_spot(part) for part in circuit.parts if part.position}
-            boxes = {ref: keepout(part, spots[ref], footprints) for part in circuit.parts if (ref := part.ref) in spots}
-            through = [
-                box
-                for part in circuit.parts
-                if part.ref in spots
-                for box in silk_keepouts(part, spots[part.ref], footprints)
-            ]
-            back = _Back(board, list(boxes.values()), through)
-            _place_back(circuit, back, spots, boxes, footprints)
-            io = _place_io(io_blocks(circuit), back, boxes)
-            # The title, bottom left on the back, as KiCad prints the back mirrored
-            half_width = len(circuit.title) * TEXT_SIZE * 0.5
-            title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), (board.max_x, board.min_y), text=True)
-            return Layout(board, cuts, screws, leds, circuit, spots, boxes, plate, rails, io, title)
-        except NoRoom as error:
-            room_bottom, room_top = bottom - area.min_y, area.max_y - top
-            if room_bottom <= 0 and room_top <= 0:
-                raise NoRoom(f'{error}, and the board is as tall as the faceplate') from error
-            if room_top >= room_bottom:
-                top = min(top + GROWTH, area.max_y)
-            else:
-                bottom = max(bottom - GROWTH, area.min_y)
+
+    def attempt(board: Box, pinouts: str) -> Layout:
+        """The layout on `board`, with the cables' pinouts beside their connectors on its back: 'all', or NoRoom;
+        those that 'fit'; or 'none'. NoRoom if a part doesn't fit."""
+        screws = _screws(board, cuts, plate, faceplate, lines, front_boxes)
+        screw_boxes = [Box.around(x, y, 3.45) for x, y in screws]
+        leds = _leds(board, backlight, front_boxes + screw_boxes, footprints) if backlight else []
+        circuit = build(leds, screws)
+        spots = {part.ref: front_spot(part) for part in circuit.parts if part.position}
+        boxes = {ref: keepout(part, spots[ref], footprints) for part in circuit.parts if (ref := part.ref) in spots}
+        through = [
+            box
+            for part in circuit.parts
+            if part.ref in spots
+            for box in silk_keepouts(part, spots[part.ref], footprints)
+        ]
+        back = _Back(board, list(boxes.values()), through)
+        blocks = {block.near: block for block in cable_blocks(circuit)} if pinouts != 'none' else {}
+        labels = _place_back(circuit, back, spots, boxes, footprints, blocks, strict=pinouts == 'all')
+        # The title, bottom left on the back, as KiCad prints the back mirrored
+        half_width = len(circuit.title) * TEXT_SIZE * 0.5
+        title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), (board.max_x, board.min_y), text=True)
+        return Layout(board, cuts, screws, leds, circuit, spots, boxes, plate, rails, labels, title)
+
+    def grow(bottom: float, top: float, pinouts: str) -> tuple[Layout, float, float]:
+        """The layout on the smallest board from `bottom` to `top` that fits, grown GROWTH at a time toward the
+        faceplate's edge with the most room left: NoRoom if it doesn't fit on a board as tall as the faceplate."""
+        while True:
+            try:
+                return attempt(Box(board_columns[0], bottom, board_columns[1], top), pinouts), bottom, top
+            except NoRoom as error:
+                room_bottom, room_top = bottom - area.min_y, area.max_y - top
+                if room_bottom <= 0 and room_top <= 0:
+                    raise NoRoom(f'{error}, and the board is as tall as the faceplate') from error
+                if room_top >= room_bottom:
+                    top = min(top + GROWTH, area.max_y)
+                else:
+                    bottom = max(bottom - GROWTH, area.min_y)
+
+    # The smallest board the parts fit on, then grown for the pinouts. If they don't all fit even on a board as tall
+    # as the faceplate, the smallest board takes those that fit: io-map.md has them all.
+    bare, bottom, top = grow(max(area.min_y, span.min_y), min(area.max_y, span.max_y), 'none')
+    try:
+        return grow(bottom, top, 'all')[0]
+    except NoRoom:
+        pass
+    try:
+        return attempt(bare.board, 'fit')
+    except NoRoom:
+        return bare

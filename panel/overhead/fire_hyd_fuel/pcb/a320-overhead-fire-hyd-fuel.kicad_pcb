@@ -364,7 +364,7 @@
 	(footprint "Connector_IDC:IDC-Header_2x03_P2.54mm_Vertical"
 		(layer "B.Cu")
 		(uuid "6d2ebd43-1d0a-5f6e-8a3a-17fdc872974f")
-		(at 199.86 141.4)
+		(at 187.16 150.29)
 		(descr "Through hole IDC box header, 2x03, 2.54mm pitch, DIN 41651 / IEC 60603-13, double rows, https://docs.google.com/spreadsheets/d/16SsEcesNF15N3Lb4niX7dcUr-NY5_MFPQhobNuNppn4/edit#gid=0")
 		(tags "Through hole vertical IDC box header THT 2x03 2.54mm double row")
 		(property "Reference" "J1"
@@ -725,7 +725,7 @@
 	(footprint "Connector_IDC:IDC-Header_2x04_P2.54mm_Vertical"
 		(layer "B.Cu")
 		(uuid "78fe4cb6-4b6f-5377-aa83-41f618b15ee1")
-		(at 187.16 151.56)
+		(at 199.86 127.43)
 		(descr "Through hole IDC box header, 2x04, 2.54mm pitch, DIN 41651 / IEC 60603-13, double rows, https://docs.google.com/spreadsheets/d/16SsEcesNF15N3Lb4niX7dcUr-NY5_MFPQhobNuNppn4/edit#gid=0")
 		(tags "Through hole vertical IDC box header THT 2x04 2.54mm double row")
 		(property "Reference" "J2"
@@ -1347,7 +1347,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 		(layer "B.Cu")
 		(uuid "6cc154e5-e674-5ff4-8da0-84aa16e591d2")
-		(at 199.86 126.16)
+		(at 177 155.37)
 		(descr "CP, Radial series, Radial, pin pitch=2.00mm, diameter=5mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.00mm diameter 5mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C13"
@@ -18430,7 +18430,7 @@
 	(footprint "Package_DIP:DIP-16_W7.62mm"
 		(layer "B.Cu")
 		(uuid "ad8063f3-ca19-58e5-ba95-319275a8d758")
-		(at 232.88 133.78)
+		(at 229.07 136.32)
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "U2"
@@ -18771,7 +18771,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "cd23bf71-6b7a-5490-a9e6-b7684a90196b")
-		(at 218.91 124.89)
+		(at 215.1 126.16)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R9"
@@ -18913,7 +18913,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "74641a97-e947-53e8-8e01-fd435bdd1f65")
-		(at 244.31 124.89)
+		(at 240.5 126.16)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R10"
@@ -19055,7 +19055,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "ad7cb31e-a9b7-58b9-9f53-4ab339bd6ccc")
-		(at 218.91 119.81)
+		(at 227.8 113.46)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R11"
@@ -19197,7 +19197,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "b06c7747-b949-538d-8108-36de25f0fe11")
-		(at 244.31 119.81)
+		(at 226.53 141.4)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R12"
@@ -19339,7 +19339,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "a3f4be22-3c0d-5987-8d2b-6a7418804b1c")
-		(at 231.61 110.92)
+		(at 215.1 121.08)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R13"
@@ -19481,7 +19481,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "6cc2aaec-6d4e-53ec-940e-76515183dacb")
-		(at 226.53 138.86)
+		(at 240.5 121.08)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R14"
@@ -19623,7 +19623,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "ebe9d7ff-2b5e-5cf2-bec3-6802e5c384c7")
-		(at 217.64 114.73)
+		(at 213.83 116)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R15"
@@ -19765,7 +19765,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "495c9a22-79fd-536d-88ce-a63319730c7d")
-		(at 245.58 114.73)
+		(at 241.77 116)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R16"
@@ -19907,7 +19907,7 @@
 	(footprint "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
 		(layer "B.Cu")
 		(uuid "cb86be8b-24a8-5ca4-8bd8-1390bcde5d04")
-		(at 226.53 128.7)
+		(at 222.72 137.59)
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3.0*1.6mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3.0mm width 1.6mm Capacitor")
 		(property "Reference" "C2"
@@ -22209,7 +22209,7 @@
 	(footprint "Package_DIP:DIP-16_W7.62mm"
 		(layer "B.Cu")
 		(uuid "a2e0ac6f-05de-5d04-bec5-bfceb38f0e0e")
-		(at 132.55 96.95)
+		(at 136.36 81.71)
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "U5"
@@ -22550,7 +22550,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "39a2bb4c-5c2f-5008-96ad-541536edd19f")
-		(at 131.28 74.09)
+		(at 122.39 69.01)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R26"
@@ -22692,7 +22692,7 @@
 	(footprint "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
 		(layer "B.Cu")
 		(uuid "f4f8c5ee-71b0-5c9e-831f-7520da825cfb")
-		(at 143.98 90.6)
+		(at 130.01 72.82)
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3.0*1.6mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3.0mm width 1.6mm Capacitor")
 		(property "Reference" "C5"
@@ -22806,7 +22806,7 @@
 	(footprint "Package_DIP:DIP-16_W7.62mm"
 		(layer "B.Cu")
 		(uuid "552f42bd-6e2e-5c91-aedc-8743e8a1f50d")
-		(at 206.21 126.16)
+		(at 199.86 110.92)
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "U6"
@@ -23147,7 +23147,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "8316a529-a13e-53a3-955b-dad5c2842846")
-		(at 192.24 117.27)
+		(at 211.29 110.92)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R27"
@@ -23289,7 +23289,7 @@
 	(footprint "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
 		(layer "B.Cu")
 		(uuid "a57a7266-fd69-5d32-8741-4c8060d76513")
-		(at 199.86 113.46)
+		(at 211.29 96.95)
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3.0*1.6mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3.0mm width 1.6mm Capacitor")
 		(property "Reference" "C6"
@@ -23403,7 +23403,7 @@
 	(footprint "Package_DIP:DIP-16_W7.62mm"
 		(layer "B.Cu")
 		(uuid "ea69c9bd-765b-543f-8a3d-0083f84e9452")
-		(at 251.93 178.23)
+		(at 255.74 133.78)
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "U7"
@@ -23744,7 +23744,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "7926ad08-5b27-51ab-a415-4ed75889ef35")
-		(at 263.36 169.34)
+		(at 267.17 124.89)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R28"
@@ -23886,7 +23886,7 @@
 	(footprint "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
 		(layer "B.Cu")
 		(uuid "d34c5d77-4437-56e8-9f26-5327f0f7de7b")
-		(at 245.58 169.34)
+		(at 267.17 121.08)
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3.0*1.6mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3.0mm width 1.6mm Capacitor")
 		(property "Reference" "C7"
@@ -25194,7 +25194,7 @@
 	(footprint "Package_DIP:DIP-16_W7.62mm"
 		(layer "B.Cu")
 		(uuid "7f746617-2d00-542f-a8e0-476e5935e4bc")
-		(at 171.92 159.18)
+		(at 166.84 136.32)
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "U10"
@@ -25535,7 +25535,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "3329434b-5c77-551e-aca8-cbb272415aa0")
-		(at 169.38 136.32)
+		(at 152.87 126.16)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R31"
@@ -25677,7 +25677,7 @@
 	(footprint "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
 		(layer "B.Cu")
 		(uuid "2bb8cdb7-1ef1-5c36-a88c-533b2f9fac00")
-		(at 165.57 150.29)
+		(at 178.27 132.51)
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3.0*1.6mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3.0mm width 1.6mm Capacitor")
 		(property "Reference" "C10"
@@ -25791,7 +25791,7 @@
 	(footprint "Package_DIP:DIP-16_W7.62mm"
 		(layer "B.Cu")
 		(uuid "d41a65a6-c7f1-5e1c-a41c-05e7f911f10e")
-		(at 175.73 131.24)
+		(at 146.52 149.02)
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "U11"
@@ -26132,7 +26132,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "a707a949-d8e7-5b3d-b90a-d8a0035f7bcc")
-		(at 161.76 122.35)
+		(at 132.55 140.13)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R32"
@@ -26274,7 +26274,7 @@
 	(footprint "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
 		(layer "B.Cu")
 		(uuid "b106fe34-0805-5554-9976-28135f14c3b6")
-		(at 187.16 122.35)
+		(at 157.95 140.13)
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3.0*1.6mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3.0mm width 1.6mm Capacitor")
 		(property "Reference" "C11"
@@ -26388,7 +26388,7 @@
 	(footprint "Package_DIP:DIP-16_W7.62mm"
 		(layer "B.Cu")
 		(uuid "cf515e47-21cb-5d9e-a73a-6fbc39af9ece")
-		(at 150.33 126.16)
+		(at 225.26 82.98)
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "U12"
@@ -26729,7 +26729,7 @@
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "a22b4502-fb24-53e3-a7ce-fd7be9c01921")
-		(at 136.36 117.27)
+		(at 223.99 60.12)
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R33"
@@ -26871,7 +26871,7 @@
 	(footprint "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
 		(layer "B.Cu")
 		(uuid "86c49a4d-102a-5f1f-aebb-f2013b61b0ca")
-		(at 161.76 117.27)
+		(at 218.91 76.63)
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3.0*1.6mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3.0mm width 1.6mm Capacitor")
 		(property "Reference" "C12"
@@ -37499,8 +37499,8 @@
 		(layer "Edge.Cuts")
 		(uuid "7f56eccb-c0e4-551f-a073-06d5d1e21bcf")
 	)
-	(gr_text "INPUTS A\n0 ENG 1 AGENT 1 PUSH\n1 ENG 1 FIRE PUSH\n2 ENG 1 AGENT 2 PUSH\n3 ENG 1 TEST PUSH\n4 APU FIRE PUSH\n5 APU AGENT PUSH\n6 APU TEST PUSH\n7 ENG 2 AGENT 1 PUSH\n8 ENG 2 FIRE PUSH\n9 ENG 2 AGENT 2 PUSH\n10 ENG 2 TEST PUSH\n11 ENG 1 PUMP PUSH"
-		(at 155.41 129.97 0)
+	(gr_text "J1 INPUTS CABLE\n1 +5V\n2 GND\n3 IN_A_CLK\n4 IN_A_LATCH\n5 IN_A_DATA\n6 GND"
+		(at 181.48 139.6 0)
 		(layer "B.SilkS")
 		(uuid "105135a4-398c-5c4d-b7d4-676c5cd76d09")
 		(effects
@@ -37511,8 +37511,8 @@
 			(justify left top mirror)
 		)
 	)
-	(gr_text "INPUTS A\n12 RAT MAN ON PUSH\n13 BLUE ELEC PUMP PUSH\n14 PTU PUSH\n15 ENG 2 PUMP PUSH\n16 YELLOW ELEC PUMP PUSH\n17 X FEED PUSH\n18 L TK PUMP 1 PUSH\n19 L TK PUMP 2 PUSH\n20 CTR TK L XFR PUSH\n21 MODE SEL PUSH\n22 CTR TK R XFR PUSH\n23 R TK PUMP 1 PUSH"
-		(at 132.55 108.38 0)
+	(gr_text "J2 OUTPUTS CABLE\n1 +5V\n2 GND\n3 LED_CLK\n4 LED_LATCH\n5 LED_DATA\n6 ANNUN_OE\n7 BACKLIGHT_OE\n8 GND"
+		(at 194.18 114.21 0)
 		(layer "B.SilkS")
 		(uuid "acad4180-ed6d-559a-8d65-b14ce697dace")
 		(effects
@@ -37523,94 +37523,10 @@
 			(justify left top mirror)
 		)
 	)
-	(gr_text "INPUTS A\n24 R TK PUMP 2 PUSH"
-		(at 105.88 108.38 0)
+	(gr_text "J3 12V CABLE\n1 +12V\n2 GND"
+		(at 207.34 141.31 0)
 		(layer "B.SilkS")
 		(uuid "5711b040-f1a5-546f-8951-ee077de8395d")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "OUTPUTS\n0 ENG 1 AGENT 1 SQUIB\n1 ENG 1 AGENT 1 DISCH\n2 ENG 1 FIRE FIRE\n3 ENG 1 AGENT 2 SQUIB\n4 ENG 1 AGENT 2 DISCH\n5 APU FIRE FIRE\n6 APU AGENT SQUIB\n7 APU AGENT DISCH\n8 ENG 2 AGENT 1 SQUIB\n9 ENG 2 AGENT 1 DISCH\n10 ENG 2 FIRE FIRE\n11 ENG 2 AGENT 2 SQUIB"
-		(at 178.27 198.55 0)
-		(layer "B.SilkS")
-		(uuid "70bc262d-19a0-5ddb-a31f-a434f33968ca")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "OUTPUTS\n12 ENG 2 AGENT 2 DISCH\n13 ENG 1 PUMP FAULT\n14 ENG 1 PUMP OFF\n15 BLUE ELEC PUMP FAULT\n16 BLUE ELEC PUMP OFF\n17 PTU FAULT\n18 PTU OFF\n19 ENG 2 PUMP FAULT\n20 ENG 2 PUMP OFF\n21 YELLOW ELEC PUMP FAULT\n22 YELLOW ELEC PUMP ON\n23 X FEED OPEN"
-		(at 128.74 168.07 0)
-		(layer "B.SilkS")
-		(uuid "9755cd03-9801-5ab0-9239-0af6f6718624")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "OUTPUTS\n24 X FEED ON\n25 L TK PUMP 1 FAULT\n26 L TK PUMP 1 OFF\n27 L TK PUMP 2 FAULT\n28 L TK PUMP 2 OFF\n29 CTR TK L XFR FAULT\n30 CTR TK L XFR OFF\n31 MODE SEL FAULT\n32 MODE SEL MAN\n33 CTR TK R XFR FAULT\n34 CTR TK R XFR OFF\n35 R TK PUMP 1 FAULT"
-		(at 100.8 168.07 0)
-		(layer "B.SilkS")
-		(uuid "99956cdb-e6da-5ded-970b-d9478bfb67bc")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "OUTPUTS\n36 R TK PUMP 1 OFF\n37 R TK PUMP 2 FAULT\n38 R TK PUMP 2 OFF\n40-58 BACKLIGHT"
-		(at 89.37 151.56 0)
-		(layer "B.SilkS")
-		(uuid "8c1eba3f-89bc-5ab4-8464-71c98e50db16")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "J1 INPUTS CABLE\n1 +5V\n2 GND\n3 IN_A_CLK\n4 IN_A_LATCH\n5 IN_A_DATA\n6 GND"
-		(at 213.83 88.06 0)
-		(layer "B.SilkS")
-		(uuid "53364e33-bbb9-57db-b8de-1b900631f422")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "J2 OUTPUTS CABLE\n1 +5V\n2 GND\n3 LED_CLK\n4 LED_LATCH\n5 LED_DATA\n6 ANNUN_OE\n7 BACKLIGHT_OE\n8 GND"
-		(at 132.55 137.59 0)
-		(layer "B.SilkS")
-		(uuid "537de1d8-1f30-51f5-856f-dfc7db43f5e3")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left top mirror)
-		)
-	)
-	(gr_text "J3 12V CABLE\n1 +12V\n2 GND"
-		(at 230.34 150.29 0)
-		(layer "B.SilkS")
-		(uuid "cc22648a-5302-58eb-b8d5-846e18a13602")
 		(effects
 			(font
 				(size 1 1)
@@ -37622,7 +37538,7 @@
 	(gr_text "A320 overhead FIRE, HYD and FUEL panel"
 		(at 317.97 218.87 0)
 		(layer "B.SilkS")
-		(uuid "35221201-89ae-5b98-a1a9-f07879e5bec9")
+		(uuid "70bc262d-19a0-5ddb-a31f-a434f33968ca")
 		(effects
 			(font
 				(size 1.5 1.5)

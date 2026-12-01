@@ -10,7 +10,8 @@ from panel.commons.electronics import (
     SR_INPUTS,
     Backlight,
     PanelCircuit,
-    io_blocks,
+    cable_blocks,
+    map_blocks,
     panel_circuit,
 )
 from panel.overhead.lights import PANEL
@@ -220,7 +221,7 @@ def test_displays_spread_over_drivers_without_splitting() -> None:
 
 def test_io_map_blocks_for_the_silkscreen() -> None:
     board = PANEL.circuit()
-    blocks = io_blocks(board, max_lines=12)
+    blocks = map_blocks(board, max_lines=12)
     titles = [block.lines[0] for block in blocks]
     # 32 inputs on chain A make three blocks of at most 12
     assert titles[:4] == ['INPUTS A'] * 3 + ['INPUTS B']
@@ -231,11 +232,17 @@ def test_io_map_blocks_for_the_silkscreen() -> None:
     connectors = {part.value: part.ref for part in board.parts if part.section == 'Cables' and part.ref[0] == 'J'}
     near = {block.lines[0]: block.near for block in blocks}
     assert near['INPUTS A'] == connectors['Inputs cable'] and near['OUTPUTS'] == connectors['Outputs cable']
-    assert near[f'{connectors["12V cable"]} 12V CABLE'] == connectors['12V cable']
     assert ('ANALOG', 'POT_A LDG ELEV', 'POT_B OVHD INTEG LT') in [block.lines for block in blocks]
+    # The cables' pinouts are apart: each printed next to its connector on the panel's board
+    pinouts = cable_blocks(board)
+    assert not [block for block in blocks if block.lines[0].endswith(' CABLE')]
+    assert {block.near: block.lines[0] for block in pinouts} == {
+        ref: f'{ref} {value.removesuffix(" cable").upper()} CABLE' for value, ref in connectors.items()
+    }
+    assert pinouts[-1].lines == (f'{connectors["12V cable"]} 12V CABLE', '1 +12V', '2 GND')
 
 
 def test_display_digits_in_the_io_map_blocks() -> None:
     board = panel_circuit('t', 'T', [SevenSegmentDisplay('V', 0, 0, digits=3)])
-    (block,) = [block for block in io_blocks(board) if block.lines[0] == 'DISPLAYS']
+    (block,) = [block for block in map_blocks(board) if block.lines[0] == 'DISPLAYS']
     assert block.lines[1:] == ('0: 2 1 0 V',)
