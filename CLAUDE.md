@@ -20,6 +20,8 @@ The tree is organized by panel, following the cockpit's own grouping (`panel/<ar
 - `print/`: the faceplate's pieces (`<project>-left.scad`, `-right.scad`), generated, each fitting the Prusa MK3S bed: what gets printed.
 - `pcb/`: the KiCad project for the PCB mounted behind the faceplate. The schematic, the board (parts placed, not routed) and `io-map.md` (the MobiFlight input and output numbers) are generated; routing is done in KiCad.
 
+An area's package can describe how its panels stack: `panel/overhead/lanes.py` gives the overhead's lanes, left, center and right, each a stack of panels on its own two rails, top to bottom: the built panels (their `PANEL`s) and the planned ones (see Panels). `python -m panel.overhead` draws them side by side, to scale, to `panel/overhead/overview.svg`, with a table of every panel's faceplate size; the planned ones are hatched and marked as estimated.
+
 Shared and standalone pieces:
 
 - `panel/commons/`: shared code and libraries:
@@ -28,6 +30,7 @@ Shared and standalone pieces:
   - `electronics.py`: the panel board's electronics;
   - `layout.py`: the board layout and the faceplate cuts;
   - `geometry.py`: `Box` and other plane geometry;
+  - `overview.py`: an `Overview` of `Stack`s side by side, each a lane of panels on its own rails, built and planned (`PlannedPanel`), drawn as SVG;
   - `kicad/`: the KiCad schematic and board writers;
   - `panels.scad` and the BOSL2 submodule: the OpenSCAD module library;
   - `kicad-lib/`: the shared KiCad libraries;
@@ -43,7 +46,7 @@ Shared and standalone pieces:
 make install      # BOSL2 submodule + the Python toolchain and dependencies (see Python toolchain below)
 make check        # lint (ruff check + ruff format --check), typecheck (mypy), test (pytest with coverage)
 make format       # ruff format + safe fixes
-make generate     # run every panel generator: python -m panel.<area>.<panel>, from the repo root
+make generate     # run every generator: python -m panel.<area>.<panel>, and the overhead's overview, from the repo root
 make faceplates   # render every faceplate piece (print/*.scad) to build/faceplates/**.stl (OpenSCAD in Docker)
 make parts        # render the printed parts (the Korry's button, housing and spacer) to build/parts/*.stl, the same way
 make pcbs         # KiBot: ERC, DRC and all outputs for every panel/**/pcb/ into build/pcb/<area>/<panel>/
@@ -216,7 +219,7 @@ The overhead panel's center column, top to bottom, every panel drawn 310 mm wide
 | `panel.overhead.lights` | ANTI ICE and CABIN PRESS; EXT LT, APU, INT LT and SIGNS | 310 × 130 |
 
 - In the cockpit, FIRE, HYD, FUEL, ELEC and AIR COND each span the column; ANTI ICE and CABIN PRESS sit side by side, merged in the lights panel. FIRE, HYD and FUEL are stacked into one panel, so the column takes four panels.
-- The side columns (ADIRS, FLT CTL, CALLS…) and the higher panels (circuit breakers, MAINT…) are deliberately not done yet.
+- The side columns (ADIRS, FLT CTL, CALLS…) and the higher panels (circuit breakers, MAINT…) are deliberately not done yet. They are planned in `panel/overhead/lanes.py`. The side lanes are stacks of their own, beside the center lane, on their own rails and narrower: 160 mm drawn (180 mm faceplates), estimated as five controls in a row at the lights panel's 30 mm pitch. The aft overhead's panels go above the center lane, on its rails. Each `planned(title, rows, controls, width)` lists what its rows hold (counted on the reference pages) and is estimated as tall as as many rows of the lights panel (130 mm for 3). Describe one, then replace its `planned` with its `PANEL`: tests check every overhead panel is in a lane once, and that the overview is up to date. `board_columns()` still assumes a single lane, all panels as wide: make it per lane before describing a side panel.
 - Layouts follow the reference pictures on the aviationhunt.com A320 panel pages linked from `TODO.md`, scaled to 310 mm: positions are picture pixels converted by an `at(px, py)` function (AIR COND lists the converted millimetres). Synoptics, vertical panel names, boxed and bracketed labels are copied from the pictures. Our Korry switches are smaller than the real ones, so labels sit at the pictures' positions rather than against the switches.
 - Not modeled yet: guards (ENG and APU FIRE, RAT MAN ON, BLUE ELEC PUMP, IDG, RAM AIR), the large FIRE pushbuttons and the round TEST pushbuttons (all Korry switches here).
 - Boards: all 290 mm wide (x = 8 to 298), placed but not routed. Each faceplate is cut in two near its middle, between holes and labels.

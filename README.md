@@ -4,7 +4,9 @@
 
 Each panel board reads its switches through 74HC165 shift registers and lights its Korry LEDs and backlight through TLC5917 LED drivers, both supported by MobiFlight. Two ribbon cables, sized to the lines each panel uses, and a 12 V cable connect it to the controller board, an Arduino Mega 2560 Pro with a port for each panel.
 
-The overhead panel's center column is done, as four panels: FIRE, HYD and FUEL stacked, ELEC, AIR COND, and the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS). Their faceplates are 330 mm wide and screw onto two 1515 aluminium profiles, one down each side.
+The overhead panel's center column is done, as four panels: FIRE, HYD and FUEL stacked, ELEC, AIR COND, and the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS). Their faceplates are 330 mm wide and screw onto two 1515 aluminium profiles, one down each side. The rest of the overhead is planned, lane by lane, its sizes only estimated so far:
+
+![The overhead's lanes: the built panels and the planned ones, to scale](panel/overhead/overview.svg)
 
 Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/`:
 
@@ -23,7 +25,7 @@ git clone --recurse-submodules git@github.com:gehel/a320-cockpit.git
 cd a320-cockpit
 make install     # Python toolchain and dependencies, and the BOSL2 submodule
 make check       # ruff, mypy and pytest
-make generate    # generate the faceplates, schematics and boards
+make generate    # generate the faceplates, schematics, boards and the overhead's overview
 make faceplates  # render the faceplate pieces to build/faceplates/
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 ```
