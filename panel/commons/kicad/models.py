@@ -130,48 +130,46 @@ def scad_settings(*paths: Path) -> dict[str, float]:
 def korry(pads: list[tuple[float, float]], scad: dict[str, float]) -> list[Mesh]:
     """Our Korry pushbutton at rest, as parts/korry-switch/korry.scad draws it with `scad`, its settings.
 
-    The housing around the hollow button, its clips through the board, and the
-    legend on the button's face, split by the divider. The button and its tabs
-    are drawn without their rounded corners.
+    The housing's walls, the button's shoulder and body, the rim around its face
+    and the legend on it, split by the divider. What the housing hides (its
+    spacer, the switch, the LEDs) is left out, and the rounded corners are square.
     """
-    button_x = (scad['korry_width'] + scad['tolerance']) / 2 - scad['button_clearance']  # half sizes
-    button_y = (scad['korry_heigth'] + scad['tolerance']) / 2 - scad['button_clearance']
-    wall = scad['button_wall']
-    bottom = scad['led_flange_height'] + scad['korry_gap'] + scad['push_travel'] - scad['button_preload']
-    top = scad['board_gap'] + scad['backplate_thickness'] + scad['button_protrusion']
+    hole_x = (scad['korry_width'] + scad['tolerance']) / 2  # half sizes: the faceplate's hole
+    hole_y = (scad['korry_heigth'] + scad['tolerance']) / 2
+    button_x, button_y = hole_x - scad['button_clearance'], hole_y - scad['button_clearance']
+    shoulder_x, shoulder_y = hole_x + scad['button_shoulder'], hole_y + scad['button_shoulder']
+    gap = scad['board_gap']
+    bottom = scad['push_body_height'] + scad['korry_gap'] + scad['push_travel'] - scad['button_preload']
+    top = gap + scad['backplate_thickness'] + scad['button_protrusion']
     legend = top - scad['legend_depth']
     legend_x, legend_y = button_x - scad['legend_rim'], button_y - scad['legend_rim']
     divider = scad['button_divider'] / 2
 
-    housing_top = scad['board_gap'] - scad['housing_clearance']
-    lip = housing_top - scad['housing_lip']
-    opening_x, opening_y = button_x + scad['button_clearance'], button_y + scad['button_clearance']
-    bore_y = opening_y + scad['button_tab'] + scad['button_clearance']
-    housing_x, housing_y = scad['korry_slot_x'] + 0.5, bore_y + scad['housing_wall']
-    clip = scad['korry_slot_x'] - scad['korry_slot_width'] / 2 + 0.05
-    clip_y = scad['korry_slot_length'] / 2 - 0.2
-    clip_bottom = -(scad['pcb_thickness'] + scad['clip_play'] + scad['clip_hook_height'])
+    housing_top = gap - scad['housing_clearance']
+    bore_x, bore_y = shoulder_x + scad['button_clearance'], shoulder_y + scad['button_clearance']
+    housing_x, housing_y = bore_x + scad['housing_wall'], bore_y + scad['housing_wall']
 
     def block(xs: tuple[float, float], ys: tuple[float, float], zs: tuple[float, float], color: Color) -> Mesh:
         """A box between two values on each axis, in either order."""
         (x0, x1), (y0, y1) = sorted(xs), sorted(ys)
         return box(x0, y0, zs[0], x1, y1, zs[1], color)
 
-    meshes = []
+    meshes = [
+        block((-shoulder_x, shoulder_x), (-shoulder_y, shoulder_y), (bottom, gap), GREY),
+        block((-button_x, button_x), (-button_y, button_y), (gap, legend), GREY),
+        # The divider, between the legend's halves
+        block((-legend_x, legend_x), (-divider, divider), (legend, legend + 0.2), GREY),
+    ]
     for side in (1, -1):
         meshes += [
-            # The housing: its sides, its upper and lower walls, the lip over the button's tabs, a clip
-            block((side * opening_x, side * housing_x), (-housing_y, housing_y), (0, housing_top), BLACK),
-            block((-opening_x, opening_x), (side * bore_y, side * housing_y), (0, housing_top), BLACK),
-            block((-opening_x, opening_x), (side * opening_y, side * bore_y), (lip, housing_top), BLACK),
-            block((side * clip, side * (clip + scad['clip_thickness'])), (-clip_y, clip_y), (clip_bottom, 0), BLACK),
-            # The button's walls, and a half of its legend
-            block((side * (button_x - wall), side * button_x), (-button_y, button_y), (bottom, top), GREY),
-            block((wall - button_x, button_x - wall), (side * (button_y - wall), side * button_y), (bottom, top), GREY),
+            # The housing's sides, and its upper and lower walls
+            block((side * bore_x, side * housing_x), (-housing_y, housing_y), (0, housing_top), BLACK),
+            block((-bore_x, bore_x), (side * bore_y, side * housing_y), (0, housing_top), BLACK),
+            # The rim around the legend's recess, and a half of the legend
+            block((side * legend_x, side * button_x), (-button_y, button_y), (legend, top), GREY),
+            block((-legend_x, legend_x), (side * legend_y, side * button_y), (legend, top), GREY),
             block((-legend_x, legend_x), (side * divider, side * legend_y), (legend, legend + 0.2), WHITE),
         ]
-    # The divider, between the legend's halves
-    meshes.append(block((wall - button_x, button_x - wall), (-divider, divider), (bottom, legend + 0.2), GREY))
     return meshes + pins(pads)
 
 
