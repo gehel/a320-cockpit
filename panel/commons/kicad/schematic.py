@@ -4,6 +4,12 @@ Pins are connected by name, not by drawn wires: each connected pin gets a short
 wire stub ending in a net label, or in a power symbol for power nets. Pins
 without a net get a no-connect flag. Parts are laid out in titled sections.
 
+A part attached to another's pin, such as a switch contact's pull-up, is drawn
+off that pin instead, wired to it: a wire out to a joint, the part standing up
+or down from it, and a power symbol or a label at its far end. The joint carries
+the net's label, which names the net as the board does, and joins it to the
+other parts on it.
+
 Every UUID is derived from the project and the element it identifies, so
 regenerating an unchanged circuit writes an identical file, and KiCad keeps
 the links between the schematic and the PCB.
@@ -30,6 +36,7 @@ FONT = 1.27
 CHAR_WIDTH = 1.1  # approximate width of a label character, in mm
 MARGIN = 25.4
 GAP = 7.62
+ATTACH_REACH = 11.43  # from a pin out to the joint of the part attached to it: clear of its neighbours' power symbols
 TITLE_BLOCK = 40.0
 PAPERS = {'A3': (420, 297), 'A2': (594, 420), 'A1': (841, 594), 'A0': (1189, 841)}
 
@@ -52,6 +59,9 @@ class Part:
     # Layout hints for the board: a place on the panel (mm, y up), or a part to sit next to
     position: tuple[float, float] | None = None
     near: str | None = None
+    # A pin of another part, (reference, pin number), to draw this one off and wire it to: a two-pin part, one pin
+    # on that pin's net, such as a pull-up on a switch's contact
+    attached: tuple[str, str] | None = None
     # The part's own datasheet, when its symbol is a generic one
     datasheet: str | None = None
 
@@ -85,6 +95,16 @@ class Circuit:
         lonely = [net for net, pins in self.nets().items() if len(pins) < 2 and net not in POWER_NETS]
         if lonely:
             raise ValueError(f'nets with a single pin: {sorted(lonely)}')
+        parts = {part.ref: part for part in self.parts}
+        for part in self.parts:
+            if part.attached is None:
+                continue
+            ref, pin = part.attached
+            host = parts.get(ref)
+            if host is None or host.attached is not None or pin not in host.nets:
+                raise ValueError(f'{part.ref} is attached to {ref} pin {pin}: no such connected pin on a placed part')
+            if len(part.nets) != 2 or host.nets[pin] not in part.nets.values():
+                raise ValueError(f'{part.ref} is attached to {ref} pin {pin}: it has two pins, one on its net')
 
 
 def symbol_uuid(project: str, ref: str) -> str:
@@ -110,11 +130,60 @@ def _outward(pin: Pin) -> int:
     return (pin.angle + 180) % 360
 
 
+def _reach(net: str | None) -> float:
+    """How far out from its pin a pin's stub and its label or power symbol go."""
+    return 1.27 if net is None else STUB + (6.0 if net in POWER_NETS else len(net) * CHAR_WIDTH + 1.27)
+
+
+@dataclass
+class _Attachment:
+    """A part drawn off its host's pin: where its joint is, which way it stands, and its pins."""
+
+    part: Part
+    symbol: LibSymbol
+    pin: Pin  # the host's
+    outward: int  # the host pin's direction: 0 (right) or 180 (left)
+    side: int  # the direction the part stands in from the joint: 90 (up) or 270 (down)
+    reach: float  # from the host's pin out to the joint, where the net's label goes
+    near: Pin  # the part's pin on the host pin's net
+    far: Pin
+
+    @property
+    def angle(self) -> int:
+        """The part's rotation: 0, or 180 to turn its near pin toward the joint."""
+        toward = 1 if self.side == 90 else -1  # from the part to the joint, in schematic y: down when it stands up
+        return 0 if -self.near.y * toward > 0 else 180
+
+    @property
+    def extent(self) -> float:
+        """How far out from the host's pin the joint, its label and the part reach."""
+        return self.reach + len(self.part.nets[self.near.number]) * CHAR_WIDTH + 1.27
+
+    def points(self, x: float, y: float) -> dict[str, tuple[float, float]]:
+        """Its host at (x, y): the host's pin, the joint, the part's origin, its pins and the end of its far stub."""
+        px, py = x + self.pin.x, y - self.pin.y
+        jx = px + _VECTORS[self.outward][0] * self.reach
+        dy = _VECTORS[self.side][1]
+        sign = 1 if self.angle == 0 else -1
+        near_y = py + dy * STUB
+        origin_y = near_y - sign * -self.near.y
+        far_y = origin_y + sign * -self.far.y
+        return {
+            'pin': (px, py),
+            'joint': (jx, py),
+            'origin': (jx, origin_y),
+            'near': (jx, near_y),
+            'far': (jx, far_y),
+            'end': (jx, far_y + dy * STUB),
+        }
+
+
 @dataclass
 class _Placed:
     part: Part
     symbol: LibSymbol
     box: Box  # extents relative to the symbol origin, schematic coordinates
+    attachments: list[_Attachment] = field(default_factory=list)
     x: float = 0
     y: float = 0
 
@@ -132,18 +201,86 @@ class _Writer:
 
     # Layout
 
-    def _extents(self, part: Part, symbol: LibSymbol) -> Box:
+    def _extents(self, part: Part, symbol: LibSymbol, attachments: list[_Attachment]) -> Box:
         lib = symbol.box
         box = Box(lib.min_x, -lib.max_y, lib.max_x, -lib.min_y)
+        attached = {attachment.pin.number: attachment for attachment in attachments}
         for pin in symbol.pins:
             dx, dy = _VECTORS[_outward(pin)]
             px, py = pin.x, -pin.y
+            if pin.number in attached:
+                attachment = attached[pin.number]
+                points = attachment.points(0, 0)
+                (jx, _), (_, ey) = points['joint'], points['end']
+                fx = px + dx * attachment.extent
+                end = ey + _VECTORS[attachment.side][1] * (
+                    6.0 if attachment.part.nets[attachment.far.number] in POWER_NETS else 1.27
+                )
+                # The wire and the label out along the pin, and the part standing from the joint, its texts beside it
+                box = box.union(Box(min(px, fx) - 1.27, py - 1.27, max(px, fx) + 1.27, py + 1.27))
+                text = jx + dx * (2.54 + 1.27 * max(len(attachment.part.ref), len(attachment.part.value)))
+                box = box.union(Box(min(jx, text) - 1.27, min(py, end), max(jx, text) + 1.27, max(py, end)))
+                continue
             net = part.nets.get(pin.number)
-            reach = 1.27 if net is None else STUB + (6.0 if net in POWER_NETS else len(net) * CHAR_WIDTH + 1.27)
+            reach = _reach(net)
             fx, fy = px + dx * reach, py + dy * reach
             box = box.union(Box(min(px, fx) - 1.27, min(py, fy) - 1.27, max(px, fx) + 1.27, max(py, fy) + 1.27))
         # Room for the reference above and the value below
         return Box(box.min_x, box.min_y - 3.81, box.max_x, box.max_y + 3.81)
+
+    def _attachments(self, part: Part, symbol: LibSymbol, attached: list[Part]) -> list[_Attachment]:
+        """Where the parts attached to `part`'s pins go: out along each pin, standing up or down where they fit.
+
+        A part stands clear of the host's other pins on its side, their stubs and labels: if one is in the way,
+        its joint goes past them. Of the parts on one side, the top one stands up, the bottom one down, and those
+        between up, each past the ones above.
+        """
+        pins = {pin.number: pin for pin in symbol.pins}
+        by_side: dict[int, list[tuple[Pin, Part]]] = defaultdict(list)
+        for other in attached:
+            assert other.attached
+            pin = pins[other.attached[1]]
+            outward = _outward(pin)
+            if outward not in (0, 180):
+                raise ValueError(f'{other.ref} is attached to {part.ref} pin {pin.number}, which points up or down')
+            by_side[outward].append((pin, other))
+        placed: list[_Attachment] = []
+        for outward, group in by_side.items():
+            group.sort(key=lambda item: -item[0].y)  # top first, in schematic y
+            done: dict[str, _Attachment] = {}
+            for index, (pin, other) in enumerate(group):
+                symbol_other = self.libraries[other.lib_id]
+                net = part.nets[pin.number]
+                near = next(p for p in symbol_other.pins if other.nets.get(p.number) == net)
+                far = next(p for p in symbol_other.pins if p is not near)
+                if near.x or far.x:
+                    raise ValueError(
+                        f'{other.ref} ({other.lib_id}): an attached part stands upright, its pins above each other'
+                    )
+                # Alone, it stands where it fits best; else the bottom one stands down, the others up
+                last = index == len(group) - 1
+                sides = [90, 270] if len(group) == 1 else [270] if last else [90]
+                options = []
+                for side in sides:
+                    reach = ATTACH_REACH
+                    span = STUB + abs(near.y - far.y) + STUB + 6.0
+                    for other_pin in symbol.pins:
+                        if other_pin is pin or _outward(other_pin) != outward:
+                            continue
+                        offset = (other_pin.y - pin.y) if side == 90 else (pin.y - other_pin.y)
+                        if not 0 < offset <= span:
+                            continue
+                        if other_pin.number in done:
+                            extent = done[other_pin.number].extent
+                        else:
+                            extent = _reach(part.nets.get(other_pin.number))
+                        reach = max(reach, math.ceil((extent + GRID) / 1.27 - 1e-9) * 1.27)
+                    options.append((reach, side))
+                reach, side = min(options, key=lambda option: option[0])
+                attachment = _Attachment(other, symbol_other, pin, outward, side, reach, near, far)
+                done[pin.number] = attachment
+                placed.append(attachment)
+        return placed
 
     def _layout(self, placed: list[_Placed], width: float) -> tuple[float, list[tuple[str, float, float]]]:
         """Flow parts left to right within each section; return the total height and section titles."""
@@ -188,7 +325,43 @@ class _Writer:
         props += [prop(name, value, x, y, hidden=True) for name, value in part.fields.items()]
         return props
 
-    def _symbol(self, part: Part, symbol: LibSymbol, x: float, y: float, angle: int, box: Box, key: str) -> Node:
+    def _beside(self, attachment: _Attachment, x: float, y: float) -> list[Node]:
+        """An attached part's properties: its reference and value beside it, away from its host."""
+        dx = _VECTORS[attachment.outward][0]
+        # KiCad mirrors the justification of a turned symbol's texts
+        away = 'left' if dx > 0 else 'right'
+        justify: Node = ['justify', away if attachment.angle == 0 else {'left': 'right', 'right': 'left'}[away]]
+
+        def prop(name: str, value: str, px: float, py: float, hidden: bool) -> Node:
+            effects: list[Node] = ['effects', ['font', ['size', '1.27', '1.27']]]
+            if hidden:
+                effects.append(['hide', 'yes'])
+            else:
+                effects.append(justify)
+            return ['property', QStr(name), QStr(value), ['at', _fmt(px), _fmt(py), '0'], effects]
+
+        part, symbol = attachment.part, attachment.symbol
+        tx = x + dx * 2.54
+        props = [
+            prop('Reference', part.ref, tx, y - 0.635, hidden=False),
+            prop('Value', part.value, tx, y + 1.905, hidden=False),
+            prop('Footprint', part.footprint, x, y, hidden=True),
+            prop('Datasheet', part.datasheet or symbol.property('Datasheet'), x, y, hidden=True),
+            prop('Description', symbol.property('Description'), x, y, hidden=True),
+        ]
+        return props + [prop(name, value, x, y, hidden=True) for name, value in part.fields.items()]
+
+    def _symbol(
+        self,
+        part: Part,
+        symbol: LibSymbol,
+        x: float,
+        y: float,
+        angle: int,
+        box: Box,
+        key: str,
+        properties: list[Node] | None = None,
+    ) -> Node:
         node: list[Node] = [
             'symbol',
             ['lib_id', QStr(part.lib_id)],
@@ -199,7 +372,7 @@ class _Writer:
             ['on_board', symbol.flag('on_board')],
             ['dnp', 'no'],
             ['uuid', self._uuid(key)],
-            *self._properties(part, symbol, x, y, box),
+            *(properties if properties is not None else self._properties(part, symbol, x, y, box)),
         ]
         numbers = sorted({pin.number for pin in symbol.pins}, key=lambda n: (len(n), n))
         node += [['pin', QStr(number), ['uuid', self._uuid(f'{key}/pin/{number}')]] for number in numbers]
@@ -268,10 +441,17 @@ class _Writer:
 
     def build(self) -> list[Node]:
         self.circuit.check(self.libraries)
-        placed = [
-            _Placed(part, self.libraries[part.lib_id], self._extents(part, self.libraries[part.lib_id]))
-            for part in self.circuit.parts
-        ]
+        attached: dict[str, list[Part]] = defaultdict(list)
+        for part in self.circuit.parts:
+            if part.attached:
+                attached[part.attached[0]].append(part)
+        placed = []
+        for part in self.circuit.parts:
+            if part.attached:
+                continue
+            symbol = self.libraries[part.lib_id]
+            attachments = self._attachments(part, symbol, attached[part.ref])
+            placed.append(_Placed(part, symbol, self._extents(part, symbol, attachments), attachments))
         # The smallest paper the layout fits on, or the largest one
         for paper, (width, height) in PAPERS.items():  # noqa: B007 (paper is used after the loop)
             used, titles = self._layout(placed, width - 2 * MARGIN)
@@ -284,10 +464,14 @@ class _Writer:
             self.items.append(
                 self._symbol(item.part, item.symbol, item.x, item.y, 0, item.box, key=f'symbol/{item.part.ref}')
             )
+            by_pin = {attachment.pin.number: attachment for attachment in item.attachments}
             for pin in item.symbol.pins:
                 px, py = item.x + pin.x, item.y - pin.y
                 key = f'{item.part.ref}/{pin.number}'
                 net = item.part.nets.get(pin.number)
+                if pin.number in by_pin:
+                    self._attach(by_pin[pin.number], item.x, item.y, key)
+                    continue
                 if net is None:
                     self._no_connect(px, py, key)
                     continue
@@ -318,6 +502,35 @@ class _Writer:
             ['sheet_instances', ['path', QStr('/'), ['page', QStr('1')]]],
             ['embedded_fonts', 'no'],
         ]
+
+    def _attach(self, attachment: _Attachment, x: float, y: float, key: str) -> None:
+        """Draw a part off its host's pin, its host at (x, y): wired out to the joint, then standing from it."""
+        points = attachment.points(x, y)
+        part = attachment.part
+        (px, py), (jx, jy) = points['pin'], points['joint']
+        self._wire(px, py, jx, jy, key)
+        self._label(part.nets[attachment.near.number], jx, jy, attachment.outward, key)
+        self._wire(jx, jy, *points['near'], f'{part.ref}/{attachment.near.number}')
+        ox, oy = points['origin']
+        self.items.append(
+            self._symbol(
+                part,
+                attachment.symbol,
+                ox,
+                oy,
+                attachment.angle,
+                Box(0, 0, 0, 0),
+                key=f'symbol/{part.ref}',
+                properties=self._beside(attachment, ox, oy),
+            )
+        )
+        far_key = f'{part.ref}/{attachment.far.number}'
+        self._wire(*points['far'], *points['end'], far_key)
+        net = part.nets[attachment.far.number]
+        if net in POWER_NETS:
+            self._power(net, *points['end'], attachment.side, far_key)
+        else:
+            self._label(net, *points['end'], attachment.side, far_key)
 
     def _power_nets(self) -> set[str]:
         return {net for part in self.circuit.parts for net in part.nets.values() if net in POWER_NETS}

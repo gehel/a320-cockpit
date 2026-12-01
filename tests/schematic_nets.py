@@ -7,6 +7,7 @@ at the wire ends, as KiCad would.
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 from panel.commons.kicad.sexpr import child, children, number, parse, text
@@ -69,7 +70,13 @@ def read_nets(path: Path) -> tuple[dict[str, set[tuple[str, str]]], set[tuple[st
         if ref.startswith('#PWR'):
             names[_point(x, y)] = definition.property('Value')
             continue
-        pins += [(_point(x + pin.x, y - pin.y), ref, pin.number) for pin in definition.pins]
+        # The symbol turned counterclockwise by its angle, in library coordinates (y up)
+        angle = math.radians(number(at[3]) if len(at) > 3 else 0)
+        cos, sin = round(math.cos(angle)), round(math.sin(angle))
+        pins += [
+            (_point(x + pin.x * cos - pin.y * sin, y - (pin.x * sin + pin.y * cos)), ref, pin.number)
+            for pin in definition.pins
+        ]
 
     nets: dict[str, set[tuple[str, str]]] = {}
     flagged: set[tuple[str, str]] = set()

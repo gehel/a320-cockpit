@@ -213,9 +213,11 @@ def panel_circuit(
     inputs: list[tuple[str, str, str]] = []  # (net, component id, signal)
     outputs: list[tuple[str, str, str]] = []
     pots: list[tuple[str, str]] = []  # (net, component id)
+    contacts: dict[str, tuple[Part, str]] = {}  # each input net's switch, and the pin it's on
 
     # Panel components
     for component in components:
+        count = len(parts)
         nets: dict[str, str] = {}
         for signal, pin in _contacts(component):
             nets[pin] = net_name(component.id, signal)
@@ -286,6 +288,9 @@ def panel_circuit(
                     position=(component.x, component.y),
                 )
             )
+        if len(parts) > count:
+            switch = parts[-1]
+            contacts.update({switch.nets[pin]: (switch, pin) for _, pin in _contacts(component)})
 
     if len({net for net, _, _ in inputs + outputs}) != len(inputs) + len(outputs):
         raise ValueError('component ids collide once turned into net names')
@@ -351,7 +356,9 @@ def panel_circuit(
                     net = '+5V'  # An unused input reads as released
                 nets[pin] = net
             parts.append(Part(ref, '74xx:74HC165', '74HC165', FOOTPRINTS['dip16'], nets, 'Input shift registers'))
+            # Each pull-up next to the switch it pulls up, wired to its contact
             for net in pull_ups:
+                switch, pin = contacts[net]
                 parts.append(
                     Part(
                         refs.next('R'),
@@ -359,8 +366,9 @@ def panel_circuit(
                         PULL_UP,
                         FOOTPRINTS['resistor'],
                         {'1': '+5V', '2': net},
-                        'Input shift registers',
-                        near=ref,
+                        switch.section,
+                        near=switch.ref,
+                        attached=(switch.ref, pin),
                     )
                 )
             parts.append(_decoupling(refs, 'Input shift registers', ref))
@@ -400,6 +408,7 @@ def panel_circuit(
                 {'1': f'{ref}_REXT', '2': 'GND'},
                 'LED drivers',
                 near=ref,
+                attached=(ref, '15'),
             )
         )
         parts.append(_decoupling(refs, 'LED drivers', ref))
@@ -542,6 +551,7 @@ def _displays(
                 {'1': f'{ref}_ISET', '2': '+5V'},
                 'Displays',
                 near=ref,
+                attached=(ref, '18'),
             )
         )
         parts.append(_decoupling(refs, 'Displays', ref))

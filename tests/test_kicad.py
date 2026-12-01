@@ -115,6 +115,90 @@ def test_circuit_check_rejects_mistakes(part: Part, message: str, libraries: Lib
         circuit.check(libraries)
 
 
+def _attached_circuit(switch: Part, pull_ups: dict[str, str]) -> Circuit:
+    """`switch`, and a pull-up attached to each of its pins, on its net, read by a shift register."""
+    inputs = {pin: '+5V' for pin in ['11', '12', '13', '14', '3', '4', '5', '6']}
+    inputs.update(zip(['11', '12', '13'], pull_ups.values(), strict=False))
+    chip = Part('U1', '74xx:74HC165', '74HC165', nets={**inputs, '10': 'GND', '15': 'GND', '16': '+5V', '8': 'GND'})
+    chip.nets.update({'1': 'LATCH', '2': 'CLK', '9': 'DATA'})
+    cable = Part('J1', 'Connector_Generic:Conn_02x03_Odd_Even', 'Cable', nets={'1': 'LATCH', '2': 'CLK', '3': 'DATA'})
+    resistors = [
+        Part(f'R{n}', 'Device:R', '10k', nets={'1': '+5V', '2': net}, attached=(switch.ref, pin))
+        for n, (pin, net) in enumerate(pull_ups.items(), 1)
+    ]
+    return Circuit('test', 'Test', [switch, *resistors, chip, cable], generator='test')
+
+
+def _symbols(path: Path) -> dict[str, tuple[float, float, float]]:
+    """Each symbol's place and angle, by reference."""
+    placed = {}
+    for symbol in children(parse(path.read_text()), 'symbol'):
+        ref = next(str(p[2]) for p in children(symbol, 'property') if p[1] == 'Reference')
+        at = child(symbol, 'at')
+        assert at
+        placed[ref] = (float(str(at[1])), float(str(at[2])), float(str(at[3])))
+    return placed
+
+
+def test_an_attached_part_is_drawn_off_its_pin_and_wired_to_it(tmp_path: Path, libraries: Libraries) -> None:
+    """As on the lights panel, where WING ANTI ICE's pull-up was drawn by hand: up from the contact, +5V on top."""
+    korry = Part('SW1', 'a320:Korry_Switch', 'K', nets={'4': 'K_PUSH', '3': 'GND'})
+    circuit = _attached_circuit(korry, {'4': 'K_PUSH'})
+    path = tmp_path / 'test.kicad_sch'
+    write_schematic(circuit, path, libraries)
+
+    nets, _ = read_nets(path)
+    assert nets == {net: set(pins) for net, pins in circuit.nets().items()}
+    symbols = _symbols(path)
+    x, y, _ = symbols['SW1']
+    assert symbols['R1'] == (round(x + 16.51, 4), round(y - 8.89, 4), 0)
+    tree = parse(path.read_text())
+
+    def point(node: list[Node]) -> tuple[float, float]:
+        return float(str(node[1])), float(str(node[2]))
+
+    def found(node: list[Node], name: str) -> list[Node]:
+        item = child(node, name)
+        assert item is not None
+        return item
+
+    wires = [[point(xy) for xy in children(found(wire, 'pts'), 'xy')] for wire in children(tree, 'wire')]
+    pin, joint = (round(x + 5.08, 4), round(y - 2.54, 4)), (round(x + 16.51, 4), round(y - 2.54, 4))
+    assert [pin, joint] in wires and [joint, (joint[0], round(y - 5.08, 4))] in wires
+    # The joint carries the net's label, which joins the shift register's; the pull-up has none of its own
+    labels = [(str(label[1]), point(found(label, 'at'))) for label in children(tree, 'label')]
+    assert sum(name == 'K_PUSH' for name, _ in labels) == 2 and ('K_PUSH', joint) in labels
+
+
+def test_parts_attached_to_neighbouring_pins_stand_clear_of_each_other(tmp_path: Path, libraries: Libraries) -> None:
+    """A rotary selector's three positions, 2.54 mm apart: the top one's pull-up up, the bottom one's down, the middle
+    one's up, past the top one's label."""
+    selector = Part('SW1', 'a320:SW_Rotary_4x3', 'S', nets={'1': 'S_A', '2': 'S_B', '3': 'S_C', '13': 'GND'})
+    circuit = _attached_circuit(selector, {'1': 'S_A', '2': 'S_B', '3': 'S_C'})
+    path = tmp_path / 'test.kicad_sch'
+    write_schematic(circuit, path, libraries)
+
+    nets, _ = read_nets(path)
+    assert nets == {net: set(pins) for net, pins in circuit.nets().items()}
+    symbols = _symbols(path)
+    (x1, y1, a1), (x2, _, a2), (x3, y3, a3) = (symbols[f'R{n}'] for n in (1, 2, 3))
+    assert (a1, a2, a3) == (0, 0, 180)
+    top, bottom = symbols['SW1'][1] - 15.24, symbols['SW1'][1] - 10.16  # pins 1 and 3
+    assert y1 < top and y3 > bottom  # up from the top one, down from the bottom one
+    assert x1 == x3 < x2
+
+
+def test_circuit_check_rejects_a_part_attached_off_its_net(libraries: Libraries) -> None:
+    korry = Part('SW1', 'a320:Korry_Switch', 'K', nets={'4': 'K_PUSH', '3': 'GND'})
+    circuit = _attached_circuit(korry, {'4': 'K_PUSH'})
+    circuit.parts[1].attached = ('SW1', '3')
+    with pytest.raises(ValueError, match='two pins, one on its net'):
+        circuit.check(libraries)
+    circuit.parts[1].attached = ('SW1', '9')
+    with pytest.raises(ValueError, match='no such connected pin'):
+        circuit.check(libraries)
+
+
 def test_new_project_gets_kicad_settings_and_shared_libraries(tmp_path: Path) -> None:
     write_project(tmp_path / 'panel' / 'pcb', 'demo', 'abc')
     pcb = tmp_path / 'panel' / 'pcb'

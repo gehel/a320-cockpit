@@ -143,8 +143,14 @@ def test_board_layout_hints() -> None:
     assert positions == {'SW1': (50, 40), 'DS1': (94.75, 40), 'DS2': (105.25, 40), 'H1': (5, 5)}
     nears = {part.ref: part.near for part in board.parts if part.near}
     chips = {part.ref for part in board.parts if part.ref.startswith('U')}
-    assert set(nears.values()) <= chips | {'J1', 'J2'}
-    assert nears['R1'] == 'U1'  # The pull-up of the Korry's push contact
+    assert set(nears.values()) <= chips | {'J1', 'J2', 'SW1'}
+    # Each resistor sits next to the part it supports, drawn off the pin it's wired to: the Korry's pull-up on its
+    # push contact, the LED driver's on R-EXT, the display driver's on ISET
+    resistors = {part.ref: part for part in board.parts if part.lib_id == 'Device:R'}
+    assert resistors['R1'].attached == ('SW1', '4') and nears['R1'] == 'SW1'
+    for part in resistors.values():
+        assert part.attached and nears[part.ref] == part.attached[0]
+    assert sorted(part.attached[1] for part in resistors.values() if part.attached) == ['15', '18', '4']
 
 
 def test_rotary_selector_has_one_input_per_position() -> None:

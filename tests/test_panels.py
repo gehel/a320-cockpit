@@ -138,6 +138,17 @@ def test_board_parts_do_not_overlap(panel: Panel) -> None:
         ], part.ref
 
 
+def test_resistors_sit_next_to_the_part_they_support(panel: Panel) -> None:
+    """A switch's pull-ups right next to it on the board, as they are drawn off its contacts in the schematic."""
+    layout = panel.layout()
+    front = {part.ref for part in layout.circuit.parts if part.position}
+    attached = [part for part in layout.circuit.parts if part.attached and part.near in front]
+    assert attached
+    for part in attached:
+        assert part.near
+        assert layout.keepouts[part.ref].grow(SUPPORT_GAP).overlaps(layout.keepouts[part.near]), (part.ref, part.near)
+
+
 def test_schematic_has_the_circuit_connectivity(panel: Panel) -> None:
     nets, _ = read_nets(panel.schematic)
     assert nets == {net: set(pins) for net, pins in panel.circuit().nets().items()}
@@ -196,6 +207,7 @@ HOLE_FOOTPRINTS = {
     'display': 'a320:Sx39-1xxxxx',  # one digit per position in the window
 }
 ALIGNMENT_TOLERANCE = 0.01  # mm
+SUPPORT_GAP = 10.0  # mm, at most between a resistor and the part it supports, on the board: about its length
 HOLE_PATTERN = re.compile(r'^translate\(\[(-?[\d.]+), (-?[\d.]+)\]\) (\w+)_hole\(([^)]*)\);$', re.MULTILINE)
 
 

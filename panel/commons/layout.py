@@ -7,7 +7,8 @@ The board's front faces the faceplate. The parts mounted through the faceplate
 (switches, Korrys, pots, selectors, display digits) sit there at the panel's
 positions, with the backlight LEDs and the mounting holes. Everything else
 (chips, resistors, capacitors, connectors) goes on the back, each part where
-it fits closest to the parts it connects to.
+it fits closest to the parts it connects to: a switch's pull-ups first, right
+next to it, before the backlight's LEDs take the room.
 
 The panels are mounted on two rails, 1515 aluminium profiles behind the
 faceplates' sides, each faceplate screwed into both. Every board spans the
@@ -420,6 +421,25 @@ class _Back:
         return None
 
 
+def _place_supports(circuit: PanelCircuit, board: Box, footprints: Footprints) -> dict[str, tuple[Part, Spot, Box]]:
+    """The parts supporting a front part, such as a switch's pull-ups, on the back, each as close to it as it fits.
+
+    They go first, before the backlight, whose LEDs then take the room they leave: `circuit` has no LEDs yet.
+    """
+    spots = {part.ref: front_spot(part) for part in circuit.parts if part.position}
+    boxes = {ref: keepout(part, spots[ref], footprints) for part in circuit.parts if (ref := part.ref) in spots}
+    back = _Back(board, list(boxes.values()), [])
+    placed: dict[str, tuple[Part, Spot, Box]] = {}
+    for part in circuit.parts:
+        if part.footprint and part.ref not in spots and part.near in spots:
+            box = footprints[part.footprint].keepout
+            spot = back.find(box, boxes[part.near].center)
+            if spot is None:
+                raise NoRoom(f'no room for {part.ref} ({part.footprint}) next to {part.near} on the back of the board')
+            placed[part.ref] = (part, Spot(*spot, back=True), box.shift(*spot))
+    return placed
+
+
 def _place_back(
     circuit: PanelCircuit,
     back: _Back,
@@ -503,7 +523,9 @@ def lay_out(
         those that 'fit'; or 'none'. NoRoom if a part doesn't fit."""
         screws = _screws(board, cuts, plate, faceplate, lines, front_boxes)
         screw_boxes = [Box.around(x, y, 3.45) for x, y in screws]
-        leds = _leds(board, backlight, front_boxes + screw_boxes, footprints) if backlight else []
+        supports = _place_supports(build((), screws), board, footprints)
+        support_boxes = [box for _, _, box in supports.values()]
+        leds = _leds(board, backlight, front_boxes + screw_boxes + support_boxes, footprints) if backlight else []
         circuit = build(leds, screws)
         spots = {part.ref: front_spot(part) for part in circuit.parts if part.position}
         boxes = {ref: keepout(part, spots[ref], footprints) for part in circuit.parts if (ref := part.ref) in spots}
@@ -514,6 +536,12 @@ def lay_out(
             for box in silk_keepouts(part, spots[part.ref], footprints)
         ]
         back = _Back(board, list(boxes.values()), through)
+        # The supports, as placed before the backlight: the same parts, their references unchanged by its LEDs
+        parts = {part.ref: part for part in circuit.parts}
+        for ref, (support, spot, box) in supports.items():
+            assert (parts[ref].near, parts[ref].nets) == (support.near, support.nets), ref
+            spots[ref], boxes[ref] = spot, box
+            back.placed.append(box)
         blocks = {block.near: block for block in cable_blocks(circuit)} if pinouts != 'none' else {}
         labels = _place_back(circuit, back, spots, boxes, footprints, blocks, strict=pinouts == 'all')
         # The title, bottom left on the back, as KiCad prints the back mirrored
