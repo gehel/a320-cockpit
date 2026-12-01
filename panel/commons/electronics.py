@@ -85,6 +85,9 @@ MAX7219_SEGMENTS = {'A': '14', 'B': '16', 'C': '20', 'D': '23', 'E': '21', 'F': 
 MAX7219_DIGITS = ('2', '11', '6', '7', '3', '10', '5', '8')
 # MAX7219 segment current set by RSET to V+: about 20 mA with 27k
 RSET = '27k'
+# On each display line from the Arduino, by the MAX7219s: they run from the power cable's +5VL, so with the 12 V off
+# the Arduino's lines would feed them through their inputs' clamp diodes. Under 1 mA then.
+DISPLAY_SERIES = '4.7k'
 # Kingbright SC39-11 single digit, common cathode: segment pins and the two cathode pins
 DIGIT = 'Display_Character:SC39-11EWA'
 DIGIT_PITCH = 10.5  # mm, as the faceplate's display_digit_pitch
@@ -515,9 +518,9 @@ def _displays(
         ref = refs.next('U')
         prefix = f'DISP_{module}'
         nets = {
-            '1': 'DISP_DIN' if module == 0 else f'DISP_SERIAL_{module}',
-            '13': 'DISP_CLK',
-            '12': 'DISP_CS',
+            '1': 'DISP_CHAIN_DIN' if module == 0 else f'DISP_SERIAL_{module}',
+            '13': 'DISP_CHAIN_CLK',
+            '12': 'DISP_CHAIN_CS',
             '18': f'{ref}_ISET',
             '19': '+5VL',  # it feeds the segments' current
             '4': 'GND',
@@ -550,6 +553,21 @@ def _displays(
                 parts.append(part)
                 assignments.append(Assignment('DISPLAY', 8 * module + line, display.id, f'digit {digit + 1}'))
         parts.append(Part(ref, 'Driver_LED:MAX7219', 'MAX7219', FOOTPRINTS['dip24'], nets, 'Displays'))
+        if module == 0:
+            # The lines from the Arduino, each through its resistor, by the first chip
+            for cable_line, input_pin in (('DISP_DIN', '1'), ('DISP_CLK', '13'), ('DISP_CS', '12')):
+                parts.append(
+                    Part(
+                        refs.next('R'),
+                        'Device:R',
+                        DISPLAY_SERIES,
+                        FOOTPRINTS['resistor'],
+                        {'1': nets[input_pin], '2': cable_line},
+                        'Displays',
+                        near=ref,
+                        attached=(ref, input_pin),
+                    )
+                )
         parts.append(
             Part(
                 refs.next('R'),

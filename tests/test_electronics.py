@@ -5,6 +5,7 @@ import pytest
 
 from panel.commons import FlipSwitch, KorrySwitch, Potentiometer, RotarySelector, SevenSegmentDisplay
 from panel.commons.electronics import (
+    DISPLAY_SERIES,
     FOOTPRINTS,
     PULL_UP,
     SR_INPUTS,
@@ -170,12 +171,19 @@ def test_board_layout_hints() -> None:
     chips = {part.ref for part in board.parts if part.ref.startswith('U')}
     assert set(nears.values()) <= chips | {'J1', 'J2', 'J3', 'SW1'}
     # Each resistor sits next to the part it supports, drawn off the pin it's wired to: the Korry's pull-up on its
-    # push contact, the LED driver's on R-EXT, the display driver's on ISET
+    # push contact, the LED driver's on R-EXT, the display driver's on ISET and on its inputs, DIN, LOAD and CLK
     resistors = {part.ref: part for part in board.parts if part.lib_id == 'Device:R'}
     assert resistors['R1'].attached == ('SW1', '4') and nears['R1'] == 'SW1'
     for part in resistors.values():
         assert part.attached and nears[part.ref] == part.attached[0]
-    assert sorted(part.attached[1] for part in resistors.values() if part.attached) == ['15', '18', '4']
+    assert sorted(part.attached[1] for part in resistors.values() if part.attached) == [
+        '1',
+        '12',
+        '13',
+        '15',
+        '18',
+        '4',
+    ]
 
 
 def test_rotary_selector_has_one_input_per_position() -> None:
@@ -207,6 +215,20 @@ def test_korry_lights_follow_the_legends() -> None:
     assert [(a.component, a.signal) for a in board.assignments if a.device == 'LED'] == [('ENG 1 FIRE', 'FIRE')]
 
 
+def test_display_lines_reach_every_chained_driver_through_one_resistor() -> None:
+    """The clock and load lines go to every MAX7219 of the chain, the data line to the first: each through one
+    resistor, the Arduino's lines meeting no other pin."""
+    displays = [SevenSegmentDisplay(f'D{n}', 0, 0, digits=3) for n in range(3)]  # 9 digits: two drivers
+    board = panel_circuit('t', 'T', displays)
+    first, second = _parts(board, 'Driver_LED:MAX7219')
+    nets = board.nets()
+    for line in ('DISP_DIN', 'DISP_CLK', 'DISP_CS'):
+        pins = {pin for pin in nets[line] if pin[0].startswith(('R', 'J'))}
+        assert len(pins) == 2 and len(nets[line]) == 2, line  # the cable's pin and its resistor's
+    assert {first.nets['13'], first.nets['12']} == {second.nets['13'], second.nets['12']}
+    assert second.nets['1'] == first.nets['24']
+
+
 def test_rotary_selector_positions_are_checked() -> None:
     with pytest.raises(ValueError, match='3 or 12 positions'):
         RotarySelector('S', 0, 0, ['ONLY'])
@@ -225,7 +247,13 @@ def test_displays_have_their_own_lines() -> None:
         ],
     )
     (driver,) = _parts(board, 'Driver_LED:MAX7219')
-    assert (driver.nets['1'], driver.nets['13'], driver.nets['12']) == ('DISP_DIN', 'DISP_CLK', 'DISP_CS')
+    nets = board.nets()
+    for pin, line in (('1', 'DISP_DIN'), ('13', 'DISP_CLK'), ('12', 'DISP_CS')):
+        # Each line from the cable through its resistor, drawn off the driver's pin and placed by it
+        (series,) = [ref for ref, _ in nets[line] if ref.startswith('R')]
+        resistor = next(part for part in board.parts if part.ref == series)
+        assert resistor.value == DISPLAY_SERIES and resistor.nets['1'] == driver.nets[pin]
+        assert resistor.near == driver.ref and resistor.attached == (driver.ref, pin)
     inputs = board.cables[0]
     assert inputs.signals == ['IN_A_CLK', 'IN_A_LATCH', 'IN_A_DATA', 'DISP_DIN', 'DISP_CLK', 'DISP_CS']
     # Left to right on descending digit lines, as MobiFlight writes them
