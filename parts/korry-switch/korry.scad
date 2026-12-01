@@ -1,21 +1,22 @@
 // A Korry pushbutton for the panels: a printed button, housing and spacer on the boards'
-// `a320:Korry Switch` footprint, a 5.8 x 5.8 mm self-locking push switch between two 3 mm LEDs.
+// `a320:Korry Switch` footprint, an 8 x 8 mm self-locking push switch between two 3 mm LEDs.
 //
 // - The button is a solid block, on the switch's stem. Each LED reaches into its own hole in the
-//   button's bottom, which widens into a window under its half of the legend: a transparent sheet,
-//   glued in the recess on its face. A shoulder at its bottom stops against the faceplate's back,
-//   which holds it down on the switch. Print it opaque, face up: it needs no supports (the stem's
-//   socket and the LEDs' holes open on its bottom, the socket's roof is a short bridge).
+//   button's bottom, counterbored for its flange at the end of the stroke, which widens into a
+//   window under its half of the legend: a transparent sheet, glued in the recess on its face. A
+//   shoulder at its bottom stops against the faceplate's back, which holds it down on the switch.
+//   Print it opaque, face up: it needs no supports (the stem's socket and the LEDs' holes open on
+//   its bottom, the socket's roof is a short bridge).
 // - The housing is a frame around the button, its tabs in the footprint's slots, held between the
 //   board and the faceplate. Its walls guide the button's shoulder. Print it in black, top down:
 //   the tabs come last, and it needs no supports.
-// - The spacer sits on the board around the switch, inside the housing, and raises the LEDs into
-//   the button: a pocket centers each LED's flange, its legs go through the spacer. The switch's
-//   body and the LEDs' legs locate it. Print it standing as on the board: it needs no supports
-//   (the reliefs over the pads' solder, under it, are short bridges).
+// - The LEDs overlap the switch's body, so they stand on it: each LED's flange rests on the
+//   switch's top and on the spacer, a frame around the switch, as tall as it, inside the housing.
+//   The LED's legs go through a slot in the spacer, open into the switch's hole. The switch's body
+//   and the LEDs' legs locate it. Print it as it stands on the board: it is a straight extrusion.
 //
-// Assemble: put the spacer on the board, around the switch; put the LEDs in their pockets, their
-// legs through the spacer and the board; solder the LEDs and the switch. Put the housing on, its
+// Assemble: put the spacer on the board, around the switch; stand the LEDs on the switch and the
+// spacer, their legs through its slots and the board; solder the LEDs and the switch. Put the housing on, its
 // tabs in the slots, and the button in it, on the stem; glue the legend on, and fit the faceplate.
 //
 // Open this file to see the Korry assembled on its board, behind a piece of faceplate. Pick a
@@ -43,22 +44,21 @@ korry_led_y = [5, -5.08];  // upper LED (pads 1, 2), lower LED (pads 9, 10)
 korry_led_pad_x = 1.27;  // each LED's two pads, each side of its center
 korry_switch_pad_x = 3;  // the switch's two rows of pads
 korry_switch_pad_y = 2.5;  // the pads' pitch along a row
-korry_pad_dia = 1.8;
 korry_slot_x = 9.5;  // the two slots, each side, which the housing's tabs go into
 korry_slot_width = 1;
 korry_slot_length = 10;  // between the centers of their rounded ends
 korry_outline = [22, 20];  // the outline on its silkscreen, which the housing stays in
 
 /* [Push switch] */
-// 5.8 x 5.8 mm, self-locking, DPDT, as measured
-push_body = 5.8;  // square
+// 8 x 8 mm, self-locking, DPDT, as measured
+push_body = 8;  // square
 push_body_height = 8;
 push_height = 13.3;  // the top of the stem, released
 push_travel = 2.3;  // down to 11 mm, pressed
 push_stem = [3.0, 2.0];  // the stem, x (across the pin rows) by y
 
 /* [LEDs] */
-// 3 mm, raised by the spacer
+// 3 mm, standing on the switch's body and the spacer
 led_dia = 3;
 led_flange_dia = 3.8;
 led_flange_height = 1;
@@ -73,8 +73,7 @@ button_shoulder = 0.8;  // past the faceplate's hole, each side
 button_wall = 0.8;  // around the windows, at the face
 button_divider = 0.8;  // between the two halves of the legend
 socket_clearance = 0.2;  // around the stem, each side: the socket only pushes it down
-led_hole_clearance = 0.2;  // around each LED, each side
-led_insertion = 1.5;  // how far each LED reaches into its hole at rest: the spacer raises them so
+led_hole_clearance = 0.2;  // around each LED and its flange, each side
 lead_in = 0.4;  // the chamfer around the holes in the button's bottom
 legend_rim = 0.4;  // the face's rim around the legend's recess
 legend_depth = 0.3;  // the recess: the transparent sheet and its glue
@@ -86,14 +85,10 @@ tab_clearance = 0.1;  // around each tab, in its slot
 tab_depth = 1.2;  // into the board
 
 /* [Spacer] */
-spacer_wall = 1;  // around the LEDs' pockets and the switch's pads
+spacer_wall = 1.2;  // around the switch's hole, and past the LEDs' flanges
 spacer_clearance = 0.2;  // to the housing, each side at least
 switch_clearance = 0.2;  // around the switch's body, each side
-led_pocket = 0.5;  // the recess that centers each LED's flange
-led_pocket_clearance = 0.15;  // around the flange, each side
-led_leg_hole = 1;  // the slot both legs of an LED go through
-pad_relief = 0.4;  // under the spacer, over the pads: room for the solder
-pad_relief_clearance = 0.2;  // around the pads, each side
+led_leg_hole = 1;  // the slot both legs of an LED go through, open into the switch's hole
 
 /* [Hidden] */
 include <../../panel/commons/panels.scad>
@@ -114,15 +109,19 @@ shoulder_height = board_gap - button_bottom;  // up to the faceplate's back
 legend_size = button_size - [2, 2] * legend_rim;
 legend_bottom = button_height - legend_depth;
 
-// The LEDs' flanges, on the spacer
-led_base = button_bottom + led_insertion - led_height;
+// The LEDs' flanges, on the switch's body and the spacer
+led_base = push_body_height;
 
-// In the button, from its bottom: the stem's socket, up to the stem's top at rest; the LEDs' holes,
-// up to their tops at the end of the stroke; the windows they widen into, under the legend
+// In the button, from its bottom: the stem's socket, up to the stem's top at rest; the LEDs'
+// counterbores, up to their flanges' tops at the end of the stroke, and their holes, up to where
+// their domes start; the windows the holes widen into, under the legend
+pressed_bottom = button_bottom - button_travel;  // the button's bottom at the end of the stroke
 socket_size = push_stem + [2, 2] * socket_clearance;
 socket_top = push_height - button_preload - button_bottom;
 led_hole = led_dia + 2 * led_hole_clearance;
-led_hole_top = led_insertion + button_travel + korry_gap;
+led_counterbore = led_flange_dia + 2 * led_hole_clearance;
+led_counterbore_top = led_base + led_flange_height + korry_gap - pressed_bottom;
+led_hole_top = led_base + led_height - led_dia / 2 + korry_gap - pressed_bottom;
 window = [button_size.x - 2 * button_wall, button_size.y / 2 - button_wall - button_divider / 2];
 
 // The housing, and its tabs in the slots: from the inner edge, as wide as the slot leaves them
@@ -131,13 +130,12 @@ housing_bore = shoulder_size + [2, 2] * button_clearance;
 housing_size = housing_bore + [2, 2] * housing_wall;
 tab_width = korry_slot_width - 2 * tab_clearance;
 
-// The spacer: over the switch's pads, and around the LEDs' pockets
+// The spacer: around the switch's body, and under the LEDs' flanges
 switch_hole = push_body + 2 * switch_clearance;
-led_pocket_dia = led_flange_dia + 2 * led_pocket_clearance;
-spacer_height = led_base + led_pocket;
+spacer_height = led_base;
 spacer_size = [
-    2 * (korry_switch_pad_x + korry_pad_dia / 2 + pad_relief_clearance + spacer_wall),
-    2 * (max([for (y = korry_led_y) abs(y)]) + led_pocket_dia / 2 + spacer_wall),
+    switch_hole + 2 * spacer_wall,
+    2 * (max([for (y = korry_led_y) abs(y)]) + led_flange_dia / 2 + spacer_wall),
 ];
 
 assert(push_travel > button_preload, "the preload takes the whole stroke");
@@ -146,13 +144,14 @@ assert(socket_top >= 1.5, "the button barely reaches the switch's stem");
 assert(led_hole_top <= legend_bottom - 1, "the LEDs' holes reach the legend: no room to widen into its windows");
 assert(max([for (y = korry_led_y) abs(y)]) + led_hole / 2 <= button_size.y / 2 - 0.5,
     "the LEDs' holes break through the button's sides");
-assert(min([for (y = korry_led_y) abs(y)]) - led_hole / 2 - lead_in >= socket_size.y / 2 + 0.8,
-    "the LEDs' holes break into the stem's socket");
-assert(min([for (y = korry_led_y) abs(y)]) - led_flange_dia / 2 > push_body / 2, "the LEDs touch the switch");
-assert(led_base + led_flange_height + korry_gap <= button_bottom - button_travel, "the button hits the LEDs' flanges");
-assert(spacer_height + korry_gap <= button_bottom - button_travel, "the button hits the spacer");
-assert(min([for (y = korry_led_y) abs(y)]) - led_leg_hole / 2 >= switch_hole / 2 + 0.8,
-    "the LEDs' leg slots break into the switch's hole");
+assert(min([for (y = korry_led_y) abs(y)]) - led_counterbore / 2 - lead_in >= socket_size.y / 2 + lead_in + 0.8,
+    "the LEDs' counterbores break into the stem's socket");
+assert(led_counterbore_top + (led_counterbore - led_hole) / 2 <= shoulder_height,
+    "the LEDs' counterbores reach above the button's shoulder");
+assert(max([for (y = korry_led_y) abs(y)]) + led_counterbore / 2 + lead_in <= shoulder_size.y / 2 - 0.5,
+    "the LEDs' counterbores break through the button's shoulder");
+assert(min([for (y = korry_led_y) abs(y)]) - led_leg_hole / 2 >= push_body / 2, "the LEDs' legs touch the switch's body");
+assert(led_flange_dia / 2 - led_leg_hole / 2 >= 0.5, "the spacer doesn't hold the LEDs' flanges");
 assert(spacer_size.x <= housing_bore.x - 2 * spacer_clearance && spacer_size.y <= housing_bore.y - 2 * spacer_clearance,
     "the spacer doesn't fit in the housing");
 assert(korry_slot_x - tab_width / 2 >= housing_bore.x / 2 && korry_slot_x + tab_width / 2 <= housing_size.x / 2,
@@ -181,14 +180,17 @@ module korry_button() {
             linear_extrude(button_height) korry_button_profile();
         }
         korry_lead_in(socket_size, socket_top);
-        for (y = korry_led_y) {
-            // The LED's hole, with a lead-in
-            translate([0, y, -0.01]) cylinder(h=lead_in + 0.01, d1=led_hole + 2 * lead_in + 0.02, d2=led_hole);
-            translate([0, y, -0.01]) cylinder(h=led_hole_top + 0.02, d=led_hole);
+        for (y = korry_led_y) translate([0, y]) {
+            // The counterbore for the LED's flange, with a lead-in, and its hole above, past a 45° step
+            translate([0, 0, -0.01]) cylinder(h=lead_in + 0.01, d1=led_counterbore + 2 * lead_in + 0.02, d2=led_counterbore);
+            translate([0, 0, -0.01]) cylinder(h=led_counterbore_top + 0.01, d=led_counterbore);
+            translate([0, 0, led_counterbore_top - 0.01])
+                cylinder(h=(led_counterbore - led_hole) / 2 + 0.01, d1=led_counterbore + 0.02, d2=led_hole);
+            translate([0, 0, -0.01]) cylinder(h=led_hole_top + 0.02, d=led_hole);
             // Its window, under its half of the legend
             hull() {
-                translate([0, y, led_hole_top]) cylinder(h=0.01, d=led_hole);
-                translate([-window.x / 2, y > 0 ? button_divider / 2 : -button_divider / 2 - window.y, legend_bottom])
+                translate([0, 0, led_hole_top]) cylinder(h=0.01, d=led_hole);
+                translate([-window.x / 2, (y > 0 ? button_divider / 2 : -button_divider / 2 - window.y) - y, legend_bottom])
                     cube([window.x, window.y, 0.01]);
             }
         }
@@ -225,28 +227,12 @@ module korry_housing_print() {
 
 // The spacer, on the board: as printed
 module korry_spacer() {
-    color("#222") difference() {
-        linear_extrude(spacer_height) rounded_square(x=spacer_size.x, y=spacer_size.y, r=1);
-        // The switch's hole
-        translate([0, 0, -0.01]) linear_extrude(spacer_height + 0.02) square(switch_hole, center=true);
-        for (y = korry_led_y) {
-            // The pocket that centers the LED's flange, open toward the switch's hole
-            translate([0, 0, led_base]) linear_extrude(led_pocket + 0.01) hull() {
-                translate([0, y]) circle(d=led_pocket_dia);
-                translate([-led_pocket_dia / 2, 0]) square([led_pocket_dia, 0.01]);
-            }
-            // The slot its legs go through, and room for the solder on its pads
-            translate([0, 0, -0.01]) linear_extrude(spacer_height + 0.02)
-                hull() for (x = [-korry_led_pad_x, korry_led_pad_x]) translate([x, y]) circle(d=led_leg_hole);
-            translate([0, 0, -0.01]) linear_extrude(pad_relief + 0.01)
-                hull() for (x = [-korry_led_pad_x, korry_led_pad_x])
-                    translate([x, y]) circle(d=korry_pad_dia + 2 * pad_relief_clearance);
-        }
-        // Room for the solder on the switch's pads
-        for (x = [-korry_switch_pad_x, korry_switch_pad_x])
-            translate([0, 0, -0.01]) linear_extrude(pad_relief + 0.01)
-                hull() for (y = [-korry_switch_pad_y, korry_switch_pad_y])
-                    translate([x, y]) circle(d=korry_pad_dia + 2 * pad_relief_clearance);
+    color("#222") linear_extrude(spacer_height) difference() {
+        rounded_square(x=spacer_size.x, y=spacer_size.y, r=1);
+        square(switch_hole, center=true);
+        // The slot each LED's legs go through, open into the switch's hole
+        for (y = korry_led_y)
+            hull() for (x = [-korry_led_pad_x, korry_led_pad_x], end = [0, y]) translate([x, end]) circle(d=led_leg_hole);
     }
 }
 
