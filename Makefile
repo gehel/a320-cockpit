@@ -33,6 +33,10 @@ OPENSCAD ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR
 FACEPLATES := $(shell find panel -path '*/print/*.scad')
 STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES))
 
+# Printed parts that don't belong to a panel: the Korry's button and housing, each a `part` of korry.scad
+KORRY_PARTS := button housing
+PART_STLS := $(patsubst %,build/parts/korry-%.stl,$(KORRY_PARTS))
+
 # KiBot with KiCad 9, from a pinned Docker image (the one CI uses)
 KIBOT_IMAGE ?= ghcr.io/inti-cmnb/kicad9_auto_full:1.9.1-2_k9.0.7_d13.2_b4.2.4LTS
 KIBOT ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/work" -w /work $(KIBOT_IMAGE) kibot
@@ -40,7 +44,7 @@ KIBOT ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/
 # PCB projects: panel/<area>/<panel>/pcb/<name>.kicad_pro
 PCB_PROJECTS := $(shell find panel -path '*/pcb/*.kicad_pro')
 
-.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates pcbs clean distclean
+.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts pcbs clean distclean
 
 help:  ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -93,6 +97,12 @@ faceplates: $(STLS)  ## Render every faceplate piece to build/faceplates/**.stl
 build/faceplates/%.stl: panel/%.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
 	$(OPENSCAD) --hardwarnings --backend=manifold -o $@ $<
+
+parts: $(PART_STLS)  ## Render the printed parts (the Korry's button and housing) to build/parts/
+
+build/parts/korry-%.stl: parts/korry-switch/korry.scad panel/commons/panels.scad
+	@mkdir -p $(@D)
+	$(OPENSCAD) --hardwarnings --backend=manifold -D 'part="$*"' -o $@ $<
 
 # -D: keep going when an output fails; -F: then fail at the end, as for a check (DRC with dont_stop)
 # that found errors. Every project is built even if an earlier one fails.
