@@ -38,8 +38,8 @@ HEADER = 62.0  # the title and the legend
 STACK_HEADER = 22.0  # a stack's name and width, above it
 LABEL = 14.0  # left of the first stack: its sections' names
 GAP = 40.0  # between stacks, and before the table
-TABLE = 400.0
 ROW = 9.0  # a table row
+CHAR = 2.9  # a table character's width, roughly, at its size: DejaVu Sans is wide
 FONT = 'DejaVu Sans, Arial, sans-serif'
 
 BUILT = '#5f6368'
@@ -156,11 +156,16 @@ class Overview:
             placed.append((stack, x, datum - stack.lead))
             x += stack.width + 2 * RAIL_STRIP + GAP
         # The table goes above the last stack if it fits there, else right of the stacks
-        table_bottom = MARGIN + HEADER + ROW * (len(self.panels) + 2)
+        entries = [(stack, panel) for stack in self.stacks for panel in stack.panels]
+        rows = _table_rows(entries)
+        columns = [0.0]
+        for i in range(len(rows[0])):
+            columns.append(columns[-1] + max(len(row[i]) for row in rows) * CHAR + 10)
+        table_bottom = MARGIN + HEADER + ROW * (len(rows) + 1)
         _, last_left, last_top = placed[-1]
         above = table_bottom <= last_top - STACK_HEADER
         table = last_left if above else x
-        right = max(x - GAP, table + TABLE)
+        right = max(x - GAP, table + columns[-1])
         bottom = max(top + stack.height for stack, _, top in placed) + 14
         footer = max(bottom, table_bottom) + 8
         size = (right + MARGIN, footer + 7 * len(self.notes) + MARGIN)
@@ -184,11 +189,11 @@ class Overview:
             ),
             *self._legend(MARGIN, MARGIN + 28),
         ]
-        entries: list[tuple[Stack, Panel | PlannedPanel]] = []
+        numbered = 0
         for stack, left, top in placed:
-            out += self._stack(stack, left, top, settings, len(entries))
-            entries += [(stack, panel) for panel in stack.panels]
-        out += self._table(table, MARGIN + HEADER, entries)
+            out += self._stack(stack, left, top, settings, numbered)
+            numbered += len(stack.panels)
+        out += _table(table, MARGIN + HEADER, rows, columns, entries)
         for i, note in enumerate(self.notes):
             out.append(_text(MARGIN, footer + 7 * i, note, 5))
         out.append('</svg>')
@@ -253,31 +258,34 @@ class Overview:
         out.append(_text(left, top + stack.height + 8, total, 5.5, extra=' font-weight="bold"'))
         return out
 
-    @staticmethod
-    def _table(x: float, y: float, entries: list[tuple[Stack, Panel | PlannedPanel]]) -> list[str]:
-        """Every panel, numbered as drawn: its lane, its faceplate's size and whether it is built."""
-        columns = (0, 10, 200, 255, 315)
-        heads = ('#', 'Panel', 'Lane', 'Faceplate (mm)', 'Status')
-        out = [
-            _text(x + c, y + 6, head, 5.5, extra=' font-weight="bold"') for c, head in zip(columns, heads, strict=True)
-        ]
-        out.append(
-            f'<line x1="{_n(x)}" y1="{_n(y + 8.5)}" x2="{_n(x + TABLE)}" y2="{_n(y + 8.5)}" stroke="#999"'
-            ' stroke-width="0.4"/>'
-        )
-        for i, (stack, panel) in enumerate(entries, 1):
-            row = y + 6 + ROW * i
-            planned = isinstance(panel, PlannedPanel)
-            colour = f' fill="{PLANNED}"' if planned else ''
-            cells = (
-                str(i),
-                panel.title,
-                stack.title,
-                faceplate_size(stack, panel),
-                PLANNED_STATUS if planned else 'built',
-            )
-            out += [_text(x + c, row, cell, 5, extra=colour) for c, cell in zip(columns, cells, strict=True)]
-        return out
+
+def _table_rows(entries: list[tuple[Stack, Panel | PlannedPanel]]) -> list[tuple[str, ...]]:
+    """The table's heads, then every panel, numbered as drawn: its lane, its faceplate's size and its status."""
+    rows: list[tuple[str, ...]] = [('#', 'Panel', 'Lane', 'Faceplate (mm)', 'Status')]
+    for i, (stack, panel) in enumerate(entries, 1):
+        status = PLANNED_STATUS if isinstance(panel, PlannedPanel) else 'built'
+        rows.append((str(i), panel.title, stack.title, faceplate_size(stack, panel), status))
+    return rows
+
+
+def _table(
+    x: float,
+    y: float,
+    rows: list[tuple[str, ...]],
+    columns: list[float],
+    entries: list[tuple[Stack, Panel | PlannedPanel]],
+) -> list[str]:
+    """The table: its heads, a line, and a row per panel, the planned ones in their colour."""
+    heads, *panels = rows
+    out = [_text(x + c, y + 6, head, 5.5, extra=' font-weight="bold"') for c, head in zip(columns, heads, strict=False)]
+    out.append(
+        f'<line x1="{_n(x)}" y1="{_n(y + 8.5)}" x2="{_n(x + columns[-1])}" y2="{_n(y + 8.5)}" stroke="#999"'
+        ' stroke-width="0.4"/>'
+    )
+    for i, (cells, (_, panel)) in enumerate(zip(panels, entries, strict=True), 1):
+        colour = f' fill="{PLANNED}"' if isinstance(panel, PlannedPanel) else ''
+        out += [_text(x + c, y + 6 + ROW * i, cell, 5, extra=colour) for c, cell in zip(columns, cells, strict=False)]
+    return out
 
 
 def _section(title: str, x: float, y: float, height: float) -> list[str]:

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1240.8" height="1144.8" viewBox="0 0 1034 954">
+<svg xmlns="http://www.w3.org/2000/svg" width="1219.44" height="988.8" viewBox="0 0 1016.2 824">
 <!-- Generated from the panels' descriptions by python -m panel.overhead: do not edit. -->
 <defs><pattern id="planned" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#e37400" stroke-width="1" stroke-opacity="0.35"/></pattern></defs>
-<rect width="1034" height="954" fill="white"/>
+<rect width="1016.2" height="824" fill="white"/>
 <text x="15" y="24" font-size="9" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">A320 overhead: the panels on their rails, lane by lane</text>
 <text x="15" y="33" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">To scale. Each lane is a stack of panels on its own two rails (15 x 15 mm aluminium profiles); a faceplate is its panel as drawn, and a 10 mm strip down each side over its rail.</text>
 <g transform="translate(15 43)"><rect width="14" height="8" rx="1" fill="#5f6368"/></g>
@@ -13,144 +13,204 @@
 <text x="305.3" y="49.5" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">board</text>
 <g transform="translate(327.8 43)"><rect width="14" height="8" fill="none" stroke="#1a73e8" stroke-dasharray="3 1.5"/></g>
 <text x="344.8" y="49.5" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">rails, behind</text>
-<text x="29" y="347" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Left lane</text>
-<text x="29" y="355" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Faceplates ~180 mm wide, estimated</text>
-<rect x="29.5" y="359.5" width="179" height="129" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="119" y="378" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="119" y="386" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">ADIRS</text>
-<text x="119" y="394" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ADR 1 to 3, ON BAT light</text>
-<text x="119" y="400.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">IR 1 to 3</text>
-<text x="119" y="407" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">IR 1 to 3 MODE selectors</text>
-<rect x="46" y="361" width="72.75" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="48" y="366.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">1   ~180 x ~130 mm (est.)</text>
-<rect x="29.5" y="489.5" width="179" height="172" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="119" y="508" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="119" y="516" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">FLT CTL, EVAC, EMER ELEC PWR, GPWS</text>
-<text x="119" y="524" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">FLT CTL: ELAC 1, SEC 1, FAC 1</text>
-<text x="119" y="530.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">EVAC: COMMAND, HORN SHUT OFF, CAPT/PURS</text>
-<text x="119" y="537" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">EMER ELEC PWR: MAN ON, GEN TEST, GEN 1 LINE</text>
-<text x="119" y="543.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">GPWS: SYS, G/S, FLAP MODE, LDG FLAP 3, TERR</text>
-<rect x="46" y="491" width="72.75" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="48" y="496.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">2   ~180 x ~173 mm (est.)</text>
-<rect x="29.5" y="662.5" width="179" height="172" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="119" y="681" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="119" y="689" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">RCDR, OXYGEN, CALLS, WIPER</text>
-<text x="119" y="697" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">RCDR: GND CTL, CVR ERASE, CVR TEST</text>
-<text x="119" y="703.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">OXYGEN: CREW SUPPLY, PASSENGER, MASK MAN ON</text>
-<text x="119" y="710" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">CALLS: MECH, FWD, AFT, EMER</text>
-<text x="119" y="716.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">WIPER, RAIN RPLNT</text>
-<rect x="46" y="664" width="72.75" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="48" y="669.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">3   ~180 x ~173 mm (est.)</text>
-<rect x="29" y="359" width="15" height="476" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="194" y="359" width="15" height="476" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<text x="29" y="843" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">~476 mm tall, estimated</text>
-<text x="249" y="87" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Center lane</text>
-<text x="249" y="95" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 330 mm wide</text>
-<line x1="245" y1="101" x2="245" y2="357" stroke="#999" stroke-width="0.6"/>
-<text x="242" y="229" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(-90 242 229)">Aft overhead</text>
-<rect x="249.5" y="99.5" width="329" height="86" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="414" y="118" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="414" y="126" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">MAINT</text>
-<text x="414" y="134" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">FADEC GND PWR, BLUE PUMP OVRD, HYD LEAK MEASUREMENT VALVES</text>
-<text x="414" y="140.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">APU TEST and RESET, OXY TMR RESET, SVCE INT OVRD, AVIONICS COMPT LT</text>
-<rect x="266" y="101" width="67.25" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="268" y="106.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">4   330 x ~87 mm (est.)</text>
-<rect x="249.5" y="186.5" width="329" height="172" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="414" y="205" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="414" y="213" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">3rd ACP, ELT, CKPT DOOR, DATA LOADING</text>
-<text x="414" y="221" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">3rd ACP: transmission keys, RESET, ON VOICE, INT/RAD</text>
-<text x="414" y="227.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">3rd ACP: reception knobs, VHF to PA</text>
-<text x="414" y="234" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">3rd ACP: reception knobs, VOR to ADF</text>
-<text x="414" y="240.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ELT, CKPT DOOR, DATA LOADING</text>
-<rect x="266" y="188" width="70" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="268" y="193.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">5   330 x ~173 mm (est.)</text>
-<line x1="245" y1="361" x2="245" y2="901" stroke="#999" stroke-width="0.6"/>
-<text x="242" y="631" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(-90 242 631)">Forward overhead</text>
-<rect x="249" y="359" width="330" height="203" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<text x="29" y="217" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Left lane</text>
+<text x="29" y="225" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 170 mm wide</text>
+<rect x="29" y="229" width="170" height="187" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+
+<rect x="106.45" y="243.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="61.45" y="271.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="106.45" y="271.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="151.45" y="271.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="69" cy="309" r="5.2" fill="#e8eaed"/><circle cx="78.5" cy="309" r="1.65" fill="#e8eaed"/>
+<circle cx="114" cy="309" r="5.2" fill="#e8eaed"/><circle cx="123.5" cy="309" r="1.65" fill="#e8eaed"/>
+<circle cx="159" cy="309" r="5.2" fill="#e8eaed"/><circle cx="168.5" cy="309" r="1.65" fill="#e8eaed"/>
+<rect x="61.45" y="328.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="106.45" y="328.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="151.45" y="328.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+
+
+<rect x="80.45" y="394.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="106.45" y="394.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="132.45" y="394.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="55" cy="408" r="1.7" fill="#e8eaed"/>
+<circle cx="173" cy="408" r="1.7" fill="#e8eaed"/>
+<circle cx="55" cy="354.5" r="1.7" fill="#e8eaed"/>
+<circle cx="173" cy="354.5" r="1.7" fill="#e8eaed"/>
+<circle cx="55" cy="245" r="1.7" fill="#e8eaed"/>
+<circle cx="173" cy="245" r="1.7" fill="#e8eaed"/>
+<circle cx="36.5" cy="408.5" r="1.7" fill="#1a73e8"/>
+<circle cx="36.5" cy="322.5" r="1.7" fill="#1a73e8"/>
+<circle cx="36.5" cy="236.5" r="1.7" fill="#1a73e8"/>
+<circle cx="191.5" cy="408.5" r="1.7" fill="#1a73e8"/>
+<circle cx="191.5" cy="322.5" r="1.7" fill="#1a73e8"/>
+<circle cx="191.5" cy="236.5" r="1.7" fill="#1a73e8"/>
+<rect x="50" y="240" width="128" height="173" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="46" y="231" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="48" y="236.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">1   170 x 187 mm</text>
+<rect x="29" y="416" width="170" height="160" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+
+<rect x="80.45" y="432.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="106.45" y="432.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="140" cy="440" r="6.05" fill="#e8eaed"/>
+
+
+<rect x="67.45" y="476.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+<rect x="93.45" y="476.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="119.45" y="476.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="145.45" y="476.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+
+<rect x="54.45" y="514.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+<rect x="80.45" y="514.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="106.45" y="514.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="132.45" y="514.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="158.45" y="514.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<rect x="80.45" y="552.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="106.45" y="552.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="132.45" y="552.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="55" cy="566" r="1.7" fill="#e8eaed"/>
+<circle cx="173" cy="566" r="1.7" fill="#e8eaed"/>
+<circle cx="55" cy="424" r="1.7" fill="#e8eaed"/>
+<circle cx="173" cy="424" r="1.7" fill="#e8eaed"/>
+<circle cx="36.5" cy="568.5" r="1.7" fill="#1a73e8"/>
+<circle cx="36.5" cy="496" r="1.7" fill="#1a73e8"/>
+<circle cx="36.5" cy="423.5" r="1.7" fill="#1a73e8"/>
+<circle cx="191.5" cy="568.5" r="1.7" fill="#1a73e8"/>
+<circle cx="191.5" cy="496" r="1.7" fill="#1a73e8"/>
+<circle cx="191.5" cy="423.5" r="1.7" fill="#1a73e8"/>
+<rect x="50" y="419" width="128" height="152" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="46" y="418" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="48" y="423.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">2   170 x 160 mm</text>
+<rect x="29" y="576" width="170" height="116" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
 
+<rect x="80.45" y="590.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="106.45" y="590.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="132.45" y="590.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<rect x="67.45" y="626.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="93.45" y="626.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="119.45" y="626.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="145.45" y="626.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="274.35" y="380.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="316.75" y="393.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="359.55" y="380.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="76.45" y="666.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="274.35" y="404.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="144" cy="674" r="5.2" fill="#e8eaed"/><circle cx="153.5" cy="674" r="1.65" fill="#e8eaed"/>
+<circle cx="55" cy="683.6" r="1.7" fill="#e8eaed"/>
+<circle cx="173" cy="683.6" r="1.7" fill="#e8eaed"/>
+<circle cx="55" cy="587" r="1.7" fill="#e8eaed"/>
+<circle cx="173" cy="587" r="1.7" fill="#e8eaed"/>
+<circle cx="36.5" cy="684.5" r="1.7" fill="#1a73e8"/>
+<circle cx="36.5" cy="583.5" r="1.7" fill="#1a73e8"/>
+<circle cx="191.5" cy="684.5" r="1.7" fill="#1a73e8"/>
+<circle cx="191.5" cy="583.5" r="1.7" fill="#1a73e8"/>
+<rect x="50" y="582" width="128" height="106.59" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="46" y="578" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="48" y="583.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">3   170 x 116 mm</text>
+<rect x="29" y="229" width="15" height="463" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="184" y="229" width="15" height="463" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<text x="29" y="700" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">463 mm tall</text>
+<text x="239" y="87" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Center lane</text>
+<text x="239" y="95" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 330 mm wide</text>
+<line x1="235" y1="101" x2="235" y2="227" stroke="#999" stroke-width="0.6"/>
+<text x="232" y="164" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(-90 232 164)">Aft overhead</text>
+<rect x="239.5" y="99.5" width="329" height="86" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
+<text x="404" y="118" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
+<text x="404" y="126" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">MAINT</text>
+<text x="404" y="134" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">FADEC GND PWR, BLUE PUMP OVRD, HYD LEAK MEASUREMENT VALVES</text>
+<text x="404" y="140.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">APU TEST and RESET, OXY TMR RESET, SVCE INT OVRD, AVIONICS COMPT LT</text>
+<rect x="256" y="101" width="67.25" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
+<text x="258" y="106.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">4   330 x ~87 mm (est.)</text>
+<rect x="239.5" y="186.5" width="329" height="42" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
+<text x="404" y="205" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
+<text x="404" y="213" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">ELT, CKPT DOOR, DATA LOADING</text>
+<text x="404" y="221" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ELT, CKPT DOOR, DATA LOADING</text>
+<rect x="256" y="188" width="67.25" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
+<text x="258" y="193.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">5   330 x ~43 mm (est.)</text>
+<line x1="235" y1="231" x2="235" y2="771" stroke="#999" stroke-width="0.6"/>
+<text x="232" y="501" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(-90 232 501)">Forward overhead</text>
+<rect x="239" y="229" width="330" height="203" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
 
 
-<rect x="407.15" y="379.05" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="387.95" y="408.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="429.65" y="408.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="451.45" y="380.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="496.15" y="393.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="537.45" y="380.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="537.45" y="404.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="264.35" y="250.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="306.75" y="263.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="349.55" y="250.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="264.35" y="274.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<rect x="397.15" y="249.05" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="377.95" y="278.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="419.65" y="278.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<rect x="441.45" y="250.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="486.15" y="263.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="527.45" y="250.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="314.95" y="471.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="527.45" y="274.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
 
-<rect x="359.55" y="474.95" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
 
-<rect x="408.25" y="471.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="304.95" y="341.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
 
-<rect x="452.55" y="458.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="349.55" y="344.95" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
 
+<rect x="398.25" y="341.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
 
 
+<rect x="442.55" y="328.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="497.65" y="473.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
 
-<rect x="530.05" y="465.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
 
 
+<rect x="487.65" y="343.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
 
+<rect x="520.05" y="335.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
 
-<rect x="407.65" y="504.85" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
@@ -160,11 +220,10 @@
 
 
 
+<rect x="397.65" y="374.85" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="299.65" y="538.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="327.95" y="538.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
@@ -173,70 +232,72 @@
 
 
 
+<rect x="289.65" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="317.95" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="377.95" y="538.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="407.65" y="538.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="437.85" y="538.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
-<rect x="483.15" y="538.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="511.45" y="538.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<circle cx="272" cy="552.1" r="1.7" fill="#e8eaed"/>
-<circle cx="403" cy="531.1" r="1.7" fill="#e8eaed"/>
-<circle cx="274" cy="466.35" r="1.7" fill="#e8eaed"/>
-<circle cx="421" cy="454.35" r="1.7" fill="#e8eaed"/>
-<circle cx="298" cy="380.6" r="1.7" fill="#e8eaed"/>
-<circle cx="421" cy="401.6" r="1.7" fill="#e8eaed"/>
-<circle cx="461" cy="552.1" r="1.7" fill="#e8eaed"/>
-<circle cx="552" cy="552.1" r="1.7" fill="#e8eaed"/>
-<circle cx="445" cy="486.35" r="1.7" fill="#e8eaed"/>
-<circle cx="552" cy="456.35" r="1.7" fill="#e8eaed"/>
-<circle cx="461" cy="402.6" r="1.7" fill="#e8eaed"/>
-<circle cx="529" cy="380.6" r="1.7" fill="#e8eaed"/>
-<circle cx="256.5" cy="554.5" r="1.7" fill="#1a73e8"/>
-<circle cx="256.5" cy="460.5" r="1.7" fill="#1a73e8"/>
-<circle cx="256.5" cy="366.5" r="1.7" fill="#1a73e8"/>
-<circle cx="571.5" cy="554.5" r="1.7" fill="#1a73e8"/>
-<circle cx="571.5" cy="460.5" r="1.7" fill="#1a73e8"/>
-<circle cx="571.5" cy="366.5" r="1.7" fill="#1a73e8"/>
-<rect x="267" y="375.6" width="290" height="181.5" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<line x1="426" y1="359" x2="426" y2="562" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
-<rect x="266" y="361" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="268" y="366.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">6   330 x 203 mm</text>
-<rect x="249" y="562" width="330" height="99" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
 
+<rect x="367.95" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="284.65" y="573.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="397.65" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="284.65" y="602.85" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="427.85" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="284.65" y="633.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="343.75" y="576" width="33.5" height="12" rx="1" fill="#e8eaed"/>
-<rect x="385.05" y="574.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="473.15" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="407.15" y="574.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="501.45" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="428.65" y="576" width="33.5" height="12" rx="1" fill="#e8eaed"/>
-<rect x="469.15" y="587.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="262" cy="422.1" r="1.7" fill="#e8eaed"/>
+<circle cx="393" cy="401.1" r="1.7" fill="#e8eaed"/>
+<circle cx="264" cy="336.35" r="1.7" fill="#e8eaed"/>
+<circle cx="411" cy="324.35" r="1.7" fill="#e8eaed"/>
+<circle cx="288" cy="250.6" r="1.7" fill="#e8eaed"/>
+<circle cx="411" cy="271.6" r="1.7" fill="#e8eaed"/>
+<circle cx="451" cy="422.1" r="1.7" fill="#e8eaed"/>
+<circle cx="542" cy="422.1" r="1.7" fill="#e8eaed"/>
+<circle cx="435" cy="356.35" r="1.7" fill="#e8eaed"/>
+<circle cx="542" cy="326.35" r="1.7" fill="#e8eaed"/>
+<circle cx="451" cy="272.6" r="1.7" fill="#e8eaed"/>
+<circle cx="519" cy="250.6" r="1.7" fill="#e8eaed"/>
+<circle cx="246.5" cy="424.5" r="1.7" fill="#1a73e8"/>
+<circle cx="246.5" cy="330.5" r="1.7" fill="#1a73e8"/>
+<circle cx="246.5" cy="236.5" r="1.7" fill="#1a73e8"/>
+<circle cx="561.5" cy="424.5" r="1.7" fill="#1a73e8"/>
+<circle cx="561.5" cy="330.5" r="1.7" fill="#1a73e8"/>
+<circle cx="561.5" cy="236.5" r="1.7" fill="#1a73e8"/>
+<rect x="257" y="245.6" width="290" height="181.5" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<line x1="416" y1="229" x2="416" y2="432" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
+<rect x="256" y="231" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="258" y="236.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">6   330 x 203 mm</text>
+<rect x="239" y="432" width="330" height="99" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
 
 
+<rect x="274.65" y="443.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="274.65" y="472.85" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<rect x="274.65" y="503.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="333.75" y="446" width="33.5" height="12" rx="1" fill="#e8eaed"/>
+<rect x="375.05" y="444.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<rect x="397.15" y="444.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="418.65" y="446" width="33.5" height="12" rx="1" fill="#e8eaed"/>
+<rect x="459.15" y="457.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
@@ -254,75 +315,75 @@
 
 
 
-<rect x="406.45" y="617.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="313.45" y="632.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="368.45" y="632.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="444.85" y="632.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="496.15" y="632.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="396.45" y="487.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="527.85" y="633.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<circle cx="272" cy="647.1" r="1.7" fill="#e8eaed"/>
-<circle cx="336" cy="614.1" r="1.7" fill="#e8eaed"/>
-<circle cx="272" cy="574.9" r="1.7" fill="#e8eaed"/>
-<circle cx="315" cy="577.9" r="1.7" fill="#e8eaed"/>
-<circle cx="359" cy="647.1" r="1.7" fill="#e8eaed"/>
-<circle cx="436" cy="647.1" r="1.7" fill="#e8eaed"/>
-<circle cx="552" cy="647.1" r="1.7" fill="#e8eaed"/>
-<circle cx="371" cy="593.9" r="1.7" fill="#e8eaed"/>
-<circle cx="449" cy="593.9" r="1.7" fill="#e8eaed"/>
-<circle cx="552" cy="574.9" r="1.7" fill="#e8eaed"/>
-<circle cx="256.5" cy="653.5" r="1.7" fill="#1a73e8"/>
-<circle cx="256.5" cy="569.5" r="1.7" fill="#1a73e8"/>
-<circle cx="571.5" cy="653.5" r="1.7" fill="#1a73e8"/>
-<circle cx="571.5" cy="569.5" r="1.7" fill="#1a73e8"/>
-<rect x="267" y="569.9" width="290" height="82.2" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<line x1="341" y1="562" x2="341" y2="661" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
-<rect x="266" y="564" width="45.25" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="268" y="569.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">7   330 x 99 mm</text>
-<rect x="249" y="661" width="330" height="112" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="303.45" y="502.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<circle cx="289.2" cy="688.7" r="5.2" fill="#e8eaed"/><circle cx="298.7" cy="688.7" r="1.65" fill="#e8eaed"/>
-<circle cx="367.6" cy="691.7" r="3.55" fill="#e8eaed"/>
+<rect x="358.45" y="502.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<rect x="434.85" y="502.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<circle cx="414.9" cy="691.7" r="3.55" fill="#e8eaed"/>
+<rect x="486.15" y="502.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<rect x="517.85" y="503.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<circle cx="262" cy="517.1" r="1.7" fill="#e8eaed"/>
+<circle cx="326" cy="484.1" r="1.7" fill="#e8eaed"/>
+<circle cx="262" cy="444.9" r="1.7" fill="#e8eaed"/>
+<circle cx="305" cy="447.9" r="1.7" fill="#e8eaed"/>
+<circle cx="349" cy="517.1" r="1.7" fill="#e8eaed"/>
+<circle cx="426" cy="517.1" r="1.7" fill="#e8eaed"/>
+<circle cx="542" cy="517.1" r="1.7" fill="#e8eaed"/>
+<circle cx="361" cy="463.9" r="1.7" fill="#e8eaed"/>
+<circle cx="439" cy="463.9" r="1.7" fill="#e8eaed"/>
+<circle cx="542" cy="444.9" r="1.7" fill="#e8eaed"/>
+<circle cx="246.5" cy="523.5" r="1.7" fill="#1a73e8"/>
+<circle cx="246.5" cy="439.5" r="1.7" fill="#1a73e8"/>
+<circle cx="561.5" cy="523.5" r="1.7" fill="#1a73e8"/>
+<circle cx="561.5" cy="439.5" r="1.7" fill="#1a73e8"/>
+<rect x="257" y="439.9" width="290" height="82.2" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<line x1="331" y1="432" x2="331" y2="531" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
+<rect x="256" y="434" width="45.25" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="258" y="439.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">7   330 x 99 mm</text>
+<rect x="239" y="531" width="330" height="112" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
 
-<circle cx="461.9" cy="691.7" r="3.55" fill="#e8eaed"/>
 
+<circle cx="279.2" cy="558.7" r="5.2" fill="#e8eaed"/><circle cx="288.7" cy="558.7" r="1.65" fill="#e8eaed"/>
+<circle cx="357.6" cy="561.7" r="3.55" fill="#e8eaed"/>
 
 
 
 
-<rect x="521.75" y="686.05" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="404.9" cy="561.7" r="3.55" fill="#e8eaed"/>
 
-<rect x="283.55" y="715.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="531.95" y="714.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<circle cx="451.9" cy="561.7" r="3.55" fill="#e8eaed"/>
 
 
 
 
 
+<rect x="511.75" y="556.05" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="273.55" y="585.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
+<rect x="521.95" y="584.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
@@ -354,28 +415,6 @@
 
 
 
-<rect x="316.35" y="744.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="365.75" y="744.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="408.05" y="744.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="461.9" cy="752.2" r="5.2" fill="#e8eaed"/><circle cx="471.4" cy="752.2" r="1.65" fill="#e8eaed"/>
-<rect x="496.25" y="744.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="272" cy="761.79" r="1.7" fill="#e8eaed"/>
-<circle cx="395.5" cy="761.79" r="1.7" fill="#e8eaed"/>
-<circle cx="275" cy="707.11" r="1.7" fill="#e8eaed"/>
-<circle cx="395.5" cy="679.11" r="1.7" fill="#e8eaed"/>
-<circle cx="435.5" cy="761.79" r="1.7" fill="#e8eaed"/>
-<circle cx="552" cy="761.79" r="1.7" fill="#e8eaed"/>
-<circle cx="435.5" cy="679.11" r="1.7" fill="#e8eaed"/>
-<circle cx="552" cy="679.11" r="1.7" fill="#e8eaed"/>
-<circle cx="256.5" cy="765.5" r="1.7" fill="#1a73e8"/>
-<circle cx="256.5" cy="668.5" r="1.7" fill="#1a73e8"/>
-<circle cx="571.5" cy="765.5" r="1.7" fill="#1a73e8"/>
-<circle cx="571.5" cy="668.5" r="1.7" fill="#1a73e8"/>
-<rect x="267" y="674.11" width="290" height="92.69" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<line x1="400.5" y1="661" x2="400.5" y2="773" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
-<rect x="266" y="663" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="268" y="668.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">8   330 x 112 mm</text>
-<rect x="249" y="773" width="330" height="130" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
 
 
 
@@ -385,6 +424,28 @@
 
 
 
+<rect x="306.35" y="614.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="355.75" y="614.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="398.05" y="614.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="451.9" cy="622.2" r="5.2" fill="#e8eaed"/><circle cx="461.4" cy="622.2" r="1.65" fill="#e8eaed"/>
+<rect x="486.25" y="614.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="262" cy="631.79" r="1.7" fill="#e8eaed"/>
+<circle cx="385.5" cy="631.79" r="1.7" fill="#e8eaed"/>
+<circle cx="265" cy="577.11" r="1.7" fill="#e8eaed"/>
+<circle cx="385.5" cy="549.11" r="1.7" fill="#e8eaed"/>
+<circle cx="425.5" cy="631.79" r="1.7" fill="#e8eaed"/>
+<circle cx="542" cy="631.79" r="1.7" fill="#e8eaed"/>
+<circle cx="425.5" cy="549.11" r="1.7" fill="#e8eaed"/>
+<circle cx="542" cy="549.11" r="1.7" fill="#e8eaed"/>
+<circle cx="246.5" cy="635.5" r="1.7" fill="#1a73e8"/>
+<circle cx="246.5" cy="538.5" r="1.7" fill="#1a73e8"/>
+<circle cx="561.5" cy="635.5" r="1.7" fill="#1a73e8"/>
+<circle cx="561.5" cy="538.5" r="1.7" fill="#1a73e8"/>
+<rect x="257" y="544.11" width="290" height="92.69" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<line x1="390.5" y1="531" x2="390.5" y2="643" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
+<rect x="256" y="533" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="258" y="538.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">8   330 x 112 mm</text>
+<rect x="239" y="643" width="330" height="130" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
 
 
 
@@ -392,155 +453,203 @@
 
 
 
-<rect x="271.45" y="795.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="331.45" y="795.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="361.45" y="795.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="401.45" y="795.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="449" cy="803" r="6.05" fill="#e8eaed"/>
 
-<rect x="471.45" y="795.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="509" cy="803" r="3.55" fill="#e8eaed"/>
 
 
 
 
 
 
+<rect x="261.45" y="665.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="321.45" y="665.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="351.45" y="665.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
+<rect x="391.45" y="665.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="439" cy="673" r="6.05" fill="#e8eaed"/>
 
+<rect x="461.45" y="665.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="499" cy="673" r="3.55" fill="#e8eaed"/>
 
 
-<rect x="531.45" y="795.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="279" cy="843" r="6.05" fill="#e8eaed"/>
-<circle cx="309" cy="843" r="6.05" fill="#e8eaed"/>
 
-<circle cx="339" cy="843" r="6.05" fill="#e8eaed"/>
-<circle cx="369" cy="843" r="6.05" fill="#e8eaed"/>
 
-<rect x="401.45" y="835.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="449" cy="843" r="3.55" fill="#e8eaed"/>
-<circle cx="479" cy="843" r="6.05" fill="#e8eaed"/>
 
-<circle cx="509" cy="843" r="6.05" fill="#e8eaed"/>
-<circle cx="539" cy="843" r="6.05" fill="#e8eaed"/>
-<circle cx="279" cy="883" r="6.05" fill="#e8eaed"/>
-<circle cx="309" cy="883" r="6.05" fill="#e8eaed"/>
 
-<circle cx="339" cy="883" r="6.05" fill="#e8eaed"/>
 
 
 
-<circle cx="369" cy="883" r="6.05" fill="#e8eaed"/>
-<rect x="401.45" y="875.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="449" cy="883" r="6.05" fill="#e8eaed"/>
-<circle cx="479" cy="883" r="6.05" fill="#e8eaed"/>
 
-<rect x="501.45" y="875.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<circle cx="539" cy="883" r="6.05" fill="#e8eaed"/>
-<circle cx="272" cy="860" r="1.7" fill="#e8eaed"/>
-<circle cx="418.5" cy="868" r="1.7" fill="#e8eaed"/>
-<circle cx="298" cy="797" r="1.7" fill="#e8eaed"/>
-<circle cx="393.5" cy="797" r="1.7" fill="#e8eaed"/>
-<circle cx="460.5" cy="867" r="1.7" fill="#e8eaed"/>
-<circle cx="552" cy="867" r="1.7" fill="#e8eaed"/>
-<circle cx="429.5" cy="815" r="1.7" fill="#e8eaed"/>
-<circle cx="552" cy="824" r="1.7" fill="#e8eaed"/>
-<circle cx="256.5" cy="895.5" r="1.7" fill="#1a73e8"/>
-<circle cx="256.5" cy="780.5" r="1.7" fill="#1a73e8"/>
-<circle cx="571.5" cy="895.5" r="1.7" fill="#1a73e8"/>
-<circle cx="571.5" cy="780.5" r="1.7" fill="#1a73e8"/>
-<rect x="267" y="792" width="290" height="102" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<line x1="423.5" y1="773" x2="423.5" y2="903" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
-<rect x="266" y="775" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="268" y="780.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">9   330 x 130 mm</text>
-<rect x="249" y="99" width="15" height="804" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="564" y="99" width="15" height="804" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<text x="249" y="911" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">544 mm built, ~804 mm with the planned panels</text>
-<text x="619" y="347" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Right lane</text>
-<text x="619" y="355" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Faceplates ~180 mm wide, estimated</text>
-<rect x="619.5" y="359.5" width="179" height="129" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="709" y="378" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="709" y="386" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">FLT CTL, VENTILATION, CARGO SMOKE</text>
-<text x="709" y="394" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">FLT CTL: ELAC 2, SEC 2, SEC 3, FAC 2</text>
-<text x="709" y="400.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">VENTILATION: BLOWER, EXTRACT, CAB FANS</text>
-<text x="709" y="407" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">CARGO SMOKE: SMOKE, TEST, DISCH 1 and 2</text>
-<rect x="636" y="361" width="75.5" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="638" y="366.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">10   ~180 x ~130 mm (est.)</text>
-<rect x="619.5" y="489.5" width="179" height="86" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="709" y="508" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="709" y="516" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">ENG MAN START, WIPER</text>
-<text x="709" y="524" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ENG 1 and 2 MAN START</text>
-<text x="709" y="530.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">WIPER, RAIN RPLNT</text>
-<rect x="636" y="491" width="72.75" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="638" y="496.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">11   ~180 x ~87 mm (est.)</text>
-<rect x="619" y="359" width="15" height="217" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="784" y="359" width="15" height="217" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<text x="619" y="584" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">~217 mm tall, estimated</text>
-<text x="619" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">#</text>
-<text x="629" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Panel</text>
-<text x="819" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Lane</text>
-<text x="874" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Faceplate (mm)</text>
-<text x="934" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Status</text>
-<line x1="619" y1="85.5" x2="1019" y2="85.5" stroke="#999" stroke-width="0.4"/>
-<text x="619" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">1</text>
-<text x="629" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">ADIRS</text>
-<text x="819" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Left lane</text>
-<text x="874" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">~180 x ~130</text>
-<text x="934" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="619" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">2</text>
-<text x="629" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">FLT CTL, EVAC, EMER ELEC PWR, GPWS</text>
-<text x="819" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Left lane</text>
-<text x="874" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">~180 x ~173</text>
-<text x="934" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="619" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">3</text>
-<text x="629" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">RCDR, OXYGEN, CALLS, WIPER</text>
-<text x="819" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Left lane</text>
-<text x="874" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">~180 x ~173</text>
-<text x="934" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="619" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">4</text>
-<text x="629" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">MAINT</text>
-<text x="819" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
-<text x="874" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~87</text>
-<text x="934" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="619" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">5</text>
-<text x="629" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">3rd ACP, ELT, CKPT DOOR, DATA LOADING</text>
-<text x="819" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
-<text x="874" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~173</text>
-<text x="934" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="619" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">6</text>
-<text x="629" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FIRE, HYD and FUEL panel</text>
-<text x="819" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="874" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 203</text>
-<text x="934" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="619" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">7</text>
-<text x="629" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead ELEC panel</text>
-<text x="819" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="874" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 99</text>
-<text x="934" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="619" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">8</text>
-<text x="629" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead AIR COND panel</text>
-<text x="819" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="874" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 112</text>
-<text x="934" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="619" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">9</text>
-<text x="629" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead lights panel</text>
-<text x="819" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="874" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 130</text>
-<text x="934" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="619" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">10</text>
-<text x="629" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">FLT CTL, VENTILATION, CARGO SMOKE</text>
-<text x="819" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Right lane</text>
-<text x="874" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">~180 x ~130</text>
-<text x="934" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="619" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">11</text>
-<text x="629" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">ENG MAN START, WIPER</text>
-<text x="819" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Right lane</text>
-<text x="874" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">~180 x ~87</text>
-<text x="934" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="15" y="925" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Planned sizes are estimates, from the lights panel: each row of controls as tall as one of its 3 (130 mm), and a side lane as wide as 5 controls 30 mm apart, 20 mm from its sides (160 mm). A panel takes its own size once it is described.</text>
-<text x="15" y="932" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">The forward overhead&#x27;s lanes line up at its top; the aft overhead&#x27;s panels go above the center lane, on its rails. Not counted: the circuit breaker panels (CB PNL).</text>
+<rect x="521.45" y="665.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="269" cy="713" r="6.05" fill="#e8eaed"/>
+<circle cx="299" cy="713" r="6.05" fill="#e8eaed"/>
+
+<circle cx="329" cy="713" r="6.05" fill="#e8eaed"/>
+<circle cx="359" cy="713" r="6.05" fill="#e8eaed"/>
+
+<rect x="391.45" y="705.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="439" cy="713" r="3.55" fill="#e8eaed"/>
+<circle cx="469" cy="713" r="6.05" fill="#e8eaed"/>
+
+<circle cx="499" cy="713" r="6.05" fill="#e8eaed"/>
+<circle cx="529" cy="713" r="6.05" fill="#e8eaed"/>
+<circle cx="269" cy="753" r="6.05" fill="#e8eaed"/>
+<circle cx="299" cy="753" r="6.05" fill="#e8eaed"/>
+
+<circle cx="329" cy="753" r="6.05" fill="#e8eaed"/>
+
+
+
+<circle cx="359" cy="753" r="6.05" fill="#e8eaed"/>
+<rect x="391.45" y="745.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="439" cy="753" r="6.05" fill="#e8eaed"/>
+<circle cx="469" cy="753" r="6.05" fill="#e8eaed"/>
+
+<rect x="491.45" y="745.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+<circle cx="529" cy="753" r="6.05" fill="#e8eaed"/>
+<circle cx="262" cy="730" r="1.7" fill="#e8eaed"/>
+<circle cx="408.5" cy="738" r="1.7" fill="#e8eaed"/>
+<circle cx="288" cy="667" r="1.7" fill="#e8eaed"/>
+<circle cx="383.5" cy="667" r="1.7" fill="#e8eaed"/>
+<circle cx="450.5" cy="737" r="1.7" fill="#e8eaed"/>
+<circle cx="542" cy="737" r="1.7" fill="#e8eaed"/>
+<circle cx="419.5" cy="685" r="1.7" fill="#e8eaed"/>
+<circle cx="542" cy="694" r="1.7" fill="#e8eaed"/>
+<circle cx="246.5" cy="765.5" r="1.7" fill="#1a73e8"/>
+<circle cx="246.5" cy="650.5" r="1.7" fill="#1a73e8"/>
+<circle cx="561.5" cy="765.5" r="1.7" fill="#1a73e8"/>
+<circle cx="561.5" cy="650.5" r="1.7" fill="#1a73e8"/>
+<rect x="257" y="662" width="290" height="102" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<line x1="413.5" y1="643" x2="413.5" y2="773" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
+<rect x="256" y="645" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="258" y="650.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">9   330 x 130 mm</text>
+<rect x="239" y="99" width="15" height="674" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="554" y="99" width="15" height="674" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<text x="239" y="781" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">544 mm built, ~674 mm with the planned panels</text>
+<text x="609" y="217" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Right lane</text>
+<text x="609" y="225" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 170 mm wide</text>
+<rect x="609.5" y="229.5" width="169" height="129" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
+<text x="694" y="248" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
+<text x="694" y="256" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">3rd ACP</text>
+<text x="694" y="264" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">transmission keys, RESET, ON VOICE, INT/RAD</text>
+<text x="694" y="270.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">reception knobs, VHF to PA</text>
+<text x="694" y="277" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">reception knobs, VOR to ADF</text>
+<rect x="626" y="231" width="72.75" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
+<text x="628" y="236.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">10   170 x ~130 mm (est.)</text>
+<rect x="609" y="359" width="170" height="196" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+
+<rect x="647.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="673.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="699.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="725.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+
+<rect x="634.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="660.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="686.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="712.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="738.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+
+<rect x="645.45" y="449.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="677.45" y="449.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+<rect x="725.45" y="449.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+
+<rect x="673.45" y="487.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="699.45" y="487.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+
+
+
+
+<circle cx="664" cy="537" r="5.2" fill="#e8eaed"/><circle cx="673.5" cy="537" r="1.65" fill="#e8eaed"/>
+
+<rect x="716.45" y="529.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="635" cy="546.6" r="1.7" fill="#e8eaed"/>
+<circle cx="753" cy="546.6" r="1.7" fill="#e8eaed"/>
+<circle cx="635" cy="460.8" r="1.7" fill="#e8eaed"/>
+<circle cx="753" cy="460.8" r="1.7" fill="#e8eaed"/>
+<circle cx="635" cy="375" r="1.7" fill="#e8eaed"/>
+<circle cx="753" cy="375" r="1.7" fill="#e8eaed"/>
+<circle cx="616.5" cy="547.5" r="1.7" fill="#1a73e8"/>
+<circle cx="616.5" cy="457" r="1.7" fill="#1a73e8"/>
+<circle cx="616.5" cy="366.5" r="1.7" fill="#1a73e8"/>
+<circle cx="771.5" cy="547.5" r="1.7" fill="#1a73e8"/>
+<circle cx="771.5" cy="457" r="1.7" fill="#1a73e8"/>
+<circle cx="771.5" cy="366.5" r="1.7" fill="#1a73e8"/>
+<rect x="630" y="370" width="128" height="181.59" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="626" y="361" width="50.75" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="628" y="366.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">11   170 x 196 mm</text>
+<rect x="609" y="229" width="15" height="326" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="764" y="229" width="15" height="326" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<text x="609" y="563" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">196 mm built, ~326 mm with the planned panels</text>
+<text x="609" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">#</text>
+<text x="624.8" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Panel</text>
+<text x="832" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Lane</text>
+<text x="873.9" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Faceplate (mm)</text>
+<text x="924.5" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Status</text>
+<line x1="609" y1="85.5" x2="1001.2" y2="85.5" stroke="#999" stroke-width="0.4"/>
+<text x="609" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">1</text>
+<text x="624.8" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead ADIRS and FLT CTL panel</text>
+<text x="832" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
+<text x="873.9" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 187</text>
+<text x="924.5" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="609" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">2</text>
+<text x="624.8" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead EVAC, EMER ELEC PWR, GPWS and RCDR panel</text>
+<text x="832" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
+<text x="873.9" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 160</text>
+<text x="924.5" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="609" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">3</text>
+<text x="624.8" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead OXYGEN, CALLS and WIPER panel</text>
+<text x="832" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
+<text x="873.9" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 116</text>
+<text x="924.5" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="609" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">4</text>
+<text x="624.8" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">MAINT</text>
+<text x="832" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
+<text x="873.9" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~87</text>
+<text x="924.5" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="609" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">5</text>
+<text x="624.8" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">ELT, CKPT DOOR, DATA LOADING</text>
+<text x="832" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
+<text x="873.9" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~43</text>
+<text x="924.5" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="609" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">6</text>
+<text x="624.8" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FIRE, HYD and FUEL panel</text>
+<text x="832" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="873.9" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 203</text>
+<text x="924.5" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="609" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">7</text>
+<text x="624.8" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead ELEC panel</text>
+<text x="832" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="873.9" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 99</text>
+<text x="924.5" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="609" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">8</text>
+<text x="624.8" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead AIR COND panel</text>
+<text x="832" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="873.9" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 112</text>
+<text x="924.5" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="609" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">9</text>
+<text x="624.8" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead lights panel</text>
+<text x="832" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="873.9" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 130</text>
+<text x="924.5" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="609" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">10</text>
+<text x="624.8" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">3rd ACP</text>
+<text x="832" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Right lane</text>
+<text x="873.9" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">170 x ~130</text>
+<text x="924.5" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="609" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">11</text>
+<text x="624.8" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FLT CTL, CARGO SMOKE, VENTILATION, ENG and WIPER panel</text>
+<text x="832" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Right lane</text>
+<text x="873.9" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 196</text>
+<text x="924.5" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="15" y="795" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Planned heights are estimates, from the lights panel: each row of controls as tall as one of its 3 (130 mm). A panel takes its own size once it is described.</text>
+<text x="15" y="802" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">The forward overhead&#x27;s lanes line up at its top; the aft overhead&#x27;s panels go above the center lane, on its rails. Not counted: the circuit breaker panels (CB PNL).</text>
 </svg>

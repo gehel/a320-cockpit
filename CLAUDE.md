@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-3D-printed panels and their backing PCBs for a home A320 cockpit simulator. The overhead panel's center column is described (see Panels below). A 3 mm OpenSCAD faceplate holds toggle switches, potentiometers, rotary selectors and Korry pushbuttons, and a PCB fixed behind it carries them. The panels stack on two rails, aluminium profiles behind their sides.
+3D-printed panels and their backing PCBs for a home A320 cockpit simulator. The overhead panel's forward lanes are described: the center lane and the two side lanes (see Panels below). A 3 mm OpenSCAD faceplate holds toggle switches, potentiometers, rotary selectors and Korry pushbuttons, and a PCB fixed behind it carries them. The panels stack on two rails, aluminium profiles behind their sides.
 
 The goal is one abstract Python description per panel (a list of positioned components with labels, e.g. `panel/overhead/lights/__init__.py`) that generates as much as possible of both the faceplate and the KiCad project. Today the faceplate (cut in pieces that fit the printer), the schematic and the board's placement are generated; the board is routed by hand in KiCad.
 
@@ -19,6 +19,8 @@ The tree is organized by panel, following the cockpit's own grouping (`panel/<ar
 - `<project>.scad`: the whole faceplate, generated, to preview it.
 - `print/`: the faceplate's pieces (`<project>-left.scad`, `-right.scad`), generated, each fitting the Prusa MK3S bed: what gets printed.
 - `pcb/`: the KiCad project for the PCB mounted behind the faceplate. The schematic, the board (parts placed, not routed) and `io-map.md` (the MobiFlight input and output numbers) are generated; routing is done in KiCad.
+
+The side lanes' panels share `panel/overhead/side.py`: their width and the grid their small panels are laid out on.
 
 An area's package can describe how its panels stack: `panel/overhead/lanes.py` gives the overhead's lanes, left, center and right, each a stack of panels on its own two rails, top to bottom: the built panels (their `PANEL`s) and the planned ones (see Panels). `python -m panel.overhead` draws them side by side, to scale, to `panel/overhead/overview.svg`, with a table of every panel's faceplate size; the planned ones are hatched and marked as estimated.
 
@@ -161,7 +163,7 @@ Lint workflow changes with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/ac
 
 1. **Faceplate cuts** (`faceplate_cuts`): straight vertical cuts through the whole plate, strips included, as close to equal pieces as possible, outside every keepout grown by 1 mm. Each piece fits `PRINT_BED` (Prusa MK3S, 250 × 210 mm) less `PRINT_MARGIN`: every panel is cut once.
 2. **Rail screws** (`rail_screws`): down each side, on the rails' slots (see Faceplate generation). Each piece is screwed to the rail behind its outer side.
-3. **Board size.** The boards of panels as wide span the same columns (`board_columns(width)` in `panel.py`: the union of those panels' front parts), so the center lane's boards are all 290 mm wide; they must stay clear of the rails. Each is as tall as its front parts need, grown 5 mm at a time while the rest doesn't fit, and stays 3 mm inside the faceplate's top and bottom.
+3. **Board size.** The boards of panels as wide span the same columns (`board_columns(width)` in `panel.py`: the union of those panels' front parts), so the center lane's boards are all 290 mm wide and the side lanes' 128 mm; they must stay clear of the rails. Each is as tall as its front parts need, grown 5 mm at a time while the rest doesn't fit, and stays 3 mm inside the faceplate's top and bottom.
 4. **Screws** (`_screws`): at least 3 per faceplate piece, near the corners of the board behind it (and every `SCREW_PITCH` along long edges), moved to the nearest spot clear of the faceplate's holes, labels and lines and of the board's front parts. The board holds the pieces together. The standoffs are `board_gap` (12 mm) long.
 5. **Backlight** (`_leds`): one LED per `pitch` cell, moved to the nearest free spot of its cell, chained into strings snaking through the rows. LEDs past a whole number of strings are dropped.
 6. **Back parts** (`_place_back`): everything without a position, flipped onto the back as KiCad flips footprints. In circuit order, each goes to the free 1.27 mm grid point closest to its `near` part, or to the centroid of the parts it shares signal nets with.
@@ -209,7 +211,7 @@ Shared by every board; `README.md` there lists sources and licenses.
 
 ## Panels
 
-The overhead panel's center column, top to bottom, every panel drawn 310 mm wide, on a 330 mm faceplate (the strips over the rails):
+The overhead's center lane, top to bottom, every panel drawn 310 mm wide, on a 330 mm faceplate (the strips over the rails):
 
 | Package | Panels | Size (mm) |
 | --- | --- | --- |
@@ -218,16 +220,27 @@ The overhead panel's center column, top to bottom, every panel drawn 310 mm wide
 | `panel.overhead.air_cond` | AIR COND | 310 × 112 |
 | `panel.overhead.lights` | ANTI ICE and CABIN PRESS; EXT LT, APU, INT LT and SIGNS | 310 × 130 |
 
+The side lanes, beside it, each on its own rails, every panel drawn 150 mm wide, on a 170 mm faceplate:
+
+| Package | Lane | Panels | Size (mm) |
+| --- | --- | --- | --- |
+| `panel.overhead.adirs` | left | ADIRS, a blank strip, FLT CTL (ELAC 1, SEC 1, FAC 1) | 150 × 187 |
+| `panel.overhead.gpws` | left | EVAC, EMER ELEC PWR, GPWS, RCDR | 150 × 160 |
+| `panel.overhead.calls` | left | OXYGEN, CALLS; RAIN RPLNT and WIPER | 150 × 116 |
+| `panel.overhead.cargo_smoke` | right | FLT CTL (ELAC 2, SEC 2, SEC 3, FAC 2), CARGO SMOKE, VENTILATION, ENG MAN START; WIPER and RAIN RPLNT | 150 × 196 |
+
 - In the cockpit, FIRE, HYD, FUEL, ELEC and AIR COND each span the column; ANTI ICE and CABIN PRESS sit side by side, merged in the lights panel. FIRE, HYD and FUEL are stacked into one panel, so the column takes four panels.
-- The side columns (ADIRS, FLT CTL, CALLS…) and the higher panels (circuit breakers, MAINT…) are deliberately not done yet. They are planned in `panel/overhead/lanes.py`. The side lanes are stacks of their own, beside the center lane, on their own rails and narrower: 160 mm drawn (180 mm faceplates), estimated as five controls in a row at the lights panel's 30 mm pitch. The aft overhead's panels go above the center lane, on its rails. Each `planned(title, rows, controls, width)` lists what its rows hold (counted on the reference pages) and is estimated as tall as as many rows of the lights panel (130 mm for 3). Describe one, then replace its `planned` with its `PANEL`: tests check every overhead panel is in a lane once, and that the overview is up to date.
-- Layouts follow the reference pictures on the aviationhunt.com A320 panel pages linked from `TODO.md`, scaled to 310 mm: positions are picture pixels converted by an `at(px, py)` function (AIR COND lists the converted millimetres). Synoptics, vertical panel names, boxed and bracketed labels are copied from the pictures. Our Korry switches are smaller than the real ones, so labels sit at the pictures' positions rather than against the switches.
+- The side lanes are a little less than half as wide as the center one in the A320 (the aviationhunt.com cockpit picture). Ours are 150 mm as drawn (`side.WIDTH`): the narrowest that takes GPWS's and CARGO SMOKE's five Korrys in a row, 26 mm apart (`side.PITCH`; a Korry's footprint is 22 mm wide), close to the A320's proportions. Each side panel stacks the A320's small panels top to bottom, as in the lane, each a section: its name on top, a row of controls (`side.columns`), a line under it. ADIRS has the A320's blank strip under it; the GPWS and right lane panels' sections are 2 mm taller than the grid's. Both leave their boards room for the I/O map: these narrow boards are dense, and the I/O map is what runs out of room first.
+- On the side panels, guarded pushbuttons are plain Korrys (guards aren't modeled), round pushbuttons (tests, CVR ERASE, CALLS, RAIN RPLNT) Korrys without lights (`legends=(None, None)`), and the lights without a switch (ON BAT, PASSENGER SYS ON, the cargo SMOKE lights) Korrys, their push contact unused.
+- Still planned, in `panel/overhead/lanes.py`: the 3rd audio control panel, at the top of the right lane, and the aft overhead's panels (MAINT; ELT, CKPT DOOR, DATA LOADING), above the center lane, on its rails. Each `planned(title, rows, controls, width)` lists what its rows hold (counted on the reference pages) and is estimated as tall as as many rows of the lights panel (130 mm for 3). The circuit breaker panels are left out. Describe one, then replace its `planned` with its `PANEL`: tests check every overhead panel is in a lane once, and that the overview is up to date.
+- The center lane's layouts follow the reference pictures on the aviationhunt.com A320 panel pages linked from `TODO.md`, scaled to 310 mm: positions are picture pixels converted by an `at(px, py)` function (AIR COND lists the converted millimetres). Synoptics, vertical panel names, boxed and bracketed labels are copied from the pictures. Our Korry switches are smaller than the real ones, so labels sit at the pictures' positions rather than against the switches.
 - Not modeled yet: guards (ENG and APU FIRE, RAT MAN ON, BLUE ELEC PUMP, IDG, RAM AIR), the large FIRE pushbuttons and the round TEST pushbuttons (all Korry switches here).
-- Boards: all 290 mm wide (x = 8 to 298), placed but not routed. Each faceplate is cut in two near its middle, between holes and labels.
+- Boards: the center lane's 290 mm wide (x = 8 to 298), the side lanes' 128 mm (x = 11 to 139), placed but not routed. Each center faceplate is cut in two near its middle, between holes and labels; the side faceplates print whole.
 - Preview a faceplate without a slicer: `openscad --render --projection=ortho --camera=0,0,0,0,0,0,0 --viewall --autocenter --imgsize=2000,1300 -o top.png <project>.scad`, with the same Docker image and `--backend=manifold`. Compare it with the reference picture.
 
 ## Controller board (`panel/commons/controller/`)
 
-An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with a port for each panel in `PANELS`. Each port mirrors its panel's cables: same connectors, same pinouts. `python -m panel.commons.controller` writes its schematic, its board and `pin-map.md`, the Arduino pin behind each cable line, to `pcb/`. Generating it imports the panels, so regenerate it after changing a panel's cables.
+An Arduino Mega 2560 Pro (socket footprint) that MobiFlight runs on, with a port for each panel in `PANELS`: the center lane's four. The side lanes' panels aren't on it: their ports need 6 more digital pins and 2 more PWM pins each, and the Arduino has 10 digital and 4 PWM pins left, enough for one. Each port mirrors its panel's cables: same connectors, same pinouts. `python -m panel.commons.controller` writes its schematic, its board and `pin-map.md`, the Arduino pin behind each cable line, to `pcb/`. Generating it imports the panels, so regenerate it after changing a panel's cables.
 
 - Port pins (`port_pins`): only the lines a panel uses get a pin, in port order: chain and display lines on digital pins from D22 up (then D14–D21), dimming lines on PWM pins from D2 up, pots on analog pins from A0 up. D0/D1 (USB serial) aren't used. `pin-map.md` lists the pins left free, for inputs MobiFlight can't read through shift registers, such as encoders.
 - Power: the Arduino runs from USB, and its 5V pin is left unconnected. A 12 V barrel jack feeds the panels' 12 V connectors and a Murata OKI-78SR-5/1.5 switching regulator. The regulator powers the ribbons' +5 V, because four panels' Korry LEDs draw about 0.9 A, more than USB can supply. If the 12 V supply is off while USB is on, the Arduino drives unpowered chips.

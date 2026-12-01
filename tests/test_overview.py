@@ -8,8 +8,8 @@ import pytest
 from panel.commons.layout import PRINT_BED, PRINT_MARGIN
 from panel.commons.overview import PLANNED_MARK, PLANNED_STATUS, Section, Stack, faceplate_size
 from panel.commons.panel import all_panels
-from panel.overhead import lights
-from panel.overhead.lanes import CENTER, LEFT, OVERHEAD, OVERVIEW, RIGHT, ROW_HEIGHT, SIDE_WIDTH
+from panel.overhead import lights, side
+from panel.overhead.lanes import CENTER, LEFT, OVERHEAD, OVERVIEW, RIGHT, ROW_HEIGHT
 
 
 def test_overview_is_up_to_date() -> None:
@@ -32,10 +32,10 @@ def test_planned_panels_are_estimated_by_their_rows_and_fit_the_bed() -> None:
         assert panel.controls > 0
 
 
-def test_side_lanes_are_narrower_and_estimated_the_center_one_is_built() -> None:
-    assert CENTER.width == lights.PANEL.width and not CENTER.estimated
-    assert LEFT.width == RIGHT.width == SIDE_WIDTH < CENTER.width
-    assert LEFT.estimated and RIGHT.estimated
+def test_side_lanes_are_narrower_than_the_center_one() -> None:
+    assert CENTER.width == lights.PANEL.width
+    assert LEFT.width == RIGHT.width == side.WIDTH < CENTER.width
+    assert not any(stack.estimated for stack in OVERHEAD.stacks)
 
 
 def test_lanes_line_up_on_the_forward_overhead_the_aft_panels_above_the_center() -> None:
