@@ -374,7 +374,7 @@ class _Occupancy:
         return s[j1][i1] - s[j0][i1] - s[j1][i0] + s[j0][i0] == 0
 
 
-class _Back:
+class BackSide:
     """The back of the board, filling up: free spots for parts and text.
 
     Parts stay clear of the front parts' keepouts: through-hole pins come out on
@@ -428,7 +428,7 @@ def _place_supports(circuit: PanelCircuit, board: Box, footprints: Footprints) -
     """
     spots = {part.ref: front_spot(part) for part in circuit.parts if part.position}
     boxes = {ref: keepout(part, spots[ref], footprints) for part in circuit.parts if (ref := part.ref) in spots}
-    back = _Back(board, list(boxes.values()), [])
+    back = BackSide(board, list(boxes.values()), [])
     placed: dict[str, tuple[Part, Spot, Box]] = {}
     for part in circuit.parts:
         if part.footprint and part.ref not in spots and part.near in spots:
@@ -442,7 +442,7 @@ def _place_supports(circuit: PanelCircuit, board: Box, footprints: Footprints) -
 
 def _place_back(
     circuit: PanelCircuit,
-    back: _Back,
+    back: BackSide,
     spots: dict[str, Spot],
     boxes: dict[str, Box],
     footprints: Footprints,
@@ -535,7 +535,7 @@ def lay_out(
             if part.ref in spots
             for box in silk_keepouts(part, spots[part.ref], footprints)
         ]
-        back = _Back(board, list(boxes.values()), through)
+        back = BackSide(board, list(boxes.values()), through)
         # The supports, as placed before the backlight: the same parts, their references unchanged by its LEDs
         parts = {part.ref: part for part in circuit.parts}
         for ref, (support, spot, box) in supports.items():

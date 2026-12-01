@@ -589,7 +589,8 @@ class SilkBlock:
 def map_blocks(circuit: PanelCircuit, max_lines: int = SILK_LINES) -> list[SilkBlock]:
     """The MobiFlight I/O map in short blocks of text for the silkscreen: inputs, outputs, displays and pots.
 
-    A section longer than `max_lines` entries is split in several blocks, each with the section's title.
+    The controller board prints them, under the panel's port. A section longer than `max_lines` entries is split
+    in several blocks, each with the section's title.
     """
     return [block for block in _silk_blocks(circuit, max_lines) if not block.lines[0].endswith(' CABLE')]
 

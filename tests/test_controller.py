@@ -2,10 +2,21 @@ from pathlib import Path
 
 from schematic_nets import read_nets
 
-from panel.commons.controller import PCB_DIR, PROJECT, board, circuit, pin_map, port_pins, ports
-from panel.commons.electronics import POTS, PWM_LINES
+from panel.commons.controller import (
+    DIMMING_PINS,
+    HEADERS,
+    PCB_DIR,
+    PROJECT,
+    board,
+    circuit,
+    pin_map,
+    port_header,
+    port_pins,
+    ports,
+)
+from panel.commons.electronics import FOOTPRINTS, POTS, PWM_LINES
 from panel.commons.geometry import Box
-from panel.commons.kicad.board import write_board
+from panel.commons.kicad.board import text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import write_schematic
 from panel.commons.kicad.symbols import Libraries
@@ -13,12 +24,28 @@ from panel.commons.kicad.symbols import Libraries
 MEGA_PWM = {f'D{n}' for n in (*range(2, 14), 44, 45, 46)}
 
 
-def test_every_line_has_its_own_arduino_pin() -> None:
+def test_every_line_has_its_own_arduino_pin_but_the_shared_dimming_lines() -> None:
     pins = port_pins()
-    assert len(set(pins.values())) == len(pins)
+    own = [pin for (_, line), pin in pins.items() if line not in PWM_LINES]
+    assert len(set(own)) == len(own) and set(own).isdisjoint(DIMMING_PINS.values())
+    assert {pin for (_, line), pin in pins.items() if line in PWM_LINES} == set(DIMMING_PINS.values())
     arduino = {pin.number for pin in Libraries()['arduino-library:Clone_Mega2560_Pro_Socket'].pins}
     assert set(pins.values()) <= arduino
-    assert {'D0', 'D1'}.isdisjoint(pins.values())  # USB serial
+    assert {'D0', 'D1', 'D13'}.isdisjoint(pins.values())  # USB serial, the module's LED
+
+
+def test_each_port_takes_adjacent_pins() -> None:
+    """A port's digital pins are a run of one header, in the order they sit in; its pots, adjacent analog pins."""
+    pins = port_pins()
+    for port in ports():
+        digital = [pins[port.number, line] for line in port.own_lines if line not in POTS]
+        header = HEADERS[port_header(port.number)]
+        start = header.index(digital[0])
+        assert header[start : start + len(digital)] == digital, port.number
+        analog = [int(pins[port.number, line][1:]) for line in port.own_lines if line in POTS]
+        assert analog == list(range(analog[0], analog[0] + len(analog))) if analog else True
+    # The ports alternate between the headers
+    assert [port_header(port.number) for port in ports()] == [0, 1, 0, 1]
 
 
 def test_only_the_lines_panels_use_get_a_pin() -> None:
@@ -27,6 +54,7 @@ def test_only_the_lines_panels_use_get_a_pin() -> None:
 
 
 def test_dimming_lines_are_on_pwm_pins_and_pots_on_analog_pins() -> None:
+    assert set(DIMMING_PINS.values()) <= MEGA_PWM
     for (_, line), pin in port_pins().items():
         if line in PWM_LINES:
             assert pin in MEGA_PWM
@@ -34,21 +62,42 @@ def test_dimming_lines_are_on_pwm_pins_and_pots_on_analog_pins() -> None:
             assert pin.startswith('A')
 
 
-def test_port_connectors_mirror_the_panel_cables() -> None:
-    board = circuit()
-    nets = board.nets()
-    connectors = iter(part for part in board.parts if part.section == 'Ports')
+def test_port_connectors_mirror_the_panel_cables_through_series_resistors() -> None:
+    """Each line from its Arduino pin, through its own resistor, to its pin of the port's connector: the shared
+    dimming lines through one each, to every port."""
+    controller = circuit()
+    nets = controller.nets()
+    parts = {part.ref: part for part in controller.parts}
+    connectors = iter(part for part in controller.parts if part.section == 'Ports')
     for port in ports():
         for cable in port.cables:
             connector = next(connectors)
             assert connector.lib_id == cable.lib_id
             for pin, line in cable.pinout.items():
-                if line in cable.signals:
-                    net = f'P{port.number}_{line}'
-                    assert connector.nets[pin] == net
-                    assert ('A1', port_pins()[port.number, line]) in nets[net]
-                else:
-                    assert connector.nets[pin] == line
+                if line not in cable.signals:
+                    assert connector.nets[pin] == line  # power
+                    continue
+                net = connector.nets[pin]
+                assert net == (line if line in PWM_LINES else f'P{port.number}_{line}')
+                (resistor,) = [ref for ref, n in nets[net] if parts[ref].lib_id == 'Device:R']
+                assert parts[resistor].value == '4.7k' and parts[resistor].footprint == FOOTPRINTS['resistor']
+                assert parts[resistor].nets['2'] == net
+                assert ('A1', port_pins()[port.number, line]) in nets[parts[resistor].nets['1']]
+
+
+def test_the_arduino_runs_from_usb_and_the_12v_input_is_protected() -> None:
+    controller = circuit()
+    parts = {part.ref: part for part in controller.parts}
+    libraries = Libraries()
+    arduino = parts['A1']
+    five_volts = [pin.number for pin in libraries[arduino.lib_id].pins if pin.name.startswith('5V')]
+    assert five_volts and not [pin for pin in five_volts if pin in arduino.nets]  # never the panels' 5 V
+    # Jack, resettable fuse, Schottky diode (anode in), then the 12 V rail, a TVS diode across it
+    jack = next(part for part in controller.parts if part.value == '12V in')
+    assert parts['F1'].nets == {'1': jack.nets['1'], '2': '12V_FUSED'}
+    assert parts['D1'].nets == {'2': '12V_FUSED', '1': '+12V'}
+    assert parts['D2'].lib_id == 'Device:D_TVS' and set(parts['D2'].nets.values()) == {'+12V', 'GND'}
+    assert parts['U1'].nets['1'] == '+12V' and parts['U1'].nets['3'] == '+5V'
 
 
 def test_generated_files_are_up_to_date(tmp_path: Path) -> None:
@@ -84,11 +133,41 @@ def test_schematic_has_the_circuit_connectivity() -> None:
     assert nets == {net: set(pins) for net, pins in circuit().nets().items()}
 
 
-def test_pin_map_is_printed_on_the_back() -> None:
+def test_connectors_sit_by_their_pins() -> None:
+    """Each port's connectors and resistors on its pins' side of the Arduino, its pins' header."""
     controller = circuit()
-    texts = [text for text in board(controller).texts if text.back]
+    layout = board(controller)
+    arduino_y = layout.placements['A1'].y
+    for port in ports():
+        refs = [p.ref for p in controller.parts if p.value.startswith(f'P{port.number} ')]
+        refs += [p.ref for p in controller.parts if p.fields.get('Port') == f'P{port.number}']
+        above = port_header(port.number) == 1
+        assert all((layout.placements[ref].y < arduino_y) == above for ref in refs), port.number
+
+
+def test_pin_map_and_io_maps_are_printed_on_the_back_clear_of_pads() -> None:
+    controller = circuit()
+    layout = board(controller)
+    footprints = Footprints()
+    texts = [text for text in layout.texts if text.back]
     printed = '\n'.join(text.text for text in texts)
     for (number, line), pin in port_pins().items():
         assert f'{line} {pin}' in printed, (number, line)
-    # Read from the back, P1 comes first: rightmost from the front
-    assert [text.text.split()[0] for text in sorted(texts, key=lambda t: -t.x)] == ['P1', 'P2', 'P3', 'P4']
+    for port in ports():
+        for block in port.io_map:
+            assert '\n'.join(block) in printed, block[0]
+    # Each block within the board, clear of the others and of the pads that come through
+    left, top, right, bottom = layout.outline
+    pads = [
+        box.shift(layout.placements[part.ref].x, layout.placements[part.ref].y)
+        for part in controller.parts
+        if part.footprint
+        for box in footprints[part.footprint].through
+    ]
+    areas = []
+    for text in texts:
+        width, height = text_extent(text.text.split('\n'), text.size)
+        areas.append(Box(text.x - width, text.y, text.x, text.y + height))
+    for i, area in enumerate(areas):
+        assert Box(left, top, right, bottom).contains(area)
+        assert not [other for other in areas[i + 1 :] + pads if other.overlaps(area)], texts[i].text.split('\n')[0]
