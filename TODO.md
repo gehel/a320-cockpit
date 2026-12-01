@@ -1,4 +1,4 @@
 * [ ] upgrade to Kicad 10.x
-* [ ] create other panels, based on https://www.aviationhunt.com/a320-cockpit-panels/#overhead
+* [ ] create the planned panels, listed in `panel/overhead/lanes.py`: the aft overhead's (MAINT; ELT, CKPT DOOR, DATA LOADING) and the 3rd audio control panel, based on https://www.aviationhunt.com/a320-cockpit-panels/#overhead
 * [ ] rotary selectors: the Lorlin CK's body is 12.8 mm tall (its datasheet, as in our 3D model), more than the 12 mm `board_gap` under the faceplate. Measure ours, then pick a shorter switch, or make room for it
-* [ ] controller: wire the side lanes' four panels. The Arduino has pins for one more port (10 digital, 4 PWM left; a port takes 6 and 2): a second controller for the side lanes, or dimming lines shared by every panel
+* [ ] controller: wire the side lanes' four panels. Each takes 6 pins (an input chain and its LED chain; the dimming lines are shared): 24, more than the 20 digital pins left, and their TLC5917s would bring the Arduino's USB draw to about 530 mA at most, past a USB 2 port's 500 mA. Check MobiFlight's limits on shift register devices too: a second controller for the side lanes may be simpler
