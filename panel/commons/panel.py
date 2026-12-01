@@ -83,7 +83,7 @@ class Panel:
 
     def layout(self) -> Layout:
         if self._layout is None:
-            self._layout = lay_out(self.plate, self.components, board_columns(), self.build, self.backlight)
+            self._layout = lay_out(self.plate, self.components, board_columns(self.width), self.build, self.backlight)
         return self._layout
 
     def circuit(self) -> PanelCircuit:
@@ -116,12 +116,13 @@ class Panel:
 
 
 @cache
-def board_columns() -> tuple[float, float]:
-    """The x range of every panel's board: as wide as the widest panel needs, between the rails they all share."""
-    panels = all_panels()
-    widths = {panel.width for panel in panels}
-    if len(widths) > 1:
-        raise ValueError(f'the panels share their rails, so they must all be as wide: they are {sorted(widths)} mm')
+def board_columns(width: int) -> tuple[float, float]:
+    """The x range of the boards of the panels `width` mm wide: as wide as the widest of them needs, between the rails.
+
+    The panels of a lane are all as wide, on the same rails, so their boards are too: the center lane's, or a side
+    lane's.
+    """
+    panels = [panel for panel in all_panels() if panel.width == width]
     footprints = Footprints()
     spans = [front_span([part for part in panel.build().parts if part.position], footprints) for panel in panels]
     return columns(spans, panels[0].plate)

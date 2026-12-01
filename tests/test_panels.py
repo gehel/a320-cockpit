@@ -87,15 +87,16 @@ def test_each_faceplate_piece_is_screwed_to_the_board(panel: Panel) -> None:
             assert not [box for box in keepouts if box.overlaps(Box.around(x, y, 3.3))]
 
 
-def test_boards_share_their_columns_and_fit_behind_the_faceplate(panel: Panel) -> None:
+def test_boards_of_panels_as_wide_share_their_columns_and_fit_behind_the_faceplate(panel: Panel) -> None:
     board = panel.layout().board
-    assert (board.min_x, board.max_x) == (PANELS[0].layout().board.min_x, PANELS[0].layout().board.max_x)
+    for other in PANELS:
+        if other.width == panel.width:
+            assert (board.min_x, board.max_x) == (other.layout().board.min_x, other.layout().board.max_x)
     assert board_area(panel.plate).contains(board)
 
 
-def test_panels_are_all_as_wide_as_the_rails_are_apart() -> None:
-    assert len({panel.width for panel in PANELS}) == 1
-    assert {(panel.plate.min_x, panel.plate.max_x) for panel in PANELS} == {(-RAIL_STRIP, PANELS[0].width + RAIL_STRIP)}
+def test_faceplates_are_their_panels_and_a_strip_over_each_rail(panel: Panel) -> None:
+    assert (panel.plate.min_x, panel.plate.max_x) == (-RAIL_STRIP, panel.width + RAIL_STRIP)
 
 
 def test_faceplate_is_screwed_to_both_rails_clear_of_the_board(panel: Panel) -> None:
