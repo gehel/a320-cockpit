@@ -478,6 +478,66 @@
 		(remove_unused_layers no)
 		(uuid "6b6e9189-3d34-4498-acc5-301283e87511")
 	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "1cc9a7ac-2d16-4a74-9a0c-d05c7471f6bb")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -10.5 -6) (xy -8.5 -6) (xy -8.5 6) (xy -10.5 6)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "d669dc4e-f57c-4050-94bc-0e350d17cf8f")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 8.5 -6) (xy 10.5 -6) (xy 10.5 6) (xy 8.5 6)
+			)
+		)
+	)
 	(embedded_fonts no)
 	(model "../a320.3dshapes/Korry_Switch.wrl"
 		(offset

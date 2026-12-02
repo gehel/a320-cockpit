@@ -185,7 +185,7 @@ They write KiCad 10 files from a `Circuit` of `Part`s: reference, library id, va
   - Pins aren't wired to each other: each gets a stub ending in a net label or a power symbol (`POWER_NETS`), and unconnected pins a no-connect flag.
   - An `attached` part is drawn off its host's pin instead, with the net's label on the joint.
   - `Circuit.check` rejects unknown pins, duplicate references and single-pin signal nets.
-- `board.py` embeds each footprint on the circuit's nets, named (KiCad 10 has no net numbers), and linked to its symbol, with the symbol's datasheet and description and the part's fields, as KiCad's update from the schematic copies them: KiCad 10's parity check compares them. Back footprints are flipped. `routing=` keeps the replaced board's setup, tracks, vias and zones; a KiCad 9 board's numbered nets are named.
+- `board.py` embeds each footprint on the circuit's nets, named (KiCad 10 has no net numbers), and linked to its symbol, with the symbol's datasheet and description and the part's fields, as KiCad's update from the schematic copies them: KiCad 10's parity check compares them. Back footprints are flipped. A footprint's zones (the Korry's rule areas) are moved to its place: KiCad keeps their outlines in board coordinates. `routing=` keeps the replaced board's setup, tracks, vias and zones; a KiCad 9 board's numbered nets are named.
 - UUIDs are `uuid5` of the project and the element, so an unchanged circuit regenerates identical files and KiCad keeps the schematic–board links.
 - `project.py` starts a new project from `empty.kicad_pro` and `empty.kicad_pcb`, saved by KiCad (the board upgraded by KiCad 10's `kicad-cli pcb upgrade`): KiBot crashes on minimal hand-written ones. It lists the schematic in the project's `top_level_sheets`, as KiCad 10 does: KiBot maps the schematic to its UUID from there. The lib tables use `${KIPRJMOD}`-relative paths.
 
@@ -248,4 +248,4 @@ A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the 
 
 ## PCB status
 
-The boards are placed, not routed. DRC finds no errors; the warnings are silkscreen overlaps (digits side by side, references over bodies). The Korry footprint has its LEDs on pads 1/2 and 9/10, the DPDT switch on 3–8 (2.5 mm pitch), and Edge.Cuts slots at x = ±9.5 for the housing's tabs.
+The boards are placed, not routed. DRC finds no errors; the warnings are silkscreen overlaps (digits side by side, references over bodies). The Korry footprint has its LEDs on pads 1/2 and 9/10, the DPDT switch on 3–8 (2.5 mm pitch), and Edge.Cuts slots at x = ±9.5 for the housing's tabs, each in a rule area (the slot grown by the 0.5 mm edge clearance) that keeps tracks, vias and pours out.

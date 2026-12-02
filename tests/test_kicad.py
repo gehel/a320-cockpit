@@ -12,7 +12,7 @@ from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.models import BLACK, box, cylinder, models
 from panel.commons.kicad.project import EMPTY_BOARD, write_project
 from panel.commons.kicad.schematic import Circuit, Part, symbol_uuid, write_schematic
-from panel.commons.kicad.sexpr import Node, QStr, child, children, dumps, parse
+from panel.commons.kicad.sexpr import Node, QStr, child, children, dumps, number, parse
 from panel.commons.kicad.symbols import KICAD_LIB, Libraries
 from panel.commons.kicad.vendor import vendor_footprints, vendor_symbols
 
@@ -340,6 +340,28 @@ def test_footprints_get_their_symbols_fields(tmp_path: Path, libraries: Librarie
     # A field the footprint lacks is added, hidden on the fabrication layer
     assert str(fields['Panel'][2]) == 'TEST'
     assert child(fields['Panel'], 'layer') == ['layer', 'F.Fab'] and child(fields['Panel'], 'hide') == ['hide', 'yes']
+
+
+def test_footprint_zones_are_placed_with_their_footprint(tmp_path: Path, libraries: Libraries) -> None:
+    """KiCad keeps a footprint's zones in board coordinates: the Korry's keepouts, by its tab slots, 9.5 mm aside."""
+    korry = Part('SW1', 'a320:Korry_Switch', 'TEST', 'a320:Korry Switch', nets={'4': 'GND'})
+    flipped = Part('SW2', 'a320:Korry_Switch', 'TEST', 'a320:Korry Switch', nets={'4': 'GND'})
+    circuit = Circuit('test', 'Test', [korry, flipped], generator='test')
+    board = Board({'SW1': Placement(50, 30), 'SW2': Placement(100, 30, back=True)}, (0, 0, 120, 60))
+    path = tmp_path / 'test.kicad_pcb'
+    write_board(circuit, board, path, libraries=libraries)
+    _, footprints = _board_nets(path)
+    for ref, x in (('SW1', 50), ('SW2', 100)):
+        zones = children(footprints[ref], 'zone')
+        assert len(zones) == 2
+        points: list[tuple[float, float]] = []
+        for zone in zones:
+            polygon = child(zone, 'polygon')
+            pts = child(polygon, 'pts') if polygon else None
+            assert pts
+            points += [(number(xy[1]), number(xy[2])) for xy in children(pts, 'xy')]
+        assert {px for px, _ in points} == {x - 10.5, x - 8.5, x + 8.5, x + 10.5}
+        assert {py for _, py in points} == {24, 36}
 
 
 def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Libraries) -> None:

@@ -5356,6 +5356,72 @@
 			(pinfunction "A")
 			(pintype "passive")
 		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "fb61342c-9959-59b9-9d4b-926d0b7735aa")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 309.8 66.6)
+					(xy 311.8 66.6)
+					(xy 311.8 78.6)
+					(xy 309.8 78.6)
+				)
+			)
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "63827716-122b-5d96-9e2f-9a543deefa57")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 328.8 66.6)
+					(xy 330.8 66.6)
+					(xy 330.8 78.6)
+					(xy 328.8 78.6)
+				)
+			)
+		)
 		(embedded_fonts no)
 		(model "../a320.3dshapes/Korry_Switch.wrl"
 			(offset
@@ -5880,6 +5946,72 @@
 			(net "+5VL")
 			(pinfunction "A")
 			(pintype "passive")
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "fd1e9419-8e07-5d57-a462-30ecd23bd3e7")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 71.6 95.7)
+					(xy 73.6 95.7)
+					(xy 73.6 107.7)
+					(xy 71.6 107.7)
+				)
+			)
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "5d97e083-2db5-5ce3-968f-044e7a28e3dd")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 90.6 95.7)
+					(xy 92.6 95.7)
+					(xy 92.6 107.7)
+					(xy 90.6 107.7)
+				)
+			)
 		)
 		(embedded_fonts no)
 		(model "../a320.3dshapes/Korry_Switch.wrl"
@@ -6406,6 +6538,72 @@
 			(pinfunction "A")
 			(pintype "passive")
 		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "d24f43ea-753d-58b7-a051-2aefb4807839")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 320 95)
+					(xy 322 95)
+					(xy 322 107)
+					(xy 320 107)
+				)
+			)
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "cf304563-99f0-5558-b76e-c8d6fbab8054")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 339 95)
+					(xy 341 95)
+					(xy 341 107)
+					(xy 339 107)
+				)
+			)
+		)
 		(embedded_fonts no)
 		(model "../a320.3dshapes/Korry_Switch.wrl"
 			(offset
@@ -6930,6 +7128,72 @@
 			(net "+5VL")
 			(pinfunction "A")
 			(pintype "passive")
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "b764c010-698d-5281-af19-d14274b9044c")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 104.4 125.2)
+					(xy 106.4 125.2)
+					(xy 106.4 137.2)
+					(xy 104.4 137.2)
+				)
+			)
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "c356d301-65b8-524d-bac1-975f71482b08")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 123.4 125.2)
+					(xy 125.4 125.2)
+					(xy 125.4 137.2)
+					(xy 123.4 137.2)
+				)
+			)
 		)
 		(embedded_fonts no)
 		(model "../a320.3dshapes/Korry_Switch.wrl"
@@ -7456,6 +7720,72 @@
 			(pinfunction "A")
 			(pintype "passive")
 		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "55e8edef-c741-5faa-b474-c0aa1d6f2426")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 153.8 125.2)
+					(xy 155.8 125.2)
+					(xy 155.8 137.2)
+					(xy 153.8 137.2)
+				)
+			)
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "1d9e8329-c400-5dc1-9cf2-0e01dd0ddc62")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 172.8 125.2)
+					(xy 174.8 125.2)
+					(xy 174.8 137.2)
+					(xy 172.8 137.2)
+				)
+			)
+		)
 		(embedded_fonts no)
 		(model "../a320.3dshapes/Korry_Switch.wrl"
 			(offset
@@ -7981,6 +8311,72 @@
 			(pinfunction "A")
 			(pintype "passive")
 		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "15177246-b1fe-5432-ac1c-a446efe5b9ad")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 196.1 125.2)
+					(xy 198.1 125.2)
+					(xy 198.1 137.2)
+					(xy 196.1 137.2)
+				)
+			)
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "a05869c7-0993-587a-9eb6-e14605536746")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 215.1 125.2)
+					(xy 217.1 125.2)
+					(xy 217.1 137.2)
+					(xy 215.1 137.2)
+				)
+			)
+		)
 		(embedded_fonts no)
 		(model "../a320.3dshapes/Korry_Switch.wrl"
 			(offset
@@ -8505,6 +8901,72 @@
 			(net "+5VL")
 			(pinfunction "A")
 			(pintype "passive")
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "f83bb659-f535-53b0-bf8e-43d4ae35e03d")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 284.3 125.2)
+					(xy 286.3 125.2)
+					(xy 286.3 137.2)
+					(xy 284.3 137.2)
+				)
+			)
+		)
+		(zone
+			(layers "F.Cu" "B.Cu")
+			(uuid "4890c0ef-5386-5ba6-973f-cddb46d25e9e")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 303.3 125.2)
+					(xy 305.3 125.2)
+					(xy 305.3 137.2)
+					(xy 303.3 137.2)
+				)
+			)
 		)
 		(embedded_fonts no)
 		(model "../a320.3dshapes/Korry_Switch.wrl"

@@ -123,6 +123,17 @@ def _mirror(node: Node) -> None:
         _mirror(item)
 
 
+def _offset(node: Node, x: float, y: float) -> None:
+    """Move a footprint's zone to its place on the board: KiCad keeps its outline in board coordinates."""
+    if not isinstance(node, list):
+        return
+    if head(node) == 'xy':
+        node[1:3] = [_fmt(number(node[1]) + x), _fmt(number(node[2]) + y)]
+        return
+    for item in node:
+        _offset(item, x, y)
+
+
 def _routing(path: Path, nets: set[str]) -> tuple[Node | None, list[Node]]:
     """The setup and the routing of an existing board, on the board's `nets`: none if its net is gone.
 
@@ -249,6 +260,9 @@ class _Writer:
             node[2] = ['layer', QStr('B.Cu')]
             for item in node[5:]:
                 _mirror(item)
+        for item in node[5:]:
+            if head(item) == 'zone':
+                _offset(item, placement.x, placement.y)
         return node
 
     def _renumber(self, node: list[Node], ref: str) -> None:
