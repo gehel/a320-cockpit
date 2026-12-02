@@ -33,9 +33,9 @@ filters:
     type: generic
     exclude_any:
       # Ordered in 2026-12: the backlight LEDs, the IDC sockets and the ribbon, the MAX7219, the resettable fuse, the
-      # 74HC165s
+      # 74HC165s, the JST XH headers and the pre-crimped leads
       - column: MPN
-        regex: '^(OVLAW4CB7|71600-006LF|71600-008LF|71600-010LF|MAX7219CNG\+|0ZRE0150FF1A|SN74HC165N|3302/10 300SF)$'
+        regex: '^(OVLAW4CB7|71600-006LF|71600-008LF|71600-010LF|MAX7219CNG\+|0ZRE0150FF1A|SN74HC165N|3302/10 300SF|B3B-XH-A\(LF\)\(SN\)|ASXHSXH22K(203|254|305))$'
 
   - name: unlabelled
     comment: Drop their label, so the same parts group together, by their symbol, footprint and type
