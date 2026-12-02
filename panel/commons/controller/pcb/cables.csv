@@ -1,0 +1,44 @@
+Reference,Value,Part,Description,Manufacturer,MPN
+XS1,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF
+XS2,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF
+XS3,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
+XS4,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
+XH1,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
+XH2,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
+WL1,305 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 305 mm",JST,ASXHSXH22K305
+WL2,305 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 305 mm",JST,ASXHSXH22K305
+WL3,305 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 305 mm",JST,ASXHSXH22K305
+XS5,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
+XS6,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
+XS7,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
+XS8,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
+XH3,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
+XH4,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
+WL4,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254
+WL5,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254
+WL6,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254
+XS9,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF
+XS10,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF
+XS11,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF
+XS12,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF
+XH5,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
+XH6,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
+WL7,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203
+WL8,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203
+WL9,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203
+XS13,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
+XS14,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
+XS15,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF
+XS16,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF
+XH7,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
+XH8,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
+WL10,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203
+WL11,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203
+WL12,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203
+WR1,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
+WR2,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
+WR3,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
+WR4,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
+WR5,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
+WR6,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
+WR7,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF

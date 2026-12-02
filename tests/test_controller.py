@@ -19,7 +19,8 @@ from panel.commons.controller import (
     port_pins,
     ports,
 )
-from panel.commons.electronics import PART_NUMBERS, POTS, PWM_LINES
+from panel.commons.controller.cables import STANDOFF, XH_LEADS, bom_csv, runs
+from panel.commons.electronics import PART_NUMBERS, POTS, POWER, PWM_LINES
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
@@ -120,6 +121,7 @@ def test_generated_files_are_up_to_date(tmp_path: Path) -> None:
     write_board(controller, board(controller), tmp_path / committed.name, routing=committed)
     assert (tmp_path / committed.name).read_text() == committed.read_text()
     assert pin_map() == (PCB_DIR / 'pin-map.md').read_text()
+    assert bom_csv() == (PCB_DIR / 'cables.csv').read_text()
 
 
 def test_board_parts_fit_without_overlapping() -> None:
@@ -190,8 +192,9 @@ def test_bill_of_materials_takes_every_board() -> None:
     files = re.findall(r'\{file: (\S+\.kicad_sch),', config)
     assert sorted(files) == sorted(panel.schematic.relative_to(root).as_posix() for panel in all_panels())
     names = re.findall(r'name: ([a-z-]+), ref_id: .([a-z-]+):.\}', config)
-    assert len(names) == len(files) and all(name == ref_id for name, ref_id in names)
+    assert len(names) == len(files) + 1 and all(name == ref_id for name, ref_id in names)  # and the cables
     assert (PCB_DIR / f'{PROJECT}.kicad_sch').relative_to(root).as_posix() not in files  # the main project
+    assert f'{{file: {(PCB_DIR / "cables.csv").relative_to(root).as_posix()}, ' in config
 
 
 # Parts with no part number: bought elsewhere than DigiKey, or not settled yet (see PART_NUMBERS)
@@ -237,3 +240,15 @@ def test_a_panel_carries_the_controller_on_holes_matching_its_own() -> None:
     assert (across, down) == pytest.approx(HOLE_SPAN)
     left, top, right, bottom = controller.outline
     assert (right - left, bottom - top) == SIZE
+
+
+def test_every_cable_reaches_from_its_panel_to_its_port() -> None:
+    """Each port's cables, long enough to pass the standoffs: the ribbons cut to 10 mm, the power leads as sold."""
+    ports_cables = {(port.number, cable) for port in ports() for cable in port.cables}
+    assert {(run.port, run.cable) for run in runs()} == ports_cables
+    for run in runs():
+        assert run.length > STANDOFF
+        if run.cable == POWER:
+            assert run.length in XH_LEADS
+        else:
+            assert run.length % 10 == 0

@@ -237,7 +237,7 @@ Packages under `panel.overhead`; their sizes are in `overview.svg`.
 
 ## Controller board (`panel/commons/controller/`)
 
-A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the center lane's four (for the side lanes, see `TODO.md`). Each port mirrors its panel's cables. The generator writes its schematic, its board and `pin-map.md`.
+A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the center lane's four (for the side lanes, see `TODO.md`). Each port mirrors its panel's cables. The generator writes its schematic, its board, `pin-map.md` and `cables.csv`.
 
 - **Pins** (`port_pins`): only the lines a panel uses get one.
   - `ANNUN_OE` (D2) and `BACKLIGHT_OE` (D3), PWM, are shared by every port.
@@ -251,6 +251,9 @@ A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the 
   - The two 5 V supplies share only their ground. The port lines have no series resistors.
 - **Board:** the Arduino in the middle, each port's connectors by its pins, the power parts on the left. On the back, each port's pin map and its panel's MobiFlight I/O map (`map_blocks`). The vendored Arduino footprint has two mirrored-text DRC warnings of its own.
   - Its size is fixed (`SIZE`, 225 × 96 mm), with a hole in each corner (`HOLE_SPAN` apart), so that the AIR COND board can carry it. The generator raises if its parts or the text on its back no longer fit: then grow `SIZE`.
+- **Cables** (`cables.py`): the controller sits behind the AIR COND board on 30 mm standoffs (`STANDOFF`, past the AIR COND's plugged ribbons), its parts to the rear, flipped top to bottom.
+  - Each cable's length is estimated from both connectors' places in the lane: along the boards, square to their edges, out by the controller's nearest edge for one that starts under it, plus the step to the controller and `CABLE_SLACK`. Ribbons are cut to 10 mm, power cables take the next JST lead.
+  - `pin-map.md` lists them. `cables.csv` lists their parts (IDC sockets, ribbon by the foot, XH housings and leads), one row per item, as KiBot aggregates a CSV file: `kibot-bom.yaml` adds it to the BoM.
 
 ## PCB status
 

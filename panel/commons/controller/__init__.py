@@ -408,4 +408,7 @@ def pin_map() -> str:
     used = set(pins.values())
     free = [pin for pin in ['D13', *HEADERS[0], *HEADERS[1], *ANALOG_PINS] if pin not in used]
     lines += ['', f'Free pins, for inputs MobiFlight reads directly (encoders): {", ".join(free)}.']
+    from panel.commons.controller.cables import cable_table  # it lays out the panels, which import this package
+
+    lines += ['', *cable_table()]
     return '\n'.join(lines) + '\n'

@@ -52,3 +52,24 @@ behind these lines. The dimming lines are shared: `ANNUN_OE` dims every panel's 
 | 4 | A320 overhead lights panel | Outputs | `POT_B` | A4 |
 
 Free pins, for inputs MobiFlight reads directly (encoders): D13, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30, D31, D50, D51, D52, D53, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15.
+
+## Cables
+
+The controller sits behind the AIR COND panel's board, on four 30 mm M3 standoffs into its holes: its parts to the rear, flipped top to bottom, so that its 12 V jack is at the top. The lengths are estimated from where the connectors sit, with 50 mm to spare. Each ribbon is cut from 10-conductor ribbon and split to its header, an IDC socket pressed on each end, pin 1 on the same side; each power cable is two JST XH housings and three pre-crimped leads.
+
+| Port | Panel | Cable | Header | Length |
+| ---: | --- | --- | --- | ---: |
+| 1 | A320 overhead FIRE, HYD and FUEL panel | Inputs | 2x3 IDC | 340 mm |
+| 1 | A320 overhead FIRE, HYD and FUEL panel | Outputs | 2x4 IDC | 360 mm |
+| 1 | A320 overhead FIRE, HYD and FUEL panel | Power | 1x3 JST XH | 305 mm |
+| 2 | A320 overhead ELEC panel | Inputs | 2x4 IDC | 270 mm |
+| 2 | A320 overhead ELEC panel | Outputs | 2x4 IDC | 300 mm |
+| 2 | A320 overhead ELEC panel | Power | 1x3 JST XH | 254 mm |
+| 3 | A320 overhead AIR COND panel | Inputs | 2x3 IDC | 150 mm |
+| 3 | A320 overhead AIR COND panel | Outputs | 2x5 IDC | 170 mm |
+| 3 | A320 overhead AIR COND panel | Power | 1x3 JST XH | 203 mm |
+| 4 | A320 overhead lights panel | Inputs | 2x4 IDC | 200 mm |
+| 4 | A320 overhead lights panel | Outputs | 2x5 IDC | 280 mm |
+| 4 | A320 overhead lights panel | Power | 1x3 JST XH | 203 mm |
+
+Ribbon: 7 ft of 10-conductor ribbon, for all of them.

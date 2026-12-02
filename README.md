@@ -43,8 +43,9 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 - for each lane, two 1515 aluminium profiles, with M3 T-nuts and countersunk screws for the faceplates' rail holes;
 - for each board, 12 mm M3 standoffs: a countersunk screw through the faceplate, a screw through the board;
 - for each Korry, its three printed parts, and its legend printed on a transparent sheet, glued in the button's face (the switch and LEDs are on the board's BoM, as one part);
-- for each panel, two IDC ribbon cables and a 3-wire JST XH cable to the controller;
 - for the controller, four 30 mm M3 standoffs and eight M3 screws, to fix it behind the AIR COND board, and a 12 V supply with a barrel plug.
+
+The cables from the controller to the panels are in the BoM: ribbons to press, and power cables to assemble from pre-crimped leads. The controller's `pcb/pin-map.md` lists each, with its length.
 
 ## Building
 
