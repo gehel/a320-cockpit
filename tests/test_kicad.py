@@ -225,6 +225,20 @@ def test_existing_project_keeps_its_settings(tmp_path: Path) -> None:
     assert (tmp_path / 'demo.kicad_pcb').read_text() == 'my layout'
 
 
+def test_power_nets_get_wider_tracks(tmp_path: Path) -> None:
+    """The power nets have a class of their own, written again each time: the default class stays KiCad's."""
+    write_project(tmp_path, 'demo', 'abc')
+    write_project(tmp_path, 'demo', 'abc', power=('GND', '/12V_IN'))
+    net_settings = json.loads((tmp_path / 'demo.kicad_pro').read_text())['net_settings']
+    default, power = net_settings['classes']
+    assert (default['name'], default['track_width']) == ('Default', 0.2)
+    assert (power['name'], power['track_width'], power['clearance']) == ('Power', 0.5, default['clearance'])
+    assert net_settings['netclass_patterns'] == [
+        {'netclass': 'Power', 'pattern': 'GND'},
+        {'netclass': 'Power', 'pattern': '/12V_IN'},
+    ]
+
+
 def test_vendoring_is_stable(tmp_path: Path) -> None:
     """Vendoring the vendored libraries again changes nothing: the symbols are already flattened."""
     vendor_symbols(KICAD_LIB / 'stock', tmp_path)
