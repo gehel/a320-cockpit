@@ -322,6 +322,23 @@ def test_footprints_give_pads_and_keepouts() -> None:
     assert korry.courtyard.max_x < 7
 
 
+def test_footprints_get_their_symbols_fields(tmp_path: Path, libraries: Libraries) -> None:
+    """As KiCad's update from the schematic: the symbol's datasheet and description, the part's own fields."""
+    circuit = _board_circuit()
+    circuit.parts[0].fields['Panel'] = 'TEST'
+    board = Board({'U1': Placement(20, 20), 'R1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
+    path = tmp_path / 'test.kicad_pcb'
+    write_board(circuit, board, path, libraries=libraries)
+    _, footprints = _board_nets(path)
+    fields = {str(field[1]): field for field in children(footprints['U1'], 'property')}
+    symbol = libraries['74xx:74HC165']
+    assert str(fields['Datasheet'][2]) == symbol.property('Datasheet') != '~'
+    assert str(fields['Description'][2]) == symbol.property('Description') != ''
+    # A field the footprint lacks is added, hidden on the fabrication layer
+    assert str(fields['Panel'][2]) == 'TEST'
+    assert child(fields['Panel'], 'layer') == ['layer', 'F.Fab'] and child(fields['Panel'], 'hide') == ['hide', 'yes']
+
+
 def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Libraries) -> None:
     board = Board({'U1': Placement(20, 20), 'R1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
     path = tmp_path / 'test.kicad_pcb'

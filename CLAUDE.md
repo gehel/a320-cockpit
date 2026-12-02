@@ -185,7 +185,7 @@ They write KiCad 9 files from a `Circuit` of `Part`s: reference, library id, val
   - Pins aren't wired to each other: each gets a stub ending in a net label or a power symbol (`POWER_NETS`), and unconnected pins a no-connect flag.
   - An `attached` part is drawn off its host's pin instead, with the net's label on the joint.
   - `Circuit.check` rejects unknown pins, duplicate references and single-pin signal nets.
-- `board.py` embeds each footprint on the circuit's nets, linked to its symbol; back footprints are flipped. `routing=` keeps the replaced board's setup, tracks, vias and zones.
+- `board.py` embeds each footprint on the circuit's nets, linked to its symbol, with the symbol's datasheet and description and the part's fields, as KiCad's update from the schematic copies them. Back footprints are flipped. `routing=` keeps the replaced board's setup, tracks, vias and zones.
 - UUIDs are `uuid5` of the project and the element, so an unchanged circuit regenerates identical files and KiCad keeps the schematic–board links.
 - `project.py` starts a new project from `empty.kicad_pro` and `empty.kicad_pcb`, saved by KiCad 9's pcbnew: KiBot crashes on minimal hand-written ones. The lib tables use `${KIPRJMOD}`-relative paths.
 

@@ -206,7 +206,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Socket for Common Unofficial Mega2560 Pro Clone"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1546,7 +1546,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "DC Barrel Jack with an internal switch"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1871,7 +1871,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1880,6 +1880,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Hold" "1.5 A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14106688-f225-5313-9fc8-81060e81f32c")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -1896,7 +1909,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "14106688-f225-5313-9fc8-81060e81f32c")
+			(uuid "eedde176-4539-520c-8183-c61ef5f75aee")
 		)
 		(fp_line
 			(start -6.75 -1.85)
@@ -1906,7 +1919,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "eedde176-4539-520c-8183-c61ef5f75aee")
+			(uuid "325f270d-84ee-5b11-b15e-d88940a3dfec")
 		)
 		(fp_line
 			(start -6.75 3.75)
@@ -1916,7 +1929,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "325f270d-84ee-5b11-b15e-d88940a3dfec")
+			(uuid "3a2358c8-78b0-57b4-b65a-33bced4f81ca")
 		)
 		(fp_line
 			(start 16.95 -1.85)
@@ -1926,7 +1939,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "3a2358c8-78b0-57b4-b65a-33bced4f81ca")
+			(uuid "6be1bd9d-7c0f-58b8-ba4d-c7430de936fc")
 		)
 		(fp_line
 			(start -6.85 -1.95)
@@ -1936,7 +1949,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "6be1bd9d-7c0f-58b8-ba4d-c7430de936fc")
+			(uuid "a89d3f47-b237-54a5-8ce3-47951f1f0962")
 		)
 		(fp_line
 			(start -6.85 -1.95)
@@ -1946,7 +1959,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "a89d3f47-b237-54a5-8ce3-47951f1f0962")
+			(uuid "1ef848b3-a09d-533b-aa0c-bf0f5e57028d")
 		)
 		(fp_line
 			(start -6.85 3.85)
@@ -1956,7 +1969,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "1ef848b3-a09d-533b-aa0c-bf0f5e57028d")
+			(uuid "1b575e1b-21b7-57fa-9a1b-fb61e5ae7e40")
 		)
 		(fp_line
 			(start 17.05 -1.95)
@@ -1966,7 +1979,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "1b575e1b-21b7-57fa-9a1b-fb61e5ae7e40")
+			(uuid "a416fbc4-1519-5294-bbc2-30f8c1799bfd")
 		)
 		(fp_line
 			(start -6.6 -1.7)
@@ -1976,7 +1989,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "a416fbc4-1519-5294-bbc2-30f8c1799bfd")
+			(uuid "6c81e5ec-0c0f-5a34-ab70-26b8b547eb65")
 		)
 		(fp_line
 			(start -6.6 -1.7)
@@ -1986,7 +1999,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "6c81e5ec-0c0f-5a34-ab70-26b8b547eb65")
+			(uuid "b68df41c-5ff8-5134-bdba-77d8aebb124d")
 		)
 		(fp_line
 			(start -6.6 3.6)
@@ -1996,7 +2009,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "b68df41c-5ff8-5134-bdba-77d8aebb124d")
+			(uuid "9dcd84f7-9c20-5300-9bd1-59d1d5fbd4da")
 		)
 		(fp_line
 			(start 16.8 -1.7)
@@ -2006,12 +2019,12 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "9dcd84f7-9c20-5300-9bd1-59d1d5fbd4da")
+			(uuid "e08f31d5-a1d3-5156-b8be-e4ca4f7bea74")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 5.9 0.1 0)
 			(layer "F.Fab")
-			(uuid "e08f31d5-a1d3-5156-b8be-e4ca4f7bea74")
+			(uuid "94307a18-9c5d-505c-9af2-cccdbc73aec3")
 			(effects
 				(font
 					(size 1 1)
@@ -2025,7 +2038,7 @@
 			(drill 1.01)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "94307a18-9c5d-505c-9af2-cccdbc73aec3")
+			(uuid "a40ac8fc-994c-5f5d-b26c-7fb6ccd61ea9")
 			(net 5 "/12V_IN")
 			(pinfunction "~")
 			(pintype "passive")
@@ -2036,7 +2049,7 @@
 			(drill 1.01)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "a40ac8fc-994c-5f5d-b26c-7fb6ccd61ea9")
+			(uuid "9ddf6e88-578e-5cbe-8b8c-ba0530584647")
 			(net 4 "/12V_FUSED")
 			(pinfunction "~")
 			(pintype "passive")
@@ -2086,6 +2099,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "52870c72-e718-52b6-8af9-94e3373c4445")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "40V 3A Schottky Barrier Rectifier Diode, DO-201AD"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b43ee2b-ae5e-51d8-b91f-c25f8c6a48c6")
 			(effects
 				(font
 					(size 1 1)
@@ -2300,6 +2326,19 @@
 		(property "Value" "P6KE18CA"
 			(at 5.08 2.92 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Bidirectional transient-voltage-suppression diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a8dbefdf-96e1-5d53-8301-45313480c3d9")
 			(effects
 				(font
 					(size 1 1)
@@ -2562,7 +2601,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1.5A Step-Down DC/DC-Regulator, 7-36V input, 5V fixed Output Voltage, LM78xx replacement, -40°C to +85°C, OKI-78SR_Vertical"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2965,6 +3004,19 @@
 		(property "Value" "10u"
 			(at 1 3.75 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "990295ba-cf19-5d00-8f85-d6eee3f9d19a")
 			(effects
 				(font
 					(size 1 1)
@@ -4165,6 +4217,19 @@
 				)
 			)
 		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "398bf322-a149-5be9-9fe4-073cf66d3fa9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2a5b3694-1987-5e63-b863-b21320adbfca")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -5358,6 +5423,32 @@
 				)
 			)
 		)
+		(property "Description" "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2d0787ec-f71d-5062-95bc-163c8bd13ce7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead FIRE, HYD and FUEL panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "086f8274-ae82-5d76-b14b-b0791b73cb21")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/18d8165d-3d8f-5390-b548-89c3288399fa")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -5709,6 +5800,32 @@
 		(property "Value" "P1 Outputs"
 			(at 1.27 13.72 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1af5a613-8721-5133-915b-939d3295d9a4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead FIRE, HYD and FUEL panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99e5379c-d28c-53f7-b9c4-370a1f327ba3")
 			(effects
 				(font
 					(size 1 1)
@@ -6107,6 +6224,32 @@
 				)
 			)
 		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac843ab9-1586-5970-bd38-a69a51f9976f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead FIRE, HYD and FUEL panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be8b5b76-9cab-5991-9f37-cd8da05fd9ef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/7b083d4f-a3a5-5e04-92dd-7fce6ed9a404")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -6334,6 +6477,32 @@
 		(property "Value" "P2 Inputs"
 			(at 1.27 13.72 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c47c774-2913-5131-bda0-4319ffa36998")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead ELEC panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "89cc98d0-438d-5f2e-acb5-33c384c824ef")
 			(effects
 				(font
 					(size 1 1)
@@ -6712,6 +6881,32 @@
 		(property "Value" "P2 Outputs"
 			(at 1.27 13.72 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1188c10-6138-5491-b642-6bd58336b4d5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead ELEC panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c472593-2ba7-54da-9677-9cbdbafcdcef")
 			(effects
 				(font
 					(size 1 1)
@@ -7110,6 +7305,32 @@
 				)
 			)
 		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7371ef6-5f42-59dd-92a0-c6959a1e7e9f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead ELEC panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b031d0ff-706d-5310-8601-014caa7a90bf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/d750b73b-c7a4-545c-82f2-6488bd801adf")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -7337,6 +7558,32 @@
 		(property "Value" "P3 Inputs"
 			(at 1.27 11.18 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a38965ed-67af-5e70-a1da-95f8980e35d7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead AIR COND panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "72268570-0ec1-5dba-93f0-ef1923109e75")
 			(effects
 				(font
 					(size 1 1)
@@ -7695,6 +7942,32 @@
 		(property "Value" "P3 Outputs"
 			(at 1.27 16.26 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9668a614-6753-56ea-a315-aefe74544896")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead AIR COND panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "05c1cd65-8a30-5989-991b-a4139c030ec8")
 			(effects
 				(font
 					(size 1 1)
@@ -8113,6 +8386,32 @@
 				)
 			)
 		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a467af6-d3ab-50c7-8ac5-eab5d9f7daff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead AIR COND panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc78c8f7-0e18-5411-b0e0-82e6f9f891e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/506b350f-7dfc-5243-be4f-dcd150980b1e")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -8340,6 +8639,32 @@
 		(property "Value" "P4 Inputs"
 			(at 1.27 13.72 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd0f4c20-d882-50c2-bc71-3fd05e0ff169")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead lights panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c48157d-b0f6-52ce-ad3c-8797e2bc9b32")
 			(effects
 				(font
 					(size 1 1)
@@ -8718,6 +9043,32 @@
 		(property "Value" "P4 Outputs"
 			(at 1.27 16.26 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4a2d4a3-bae7-5114-99b6-5b3fdd16b119")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead lights panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3621f20-bac2-53af-add3-18e392e3fce8")
 			(effects
 				(font
 					(size 1 1)
@@ -9136,6 +9487,32 @@
 				)
 			)
 		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "035e964f-4342-5d31-952c-cd6782685121")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Panel" "A320 overhead lights panel"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "308e40e6-e03e-5039-8af6-50b4b612c1bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/bf8abc93-ecab-5a11-9936-ce2747d69f6e")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -9370,6 +9747,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "875ccdcc-beb8-552f-b03e-8b6a55be9370")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2cb8ed9e-0107-574d-a2db-095e449db5bb")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -9431,6 +9821,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eee76d3f-d627-58ac-a31f-852f9825ac0a")
 			(effects
 				(font
 					(size 1 1)
@@ -9506,6 +9909,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d960741-ac3f-5a12-91f5-b857694a766e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/08d6a09a-5fb0-590a-b183-2d4773bd4578")
 		(sheetname "/")
 		(sheetfile "a320-controller.kicad_sch")
@@ -9567,6 +9983,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5f296cad-82cd-5ed6-aef6-70ad4a9ccf46")
 			(effects
 				(font
 					(size 1 1)

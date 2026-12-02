@@ -276,6 +276,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c06f635f-6b1c-5744-b827-c187260c495b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/15722c92-bcf8-5711-85da-62686aa86a76")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -629,6 +643,20 @@
 		(property "Value" "Outputs cable"
 			(at 1.27 -13.72 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "301a1472-bd74-5c2b-9dc5-add716fbd8fe")
 			(effects
 				(font
 					(size 1 1)
@@ -1032,6 +1060,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c0493143-ea28-5627-8da7-53c080611be7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/38f8ec55-5ded-5cf6-8051-96f8f4ac3108")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -1261,6 +1303,20 @@
 		(property "Value" "10u"
 			(at 1 -3.75 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ea654ced-c621-546f-b973-f844fd3e46c5")
 			(effects
 				(font
 					(size 1 1)
@@ -2465,6 +2521,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8039fb1d-767a-5569-82e1-86314d0cdd9d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/86614913-fbd7-57f9-ae46-77f10a55bcc5")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -3653,6 +3723,20 @@
 		(property "Value" "10u"
 			(at 1 -3.75 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7a3b7194-bcc7-514d-8b26-66ef322747c1")
 			(effects
 				(font
 					(size 1 1)
@@ -10097,6 +10181,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "55704a36-b032-5e57-8fa1-e9e6730fe28d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d7489f4b-e4fe-5497-9cd2-3d8b2f01de9f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -10231,6 +10329,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "77997a6e-bf91-5149-8459-8d5e0238b4b8")
 			(effects
 				(font
 					(size 1 1)
@@ -10381,6 +10493,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dae278cb-07a9-5759-a42e-254695d2401a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/9bb3d3c5-69f5-5b61-bfc0-21c1c3b68344")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -10515,6 +10641,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "503159d9-d14a-51b9-8fdd-b269c0204b57")
 			(effects
 				(font
 					(size 1 1)
@@ -10665,6 +10805,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "54aa1826-ae17-5822-9208-254edb4c0600")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/693f493e-2b34-55a7-883a-99e96ea83090")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -10799,6 +10953,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f7e9a058-69e3-5262-8c07-8bde0adea483")
 			(effects
 				(font
 					(size 1 1)
@@ -10949,6 +11117,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "675a5545-d305-5be9-bb9b-12ab9070e967")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/ab6aac87-0d8c-52dd-bde2-d3081cffc34b")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -11083,6 +11265,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2458b612-2c95-5266-a34b-f8c192717347")
 			(effects
 				(font
 					(size 1 1)
@@ -11233,6 +11429,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d0440a79-a43c-54b3-8186-2be7a7c2e70c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f5103f74-45dc-52d5-bd58-44fa32c56854")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -11367,6 +11577,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2962f56c-0f13-57e2-b4bc-093141ef1882")
 			(effects
 				(font
 					(size 1 1)
@@ -11527,7 +11751,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Rotary switch, 4 poles, 3 ways, fixed stop: Lorlin CK series. Pole A: common 13, throws 1 to 3; pole B: 14, 4 to 6; pole C: 15, 7 to 9; pole D: 16, 10 to 12"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11535,6 +11759,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Positions" "OFF / NAV / ATT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b85eb4d-fd37-50da-8d89-c36ab48007bf")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -11552,7 +11789,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "0b85eb4d-fd37-50da-8d89-c36ab48007bf")
+			(uuid "2cd1549e-8793-5a8a-8694-608f4c697719")
 		)
 		(fp_circle
 			(center 0 0)
@@ -11563,7 +11800,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "2cd1549e-8793-5a8a-8694-608f4c697719")
+			(uuid "607bd0fd-8f06-50bb-abd7-18c0ad6bf290")
 		)
 		(pad "1" thru_hole circle
 			(at 10.721777 2.872891)
@@ -11571,7 +11808,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "607bd0fd-8f06-50bb-abd7-18c0ad6bf290")
+			(uuid "2675d064-c8b4-522b-bbed-1f434329e74d")
 			(net 53 "/IR_1_MODE_OFF")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11582,7 +11819,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "2675d064-c8b4-522b-bbed-1f434329e74d")
+			(uuid "613e9b4e-6f50-5147-a225-504b58d8ceef")
 			(net 52 "/IR_1_MODE_NAV")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11593,7 +11830,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "613e9b4e-6f50-5147-a225-504b58d8ceef")
+			(uuid "31ed38e2-54d5-56e9-b9f4-e42d51112268")
 			(net 51 "/IR_1_MODE_ATT")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11604,7 +11841,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "31ed38e2-54d5-56e9-b9f4-e42d51112268")
+			(uuid "14dd3916-3680-5971-8d7d-3c73f57453f6")
 			(net 124 "unconnected-(SW5-Pad4)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11615,7 +11852,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "14dd3916-3680-5971-8d7d-3c73f57453f6")
+			(uuid "497adc20-bd4b-5e1b-bdfc-c3b1935b2595")
 			(net 125 "unconnected-(SW5-Pad5)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11626,7 +11863,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "497adc20-bd4b-5e1b-bdfc-c3b1935b2595")
+			(uuid "1efd76f0-5927-50f7-a9be-9474b0b2b2ed")
 			(net 126 "unconnected-(SW5-Pad6)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11637,7 +11874,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "1efd76f0-5927-50f7-a9be-9474b0b2b2ed")
+			(uuid "6617b5ba-be79-5ca5-9504-9ff9fdce770e")
 			(net 127 "unconnected-(SW5-Pad7)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11648,7 +11885,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "6617b5ba-be79-5ca5-9504-9ff9fdce770e")
+			(uuid "d5169048-f78b-51c2-b947-3d9c2d9f74e3")
 			(net 128 "unconnected-(SW5-Pad8)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11659,7 +11896,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d5169048-f78b-51c2-b947-3d9c2d9f74e3")
+			(uuid "57f490e0-3c8d-5290-a21c-881c1eba3edb")
 			(net 129 "unconnected-(SW5-Pad9)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11670,7 +11907,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "57f490e0-3c8d-5290-a21c-881c1eba3edb")
+			(uuid "6c65df91-cd02-5240-86dd-3c69d34bd33b")
 			(net 118 "unconnected-(SW5-Pad10)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11681,7 +11918,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "6c65df91-cd02-5240-86dd-3c69d34bd33b")
+			(uuid "f80dd0ad-95d4-51bd-b3ae-df64eb504711")
 			(net 119 "unconnected-(SW5-Pad11)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11692,7 +11929,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f80dd0ad-95d4-51bd-b3ae-df64eb504711")
+			(uuid "438f9918-b563-51cd-a2cf-34b291aadd4a")
 			(net 120 "unconnected-(SW5-Pad12)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11703,7 +11940,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "438f9918-b563-51cd-a2cf-34b291aadd4a")
+			(uuid "6c5efe1f-eceb-514e-acfc-08eba1224dd3")
 			(net 83 "GND")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11714,7 +11951,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "6c5efe1f-eceb-514e-acfc-08eba1224dd3")
+			(uuid "e080dfda-27e4-518c-b3e0-10361bcc8157")
 			(net 121 "unconnected-(SW5-Pad14)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11725,7 +11962,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "e080dfda-27e4-518c-b3e0-10361bcc8157")
+			(uuid "32ab6753-c6aa-5dfb-ad20-3150701a6fef")
 			(net 122 "unconnected-(SW5-Pad15)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11736,7 +11973,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "32ab6753-c6aa-5dfb-ad20-3150701a6fef")
+			(uuid "f9b1e4a5-d9bb-5f63-b6a4-151fe2a9ec5a")
 			(net 123 "unconnected-(SW5-Pad16)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11792,7 +12029,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Rotary switch, 4 poles, 3 ways, fixed stop: Lorlin CK series. Pole A: common 13, throws 1 to 3; pole B: 14, 4 to 6; pole C: 15, 7 to 9; pole D: 16, 10 to 12"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11800,6 +12037,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Positions" "OFF / NAV / ATT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ad023a2-c57b-5065-ba5a-76ae25cdf5de")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -11817,7 +12067,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "6ad023a2-c57b-5065-ba5a-76ae25cdf5de")
+			(uuid "a5c2e860-d116-5f7f-8501-88603380c872")
 		)
 		(fp_circle
 			(center 0 0)
@@ -11828,7 +12078,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "a5c2e860-d116-5f7f-8501-88603380c872")
+			(uuid "70422c48-78eb-599c-8ed7-a1f962e62073")
 		)
 		(pad "1" thru_hole circle
 			(at 10.721777 2.872891)
@@ -11836,7 +12086,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "70422c48-78eb-599c-8ed7-a1f962e62073")
+			(uuid "8b193a47-ebeb-5c98-a288-28613ffb3e4c")
 			(net 65 "/IR_3_MODE_OFF")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11847,7 +12097,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "8b193a47-ebeb-5c98-a288-28613ffb3e4c")
+			(uuid "fe414845-e240-51fc-a5c3-a60063b62108")
 			(net 64 "/IR_3_MODE_NAV")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11858,7 +12108,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "fe414845-e240-51fc-a5c3-a60063b62108")
+			(uuid "3bb66614-6bea-52d6-8ab8-a3157b6d3ec3")
 			(net 63 "/IR_3_MODE_ATT")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11869,7 +12119,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "3bb66614-6bea-52d6-8ab8-a3157b6d3ec3")
+			(uuid "0f4f99ff-5118-569a-97f6-60b9460aaf0d")
 			(net 136 "unconnected-(SW6-Pad4)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11880,7 +12130,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "0f4f99ff-5118-569a-97f6-60b9460aaf0d")
+			(uuid "7c7ee008-07e0-5af4-8508-31d09d96d421")
 			(net 137 "unconnected-(SW6-Pad5)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11891,7 +12141,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "7c7ee008-07e0-5af4-8508-31d09d96d421")
+			(uuid "0c27774b-e6c8-51a6-b7a1-c74db02d2f0d")
 			(net 138 "unconnected-(SW6-Pad6)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11902,7 +12152,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "0c27774b-e6c8-51a6-b7a1-c74db02d2f0d")
+			(uuid "ffb4ec0c-48ff-56f3-b73c-dc5fa1417ff9")
 			(net 139 "unconnected-(SW6-Pad7)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11913,7 +12163,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "ffb4ec0c-48ff-56f3-b73c-dc5fa1417ff9")
+			(uuid "dc365766-a93b-5b81-a22e-3c53c42f9cb7")
 			(net 140 "unconnected-(SW6-Pad8)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11924,7 +12174,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "dc365766-a93b-5b81-a22e-3c53c42f9cb7")
+			(uuid "972ecbaf-15f2-5b84-813a-257061f13228")
 			(net 141 "unconnected-(SW6-Pad9)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11935,7 +12185,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "972ecbaf-15f2-5b84-813a-257061f13228")
+			(uuid "8aff3942-d020-5b8a-a524-fd856c28137a")
 			(net 130 "unconnected-(SW6-Pad10)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11946,7 +12196,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "8aff3942-d020-5b8a-a524-fd856c28137a")
+			(uuid "86b860bd-d686-50df-9780-7034b6091147")
 			(net 131 "unconnected-(SW6-Pad11)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11957,7 +12207,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "86b860bd-d686-50df-9780-7034b6091147")
+			(uuid "2ae8b813-9cd5-5191-85cc-f1645b84f0b6")
 			(net 132 "unconnected-(SW6-Pad12)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11968,7 +12218,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "2ae8b813-9cd5-5191-85cc-f1645b84f0b6")
+			(uuid "67246fee-2f53-5265-aaca-8300e550643d")
 			(net 83 "GND")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11979,7 +12229,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "67246fee-2f53-5265-aaca-8300e550643d")
+			(uuid "f0069da9-3565-546c-abb6-65b49306dd2b")
 			(net 133 "unconnected-(SW6-Pad14)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -11990,7 +12240,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f0069da9-3565-546c-abb6-65b49306dd2b")
+			(uuid "28c9bcac-85cb-54c3-9b31-25cc148bf2f0")
 			(net 134 "unconnected-(SW6-Pad15)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12001,7 +12251,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "28c9bcac-85cb-54c3-9b31-25cc148bf2f0")
+			(uuid "c9c48229-06fe-5ac4-b73d-1af47fe88f44")
 			(net 135 "unconnected-(SW6-Pad16)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12057,7 +12307,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Rotary switch, 4 poles, 3 ways, fixed stop: Lorlin CK series. Pole A: common 13, throws 1 to 3; pole B: 14, 4 to 6; pole C: 15, 7 to 9; pole D: 16, 10 to 12"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12065,6 +12315,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Positions" "OFF / NAV / ATT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3eb76ee8-0b80-5d64-9ddb-e5abf0f9b2e4")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -12082,7 +12345,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "3eb76ee8-0b80-5d64-9ddb-e5abf0f9b2e4")
+			(uuid "3617f770-d85c-5c87-a75c-34dbdd48f839")
 		)
 		(fp_circle
 			(center 0 0)
@@ -12093,7 +12356,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "3617f770-d85c-5c87-a75c-34dbdd48f839")
+			(uuid "387368b1-3ee2-5680-b37a-2e46069b82a2")
 		)
 		(pad "1" thru_hole circle
 			(at 10.721777 2.872891)
@@ -12101,7 +12364,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "387368b1-3ee2-5680-b37a-2e46069b82a2")
+			(uuid "95a33e73-8593-5838-853c-8964cb9d82d2")
 			(net 59 "/IR_2_MODE_OFF")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12112,7 +12375,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "95a33e73-8593-5838-853c-8964cb9d82d2")
+			(uuid "f436dfa1-bcfa-5d49-982b-b09308db0c6c")
 			(net 58 "/IR_2_MODE_NAV")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12123,7 +12386,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f436dfa1-bcfa-5d49-982b-b09308db0c6c")
+			(uuid "cd3c9e9f-31e7-547a-8863-4f8ed1b0ee12")
 			(net 57 "/IR_2_MODE_ATT")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12134,7 +12397,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "cd3c9e9f-31e7-547a-8863-4f8ed1b0ee12")
+			(uuid "1bf26a84-c5ed-5697-855c-0fe3a2693bbf")
 			(net 148 "unconnected-(SW7-Pad4)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12145,7 +12408,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "1bf26a84-c5ed-5697-855c-0fe3a2693bbf")
+			(uuid "dfde5719-9864-5b0c-930f-dd7e1001a2f9")
 			(net 149 "unconnected-(SW7-Pad5)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12156,7 +12419,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "dfde5719-9864-5b0c-930f-dd7e1001a2f9")
+			(uuid "f1e7099a-354f-5042-b040-d8e82029cf52")
 			(net 150 "unconnected-(SW7-Pad6)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12167,7 +12430,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f1e7099a-354f-5042-b040-d8e82029cf52")
+			(uuid "07f33fc6-d908-53ce-98f4-c9e89124a096")
 			(net 151 "unconnected-(SW7-Pad7)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12178,7 +12441,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "07f33fc6-d908-53ce-98f4-c9e89124a096")
+			(uuid "fdfa1aea-b411-567f-b1ae-b3c9b6bab321")
 			(net 152 "unconnected-(SW7-Pad8)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12189,7 +12452,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "fdfa1aea-b411-567f-b1ae-b3c9b6bab321")
+			(uuid "f2831fdb-d450-5907-a885-e66c8180b3ad")
 			(net 153 "unconnected-(SW7-Pad9)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12200,7 +12463,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f2831fdb-d450-5907-a885-e66c8180b3ad")
+			(uuid "461ece99-e00b-5282-9b42-34cec144a777")
 			(net 142 "unconnected-(SW7-Pad10)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12211,7 +12474,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "461ece99-e00b-5282-9b42-34cec144a777")
+			(uuid "7372f391-e20c-564a-b35c-9213f07adec5")
 			(net 143 "unconnected-(SW7-Pad11)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12222,7 +12485,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "7372f391-e20c-564a-b35c-9213f07adec5")
+			(uuid "e5decec6-e62a-5762-b50e-395561fe7e5e")
 			(net 144 "unconnected-(SW7-Pad12)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12233,7 +12496,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "e5decec6-e62a-5762-b50e-395561fe7e5e")
+			(uuid "5200af4d-4021-572c-99ea-0ccabf58ab41")
 			(net 83 "GND")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12244,7 +12507,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "5200af4d-4021-572c-99ea-0ccabf58ab41")
+			(uuid "7232f196-e16b-5147-a84d-f9cc13acbc9b")
 			(net 145 "unconnected-(SW7-Pad14)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12255,7 +12518,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "7232f196-e16b-5147-a84d-f9cc13acbc9b")
+			(uuid "0670d5fa-6b94-5133-bca3-6db8d2196a17")
 			(net 146 "unconnected-(SW7-Pad15)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12266,7 +12529,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "0670d5fa-6b94-5133-bca3-6db8d2196a17")
+			(uuid "a8eaa8f4-b61c-5a6f-998c-e34431efd5cb")
 			(net 147 "unconnected-(SW7-Pad16)")
 			(pinfunction "~")
 			(pintype "passive")
@@ -12304,6 +12567,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4120864e-d258-5183-b2e5-bd56af27e5d9")
 			(effects
 				(font
 					(size 1 1)
@@ -12454,6 +12731,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e3954958-b486-58c4-960f-5e200856bbb0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/bb7c88e6-b98c-5c9e-9224-63dca87c6c99")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -12588,6 +12879,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a22f873f-e3e8-58d5-b6d2-dedf3a98c4ae")
 			(effects
 				(font
 					(size 1 1)
@@ -12738,6 +13043,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "aacae089-6ab1-5b09-9aa7-41f8aa42c152")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/bbb701ce-03a4-5f01-baae-4019b503ce04")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -12872,6 +13191,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "25c8dda4-e545-58c2-98fa-68a5fc9a0458")
 			(effects
 				(font
 					(size 1 1)
@@ -13022,6 +13355,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "14435128-71e5-5894-80c9-806d3ceaed93")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1afc41ad-9424-5477-8028-2e39349a3523")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -13156,6 +13503,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5b6f2263-65d5-5819-89dd-667ddec9f254")
 			(effects
 				(font
 					(size 1 1)
@@ -13306,6 +13667,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e1e910c4-8bd2-5c22-9065-66e494a95638")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/c90f9b79-199d-5dda-b094-3855c7cb6141")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -13440,6 +13815,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "22c19424-2501-518b-8275-368b418622db")
 			(effects
 				(font
 					(size 1 1)
@@ -13596,6 +13985,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "3082ab99-f201-525d-a132-7be91b2cdbf1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "991b2e9e-bd7c-5ce6-996b-2dd4358bb434")
 			(effects
 				(font
 					(size 1 1)
@@ -13931,6 +14334,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1e8a596f-bb59-587d-a7c6-a93b175d1a37")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d496bf5f-c06d-5a10-9fa7-032396b05155")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -14051,6 +14468,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "16f16e2d-7adb-570c-b617-e9d4daa67c24")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "475beafa-d970-5462-9946-949374cc9455")
 			(effects
 				(font
 					(size 1 1)
@@ -14386,6 +14817,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8590ab57-dc39-5119-82e5-a0d89931dd01")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/165be26f-4718-550c-bbbb-a547af4a46d7")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -14506,6 +14951,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4a7e678e-effc-5dd1-badb-771a0c84d3e6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "06f9c575-157a-58ac-bac4-13a1fcfa0824")
 			(effects
 				(font
 					(size 1 1)
@@ -14841,6 +15300,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f64911af-8c1c-58ee-a6d9-413fe6ddc35c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e0476a45-89fb-53e6-b7c5-b9ab31fd9204")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -14961,6 +15434,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "07fd1bc5-fd4a-5155-9021-24d0e2704a03")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "97314ce7-4dc2-500e-b530-13fb8ba1ea85")
 			(effects
 				(font
 					(size 1 1)
@@ -15296,6 +15783,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "434caf74-d97c-5301-a163-c7fb529c76f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/8ee9a5c6-a071-5f58-a95b-a668dabf2791")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -15438,6 +15939,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b22123a2-d24c-583f-934c-5699862bf9df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/a21c2a63-5c05-577b-a4a3-fa586e1ad0f3")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -15558,6 +16073,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "da62bc24-fc61-5f8b-91c6-76ebc6b647ea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "879d2ea5-c8fb-54b3-91b6-181025e54cdd")
 			(effects
 				(font
 					(size 1 1)
@@ -15893,6 +16422,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "24ad201a-d6eb-509c-886b-100266fd4e92")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e0f726de-1d56-5f24-89f7-306d0d2b031a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -16035,6 +16578,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "47d00b01-c332-5043-b885-99817f703bd7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d21896d3-94d7-5332-8721-6e4ac0f31988")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -16155,6 +16712,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7a8b306e-06d1-5d47-abb7-3f96adc9103c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7c311763-e88e-5c28-adc3-9f19804cf6f4")
 			(effects
 				(font
 					(size 1 1)
@@ -16490,6 +17061,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a652fb95-6783-598c-bdbe-7dee5552ab19")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/0347ea7b-a706-513c-8b4d-b8f85299fcf8")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -16632,6 +17217,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "563c97e3-19e2-5afb-8495-d6e288d7b34a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/45257322-d46d-594e-a76d-9f56b01ff5d7")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -16752,6 +17351,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6ad80e93-d151-586f-9874-8f2e017eb463")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bbed6f2c-9738-5d3d-b550-5d10c549630f")
 			(effects
 				(font
 					(size 1 1)
@@ -17087,6 +17700,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "223e68f9-fc88-5ff3-899f-e93c494f1b12")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3c323328-c697-5220-9062-895e680b8360")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -17229,6 +17856,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1e87d4cf-feaf-5bcd-aa8a-cccc1a369744")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/06bbe518-85a3-599f-914e-b22f6ebbe824")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -17334,6 +17975,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28883ba2-4a37-5839-bf5d-4587c236c186")
 			(effects
 				(font
 					(size 1 1)
@@ -17511,6 +18165,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cc66df36-36c0-5d66-9ba8-4fc0e161c0e6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/23144aac-9855-5816-bd5f-17710e7d5186")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -17674,6 +18341,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12eeede7-2488-5a87-99eb-8a4a354774d7")
 			(effects
 				(font
 					(size 1 1)
@@ -17851,6 +18531,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed810ef4-cb0d-569b-914c-310d8509acc8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/59ffb7f9-171d-5429-bd51-95273c10907d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -18014,6 +18707,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "55ad73c9-48aa-50bf-8528-6052fb1fe42d")
 			(effects
 				(font
 					(size 1 1)
@@ -18191,6 +18897,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ec3fe60-581c-552d-a2e1-0e0c41da1b51")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/55bc9393-b0a4-55b9-afdf-324f9b3a55c5")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -18354,6 +19073,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2b5e5553-b1db-55ab-b257-8583580a3e75")
 			(effects
 				(font
 					(size 1 1)
@@ -18531,6 +19263,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d94fed1-920e-5c95-8adb-024c83885319")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/6aa117c8-eef1-5c88-a65f-3dfa47cf3a3f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -18694,6 +19439,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b690d5d-6fa4-590b-98d7-8eb5e9fb09b0")
 			(effects
 				(font
 					(size 1 1)
@@ -18871,6 +19629,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a1233cc-dec1-5aa7-a238-4036c4b6e535")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/78ed46e2-db3e-5a4d-8302-336b2f9aadbc")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -19034,6 +19805,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dd6cd2a3-2dc3-5a83-ab97-79447b8de4ad")
 			(effects
 				(font
 					(size 1 1)
@@ -19211,6 +19995,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c77a78c1-e728-57c2-b09a-971112710443")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/76f1a788-999c-5817-95ad-79de445402c6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -19374,6 +20171,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12ffd346-1c34-58a5-bce5-c5a86b07aefc")
 			(effects
 				(font
 					(size 1 1)
@@ -19551,6 +20361,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f087ff11-6044-5a42-b488-1956636f3140")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2746f0b1-3db3-5bfd-9d9b-c350f1011dbe")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -19714,6 +20537,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8b0ffce3-cca2-5d7a-a121-6f8186aee978")
 			(effects
 				(font
 					(size 1 1)
@@ -19891,6 +20727,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ace2258-a0fe-5222-8e41-9e23a13fa08e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/d0bb1829-f40a-5fd8-a042-5807f0b6d585")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -20054,6 +20903,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b1166af6-0a4f-59fe-95fc-744e1ac2f886")
 			(effects
 				(font
 					(size 1 1)
@@ -20231,6 +21093,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b9c4467-c43b-500e-af52-0ca10334935f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/7489310f-6ca6-5824-bc4c-9c71cd892b64")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -20394,6 +21269,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f3ee0663-bca4-5afe-9833-14fe32c66c13")
 			(effects
 				(font
 					(size 1 1)
@@ -20571,6 +21459,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "db01e939-f5ae-50b3-9c96-dbccfe4df173")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5092e921-ce62-587e-bf85-2febede6f2c0")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -20734,6 +21635,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2557987e-98af-520a-8786-82ceb1c311e6")
 			(effects
 				(font
 					(size 1 1)
@@ -20911,6 +21825,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd69af09-181b-57c3-8f9b-4c9726d94f26")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/740bc92c-19cb-5ca1-b3ff-5759ca0662ad")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -21074,6 +22001,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7b33459-cc5c-5579-a684-6bdae00e202e")
 			(effects
 				(font
 					(size 1 1)
@@ -21251,6 +22191,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "297fdfdd-3deb-50ca-b64b-05fdfeb18892")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/3c2a7eb6-794e-5d61-8dd3-1e27377cbaf8")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -21421,6 +22374,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12b8c4f2-61fc-5f33-8d0f-e580b5f07976")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b72259ab-7bf6-591c-958b-13faa0e2a69e")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -21482,6 +22448,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "54d6a362-119f-5217-af4c-52cfae9b1a5c")
 			(effects
 				(font
 					(size 1 1)
@@ -21557,6 +22536,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "01ec9f14-4d78-543f-89a3-13b89383d1e1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/d8c105d9-61be-5aa3-bdb8-de5e17adff80")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -21618,6 +22610,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cab68f2f-4fe8-5e6c-ad7d-4036a56a448b")
 			(effects
 				(font
 					(size 1 1)
@@ -21693,6 +22698,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b31fa0c6-2804-5128-9a6c-210c71da16f2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/df28c6a3-33e3-58c8-a47a-27d4f79c2d9b")
 		(sheetname "/")
 		(sheetfile "a320-overhead-adirs.kicad_sch")
@@ -21754,6 +22772,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a76b20c0-c16b-5c74-ba9d-8a2c625c4a95")
 			(effects
 				(font
 					(size 1 1)

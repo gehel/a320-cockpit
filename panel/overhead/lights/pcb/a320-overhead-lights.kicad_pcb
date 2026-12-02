@@ -272,6 +272,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7238310b-6d0c-5f96-86e4-1cdbf4d9ecb8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3a63fe61-4e2a-5396-b5fe-1fc7436a3b0a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -645,6 +659,20 @@
 		(property "Value" "Outputs cable"
 			(at 1.27 -16.26 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fbbb86d0-ddce-5cae-b748-efecf1b1b55a")
 			(effects
 				(font
 					(size 1 1)
@@ -1068,6 +1096,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b883e449-18a0-5534-921e-4307dd02ecbe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/2c1d953c-5535-5f3d-9baf-99cc437cf5df")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -1297,6 +1339,20 @@
 		(property "Value" "10u"
 			(at 1 -3.75 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "66cbb050-e7f8-5b45-854e-a2d3a9a79011")
 			(effects
 				(font
 					(size 1 1)
@@ -2501,6 +2557,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bcab4fe0-f5e2-5ebf-991a-e1c778e6517a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e36f79c4-2f48-5556-bed7-2224c2c5c574")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -3689,6 +3759,20 @@
 		(property "Value" "10u"
 			(at 1 -3.75 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "104054a7-8cd9-5bc3-8161-8314578a741c")
 			(effects
 				(font
 					(size 1 1)
@@ -4903,7 +4987,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4911,6 +4995,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "(ON)-OFF-(ON)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "382930f1-47a9-5d17-866c-cdcc00be4d49")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -4927,7 +5024,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "382930f1-47a9-5d17-866c-cdcc00be4d49")
+			(uuid "65614da6-7dc4-56d9-acee-890018154cb6")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -4937,7 +5034,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "65614da6-7dc4-56d9-acee-890018154cb6")
+			(uuid "82c005a1-3aa8-5d26-8c76-ce4c76dba0ab")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -4947,7 +5044,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "82c005a1-3aa8-5d26-8c76-ce4c76dba0ab")
+			(uuid "a97b2923-4acc-59b8-8778-c99994cb97e0")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -4957,7 +5054,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "a97b2923-4acc-59b8-8778-c99994cb97e0")
+			(uuid "32258324-b7c2-5e16-a708-91f50431b94a")
 		)
 		(fp_circle
 			(center 0 0)
@@ -4968,7 +5065,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "32258324-b7c2-5e16-a708-91f50431b94a")
+			(uuid "49b703d2-3bf4-5274-8503-062376ba9ccc")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -4978,7 +5075,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "49b703d2-3bf4-5274-8503-062376ba9ccc")
+			(uuid "9776ae70-3176-5638-ab83-9089ac9aec50")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -4988,7 +5085,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "9776ae70-3176-5638-ab83-9089ac9aec50")
+			(uuid "16b7f91f-b7d7-5537-9384-a6597c1b861e")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -4998,7 +5095,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "16b7f91f-b7d7-5537-9384-a6597c1b861e")
+			(uuid "69a56fa3-c082-5759-a1ba-3d36ebfcd30d")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5008,7 +5105,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "69a56fa3-c082-5759-a1ba-3d36ebfcd30d")
+			(uuid "5e320670-a0d8-5704-bf61-ac80d53a11e5")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -5016,7 +5113,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "5e320670-a0d8-5704-bf61-ac80d53a11e5")
+			(uuid "2c547813-b709-52c5-a32c-5dff213d4df5")
 			(net 80 "/MAN_V_S_CTL_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -5027,7 +5124,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "2c547813-b709-52c5-a32c-5dff213d4df5")
+			(uuid "dbe6f4b0-21c4-5544-abba-b8ac95760711")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -5038,7 +5135,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "dbe6f4b0-21c4-5544-abba-b8ac95760711")
+			(uuid "323e2af3-e342-5d1d-b7bb-a51157627375")
 			(net 81 "/MAN_V_S_CTL_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -5094,7 +5191,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5102,6 +5199,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-OFF-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "92a9f3a9-9ca6-5a28-8c08-310100aa405d")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -5118,7 +5228,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "92a9f3a9-9ca6-5a28-8c08-310100aa405d")
+			(uuid "112aeb24-864c-5983-9c44-2797b62ccbb1")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -5128,7 +5238,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "112aeb24-864c-5983-9c44-2797b62ccbb1")
+			(uuid "4ad81334-4b50-5540-b7d8-2700e9a882de")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5138,7 +5248,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4ad81334-4b50-5540-b7d8-2700e9a882de")
+			(uuid "10ed3606-e2c3-5f5d-9fc2-59c3d9fcacbb")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5148,7 +5258,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "10ed3606-e2c3-5f5d-9fc2-59c3d9fcacbb")
+			(uuid "7826120e-924c-50eb-a193-3335790b3adb")
 		)
 		(fp_circle
 			(center 0 0)
@@ -5159,7 +5269,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "7826120e-924c-50eb-a193-3335790b3adb")
+			(uuid "419bb1cb-83bc-5a1b-b107-8147ce9a9af0")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -5169,7 +5279,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "419bb1cb-83bc-5a1b-b107-8147ce9a9af0")
+			(uuid "6fc6c0bd-21d9-5070-aeaa-f3466d4ecd3a")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5179,7 +5289,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "6fc6c0bd-21d9-5070-aeaa-f3466d4ecd3a")
+			(uuid "dffcc2ae-eb00-5d4c-b3b3-dda1456f040a")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5189,7 +5299,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "dffcc2ae-eb00-5d4c-b3b3-dda1456f040a")
+			(uuid "f1a776d9-c10e-5f5d-8b2b-99472ffe8e07")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5199,7 +5309,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "f1a776d9-c10e-5f5d-8b2b-99472ffe8e07")
+			(uuid "5d8225d0-2d92-58e6-abf3-c93090e731ff")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -5207,7 +5317,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "5d8225d0-2d92-58e6-abf3-c93090e731ff")
+			(uuid "4968fec2-5604-55fd-b148-d2f7cfa2f668")
 			(net 97 "/STROBE_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -5218,7 +5328,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "4968fec2-5604-55fd-b148-d2f7cfa2f668")
+			(uuid "993a6345-dcec-5515-9f26-8f6bd4881bde")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -5229,7 +5339,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "993a6345-dcec-5515-9f26-8f6bd4881bde")
+			(uuid "24eab724-0536-5a0b-86de-36a4acb7e715")
 			(net 98 "/STROBE_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -5285,7 +5395,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5293,6 +5403,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3dfc77ee-a2b8-5009-97af-8516d8e04ff7")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -5309,7 +5432,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "3dfc77ee-a2b8-5009-97af-8516d8e04ff7")
+			(uuid "e1eea87c-d13e-52d6-81a7-87f14c570b8b")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -5319,7 +5442,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e1eea87c-d13e-52d6-81a7-87f14c570b8b")
+			(uuid "964cb4b3-3171-5c38-9236-b6cd796a9a61")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5329,7 +5452,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "964cb4b3-3171-5c38-9236-b6cd796a9a61")
+			(uuid "9424bb2b-e8fb-50e8-83f1-1519fcca4c88")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5339,7 +5462,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "9424bb2b-e8fb-50e8-83f1-1519fcca4c88")
+			(uuid "5ce183b6-26a1-5678-9c80-e1df87ed0018")
 		)
 		(fp_circle
 			(center 0 0)
@@ -5350,7 +5473,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "5ce183b6-26a1-5678-9c80-e1df87ed0018")
+			(uuid "66e85634-867b-5944-8103-82e089a3556d")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -5360,7 +5483,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "66e85634-867b-5944-8103-82e089a3556d")
+			(uuid "c8e5501f-271a-563e-9bd7-0688d63884dc")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5370,7 +5493,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "c8e5501f-271a-563e-9bd7-0688d63884dc")
+			(uuid "560e231e-8f3b-57cd-bf62-5eff3e4779af")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5380,7 +5503,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "560e231e-8f3b-57cd-bf62-5eff3e4779af")
+			(uuid "d43623d1-59e7-5a67-a6b8-00ef2e433b76")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5390,7 +5513,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "d43623d1-59e7-5a67-a6b8-00ef2e433b76")
+			(uuid "3773db0b-2f3d-5046-b824-908cdad10c66")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -5398,7 +5521,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "3773db0b-2f3d-5046-b824-908cdad10c66")
+			(uuid "5ced79ac-720c-5a43-a655-7b8d3a2ad787")
 			(net 153 "unconnected-(SW9-A-Pad1)")
 			(pinfunction "A")
 			(pintype "passive")
@@ -5409,7 +5532,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "5ced79ac-720c-5a43-a655-7b8d3a2ad787")
+			(uuid "8299b5a1-49b3-51c9-81fd-77fc6bfe638d")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -5420,7 +5543,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "8299b5a1-49b3-51c9-81fd-77fc6bfe638d")
+			(uuid "d2bc4fe1-9881-51d7-b409-17c0f830bea3")
 			(net 44 "/BEACON_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -5476,7 +5599,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5484,6 +5607,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1110e638-3ab9-5362-a4e6-eb284994e06c")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -5500,7 +5636,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1110e638-3ab9-5362-a4e6-eb284994e06c")
+			(uuid "45fd18fb-4aa3-59e0-a55c-0375cfb6603e")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -5510,7 +5646,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "45fd18fb-4aa3-59e0-a55c-0375cfb6603e")
+			(uuid "59e06a3a-4b2d-5ffc-a20b-acfc6b66d682")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5520,7 +5656,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "59e06a3a-4b2d-5ffc-a20b-acfc6b66d682")
+			(uuid "d7399f80-fe7b-5138-9b7b-d084636c5c11")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5530,7 +5666,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d7399f80-fe7b-5138-9b7b-d084636c5c11")
+			(uuid "cfe77344-ce00-5a36-b52a-5b9a04aec1dc")
 		)
 		(fp_circle
 			(center 0 0)
@@ -5541,7 +5677,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "cfe77344-ce00-5a36-b52a-5b9a04aec1dc")
+			(uuid "6dd34a16-509f-56ac-a999-ad81a0ec85a5")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -5551,7 +5687,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "6dd34a16-509f-56ac-a999-ad81a0ec85a5")
+			(uuid "b24a80c1-efd4-567d-993c-e033a92006e3")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5561,7 +5697,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "b24a80c1-efd4-567d-993c-e033a92006e3")
+			(uuid "66ab8cb7-581f-5efa-9917-d9261f024746")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5571,7 +5707,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "66ab8cb7-581f-5efa-9917-d9261f024746")
+			(uuid "db79ea33-8bfb-5564-a0bc-6fa51639283e")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5581,7 +5717,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "db79ea33-8bfb-5564-a0bc-6fa51639283e")
+			(uuid "dcc41f54-baab-50ca-81c0-bc3255da81c5")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -5589,7 +5725,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "dcc41f54-baab-50ca-81c0-bc3255da81c5")
+			(uuid "10e50b7b-b800-5a36-b0b9-24019cac2bcd")
 			(net 111 "unconnected-(SW10-A-Pad1)")
 			(pinfunction "A")
 			(pintype "passive")
@@ -5600,7 +5736,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "10e50b7b-b800-5a36-b0b9-24019cac2bcd")
+			(uuid "84d06ae2-b6fd-50ab-990e-54e6dadd5471")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -5611,7 +5747,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "84d06ae2-b6fd-50ab-990e-54e6dadd5471")
+			(uuid "ab32c5ff-fe8e-5df8-804a-cd5e730b5485")
 			(net 59 "/EXT_LT_WING_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -5667,7 +5803,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5675,6 +5811,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-OFF-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f2afc32b-5d98-51ef-86b9-21bf1f4dfc53")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -5691,7 +5840,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f2afc32b-5d98-51ef-86b9-21bf1f4dfc53")
+			(uuid "29caa425-e7ec-50a3-85ef-3af9d10336fe")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -5701,7 +5850,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "29caa425-e7ec-50a3-85ef-3af9d10336fe")
+			(uuid "da645a9b-0191-5878-9163-efe48ff1e9f7")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5711,7 +5860,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "da645a9b-0191-5878-9163-efe48ff1e9f7")
+			(uuid "c37c27cc-1401-57c0-9621-0f24543f463b")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5721,7 +5870,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c37c27cc-1401-57c0-9621-0f24543f463b")
+			(uuid "b5c2f663-5870-5031-a18e-d8636d24828e")
 		)
 		(fp_circle
 			(center 0 0)
@@ -5732,7 +5881,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "b5c2f663-5870-5031-a18e-d8636d24828e")
+			(uuid "966f0c25-4f8e-59a7-b07d-9464f93ff6aa")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -5742,7 +5891,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "966f0c25-4f8e-59a7-b07d-9464f93ff6aa")
+			(uuid "db322791-726f-5c3f-be22-2c391e2b2dfd")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5752,7 +5901,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "db322791-726f-5c3f-be22-2c391e2b2dfd")
+			(uuid "4b25856b-4a18-5c2c-ae99-3f10474735a0")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5762,7 +5911,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "4b25856b-4a18-5c2c-ae99-3f10474735a0")
+			(uuid "3a4639b4-5797-5b8d-8b4d-2bf892aefd83")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5772,7 +5921,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "3a4639b4-5797-5b8d-8b4d-2bf892aefd83")
+			(uuid "c28be5f6-567c-516c-9ebf-6a098ed78884")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -5780,7 +5929,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "c28be5f6-567c-516c-9ebf-6a098ed78884")
+			(uuid "10dd6c7a-6d31-58f6-8714-f49649748cf8")
 			(net 85 "/NAV_LOGO_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -5791,7 +5940,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "10dd6c7a-6d31-58f6-8714-f49649748cf8")
+			(uuid "c62744fc-9c87-571a-b5ae-8ddbabab6e4d")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -5802,7 +5951,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "c62744fc-9c87-571a-b5ae-8ddbabab6e4d")
+			(uuid "ef96bacc-0cb9-5339-bea1-9cc3dc92760e")
 			(net 86 "/NAV_LOGO_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -5858,7 +6007,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5866,6 +6015,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f4617aa-0e06-5bc9-8f32-2baa8fd1850d")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -5882,7 +6044,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "7f4617aa-0e06-5bc9-8f32-2baa8fd1850d")
+			(uuid "df1b2ff5-4374-5071-b08e-91faea69b74d")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -5892,7 +6054,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "df1b2ff5-4374-5071-b08e-91faea69b74d")
+			(uuid "b7576780-d0ed-5de6-ba7f-9e599d1cfb9f")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5902,7 +6064,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b7576780-d0ed-5de6-ba7f-9e599d1cfb9f")
+			(uuid "1d1b914d-77bd-5562-b3de-b918849ad128")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5912,7 +6074,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1d1b914d-77bd-5562-b3de-b918849ad128")
+			(uuid "667bd385-d1bb-5a24-a7fd-5da6c2caad06")
 		)
 		(fp_circle
 			(center 0 0)
@@ -5923,7 +6085,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "667bd385-d1bb-5a24-a7fd-5da6c2caad06")
+			(uuid "bab2f628-9df1-5386-a2ec-eb0e5ee7670b")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -5933,7 +6095,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "bab2f628-9df1-5386-a2ec-eb0e5ee7670b")
+			(uuid "5269fc2c-c940-5c82-b94a-f13683d5ff4f")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5943,7 +6105,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "5269fc2c-c940-5c82-b94a-f13683d5ff4f")
+			(uuid "cc585eb3-880a-5c1b-9d51-2703ff580016")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -5953,7 +6115,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "cc585eb3-880a-5c1b-9d51-2703ff580016")
+			(uuid "35c1bdb5-cfa7-5107-bc5e-da6bf3e9c7ee")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -5963,7 +6125,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "35c1bdb5-cfa7-5107-bc5e-da6bf3e9c7ee")
+			(uuid "48eac733-df9c-5dc2-bf24-ed0b06bd2464")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -5971,7 +6133,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "48eac733-df9c-5dc2-bf24-ed0b06bd2464")
+			(uuid "e6e15800-2f4a-50ec-b365-aed1bf02586a")
 			(net 116 "unconnected-(SW13-A-Pad1)")
 			(pinfunction "A")
 			(pintype "passive")
@@ -5982,7 +6144,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "e6e15800-2f4a-50ec-b365-aed1bf02586a")
+			(uuid "856b4e0a-1353-5d97-a8f4-737c029d956f")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -5993,7 +6155,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "856b4e0a-1353-5d97-a8f4-737c029d956f")
+			(uuid "9a580511-7a09-5333-a913-d8bd7606d32c")
 			(net 60 "/ICE_IND_STBY_COMPASS_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -6049,7 +6211,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6057,6 +6219,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-OFF-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4326cda4-f7af-5361-b7f3-f93bdaa2daef")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -6073,7 +6248,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4326cda4-f7af-5361-b7f3-f93bdaa2daef")
+			(uuid "e14c9264-a0bb-52fd-a0be-5817efef36fd")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -6083,7 +6258,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e14c9264-a0bb-52fd-a0be-5817efef36fd")
+			(uuid "ce657941-d603-5059-8c8c-b51e159ae725")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6093,7 +6268,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ce657941-d603-5059-8c8c-b51e159ae725")
+			(uuid "acab6f5a-29ab-575b-8438-682d6e5df414")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6103,7 +6278,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "acab6f5a-29ab-575b-8438-682d6e5df414")
+			(uuid "825909c2-03aa-50fa-a985-73e3242aeff6")
 		)
 		(fp_circle
 			(center 0 0)
@@ -6114,7 +6289,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "825909c2-03aa-50fa-a985-73e3242aeff6")
+			(uuid "9705df27-9387-5ad4-916d-74eeabeafc28")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -6124,7 +6299,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "9705df27-9387-5ad4-916d-74eeabeafc28")
+			(uuid "7b994ee8-9c42-5622-a69c-232c865047a1")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6134,7 +6309,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "7b994ee8-9c42-5622-a69c-232c865047a1")
+			(uuid "a5dc9f33-e5f0-5f97-bfa1-14b2a589566d")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6144,7 +6319,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "a5dc9f33-e5f0-5f97-bfa1-14b2a589566d")
+			(uuid "b740d045-b220-5767-a74d-9611d54f1bc1")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6154,7 +6329,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "b740d045-b220-5767-a74d-9611d54f1bc1")
+			(uuid "c2945e7e-aa2f-528e-818e-9b9336aacdb9")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -6162,7 +6337,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "c2945e7e-aa2f-528e-818e-9b9336aacdb9")
+			(uuid "a3447c32-5131-5223-99ea-9084350ec91c")
 			(net 47 "/DOME_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -6173,7 +6348,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "a3447c32-5131-5223-99ea-9084350ec91c")
+			(uuid "88556574-f6b5-587e-ada5-b275571cecbf")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -6184,7 +6359,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "88556574-f6b5-587e-ada5-b275571cecbf")
+			(uuid "d38e0409-624c-51f3-a614-0ab09cbdc9ad")
 			(net 48 "/DOME_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -6240,7 +6415,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6248,6 +6423,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-OFF-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "800bd2f1-b5e0-52d1-a97b-328c0148ae38")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -6264,7 +6452,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "800bd2f1-b5e0-52d1-a97b-328c0148ae38")
+			(uuid "3bbbe5fe-8cec-50c1-88af-ca9507d0f166")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -6274,7 +6462,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "3bbbe5fe-8cec-50c1-88af-ca9507d0f166")
+			(uuid "64b14ef6-641e-5825-8dd1-a43bf2261995")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6284,7 +6472,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "64b14ef6-641e-5825-8dd1-a43bf2261995")
+			(uuid "fe3d2b9a-6342-527e-aa39-c51f9eb0850f")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6294,7 +6482,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "fe3d2b9a-6342-527e-aa39-c51f9eb0850f")
+			(uuid "3076e86d-e075-5447-a2e4-e1f97641f957")
 		)
 		(fp_circle
 			(center 0 0)
@@ -6305,7 +6493,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "3076e86d-e075-5447-a2e4-e1f97641f957")
+			(uuid "d9c7dd50-5f10-5267-beca-7324cd9524e0")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -6315,7 +6503,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "d9c7dd50-5f10-5267-beca-7324cd9524e0")
+			(uuid "bbb3016a-8895-5932-9f4b-1a279c218647")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6325,7 +6513,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "bbb3016a-8895-5932-9f4b-1a279c218647")
+			(uuid "769ea455-a6c1-536c-82b5-bab6b51ac934")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6335,7 +6523,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "769ea455-a6c1-536c-82b5-bab6b51ac934")
+			(uuid "b2e7d92d-96ce-5897-b54c-b89965943c4e")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6345,7 +6533,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "b2e7d92d-96ce-5897-b54c-b89965943c4e")
+			(uuid "546c923f-f9e5-5032-91fc-0bd361715f3f")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -6353,7 +6541,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "546c923f-f9e5-5032-91fc-0bd361715f3f")
+			(uuid "f7b002e2-ab2a-5380-8894-782c34ee5470")
 			(net 5 "/ANN_LT_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -6364,7 +6552,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f7b002e2-ab2a-5380-8894-782c34ee5470")
+			(uuid "f5c916de-ca72-5eef-b811-3454df4c7db2")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -6375,7 +6563,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f5c916de-ca72-5eef-b811-3454df4c7db2")
+			(uuid "2428f2d5-c100-51d5-9f8f-c85357bb4516")
 			(net 6 "/ANN_LT_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -6431,7 +6619,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6439,6 +6627,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d10924f0-385e-5c57-9c40-0a4961e747f8")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -6455,7 +6656,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d10924f0-385e-5c57-9c40-0a4961e747f8")
+			(uuid "ce841067-ae83-5111-a3ea-11544eca9546")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -6465,7 +6666,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ce841067-ae83-5111-a3ea-11544eca9546")
+			(uuid "a6296002-1826-535c-9fb3-432fada93d65")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6475,7 +6676,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "a6296002-1826-535c-9fb3-432fada93d65")
+			(uuid "771e8ba2-e15a-53ec-b8d2-db521d822507")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6485,7 +6686,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "771e8ba2-e15a-53ec-b8d2-db521d822507")
+			(uuid "dbe0e946-a2b7-5c43-90d0-f920ea5b21b7")
 		)
 		(fp_circle
 			(center 0 0)
@@ -6496,7 +6697,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "dbe0e946-a2b7-5c43-90d0-f920ea5b21b7")
+			(uuid "c1da095d-af41-5add-9232-9643c915b425")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -6506,7 +6707,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "c1da095d-af41-5add-9232-9643c915b425")
+			(uuid "85c7aaf1-3b94-50cd-9be5-6a94390f3a6c")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6516,7 +6717,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "85c7aaf1-3b94-50cd-9be5-6a94390f3a6c")
+			(uuid "06e0f85a-0eca-5ca6-9e62-579f8e73f9ac")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6526,7 +6727,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "06e0f85a-0eca-5ca6-9e62-579f8e73f9ac")
+			(uuid "3c2921ba-53ba-55ed-96c4-faf468d7db19")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6536,7 +6737,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "3c2921ba-53ba-55ed-96c4-faf468d7db19")
+			(uuid "c18ca1f5-e8dd-531c-8dda-0b811950e295")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -6544,7 +6745,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "c18ca1f5-e8dd-531c-8dda-0b811950e295")
+			(uuid "27ed954c-219b-5637-a8e4-afb74cb8a918")
 			(net 117 "unconnected-(SW16-A-Pad1)")
 			(pinfunction "A")
 			(pintype "passive")
@@ -6555,7 +6756,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "27ed954c-219b-5637-a8e4-afb74cb8a918")
+			(uuid "99cf9e4c-89b6-5aac-ad42-3c35a462fad7")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -6566,7 +6767,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "99cf9e4c-89b6-5aac-ad42-3c35a462fad7")
+			(uuid "0d7ac98b-b611-5a70-ad16-dc5b271f59ce")
 			(net 95 "/RUNWAY_TURN_OFF_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -6622,7 +6823,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6630,6 +6831,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-OFF-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "00a42496-082a-5973-b8b4-b2acf3319eba")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -6646,7 +6860,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "00a42496-082a-5973-b8b4-b2acf3319eba")
+			(uuid "d42ac70f-5363-51c0-8028-92861e2e4305")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -6656,7 +6870,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d42ac70f-5363-51c0-8028-92861e2e4305")
+			(uuid "2c83ade2-11ca-53d3-afc8-8ae012de4505")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6666,7 +6880,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2c83ade2-11ca-53d3-afc8-8ae012de4505")
+			(uuid "090fd04c-9aec-5035-8dbf-10d8a951e325")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6676,7 +6890,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "090fd04c-9aec-5035-8dbf-10d8a951e325")
+			(uuid "1f591b73-ca6e-554f-8c46-922c605cc46a")
 		)
 		(fp_circle
 			(center 0 0)
@@ -6687,7 +6901,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "1f591b73-ca6e-554f-8c46-922c605cc46a")
+			(uuid "58a19a9e-7a95-537c-8ebe-93ac6a3f2e24")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -6697,7 +6911,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "58a19a9e-7a95-537c-8ebe-93ac6a3f2e24")
+			(uuid "9478dbdb-92f5-54be-a863-182364f434cc")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6707,7 +6921,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "9478dbdb-92f5-54be-a863-182364f434cc")
+			(uuid "6f09e2c7-ac93-5a89-b05e-06070417bf8c")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6717,7 +6931,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "6f09e2c7-ac93-5a89-b05e-06070417bf8c")
+			(uuid "4c67f4fd-59e7-575d-920d-95fe5164f4e6")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6727,7 +6941,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "4c67f4fd-59e7-575d-920d-95fe5164f4e6")
+			(uuid "62d7bd89-34c3-529b-a1a4-86da9336d34a")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -6735,7 +6949,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "62d7bd89-34c3-529b-a1a4-86da9336d34a")
+			(uuid "d2fc84b6-0a45-59fd-ae78-866e7ff711d6")
 			(net 70 "/LAND_L_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -6746,7 +6960,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d2fc84b6-0a45-59fd-ae78-866e7ff711d6")
+			(uuid "25cb33cd-ac06-505a-b3d4-642429a98c1a")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -6757,7 +6971,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "25cb33cd-ac06-505a-b3d4-642429a98c1a")
+			(uuid "b48ef263-6f0b-53a5-b711-f9c676c7a4a8")
 			(net 71 "/LAND_L_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -6813,7 +7027,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6821,6 +7035,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-OFF-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb1ab1e5-6302-56da-bdca-1817bad1579f")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -6837,7 +7064,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "cb1ab1e5-6302-56da-bdca-1817bad1579f")
+			(uuid "d76798db-7edf-518b-946f-3ae31368c285")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -6847,7 +7074,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d76798db-7edf-518b-946f-3ae31368c285")
+			(uuid "88b33b1c-1852-5a5e-b9df-244ada6c4cb3")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6857,7 +7084,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "88b33b1c-1852-5a5e-b9df-244ada6c4cb3")
+			(uuid "9426fba9-3d7b-54f6-8c16-cb65f266199d")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6867,7 +7094,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "9426fba9-3d7b-54f6-8c16-cb65f266199d")
+			(uuid "c759ffd2-6304-5e3f-a0c5-bb195c8f75f7")
 		)
 		(fp_circle
 			(center 0 0)
@@ -6878,7 +7105,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "c759ffd2-6304-5e3f-a0c5-bb195c8f75f7")
+			(uuid "695ea561-3c80-550e-9a13-69dbc946aaac")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -6888,7 +7115,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "695ea561-3c80-550e-9a13-69dbc946aaac")
+			(uuid "e19cf2fb-4a24-56f0-baa6-c1c6963b39cb")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6898,7 +7125,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "e19cf2fb-4a24-56f0-baa6-c1c6963b39cb")
+			(uuid "03ebac32-d60b-557e-936a-8d83867382e3")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -6908,7 +7135,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "03ebac32-d60b-557e-936a-8d83867382e3")
+			(uuid "ce77ebad-5bec-50aa-b5f4-2eb9cc3e5418")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -6918,7 +7145,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "ce77ebad-5bec-50aa-b5f4-2eb9cc3e5418")
+			(uuid "5ac451e0-e523-58a1-9fe2-bfddb6d08610")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -6926,7 +7153,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "5ac451e0-e523-58a1-9fe2-bfddb6d08610")
+			(uuid "40f03252-ab5d-5948-8aaf-e96ffdde9dd3")
 			(net 72 "/LAND_R_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -6937,7 +7164,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "40f03252-ab5d-5948-8aaf-e96ffdde9dd3")
+			(uuid "d9cb40ab-325c-5aa2-a7c1-6b7ecba08c27")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -6948,7 +7175,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d9cb40ab-325c-5aa2-a7c1-6b7ecba08c27")
+			(uuid "a338f089-23ed-5991-9ab9-f4666ffdee9b")
 			(net 73 "/LAND_R_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -7004,7 +7231,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7012,6 +7239,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-OFF-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6a6464d-7265-5dda-9743-7b41d4f93676")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -7028,7 +7268,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c6a6464d-7265-5dda-9743-7b41d4f93676")
+			(uuid "01ef265a-deef-526c-98fc-bbe2503dfd2b")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -7038,7 +7278,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "01ef265a-deef-526c-98fc-bbe2503dfd2b")
+			(uuid "30bd38b1-1890-519b-a8a9-4dd1f926e0ee")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7048,7 +7288,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "30bd38b1-1890-519b-a8a9-4dd1f926e0ee")
+			(uuid "af2f4984-4839-585f-b1b5-7c1416ff834a")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -7058,7 +7298,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "af2f4984-4839-585f-b1b5-7c1416ff834a")
+			(uuid "9e44344e-4ccb-5de1-a5b7-23024802e13d")
 		)
 		(fp_circle
 			(center 0 0)
@@ -7069,7 +7309,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "9e44344e-4ccb-5de1-a5b7-23024802e13d")
+			(uuid "6bf82ce4-d20b-5f06-8941-4c4e8c2e5267")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -7079,7 +7319,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "6bf82ce4-d20b-5f06-8941-4c4e8c2e5267")
+			(uuid "2ffbf55f-498c-5bc0-b7d2-7c5cc1833a8a")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7089,7 +7329,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "2ffbf55f-498c-5bc0-b7d2-7c5cc1833a8a")
+			(uuid "8c2fa002-83cf-53ab-ba35-722680cdf269")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7099,7 +7339,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "8c2fa002-83cf-53ab-ba35-722680cdf269")
+			(uuid "05422105-e463-571c-9313-e35e3d903368")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -7109,7 +7349,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "05422105-e463-571c-9313-e35e3d903368")
+			(uuid "afa3416c-4b89-5254-9fb3-dd8d6c7128fa")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -7117,7 +7357,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "afa3416c-4b89-5254-9fb3-dd8d6c7128fa")
+			(uuid "980e67f2-a091-5fe9-bfb2-c78fd28819e8")
 			(net 87 "/NOSE_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -7128,7 +7368,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "980e67f2-a091-5fe9-bfb2-c78fd28819e8")
+			(uuid "6153d128-e2e1-55ed-92fe-140c898e5db9")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -7139,7 +7379,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "6153d128-e2e1-55ed-92fe-140c898e5db9")
+			(uuid "ff08e237-0a7a-5359-a4e2-9d7871ab6d61")
 			(net 88 "/NOSE_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -7195,7 +7435,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7203,6 +7443,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b1a70905-8872-5e48-a4a4-90494cea3f2c")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -7219,7 +7472,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b1a70905-8872-5e48-a4a4-90494cea3f2c")
+			(uuid "4caf27b6-426c-5262-8186-12092ed27837")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -7229,7 +7482,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4caf27b6-426c-5262-8186-12092ed27837")
+			(uuid "64f99d09-4936-5962-b891-6c687afe53d9")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7239,7 +7492,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "64f99d09-4936-5962-b891-6c687afe53d9")
+			(uuid "00c3c033-4a31-57aa-925a-ec10481254c0")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -7249,7 +7502,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "00c3c033-4a31-57aa-925a-ec10481254c0")
+			(uuid "d100d578-272c-5e23-b97f-c1304b155498")
 		)
 		(fp_circle
 			(center 0 0)
@@ -7260,7 +7513,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "d100d578-272c-5e23-b97f-c1304b155498")
+			(uuid "87aad59b-f84b-5e20-94a9-3ed23b43ae20")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -7270,7 +7523,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "87aad59b-f84b-5e20-94a9-3ed23b43ae20")
+			(uuid "afb91a99-ee33-589f-b83d-cb72861e9dda")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7280,7 +7533,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "afb91a99-ee33-589f-b83d-cb72861e9dda")
+			(uuid "4e7d7f11-7895-541e-b3c4-b97f8bd51143")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7290,7 +7543,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "4e7d7f11-7895-541e-b3c4-b97f8bd51143")
+			(uuid "fb9211b1-e214-541a-b06e-8db85d036e65")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -7300,7 +7553,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "fb9211b1-e214-541a-b06e-8db85d036e65")
+			(uuid "01b5a2af-12df-563b-ad4f-f422019ba2e3")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -7308,7 +7561,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "01b5a2af-12df-563b-ad4f-f422019ba2e3")
+			(uuid "91adf6a6-46ce-5eb4-a938-79943d8f7bc5")
 			(net 126 "unconnected-(SW21-A-Pad1)")
 			(pinfunction "A")
 			(pintype "passive")
@@ -7319,7 +7572,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "91adf6a6-46ce-5eb4-a938-79943d8f7bc5")
+			(uuid "f68731a8-a86d-55b8-abcd-5af0b4cf7eef")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -7330,7 +7583,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f68731a8-a86d-55b8-abcd-5af0b4cf7eef")
+			(uuid "1cd53747-ae29-587f-88a6-64b1c7465686")
 			(net 96 "/SEAT_BELTS_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -7386,7 +7639,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7394,6 +7647,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-OFF-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2b589718-16b5-5b45-9519-c818a3ac0bf7")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -7410,7 +7676,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2b589718-16b5-5b45-9519-c818a3ac0bf7")
+			(uuid "0cce37a5-6580-5666-b0d8-6c8ac7ed3829")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -7420,7 +7686,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0cce37a5-6580-5666-b0d8-6c8ac7ed3829")
+			(uuid "207e4f5b-4773-5afe-9da9-54f40080e598")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7430,7 +7696,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "207e4f5b-4773-5afe-9da9-54f40080e598")
+			(uuid "ebe6b156-aa7d-5444-89e7-2f5a940e15ca")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -7440,7 +7706,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ebe6b156-aa7d-5444-89e7-2f5a940e15ca")
+			(uuid "61d9001c-82b7-577d-996a-983b91455e80")
 		)
 		(fp_circle
 			(center 0 0)
@@ -7451,7 +7717,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "61d9001c-82b7-577d-996a-983b91455e80")
+			(uuid "98d09469-f0a9-5eb7-b2e6-b3a38b928b0c")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -7461,7 +7727,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "98d09469-f0a9-5eb7-b2e6-b3a38b928b0c")
+			(uuid "3ffd5640-b7be-55ee-ae18-ec5091e45103")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7471,7 +7737,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "3ffd5640-b7be-55ee-ae18-ec5091e45103")
+			(uuid "3f75ea55-5fe6-51b8-aab5-825960eb9fdd")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7481,7 +7747,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "3f75ea55-5fe6-51b8-aab5-825960eb9fdd")
+			(uuid "5f118b95-95e2-54d7-9fa6-6c2426a6dc14")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -7491,7 +7757,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "5f118b95-95e2-54d7-9fa6-6c2426a6dc14")
+			(uuid "1a77f0ba-9d63-5d88-a028-fbb2597024e8")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -7499,7 +7765,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "1a77f0ba-9d63-5d88-a028-fbb2597024e8")
+			(uuid "8928df6a-73d6-5144-9097-ae8ebffa0341")
 			(net 89 "/NO_SMOKING_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -7510,7 +7776,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "8928df6a-73d6-5144-9097-ae8ebffa0341")
+			(uuid "e153e208-aebb-5517-adaf-7489e5d88760")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -7521,7 +7787,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "e153e208-aebb-5517-adaf-7489e5d88760")
+			(uuid "391fc875-ed56-59f2-8714-b148e372b587")
 			(net 90 "/NO_SMOKING_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -7577,7 +7843,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch, single pole double throw"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7585,6 +7851,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Type" "ON-OFF-ON"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea0b4fff-28dc-5956-839a-977ab7b04a46")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -7601,7 +7880,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ea0b4fff-28dc-5956-839a-977ab7b04a46")
+			(uuid "a85ae6ec-d6dd-56a2-81fc-06fdb879cdf5")
 		)
 		(fp_line
 			(start -3.8 6.5)
@@ -7611,7 +7890,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "a85ae6ec-d6dd-56a2-81fc-06fdb879cdf5")
+			(uuid "5942af98-5623-5063-9415-729e3c6d4e13")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7621,7 +7900,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5942af98-5623-5063-9415-729e3c6d4e13")
+			(uuid "d89a8bf9-18d2-5db6-9fcd-7867612bdedb")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -7631,7 +7910,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d89a8bf9-18d2-5db6-9fcd-7867612bdedb")
+			(uuid "114249c0-39e3-5d99-948a-893c2fb740ff")
 		)
 		(fp_circle
 			(center 0 0)
@@ -7642,7 +7921,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "114249c0-39e3-5d99-948a-893c2fb740ff")
+			(uuid "fd36ea16-4c09-5a1f-8676-32fe63288371")
 		)
 		(fp_line
 			(start -3.8 -6.7)
@@ -7652,7 +7931,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "fd36ea16-4c09-5a1f-8676-32fe63288371")
+			(uuid "365d49e9-d380-58f6-b779-82552471ed41")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7662,7 +7941,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "365d49e9-d380-58f6-b779-82552471ed41")
+			(uuid "123fe894-a739-5335-9f48-57492ea90c32")
 		)
 		(fp_line
 			(start 4.1 -6.7)
@@ -7672,7 +7951,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "123fe894-a739-5335-9f48-57492ea90c32")
+			(uuid "fe36ab04-fee8-5c02-88fa-b30322ce0f39")
 		)
 		(fp_line
 			(start 4.1 6.5)
@@ -7682,7 +7961,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "fe36ab04-fee8-5c02-88fa-b30322ce0f39")
+			(uuid "53956c32-3e0c-5e91-873c-a646fd4abfa4")
 		)
 		(pad "1" thru_hole oval
 			(at 0 -4.7)
@@ -7690,7 +7969,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "53956c32-3e0c-5e91-873c-a646fd4abfa4")
+			(uuid "6c5bd8d8-b71e-55ce-92e0-80567b82e43f")
 			(net 49 "/EMER_EXIT_LT_A")
 			(pinfunction "A")
 			(pintype "passive")
@@ -7701,7 +7980,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "6c5bd8d8-b71e-55ce-92e0-80567b82e43f")
+			(uuid "51260e66-ac88-5a8b-82bf-5bd98ce89131")
 			(net 106 "GND")
 			(pinfunction "B")
 			(pintype "passive")
@@ -7712,7 +7991,7 @@
 			(drill oval 2.2 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "51260e66-ac88-5a8b-82bf-5bd98ce89131")
+			(uuid "ad3da417-ef18-5dc4-8c77-eb283c4a0441")
 			(net 50 "/EMER_EXIT_LT_C")
 			(pinfunction "C")
 			(pintype "passive")
@@ -7750,6 +8029,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4a0b0da6-0150-52e5-880b-1378b9d2992b")
 			(effects
 				(font
 					(size 1 1)
@@ -7900,6 +8193,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e350edcf-8914-5eff-acf0-5c08c8771b16")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/0e680b36-57a4-5818-a982-a07b39738514")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -8034,6 +8341,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2500f2f9-3e30-5b72-823c-a386c03a9994")
 			(effects
 				(font
 					(size 1 1)
@@ -8184,6 +8505,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e67cc406-0f85-506d-aef6-b768b3888a66")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f0eff32e-cbf5-5766-a554-9758a04078e5")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -8318,6 +8653,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3b1a6508-5f99-558f-aa81-26bdb20108cb")
 			(effects
 				(font
 					(size 1 1)
@@ -8468,6 +8817,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bd079725-ee78-55fc-9cef-16d86d22dc03")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/c1297526-aa98-5dec-9aa1-af02dbae7796")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -8602,6 +8965,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a5bdc33a-edc3-5e1c-87b3-6fddb9070bf6")
 			(effects
 				(font
 					(size 1 1)
@@ -8752,6 +9129,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5c78210e-f725-5caa-b616-329bbf1e3526")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/a5a54e87-250a-5915-8798-40bf231e0123")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -8886,6 +9277,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "97bde5f8-c0c3-5e2a-8044-97a55644eebd")
 			(effects
 				(font
 					(size 1 1)
@@ -9036,6 +9441,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e1d81c14-4572-5a5c-9794-9babfd158dad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/43d58306-d7c7-587d-b5d6-5c5ff367d41f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -9170,6 +9589,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0eb13bde-502b-5cc3-b5f6-ca6538949b8c")
 			(effects
 				(font
 					(size 1 1)
@@ -9320,6 +9753,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "80de2fb5-ade6-525d-a661-865fa09f2acb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/91fa0139-b15c-5de6-9523-f4a5bb52e9a7")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -9454,6 +9901,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "29ce0fa0-e49e-5259-a7a3-12f3b1ce43a8")
 			(effects
 				(font
 					(size 1 1)
@@ -9604,6 +10065,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0758b41f-5b97-5658-b920-1d683b533f54")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/aec14e5a-e28b-5e23-afe9-82813e347cd0")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -9738,6 +10213,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "26f7ab25-6e4e-5d3e-9be8-b8d818f13fcb")
 			(effects
 				(font
 					(size 1 1)
@@ -9888,6 +10377,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a8a42ad9-5d94-5d43-b279-6ef2ca25083d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/c8799dc1-0c31-5379-b6d7-94032465785a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -10022,6 +10525,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9ca1c28d-ccd0-56d1-9765-8bd56b8d5d96")
 			(effects
 				(font
 					(size 1 1)
@@ -10172,6 +10689,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "24e3b8ee-0b67-58cc-b411-001b0e6453cc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/126a0ae6-fd6a-5867-8169-ec96497bb499")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -10306,6 +10837,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e75d8cd4-91f9-5298-b7b1-34f9d73fa2b1")
 			(effects
 				(font
 					(size 1 1)
@@ -10456,6 +11001,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7e0a32b4-df51-524d-801e-58eddda2f552")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/883766ac-51f4-5408-9430-a095efa4b43c")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -10590,6 +11149,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e2053383-e7eb-572c-b4cf-00c56cc1eb17")
 			(effects
 				(font
 					(size 1 1)
@@ -10740,6 +11313,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d1244168-32ed-589c-9762-1902bc230ad7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/775649f4-03eb-5aee-8286-70a751e5ef6d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -10874,6 +11461,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e6f1fe82-5591-59c7-89f0-f35640959a5d")
 			(effects
 				(font
 					(size 1 1)
@@ -11024,6 +11625,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "393b22aa-2c77-5c60-9096-07573895af2c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/46a3f29e-79fc-50ed-8533-c5477a23a493")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -11158,6 +11773,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ef2628c9-2cf9-5bc4-977d-2dd4622d5557")
 			(effects
 				(font
 					(size 1 1)
@@ -16024,6 +16653,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6851820a-60e7-5469-9c55-698dc4b54088")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d5025318-4b31-54cd-a35e-43345d2b17fe")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -16158,6 +16801,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c8053a28-c605-54c0-a2e6-ce235759ab70")
 			(effects
 				(font
 					(size 1 1)
@@ -16308,6 +16965,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e945d3ab-f77e-5402-be55-2b07074ac200")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/8338b8ee-63e9-5d5d-b0cf-3b97948e2a05")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -16442,6 +17113,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "284120fd-d679-5e39-878c-b8e241972d6c")
 			(effects
 				(font
 					(size 1 1)
@@ -16592,6 +17277,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d3ef9f29-d7e5-59bc-9520-b23399ee91dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/b6d02b03-e24a-5cd8-b2e4-7a4f7c6e31f2")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -16726,6 +17425,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d39972fd-15a7-5da1-ad2f-28c23a25be5c")
 			(effects
 				(font
 					(size 1 1)
@@ -16876,6 +17589,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a5b956e8-727c-5667-9f76-9482a6a9aac3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d314420f-84ff-5dbf-b8f4-904894f30554")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -17018,6 +17745,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "97769845-1aad-5f47-bcec-d046ca097e1f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/964a09c6-2814-56f2-8e2b-0075f72a7910")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -17152,6 +17893,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a043e83f-c9c5-5615-ae46-624e3abba6b7")
 			(effects
 				(font
 					(size 1 1)
@@ -17314,7 +18069,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Potentiometer with a mounting pin"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17322,6 +18077,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Resistance" "10k"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d86f3017-ffa3-54d6-ab80-358cb28c4c43")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -17338,7 +18106,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d86f3017-ffa3-54d6-ab80-358cb28c4c43")
+			(uuid "f72a7777-a9c2-5713-9a6e-aad72dd0fd14")
 		)
 		(fp_line
 			(start -4.97 2.255)
@@ -17348,7 +18116,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f72a7777-a9c2-5713-9a6e-aad72dd0fd14")
+			(uuid "ab9a1629-f34c-5f96-9551-df79c64cfc1d")
 		)
 		(fp_line
 			(start -3.37 -6.12)
@@ -17358,7 +18126,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ab9a1629-f34c-5f96-9551-df79c64cfc1d")
+			(uuid "1c1867ce-1304-511c-aa42-38719785a034")
 		)
 		(fp_line
 			(start -0.871 -6.12)
@@ -17368,7 +18136,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1c1867ce-1304-511c-aa42-38719785a034")
+			(uuid "544a8f49-3490-5aa7-8442-5cc3eae62784")
 		)
 		(fp_line
 			(start 1.629 -6.12)
@@ -17378,7 +18146,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "544a8f49-3490-5aa7-8442-5cc3eae62784")
+			(uuid "02cfaf50-146f-573e-b23f-5d59c1c949aa")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -17388,7 +18156,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "02cfaf50-146f-573e-b23f-5d59c1c949aa")
+			(uuid "d09bb509-1fd1-5719-a835-d2ad30f3e508")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -17398,7 +18166,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d09bb509-1fd1-5719-a835-d2ad30f3e508")
+			(uuid "8945bd96-c873-52dc-ba7c-f7df73b4fbac")
 		)
 		(fp_line
 			(start 4.97 2.255)
@@ -17408,7 +18176,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "8945bd96-c873-52dc-ba7c-f7df73b4fbac")
+			(uuid "98b3401a-1c32-5449-abc0-0fe2e1e85bb1")
 		)
 		(fp_line
 			(start 4.97 6.12)
@@ -17418,7 +18186,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "98b3401a-1c32-5449-abc0-0fe2e1e85bb1")
+			(uuid "c6536758-c0b3-5fb4-9242-578d54c5148f")
 		)
 		(fp_line
 			(start -6.65 -8.15)
@@ -17428,7 +18196,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "c6536758-c0b3-5fb4-9242-578d54c5148f")
+			(uuid "be47be3e-3f60-5b9c-b978-854bb760bf78")
 		)
 		(fp_line
 			(start -6.65 6.25)
@@ -17438,7 +18206,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "be47be3e-3f60-5b9c-b978-854bb760bf78")
+			(uuid "f7af8558-4d6e-530d-90af-0df9fb96923d")
 		)
 		(fp_line
 			(start 6.65 -8.15)
@@ -17448,7 +18216,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "f7af8558-4d6e-530d-90af-0df9fb96923d")
+			(uuid "b4fe4568-b5d4-550a-9e53-0fdc932403cc")
 		)
 		(fp_line
 			(start 6.65 6.25)
@@ -17458,7 +18226,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "b4fe4568-b5d4-550a-9e53-0fdc932403cc")
+			(uuid "d75c91d4-c312-5476-ac98-8687ee3788df")
 		)
 		(fp_line
 			(start -4.85 -6)
@@ -17468,7 +18236,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "d75c91d4-c312-5476-ac98-8687ee3788df")
+			(uuid "2c957082-8f17-574a-a2ce-98bc92c0ea04")
 		)
 		(fp_line
 			(start -4.85 6)
@@ -17478,7 +18246,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "2c957082-8f17-574a-a2ce-98bc92c0ea04")
+			(uuid "b76373f7-0b48-53d0-b101-5fe0c8eeb1c8")
 		)
 		(fp_line
 			(start 4.85 -6)
@@ -17488,7 +18256,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "b76373f7-0b48-53d0-b101-5fe0c8eeb1c8")
+			(uuid "01179ce9-9131-5d17-98d0-3e799d14aa25")
 		)
 		(fp_line
 			(start 4.85 6)
@@ -17498,7 +18266,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "01179ce9-9131-5d17-98d0-3e799d14aa25")
+			(uuid "622cdcb8-6140-5e8b-8921-43d221fb51dc")
 		)
 		(fp_circle
 			(center 0 0)
@@ -17509,12 +18277,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "622cdcb8-6140-5e8b-8921-43d221fb51dc")
+			(uuid "04f0d106-c737-5194-acd4-17c8c2b3b6a2")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -5 0)
 			(layer "F.Fab")
-			(uuid "04f0d106-c737-5194-acd4-17c8c2b3b6a2")
+			(uuid "31e06fe6-9a49-528f-8721-ad2de46d0459")
 			(effects
 				(font
 					(size 1 1)
@@ -17528,7 +18296,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "31e06fe6-9a49-528f-8721-ad2de46d0459")
+			(uuid "d22e90da-d4fb-59de-bb39-d77113c7e560")
 			(net 106 "GND")
 			(pinfunction "1")
 			(pintype "passive")
@@ -17539,7 +18307,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d22e90da-d4fb-59de-bb39-d77113c7e560")
+			(uuid "dc128276-800a-5f55-882e-324552796351")
 			(net 91 "/POT_A")
 			(pinfunction "2")
 			(pintype "passive")
@@ -17550,7 +18318,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "dc128276-800a-5f55-882e-324552796351")
+			(uuid "72dc8a7d-71a3-569f-9936-31798f4a0c57")
 			(net 2 "+5V")
 			(pinfunction "3")
 			(pintype "passive")
@@ -17561,7 +18329,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "72dc8a7d-71a3-569f-9936-31798f4a0c57")
+			(uuid "225b145c-7612-57ed-83b5-a61ee1c7e727")
 			(net 106 "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -17572,7 +18340,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "225b145c-7612-57ed-83b5-a61ee1c7e727")
+			(uuid "d8c230d8-c282-5208-a17a-49c1c2a19ae3")
 			(net 106 "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -17630,7 +18398,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Potentiometer with a mounting pin"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17638,6 +18406,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Resistance" "10k"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f842f8d2-19ad-5a41-907b-3167e73a724a")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -17654,7 +18435,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f842f8d2-19ad-5a41-907b-3167e73a724a")
+			(uuid "7ba72bff-69c5-5e4d-8e5e-b66ac98ab3ff")
 		)
 		(fp_line
 			(start -4.97 2.255)
@@ -17664,7 +18445,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "7ba72bff-69c5-5e4d-8e5e-b66ac98ab3ff")
+			(uuid "720d9967-9390-5586-8f54-bffa620250cd")
 		)
 		(fp_line
 			(start -3.37 -6.12)
@@ -17674,7 +18455,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "720d9967-9390-5586-8f54-bffa620250cd")
+			(uuid "b3c6ca89-11ea-5d09-9596-f6f85917d7f2")
 		)
 		(fp_line
 			(start -0.871 -6.12)
@@ -17684,7 +18465,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b3c6ca89-11ea-5d09-9596-f6f85917d7f2")
+			(uuid "6985649f-0541-5999-a8ee-2044aa8d62e0")
 		)
 		(fp_line
 			(start 1.629 -6.12)
@@ -17694,7 +18475,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "6985649f-0541-5999-a8ee-2044aa8d62e0")
+			(uuid "4f11481d-ec22-5f75-a91a-454d9ac36e4f")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -17704,7 +18485,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4f11481d-ec22-5f75-a91a-454d9ac36e4f")
+			(uuid "ef4a61f8-d6db-5324-9786-f99ca689e59a")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -17714,7 +18495,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ef4a61f8-d6db-5324-9786-f99ca689e59a")
+			(uuid "f164a46f-a7c1-52cf-bd78-7bd2f8a303e1")
 		)
 		(fp_line
 			(start 4.97 2.255)
@@ -17724,7 +18505,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f164a46f-a7c1-52cf-bd78-7bd2f8a303e1")
+			(uuid "c451a0e2-ba60-50a7-88eb-d492351c7c9f")
 		)
 		(fp_line
 			(start 4.97 6.12)
@@ -17734,7 +18515,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c451a0e2-ba60-50a7-88eb-d492351c7c9f")
+			(uuid "c1039835-0e10-5c00-95fc-ad8499e388ff")
 		)
 		(fp_line
 			(start -6.65 -8.15)
@@ -17744,7 +18525,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "c1039835-0e10-5c00-95fc-ad8499e388ff")
+			(uuid "c48cbdec-c1d4-51f0-bcd7-e8f01a7c578a")
 		)
 		(fp_line
 			(start -6.65 6.25)
@@ -17754,7 +18535,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "c48cbdec-c1d4-51f0-bcd7-e8f01a7c578a")
+			(uuid "9237c9b8-cae4-5c2c-99c6-978639095ba8")
 		)
 		(fp_line
 			(start 6.65 -8.15)
@@ -17764,7 +18545,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "9237c9b8-cae4-5c2c-99c6-978639095ba8")
+			(uuid "711aaef5-57e1-51ed-b8b0-b1bb09af2ebf")
 		)
 		(fp_line
 			(start 6.65 6.25)
@@ -17774,7 +18555,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "711aaef5-57e1-51ed-b8b0-b1bb09af2ebf")
+			(uuid "3a0b5be2-60f0-5916-847c-0a10355f4eb6")
 		)
 		(fp_line
 			(start -4.85 -6)
@@ -17784,7 +18565,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "3a0b5be2-60f0-5916-847c-0a10355f4eb6")
+			(uuid "1c601f8c-3cad-5720-848a-9bec7b181d30")
 		)
 		(fp_line
 			(start -4.85 6)
@@ -17794,7 +18575,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "1c601f8c-3cad-5720-848a-9bec7b181d30")
+			(uuid "5684551c-1379-5d16-94e5-0eb50a94808e")
 		)
 		(fp_line
 			(start 4.85 -6)
@@ -17804,7 +18585,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "5684551c-1379-5d16-94e5-0eb50a94808e")
+			(uuid "18fafd6c-129a-5fcd-8115-755d472e72ac")
 		)
 		(fp_line
 			(start 4.85 6)
@@ -17814,7 +18595,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "18fafd6c-129a-5fcd-8115-755d472e72ac")
+			(uuid "81ca6241-4ca1-59d8-b2dd-2ae1e9f71f3f")
 		)
 		(fp_circle
 			(center 0 0)
@@ -17825,12 +18606,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "81ca6241-4ca1-59d8-b2dd-2ae1e9f71f3f")
+			(uuid "8803db63-eda1-57e6-a111-5fe4949783f9")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -5 0)
 			(layer "F.Fab")
-			(uuid "8803db63-eda1-57e6-a111-5fe4949783f9")
+			(uuid "42ea6ef8-1b0d-556c-a904-c61569d76ee2")
 			(effects
 				(font
 					(size 1 1)
@@ -17844,7 +18625,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "42ea6ef8-1b0d-556c-a904-c61569d76ee2")
+			(uuid "5e5eff39-60af-510f-b1f2-de4b11e4b50a")
 			(net 106 "GND")
 			(pinfunction "1")
 			(pintype "passive")
@@ -17855,7 +18636,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "5e5eff39-60af-510f-b1f2-de4b11e4b50a")
+			(uuid "d91fa3bc-d3d5-5ea5-8361-37552cf1a687")
 			(net 92 "/POT_B")
 			(pinfunction "2")
 			(pintype "passive")
@@ -17866,7 +18647,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d91fa3bc-d3d5-5ea5-8361-37552cf1a687")
+			(uuid "89055caa-5dfc-5f5b-baaf-7f4cf1b56fde")
 			(net 2 "+5V")
 			(pinfunction "3")
 			(pintype "passive")
@@ -17877,7 +18658,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "89055caa-5dfc-5f5b-baaf-7f4cf1b56fde")
+			(uuid "a499a096-0f7f-5270-8f77-507dcaeb1f7a")
 			(net 106 "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -17888,7 +18669,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "a499a096-0f7f-5270-8f77-507dcaeb1f7a")
+			(uuid "711f3919-c856-51bb-9772-413797259d13")
 			(net 106 "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -17940,6 +18721,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7d307d78-2971-52ce-8fd3-13be5387feaa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "283baec3-61b0-51c3-a2ab-a257269b42ae")
 			(effects
 				(font
 					(size 1 1)
@@ -18275,6 +19070,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "36800a6a-796a-5ec5-b420-c0fdd16b1f8a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/c2198b8c-efb5-5db2-a8dd-15f073b6cf39")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -18395,6 +19204,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b9e05e62-31c4-54b0-94e5-5f273fed284a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2ac4ba72-2feb-5561-9242-d98ccd346da9")
 			(effects
 				(font
 					(size 1 1)
@@ -18730,6 +19553,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6590494a-3f63-5fe3-aea9-99f338253f62")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/28963592-7c88-5284-bdbb-cb1d5465bc46")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -18850,6 +19687,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2c559817-da1f-50a6-bc98-0770d9bee3d9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4691099f-de72-5837-a3c2-4b23a73cc203")
 			(effects
 				(font
 					(size 1 1)
@@ -19185,6 +20036,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2322a2ba-efaf-5ea5-b178-d9ca87a4b13d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/6564695b-4c8d-56de-b557-a7d080174ecb")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -19305,6 +20170,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7c8c6a7c-d61e-59d9-9d0f-3bfb4913f5d4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1d15dc32-4a3b-52da-a2d7-410a718f05e6")
 			(effects
 				(font
 					(size 1 1)
@@ -19640,6 +20519,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "61c67707-0343-5937-a000-5e8b36a59481")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/30699508-1de4-56b0-ad67-02edaec8a196")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -19760,6 +20653,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "678595ba-684d-5daa-9999-9a00234d3db5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6a664907-dd04-5a39-b532-79e370e7de71")
 			(effects
 				(font
 					(size 1 1)
@@ -20095,6 +21002,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fbdfe793-5d84-52ef-be04-0da0ebab33d8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/a95376a0-fb1f-55bf-b75f-1362b72eabb1")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -20215,6 +21136,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2260c440-d266-56fc-b75d-12bd0e0e8e97")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5d53303d-568d-5299-87fd-ff17a816d5a2")
 			(effects
 				(font
 					(size 1 1)
@@ -20550,6 +21485,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d70ca641-0a5a-511d-a26f-198ccee0a1e8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/669824c3-f082-56ab-a609-d99948293f73")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -20692,6 +21641,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "03e87b93-23aa-5a7e-9a51-dc5f7641910c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e288b599-8e85-539f-b7d2-c4797ac61a43")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -20812,6 +21775,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "88381ada-e458-52b4-8f01-01582d293c55")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f090d420-52ec-5817-9f3b-bc19926e23b9")
 			(effects
 				(font
 					(size 1 1)
@@ -21147,6 +22124,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2b50014d-8b43-53c0-9ce1-64c04febb82c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f0b17cfe-a14f-53c6-8d92-d72dc9e84846")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -21289,6 +22280,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b996d525-55ea-5277-abd0-dc49562c978a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/6a2dc1b5-a372-5ced-b838-bcdc0b8c8e94")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -21409,6 +22414,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "1a1b62e4-8953-5f48-85d6-0e1a3c54ab51")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bdaec766-2ef8-5419-9902-b13a128a0ecd")
 			(effects
 				(font
 					(size 1 1)
@@ -21744,6 +22763,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d112856a-8762-5a56-b3c7-12df2a4fae9c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/5e32e996-fca4-545b-93b2-27b0991286ba")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -21886,6 +22919,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "15dedb30-3f97-5235-99dd-2395f70c1596")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3f49555d-b264-578c-b20d-c9ba9de6f2b4")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -22006,6 +23053,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "ad0d6f4b-bef2-53de-965b-67b09100b825")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6346d4cf-df91-5b22-a524-5392f386758f")
 			(effects
 				(font
 					(size 1 1)
@@ -22341,6 +23402,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "47a74f90-276e-51b2-b722-0c8c40ebbad1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/57d1d199-6a1a-5b0a-86ed-1bc45ad833a2")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -22483,6 +23558,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3f3d7300-b72b-535c-bf54-41a82ada150a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/a5683db0-b995-5169-9177-4330d0cedbaf")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -22588,6 +23677,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7fb589a1-da02-5db7-8995-9365acfee73f")
 			(effects
 				(font
 					(size 1 1)
@@ -22765,6 +23867,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be0e1daa-4155-56cc-8766-be7dc3c6c824")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/1615246e-44ac-549f-9c1a-5c0da8d1fe33")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -22928,6 +24043,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e98b5132-760c-5aea-adb2-77205d59ec94")
 			(effects
 				(font
 					(size 1 1)
@@ -23105,6 +24233,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "29fd7d7b-1ebd-5eb0-8c88-b37bdc22a751")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e7408c92-154e-56dc-9566-3822c0632496")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -23268,6 +24409,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d6cab57-d98f-5e6e-a80e-46d56f600180")
 			(effects
 				(font
 					(size 1 1)
@@ -23445,6 +24599,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81768aa6-eed2-5419-8df5-553640f70dd0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/bc0f6858-fa39-595c-972b-437a8fba2af1")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -23608,6 +24775,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c27f8c0-b094-503e-8ba9-45cee36cc243")
 			(effects
 				(font
 					(size 1 1)
@@ -23785,6 +24965,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "131145f9-f422-5507-b903-9239e8bbe20a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/a764845a-4b6d-5487-a394-c02fb61cbc07")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -23948,6 +25141,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "83f0dfcf-c6ad-5bf2-a7c0-5cfc9515e6b9")
 			(effects
 				(font
 					(size 1 1)
@@ -24125,6 +25331,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9dd4495-d201-52e6-bd12-56f68f921874")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9bc80487-26e5-50b5-bd23-06e2294bfd0f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -24288,6 +25507,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aabb0ed1-d83c-5694-9b75-d56983f27488")
 			(effects
 				(font
 					(size 1 1)
@@ -24465,6 +25697,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cc951214-54cf-548e-bf2e-033c3751860c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/1d1661d1-feeb-52f1-b3db-8fcb03568b2b")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -24628,6 +25873,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4def8b19-7dd3-5d77-ab27-742b8614f975")
 			(effects
 				(font
 					(size 1 1)
@@ -24805,6 +26063,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2f49dbc7-c4f6-55b3-9d2c-5255c49793b3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/65f64173-b9d6-582d-a66d-c7ac888fa42e")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -24968,6 +26239,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6f0ae8d0-6d41-5881-85bd-888ce9725bcc")
 			(effects
 				(font
 					(size 1 1)
@@ -25145,6 +26429,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c0b8b10-c33c-5b61-b79f-35836fed2363")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/6a477d99-6d37-56ed-9333-6c15156b2df7")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -25308,6 +26605,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d4d8f3fb-d4d6-5db4-8825-40258eb5c62b")
 			(effects
 				(font
 					(size 1 1)
@@ -25485,6 +26795,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c309bc80-81a4-5ea1-be8b-abf60cf84f57")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ed8e603a-b60d-5a67-9368-e9890c951f57")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -25648,6 +26971,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a881a02e-dd1e-5473-b541-dfcfee2117ae")
 			(effects
 				(font
 					(size 1 1)
@@ -25825,6 +27161,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d910521b-55be-5e05-bdd2-013cbab07042")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/1e0b5de1-089c-5809-9d8b-4253f9ec7811")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -25988,6 +27337,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1761b70f-dd86-579e-95cd-85f1505f3cdd")
 			(effects
 				(font
 					(size 1 1)
@@ -26165,6 +27527,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c410ba82-7663-53b3-aa5d-b92749712ae3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f8632adc-3892-527c-864a-8f157645bf2d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -26328,6 +27703,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "111c2ca6-307d-5f35-bcdd-34aaf90474d2")
 			(effects
 				(font
 					(size 1 1)
@@ -26505,6 +27893,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "17511baa-667d-5aea-bc5a-7f38c533a69f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/62b77a62-c116-5301-aaa7-52d6f70e4afa")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -26668,6 +28069,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcf79419-cac9-5b6e-afbd-46e0be7f0def")
 			(effects
 				(font
 					(size 1 1)
@@ -26845,6 +28259,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7cbb97dd-feed-511d-a92a-4b870b65fe8e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/005a215f-3af1-5753-85ec-1dc9554689d2")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -27008,6 +28435,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79f33517-9f9d-5f9f-b327-4f220eb21544")
 			(effects
 				(font
 					(size 1 1)
@@ -27185,6 +28625,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6de2365-3119-57f7-a1c4-bcab908b9db5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ac2456c6-281c-58c2-9633-f929d0d2d017")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -27348,6 +28801,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c22a3a0-e600-5c10-ae65-dda2ac547926")
 			(effects
 				(font
 					(size 1 1)
@@ -27525,6 +28991,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "099815e3-c8f7-53b5-8649-4fffe918df60")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/42669768-f31a-59c9-b7f3-8ef505db4aeb")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -27695,6 +29174,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a8f32356-4477-5644-ac98-73ef912712c3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/8eeb6ccd-6cc4-5dea-b0c7-8d11bd3fb823")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -27756,6 +29248,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "16670e5e-ad98-5581-9c93-933f211eb741")
 			(effects
 				(font
 					(size 1 1)
@@ -27831,6 +29336,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c237aef-efce-5304-a957-6b97084d473c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4ae4d94b-9248-529a-876f-c6436747a682")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -27892,6 +29410,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "015fe878-d434-5482-9be5-67a1892708d8")
 			(effects
 				(font
 					(size 1 1)
@@ -27967,6 +29498,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d03448a4-bf86-5e23-a511-c8924cd20022")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/7863f266-7f61-5184-8cc5-902718db7ffb")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -28028,6 +29572,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff83ecad-30a1-55ad-adab-0a1c0396d6b3")
 			(effects
 				(font
 					(size 1 1)
@@ -28103,6 +29660,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b1304534-32c8-5477-875a-45b89013e58d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/6381402d-e736-5fdf-a6a0-95572d934293")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -28164,6 +29734,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc886a98-afa2-5ba7-9273-33ae7c6d4807")
 			(effects
 				(font
 					(size 1 1)

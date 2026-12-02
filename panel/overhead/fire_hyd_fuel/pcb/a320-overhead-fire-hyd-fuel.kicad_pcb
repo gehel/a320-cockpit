@@ -390,6 +390,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3a7a009e-e178-5605-ba8b-a7a3ffcfe257")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f279f379-278d-592b-9368-3325a158f8ff")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -743,6 +757,20 @@
 		(property "Value" "Outputs cable"
 			(at 1.27 -13.72 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f64601fc-af67-51ce-97cc-934595167162")
 			(effects
 				(font
 					(size 1 1)
@@ -1146,6 +1174,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ec61ae9a-dc54-5423-93d4-660fa33bf976")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f61ff148-96d1-5504-bbc3-cb9eaaa704e1")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -1375,6 +1417,20 @@
 		(property "Value" "10u"
 			(at 1 -3.75 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e84358d3-197c-5182-81b9-bc7a5ee94901")
 			(effects
 				(font
 					(size 1 1)
@@ -2579,6 +2635,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "881325a7-3d94-5762-b0c4-8e1e9303cf3f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/04e625ed-c7ea-59d4-826d-ed872330f37c")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -3767,6 +3837,20 @@
 		(property "Value" "10u"
 			(at 1 -3.75 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "aa08c79e-126f-565c-94e7-b0afef940c53")
 			(effects
 				(font
 					(size 1 1)
@@ -18071,6 +18155,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8093a3c5-196a-5238-9c5b-7d6ea1d72912")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/4059022e-e3e8-5e44-a0d3-5c9c41851037")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -18205,6 +18303,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3cd03606-b1e2-5f35-80f5-1992d42b6ef1")
 			(effects
 				(font
 					(size 1 1)
@@ -18355,6 +18467,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ffceffdb-5381-5b76-a17f-8c6dffb088cf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/0e1c3405-e400-5733-aad3-68211a7e996e")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -18489,6 +18615,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e9a47ee9-f245-55e6-a0a0-9057fbd7bb39")
 			(effects
 				(font
 					(size 1 1)
@@ -18639,6 +18779,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bd9bdea7-dcbb-5780-bfc2-58ec1fab70a4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e09571a7-aae3-5dc2-b5a1-da824bfa9f4f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -18773,6 +18927,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6a9dc6ba-b4a8-53ed-b977-c9b983fcea29")
 			(effects
 				(font
 					(size 1 1)
@@ -18923,6 +19091,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c1ab36f7-e8c1-5670-8138-cd8c5fbaf67a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/4cdb5b70-070d-5a46-a256-9893f144ba75")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -19057,6 +19239,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b21bd810-fd52-5c5a-87aa-d219e5d65068")
 			(effects
 				(font
 					(size 1 1)
@@ -19207,6 +19403,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4e47e7c9-3dc0-508f-9fd8-ee42eccfee88")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/29faf500-5509-5f2d-b65a-1b7119f90d9d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -19341,6 +19551,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d7cfde5c-5cf0-54d8-b712-fca7f6bdad40")
 			(effects
 				(font
 					(size 1 1)
@@ -19491,6 +19715,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c5674dbd-be44-5a23-acd0-bca9eeb2949a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/37405761-06a2-577a-bdb2-6648b3c92a2f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -19625,6 +19863,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a6618989-1035-58d8-ab35-8314ae9038ff")
 			(effects
 				(font
 					(size 1 1)
@@ -19775,6 +20027,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c74cdf4f-9bd0-5db6-835e-78b4d0635633")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/546df37c-169a-5864-9f82-5873594c454a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -19909,6 +20175,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d32ec821-85e2-5a86-85c3-607552cb9ab0")
 			(effects
 				(font
 					(size 1 1)
@@ -20059,6 +20339,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2d39efba-30c8-526f-851e-14149261736c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/21bad5ed-7b44-577d-bb7e-3ed3535a95a9")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -20193,6 +20487,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "864fa108-9706-50bc-b897-89e5cb48e217")
 			(effects
 				(font
 					(size 1 1)
@@ -20343,6 +20651,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b1de2fd3-a338-5064-94ab-425aec34a3f4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/06b1873a-f8bb-5818-8529-eb83ac407642")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -20477,6 +20799,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "03cd8d19-45ea-57bf-80dd-e144766ba4be")
 			(effects
 				(font
 					(size 1 1)
@@ -20627,6 +20963,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9a1710aa-ccf3-5482-b7c4-0b88a13d1ef0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3970a853-7dbc-53cc-8564-58b33e8e5673")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -20761,6 +21111,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "32f89cdf-55ba-5506-99b0-7960ac2ae7bb")
 			(effects
 				(font
 					(size 1 1)
@@ -20911,6 +21275,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6a413fab-6157-5e3e-9f58-c436239d39dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/ada8b6a2-de26-5d81-a970-840327414f44")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -21045,6 +21423,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d2ef0dce-2bc5-5d58-a642-e4a00b3f5e4f")
 			(effects
 				(font
 					(size 1 1)
@@ -21195,6 +21587,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "99c5b7f5-01aa-5354-a345-5ccf2505d3ea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1819eb4d-5cc8-5387-b5cb-2304a7c203a9")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -21337,6 +21743,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8175f08f-99e4-5179-8497-84365d60e17c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/7f14fe35-81f8-54ee-96c7-8e0adec12371")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -21471,6 +21891,20 @@
 		(property "Value" "10k"
 			(at 5.08 -2.37 0)
 			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cba0233c-eb37-5ecf-b6b3-8855c977249f")
 			(effects
 				(font
 					(size 1 1)
@@ -21627,6 +22061,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "de3ca3f2-8207-563a-9062-ae5a4c29c0be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f41902a4-e0a6-5e8e-8659-337551af819e")
 			(effects
 				(font
 					(size 1 1)
@@ -21962,6 +22410,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "06ad3bc7-3c3c-5e2c-966d-6e6c4b1ea775")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/82914815-86e3-57d8-b8db-f94faa4c8c8a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -22082,6 +22544,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "bf419ba7-2089-596e-8dd2-b102baa8ff58")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9d646fd5-8f36-5218-972e-6af8b16e3e14")
 			(effects
 				(font
 					(size 1 1)
@@ -22417,6 +22893,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e1df0448-f46d-563c-aec9-8a311f6a2feb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/52161cc4-f7b3-537a-b37c-20b76b43c4f7")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -22537,6 +23027,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "45306c6f-dbb8-5578-886c-972343026bd5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e50706a9-891f-56f5-a529-11bf1843f5dc")
 			(effects
 				(font
 					(size 1 1)
@@ -22872,6 +23376,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3ca8a1b1-9cfb-5ef2-9c66-9c89db94eea2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f2d0c0e7-8846-597e-a039-69610946e081")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -22992,6 +23510,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e75033e6-452f-5675-b2cb-386003e12316")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b68fb276-15c3-583b-8a91-6f7a2d258779")
 			(effects
 				(font
 					(size 1 1)
@@ -23327,6 +23859,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dc6d871b-3292-5654-b259-514ac9c64dd4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/c527854e-91ac-5f33-9d15-b4f390ad7dcc")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -23447,6 +23993,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2833de86-f043-5b58-8fcd-67e20d724101")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "35bed246-1390-5498-b0d0-b1bddf41a66d")
 			(effects
 				(font
 					(size 1 1)
@@ -23782,6 +24342,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "257419eb-9647-59a2-af41-ead1fe90c27c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3176c683-7275-55f3-9004-64ddf6379e82")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -23924,6 +24498,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "42206e07-4a43-5c31-96bb-e57041f43ce5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f44b7535-08d4-5500-ac5e-9e43beea59ef")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -24044,6 +24632,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "c79cf02f-bdab-5ce3-9d74-7f846c7b62b7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "85130819-5df9-5e67-863e-7180740c6314")
 			(effects
 				(font
 					(size 1 1)
@@ -24379,6 +24981,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b1be27f1-c5d4-5ab7-838f-fb7358134bf5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/aa6a0274-3273-5352-a5eb-bbec4fe6455d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -24521,6 +25137,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a5a7c32e-dfe6-5384-b54d-f1f04bed212d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1698f531-4127-5cf3-a061-b0e37c228567")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -24641,6 +25271,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e9b97c14-21f8-56e6-8170-993f4ee3c330")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "741ee504-93ac-5e5b-b2c4-6d944400d51e")
 			(effects
 				(font
 					(size 1 1)
@@ -24976,6 +25620,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b80856a6-8776-5850-9351-fe55f57515ad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/c996455a-56dd-514b-abca-8e0186fadc59")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -25118,6 +25776,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4458e55c-06a7-5928-a21a-f83ffad6240f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/318cd46d-6146-56b5-b4ab-d171d374fdc1")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -25238,6 +25910,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "86ecb213-0455-52ab-ae61-c111d8c48ddd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b875f57e-2072-5531-a312-ab596490f771")
 			(effects
 				(font
 					(size 1 1)
@@ -25573,6 +26259,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0f585aab-6e81-5e2d-a4b7-54435f0c1e32")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1a85c8f7-1a02-5a1b-b601-82d8dbb08b8f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -25715,6 +26415,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f438ad96-ebd5-5727-b8c8-0c7850e80a94")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/bd6107b8-85ea-5873-a4f0-10cbf8da2d5d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -25835,6 +26549,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "10f90a2e-3eab-5764-a844-4b1c4d313673")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8ccbd836-616f-59e3-9844-2f51cee74e97")
 			(effects
 				(font
 					(size 1 1)
@@ -26170,6 +26898,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cdd1bf59-ff54-5bff-b0e9-39a69c339b30")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/b66251f0-dd87-51bd-a1fb-5c4fb380554f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -26312,6 +27054,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c78fcf43-774b-586b-b398-7b1a369be7be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/60929bfa-5822-5a04-a2d5-5184ffb673ae")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -26432,6 +27188,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "8b74d553-48a4-5fbf-9141-e6e415d5a33d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "173a3b47-c9a0-59ff-8384-89278c427b01")
 			(effects
 				(font
 					(size 1 1)
@@ -26767,6 +27537,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e9f46b54-06ac-564f-acd7-efbb8fd517cc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f25cfe48-b6f4-52db-bf9a-e69619043706")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -26909,6 +27693,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f42bbb21-6348-5e10-800d-ae4f140bdef9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/a1953a3f-48e8-56b9-8d01-7b14d0218fa8")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -27029,6 +27827,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6d4f2d06-5d4a-55b1-a0d7-080e0ee4ac52")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "418f00da-5c9c-5225-a3a0-e2cdb3cdf330")
 			(effects
 				(font
 					(size 1 1)
@@ -27364,6 +28176,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "32e92bc9-4c2b-53e0-afa3-0268d33c61d9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/51b94d5f-4731-5898-9e5e-b074826a83f0")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -27506,6 +28332,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5963150f-d5ee-55f1-b5f4-dbc87eebfb0a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1d1219c1-73d7-5ffa-b40c-2ea801956107")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -27626,6 +28466,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "5432aefb-e12b-572f-bfea-ec2c00b6b118")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "937d776e-8bd3-5d7c-807a-8120303a6a13")
 			(effects
 				(font
 					(size 1 1)
@@ -27961,6 +28815,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ea7f9c6c-fa8b-511b-99f6-29d9fe1b668c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/73b5e570-f6e1-5657-9268-871ffd0638c2")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -28103,6 +28971,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3659ed63-75a4-5210-9f11-1c69c7db15e6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/bf712413-53ed-5a5c-845b-90accaf206b8")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -28208,6 +29090,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95b60038-1943-51aa-83d2-a8ccba551f11")
 			(effects
 				(font
 					(size 1 1)
@@ -28385,6 +29280,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e4796f8-6e00-540e-b304-d2ae7c7910a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/6de8dfac-4f4e-541b-abc4-7c1380f75715")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -28548,6 +29456,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b41fbd9e-f2ef-5cc3-858f-a7de1be777be")
 			(effects
 				(font
 					(size 1 1)
@@ -28725,6 +29646,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1740747c-6748-5649-98b8-9f971e2a10e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2c33af07-effb-5dbf-87ba-1481fe1dac33")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -28888,6 +29822,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c2ee440-4314-5668-bdae-ebe3d6fe3b10")
 			(effects
 				(font
 					(size 1 1)
@@ -29065,6 +30012,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64f4f4ea-7d95-54dc-b315-e4ddbae688bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2d5fb013-b511-581b-b249-b3c8b68798fb")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -29228,6 +30188,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f21b419-8178-595a-9c7e-3e2be2599cd5")
 			(effects
 				(font
 					(size 1 1)
@@ -29405,6 +30378,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "00aa1e51-4a4e-50c4-ac0a-53a5cd0d5e34")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/c3160680-1a57-5231-91ec-f0039de07020")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -29568,6 +30554,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e312b323-d5e7-56d9-8e93-e66fc034bb3d")
 			(effects
 				(font
 					(size 1 1)
@@ -29745,6 +30744,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5012ab50-6a59-5e01-9e18-fa85525b109a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ec9f6266-395a-53f7-8639-e503f785c16c")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -29908,6 +30920,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b82fbc70-a36c-535c-a853-77972394553c")
 			(effects
 				(font
 					(size 1 1)
@@ -30085,6 +31110,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6077c2c-df15-5148-a890-4a514c0e543d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/afaa6d7c-d50f-5553-b170-7b403942c1e0")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -30248,6 +31286,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8b8f9209-80fb-5ab4-9492-d4c6c737dd50")
 			(effects
 				(font
 					(size 1 1)
@@ -30425,6 +31476,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3bb1bcd5-34e6-5431-9e1a-257b7c0c31e5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/960b4c1a-5ec4-5ff1-a505-d90813184c0e")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -30588,6 +31652,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57717889-0ec3-510a-99b0-3b5121631bbd")
 			(effects
 				(font
 					(size 1 1)
@@ -30765,6 +31842,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d9887b04-c21d-5e07-afe6-aa920e2fe49d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/6d000e50-f7cc-5833-90e5-4edbc57dcdd3")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -30928,6 +32018,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23b3a58c-4c30-57e1-a324-4a2f8cd803aa")
 			(effects
 				(font
 					(size 1 1)
@@ -31105,6 +32208,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f076cd31-ce6c-5558-9342-d8238adce7bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4d194e8a-4da9-5421-a0d3-c2708765c88d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -31268,6 +32384,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc0f91c5-1e42-5756-ad3b-f8dd331046ef")
 			(effects
 				(font
 					(size 1 1)
@@ -31445,6 +32574,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e58134c3-29e7-5175-aefe-6c004dd478b9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/556809b8-ad9f-543c-ba77-5ac7ff3927a6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -31608,6 +32750,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd8b524b-79ff-57b3-b8cd-96a4d32987c0")
 			(effects
 				(font
 					(size 1 1)
@@ -31785,6 +32940,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e606c4b-81a8-589f-a8f7-d9f7a379d41f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/29dc58dd-e7d9-5493-bbf0-1a70d36c805a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -31948,6 +33116,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4ed02980-2f07-597f-93f0-8ecc7153e2fc")
 			(effects
 				(font
 					(size 1 1)
@@ -32125,6 +33306,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "13dfb904-bbe1-559f-8792-efa5990cd123")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b2cbff09-a651-5c9f-9d89-70de2630b435")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -32288,6 +33482,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "623e5f86-f2b1-5326-a812-44659368fdab")
 			(effects
 				(font
 					(size 1 1)
@@ -32465,6 +33672,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b5ec431-c108-5a2b-9e6e-938eb2735a41")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/8d129348-c537-5fb6-9eda-7e8b21ab8f7c")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -32628,6 +33848,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4eca7939-a383-52ca-90dc-660c02d88222")
 			(effects
 				(font
 					(size 1 1)
@@ -32805,6 +34038,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e475032-99b6-5270-8c52-f889a9442fc7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2cf487fc-0fbc-55bb-a2a7-9249fa1c0d82")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -32968,6 +34214,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f82a2f64-f57b-58f2-a54e-9332798a39b2")
 			(effects
 				(font
 					(size 1 1)
@@ -33145,6 +34404,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4ed9a69-229b-5175-ab96-1fdf6c785e5a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/c617d016-32c1-59f2-8911-8c2e38dedd53")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -33308,6 +34580,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "01f8eb08-9656-57ed-8f2a-db6721bd09f0")
 			(effects
 				(font
 					(size 1 1)
@@ -33485,6 +34770,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c83c886e-ccab-52ee-9532-d89ed52a5a57")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e37dbf3a-76ab-5b1f-81b8-aa42d12e5b08")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -33648,6 +34946,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c4d8db0-6f97-5076-8fc2-b6c276498cc6")
 			(effects
 				(font
 					(size 1 1)
@@ -33825,6 +35136,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c2d66f1c-2caa-536a-b44d-0e42bad74a46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/90fb7107-58ca-5f05-b1ec-ad93d4c8c6e4")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -33988,6 +35312,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "901297bb-7c6f-54b8-b1fd-c456134ef9f5")
 			(effects
 				(font
 					(size 1 1)
@@ -34165,6 +35502,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0b99f1b-07f6-5c4e-b326-d4618f98b2dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ef39acf9-107f-5d31-b546-58c5444b3c5e")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -34328,6 +35678,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6cfe192c-8408-541e-a7fe-eac989f8f2ae")
 			(effects
 				(font
 					(size 1 1)
@@ -34505,6 +35868,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d236680b-480c-54d8-9927-7ab1ffc6fa34")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/62c0ed2e-dc26-5688-a746-f693e6b93f19")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -34668,6 +36044,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b920d808-95e8-5d74-8b60-006de9db0189")
 			(effects
 				(font
 					(size 1 1)
@@ -34845,6 +36234,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "603f1892-f798-5aa6-93a2-1f40f958dea8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/404bbed4-bc69-51a6-bf41-cf192e19bc9e")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -35008,6 +36410,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f2e8035e-7d05-5f57-ac7a-7c93befe1002")
 			(effects
 				(font
 					(size 1 1)
@@ -35185,6 +36600,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff5082bb-1015-5f05-9f82-6aeba1589784")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/de3f70d5-2d82-5b10-bcc4-8730e211b184")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -35348,6 +36776,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45e1e360-701f-5a5d-9363-5076c20d4a56")
 			(effects
 				(font
 					(size 1 1)
@@ -35525,6 +36966,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "39c1fb52-2cdd-57af-b1d1-ee29bdf0b638")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/c589d18f-51fe-5d2c-861f-80a0640ed4ba")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -35688,6 +37142,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20bfc93c-d718-5005-ac8f-378bcf216274")
 			(effects
 				(font
 					(size 1 1)
@@ -35865,6 +37332,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e68696b-6c1b-5041-a58c-905e3aa9f027")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9e7e5d18-28de-5122-9b30-b1cbdc8cca60")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -36028,6 +37508,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "55d39e23-2c1e-5572-bf01-48cdeaf8529f")
 			(effects
 				(font
 					(size 1 1)
@@ -36205,6 +37698,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c992f52-31dc-5107-879e-c02e91344b7a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/db047c46-5612-5737-a99d-bca3ccc05ed0")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -36368,6 +37874,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93d197b2-9437-5d7b-8cde-f925a94cd0d7")
 			(effects
 				(font
 					(size 1 1)
@@ -36545,6 +38064,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d031c525-bb10-580e-87b9-c318b75aeaa2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/761a5c31-211d-51f4-8962-f26d75ee2c3e")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -36708,6 +38240,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50fd7f04-7c1e-5657-abcf-e124d51685ad")
 			(effects
 				(font
 					(size 1 1)
@@ -36885,6 +38430,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac900eb2-6a86-5a94-8ad8-a246b6db832c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9d58e798-e559-500e-bb91-a4365e870cd5")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -37048,6 +38606,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a8c550cc-648d-5c70-ba43-b6a41344a02b")
 			(effects
 				(font
 					(size 1 1)
@@ -37225,6 +38796,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "63831514-0e7d-5602-af4b-f5476f87dec1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9125e170-de52-57c1-a150-1e6f5e9ca00a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -37388,6 +38972,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2930c730-00b6-53d2-9eb3-d2d09631306e")
 			(effects
 				(font
 					(size 1 1)
@@ -37565,6 +39162,19 @@
 				)
 			)
 		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a37ce482-32e2-59ea-868b-db9391064dd0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/01c3750a-dccc-59d1-9e93-6e5592a41ee9")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -37728,6 +39338,19 @@
 		(property "Value" "LED"
 			(at 1.27 2.96 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "580181a2-d200-5d1e-a025-3744c6323e55")
 			(effects
 				(font
 					(size 1 1)
@@ -37905,6 +39528,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45f0c073-033b-5d4f-b1e9-61c9d7d90cb7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/c32954b2-aadb-54a8-b73c-8c569b7da6b6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -37966,6 +39602,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a83a40c4-49c0-5c9b-b8b5-652458495546")
 			(effects
 				(font
 					(size 1 1)
@@ -38041,6 +39690,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd1e063d-e161-557f-aae9-143be3b9a535")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f15d4aee-2b67-57fa-bb86-cd2f18e37aa3")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -38102,6 +39764,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0892b7be-afdc-5625-891a-7ed579b3e5f6")
 			(effects
 				(font
 					(size 1 1)
@@ -38177,6 +39852,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "83c9668d-5b24-54b1-8f16-1d556c945945")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/8eb1469c-baec-5b0b-bf3a-e79a8f143a9a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -38238,6 +39926,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b8923659-1d7e-576e-af1f-7c5540b2d50b")
 			(effects
 				(font
 					(size 1 1)
@@ -38313,6 +40014,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c35ef539-281e-5a5b-b405-707961d6a564")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/72ea78e3-f79e-5798-9a29-f91c0f46e4ee")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -38374,6 +40088,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7daf5ad-3ebb-53a5-b21a-8cebf34fe269")
 			(effects
 				(font
 					(size 1 1)
@@ -38449,6 +40176,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a418220-eeda-5fc9-ba68-2b3329a25a54")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/dc774c51-748a-5f28-a63c-2686d9e9757a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -38510,6 +40250,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b3f4404-639c-5404-891d-1a06075dbc1c")
 			(effects
 				(font
 					(size 1 1)
@@ -38585,6 +40338,19 @@
 				)
 			)
 		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da5a7680-07f9-5d66-9284-f981dbc9b176")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/24672939-f97a-5321-a9c5-68e7e67f2e89")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -38646,6 +40412,19 @@
 		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c704152-bf66-57b3-a818-51bceda8e7f0")
 			(effects
 				(font
 					(size 1 1)
