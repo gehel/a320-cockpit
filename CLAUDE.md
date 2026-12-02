@@ -249,6 +249,7 @@ A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the 
   - An OKI-78SR-5/1.5 regulator makes `+5VL`: the 87 Korry LEDs draw about 1 A, all lit.
   - The two 5 V supplies share only their ground. The port lines have no series resistors.
 - **Board:** the Arduino in the middle, each port's connectors by its pins, the power parts on the left. On the back, each port's pin map and its panel's MobiFlight I/O map (`map_blocks`). The vendored Arduino footprint has two mirrored-text DRC warnings of its own.
+  - Its size is fixed (`SIZE`, 225 × 96 mm), with a hole in each corner (`HOLE_SPAN` apart), so that a board can carry it on matching holes. The generator raises if its parts or the text on its back no longer fit: then grow `SIZE`.
 
 ## PCB status
 

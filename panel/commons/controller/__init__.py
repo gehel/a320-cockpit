@@ -71,14 +71,16 @@ HEADERS = (
 )
 ANALOG_PINS = [f'A{n}' for n in range(16)]
 
-# Board layout, in mm
+# Board layout, in mm. The board has a fixed size: the AIR COND board carries it, on standoffs into holes that match
+# its own, in its corners
+SIZE = (225.0, 96.0)
 HOLE_INSET = 5.0  # mounting hole centers from the board's edges
+HOLE_SPAN = (SIZE[0] - 2 * HOLE_INSET, SIZE[1] - 2 * HOLE_INSET)  # between the holes' centers, across and down
 CORNER = 2 * HOLE_INSET + 1  # kept free for the holes, left and right of the rows
 MARGIN = 3.0  # board edge to parts
 GAP = 3.0  # between parts
 LABEL_GAP = 4.0  # between a port's connectors and the Arduino: its name goes there
 PORT_GAP = 8.0  # between ports
-TEXT_STEP = 5.0  # the board widens by this until the text on its back fits
 
 
 @dataclass(frozen=True)
@@ -291,7 +293,9 @@ def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
             centers.append((port, (start + width / 2, label_y)))
             x = start + width + PORT_GAP
     ports_bottom = (arduino_box.max_y + LABEL_GAP + connector_height) if sides[0] else arduino_box.max_y
-    height = max(ports_bottom, power_bottom) + MARGIN
+    width, height = SIZE
+    if (needed := max(ports_bottom, power_bottom) + MARGIN) > height:
+        raise ValueError(f'the parts take {needed} mm, more than the board, {height} mm tall')
 
     # The 12 V jack opens on the bottom edge
     put(jack, CORNER, height - (keepout(jack).max_y - keepout(jack).min_y))
@@ -315,10 +319,10 @@ def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
                 target = (anchor[0] - text_width - text_width / 2, anchor[1] + text_height / 2)
         return placed
 
-    # The board widens until they fit
-    width = max(keepout(ref).shift(*places[ref]).max_x for ref in places) + CORNER
-    while (texts := texts_on(width)) is None:
-        width += TEXT_STEP
+    if max(keepout(ref).shift(*places[ref]).max_x for ref in places) + CORNER > width:
+        raise ValueError(f'the parts are wider than the board, {width} mm')
+    if (texts := texts_on(width)) is None:
+        raise ValueError(f'the pin map and I/O maps are too long for the back of the board, {width} mm wide')
     for n, hole in enumerate(_holes(width, height), 1):
         places[f'H{n}'] = hole
 
