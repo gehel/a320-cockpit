@@ -3690,6 +3690,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 45.72 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "61200621621"
+			(at 45.72 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5fe564a9-5e34-513d-a036-91902c298cc7")
 		)
@@ -4098,6 +4120,28 @@
 			)
 		)
 		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 101.6 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 101.6 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "61200821621"
 			(at 101.6 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -4574,6 +4618,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "JST"
+			(at 147.32 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3B-XH-A(LF)(SN)"
+			(at 147.32 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c53e9ad5-2968-5094-ad47-311bad38cdaf")
 		)
@@ -4920,6 +4986,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 157.48 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "860020472003"
+			(at 157.48 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "670c503c-1aa9-5c17-b099-cbafd1489887")
 		)
@@ -5175,6 +5263,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 170.18 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "860020472003"
+			(at 170.18 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0de75aa2-e637-5faf-8a38-2e639c879a9d")
 		)
@@ -5420,6 +5530,28 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
+			(at 182.88 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 182.88 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "860020472003"
 			(at 182.88 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -6679,6 +6811,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 74.93 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 74.93 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "35f0a119-ade4-5a19-a45f-52cfd120510b")
 		)
@@ -7305,6 +7459,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 148.59 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 148.59 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7b5358e0-320b-5cee-8513-a4e66497af09")
 		)
@@ -7820,6 +7996,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 222.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 222.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 222.25 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -8355,6 +8553,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 283.21 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 283.21 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "329333e5-6266-5fe1-9859-6ec4af539b8c")
 		)
@@ -8870,6 +9090,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 351.79 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 351.79 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 351.79 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -9405,6 +9647,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 417.83 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 417.83 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5fab84ba-6969-5f6c-ac7a-ab68d7d34130")
 		)
@@ -9930,6 +10194,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 476.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 476.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7bdf38fe-e330-5dbc-bbaf-e5d4f5aa5a13")
 		)
@@ -10445,6 +10731,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 547.37 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 547.37 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 547.37 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -11081,6 +11389,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 621.03 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 621.03 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ae5f8682-679b-5899-ac21-c038c30152ba")
 		)
@@ -11596,6 +11926,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 694.69 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 694.69 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 694.69 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -12131,6 +12483,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 755.65 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 755.65 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c094d2c4-9dcb-59cb-9d25-b08d4e28da21")
 		)
@@ -12646,6 +13020,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 826.77 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 826.77 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 826.77 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -13181,6 +13577,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 885.19 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 885.19 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a63382ae-39ec-5357-b8e6-56bd33da366a")
 		)
@@ -13696,6 +14114,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 961.39 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 961.39 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 961.39 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -14332,6 +14772,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 1027.43 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 1027.43 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a7bb26c7-33ce-5179-a96f-458904d9ed24")
 		)
@@ -14948,6 +15410,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 1090.93 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 1090.93 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 1090.93 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -15584,6 +16068,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 77.47 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 77.47 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "39f62324-6f7c-5d4d-b560-8a829b61dfe1")
 		)
@@ -16200,6 +16706,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 148.59 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 148.59 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 148.59 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -16836,6 +17364,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 217.17 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 217.17 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "19cb5010-58c1-5e24-8f4a-cab484c448d2")
 		)
@@ -17452,6 +18002,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 290.83 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 290.83 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 290.83 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -18088,6 +18660,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 364.49 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 364.49 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "91279aa2-8e3d-542b-8fc4-784d18ee20d2")
 		)
@@ -18704,6 +19298,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 435.61 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 435.61 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 435.61 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -19340,6 +19956,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 506.73 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 506.73 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "15ca0df0-bf08-5392-83b3-ff257195de2e")
 		)
@@ -19956,6 +20594,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 580.39 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 580.39 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
 			(at 580.39 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -20592,6 +21252,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 654.05 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 654.05 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a40c1a45-1d5b-574c-89fb-288f160c312e")
 		)
@@ -20874,6 +21556,28 @@
 			)
 		)
 		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 63.5 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 63.5 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC165N"
 			(at 63.5 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -21525,6 +22229,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 101.6 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 101.6 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "925c0219-759a-5fb6-9c4d-cf2806be93e8")
 		)
@@ -21770,6 +22496,28 @@
 			)
 		)
 		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 149.86 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 149.86 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC165N"
 			(at 149.86 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -22421,6 +23169,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 190.5 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 190.5 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7dafce35-0efe-5fb6-af9f-870619f46339")
 		)
@@ -22666,6 +23436,28 @@
 			)
 		)
 		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 241.3 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 241.3 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC165N"
 			(at 241.3 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -23317,6 +24109,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 284.48 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 284.48 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "25810521-b962-51c5-8adb-17cafabee0ee")
 		)
@@ -23562,6 +24376,28 @@
 			)
 		)
 		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 330.2 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 330.2 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC165N"
 			(at 330.2 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -24749,6 +25585,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 370.84 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 370.84 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a27f5be8-36d7-5260-817e-c0ad211c3d3a")
 		)
@@ -24994,6 +25852,28 @@
 			)
 		)
 		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 58.42 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 58.42 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLC5917IN"
 			(at 58.42 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -25520,6 +26400,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 36.83 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 36.83 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "befe2810-ea11-5696-9180-a352d0a71113")
 		)
@@ -25775,6 +26677,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 104.14 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 104.14 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9ecbf3b1-f7fd-5c44-a991-2cd643c1cd56")
 		)
@@ -26020,6 +26944,28 @@
 			)
 		)
 		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 144.78 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 144.78 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLC5917IN"
 			(at 144.78 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -26546,6 +27492,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 123.19 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 123.19 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c9ac3ba6-5926-5115-bd4f-7ef6050fa861")
 		)
@@ -26801,6 +27769,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 193.04 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 193.04 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "03a1f250-0950-57bf-9e13-6b65a0e034f8")
 		)
@@ -27046,6 +28036,28 @@
 			)
 		)
 		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 233.68 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 233.68 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLC5917IN"
 			(at 233.68 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -27572,6 +28584,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 212.09 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 212.09 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b4b0e039-2bc3-504e-8e2d-42b0bce41edb")
 		)
@@ -27827,6 +28861,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 284.48 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 284.48 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8c9b4473-6f79-5746-8123-6282ea5f059f")
 		)
@@ -28072,6 +29128,28 @@
 			)
 		)
 		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 325.12 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 325.12 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLC5917IN"
 			(at 325.12 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -28598,6 +29676,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 303.53 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 303.53 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "655e6485-78df-510d-946e-1178b8418db4")
 		)
@@ -28853,6 +29953,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 368.3 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 368.3 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "93b98b66-e390-50c1-bc33-2bfce26b3f77")
 		)
@@ -29098,6 +30220,28 @@
 			)
 		)
 		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 411.48 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 411.48 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLC5917IN"
 			(at 411.48 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -29607,6 +30751,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 389.89 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 389.89 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7088fe3b-598b-58b7-b998-6570ee25bd7a")
 		)
@@ -29862,6 +31028,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 454.66 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 454.66 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fb838206-25b4-5e2b-b743-eeccacb53589")
 		)
@@ -30107,6 +31295,28 @@
 			)
 		)
 		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 497.84 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 497.84 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLC5917IN"
 			(at 497.84 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -30633,6 +31843,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 476.25 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 476.25 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0aae5378-0896-574e-bbab-18bad916d787")
 		)
@@ -30888,6 +32120,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 535.94 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 535.94 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "64c31a0f-fc71-5b53-8d5f-fbd6140d6c91")
 		)
@@ -31133,6 +32387,28 @@
 			)
 		)
 		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 579.12 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 579.12 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLC5917IN"
 			(at 579.12 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -31659,6 +32935,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 557.53 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 557.53 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "62390abe-39e2-50b3-b5d2-1d360c21249b")
 		)
@@ -31914,6 +33212,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 617.22 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 617.22 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ee4350de-f650-5e05-a141-124be724a1d2")
 		)
@@ -32159,6 +33479,28 @@
 			)
 		)
 		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 660.4 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 660.4 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLC5917IN"
 			(at 660.4 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -32583,6 +33925,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 638.81 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 638.81 351.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1bde6030-8e7c-5ce2-8f2c-7eaa8e5331f8")
 		)
@@ -32828,6 +34192,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 698.5 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 698.5 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
 			(at 698.5 327.66 0)
 			(hide yes)
 			(show_name no)
@@ -33093,6 +34479,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 50.8 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 50.8 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "85955aa5-a382-57e3-8abe-7d0d0fa3551d")
 		)
@@ -33281,6 +34689,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 93.98 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 93.98 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ffefa89d-9365-55d2-a2b4-6201a52db0d8")
 		)
@@ -33402,6 +34832,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 147.32 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 147.32 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b5f4b75e-d37d-567b-8094-cf8757f4376d")
 		)
@@ -33513,6 +34965,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 200.66 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 200.66 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 200.66 398.78 0)
 			(hide yes)
 			(show_name no)
@@ -33711,6 +35185,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 243.84 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 243.84 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "529eeaf6-f710-5d97-ba3e-720fdee1b6e4")
 		)
@@ -33832,6 +35328,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 297.18 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 297.18 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a62f9f0e-d0f9-5881-85f1-8c9b8f6489f0")
 		)
@@ -33943,6 +35461,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 350.52 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 350.52 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 350.52 398.78 0)
 			(hide yes)
 			(show_name no)
@@ -34141,6 +35681,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 393.7 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 393.7 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "283c55ac-0594-551e-a715-65b3b4313dd5")
 		)
@@ -34262,6 +35824,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 447.04 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 447.04 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "90a4180b-83a0-571e-832c-382843f89593")
 		)
@@ -34373,6 +35957,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 500.38 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 500.38 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 500.38 398.78 0)
 			(hide yes)
 			(show_name no)
@@ -34571,6 +36177,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 546.1 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 546.1 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "294093df-e508-537f-9515-d47d0db1649d")
 		)
@@ -34692,6 +36320,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 596.9 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 596.9 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "449f0326-6697-51c2-a070-c340ee794e78")
 		)
@@ -34803,6 +36453,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 650.24 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 650.24 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 650.24 398.78 0)
 			(hide yes)
 			(show_name no)
@@ -35001,6 +36673,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 695.96 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 695.96 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7fef058b-00b6-56a7-a36a-b1cab2d9f084")
 		)
@@ -35122,6 +36816,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 746.76 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 746.76 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0a63cce3-f5b6-57ba-9f1c-1dd2e1148b0f")
 		)
@@ -35233,6 +36949,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 800.1 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 800.1 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 800.1 398.78 0)
 			(hide yes)
 			(show_name no)
@@ -35431,6 +37169,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 845.82 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 845.82 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "adfe8199-32dc-5fd2-b9e9-cd35f400f1b4")
 		)
@@ -35552,6 +37312,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 896.62 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 896.62 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "97a81454-9aa6-5cfb-8fa1-50befacd5a28")
 		)
@@ -35663,6 +37445,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 952.5 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 952.5 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 952.5 398.78 0)
 			(hide yes)
 			(show_name no)
@@ -35861,6 +37665,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 995.68 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 995.68 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c65fe1a4-ca78-5a4b-828c-5dcee1626065")
 		)
@@ -35982,6 +37808,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 1046.48 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 1046.48 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c52c742f-c158-5676-81a2-212a92b1350a")
 		)
@@ -36093,6 +37941,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 1102.36 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 1102.36 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 1102.36 398.78 0)
 			(hide yes)
 			(show_name no)
@@ -36291,6 +38161,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 50.8 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 50.8 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d864f38f-b119-53cc-9253-3684f9d3ab03")
 		)
@@ -36412,6 +38304,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 101.6 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 101.6 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "500ad643-3bb6-5274-986c-3c46c81be150")
 		)
@@ -36523,6 +38437,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 154.94 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 154.94 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 154.94 416.56 0)
 			(hide yes)
 			(show_name no)
@@ -36721,6 +38657,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 200.66 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 200.66 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c6914de0-df37-5c30-af40-a77129ad871e")
 		)
@@ -36842,6 +38800,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 251.46 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 251.46 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7c2b0fdc-8444-5c67-8c63-63ea4f62438c")
 		)
@@ -36953,6 +38933,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 304.8 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 304.8 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 304.8 416.56 0)
 			(hide yes)
 			(show_name no)
@@ -37151,6 +39153,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 350.52 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 350.52 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7ff6da63-9159-5bb6-b888-e80a12184b4f")
 		)
@@ -37272,6 +39296,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 401.32 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 401.32 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7229fb2d-33e2-5b79-b563-d8e38a85d385")
 		)
@@ -37383,6 +39429,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 457.2 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 457.2 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 457.2 416.56 0)
 			(hide yes)
 			(show_name no)
@@ -37581,6 +39649,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 502.92 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 502.92 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7ebf0f8b-fb19-503e-8cb8-7c3ec9765a9d")
 		)
@@ -37702,6 +39792,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 556.26 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 556.26 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ead001bf-5784-5849-ae3e-c5a810d1406a")
 		)
@@ -37813,6 +39925,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 612.14 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 612.14 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 612.14 416.56 0)
 			(hide yes)
 			(show_name no)
@@ -38011,6 +40145,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 657.86 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 657.86 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4f31afa2-e27d-5543-b1d1-7a870a534e5a")
 		)
@@ -38132,6 +40288,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 713.74 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 713.74 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f08edd4f-5627-5f4a-ab84-d13094498178")
 		)
@@ -38243,6 +40421,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 769.62 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 769.62 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 769.62 416.56 0)
 			(hide yes)
 			(show_name no)
@@ -38441,6 +40641,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 815.34 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 815.34 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "013cff15-8679-5a83-b169-aff6f7446420")
 		)
@@ -38562,6 +40784,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 868.68 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 868.68 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b99707c4-33df-554e-b9eb-3ab9d9b9da17")
 		)
@@ -38673,6 +40917,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 924.56 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 924.56 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 924.56 416.56 0)
 			(hide yes)
 			(show_name no)
@@ -38871,6 +41137,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 970.28 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 970.28 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d9e17dc6-f78f-50eb-a6e3-20f61a6de9b2")
 		)
@@ -38992,6 +41280,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 1023.62 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 1023.62 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "92663327-9b31-531d-bee0-1b7878d9698e")
 		)
@@ -39103,6 +41413,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 1079.5 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 1079.5 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 1079.5 416.56 0)
 			(hide yes)
 			(show_name no)
@@ -39301,6 +41633,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 1125.22 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 1125.22 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c51b29ad-3fb3-528d-9f02-c83294bcc2ad")
 		)
@@ -39422,6 +41776,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 48.26 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 48.26 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3a4b4f1f-910d-5e32-9c50-c4e993f8e56a")
 		)
@@ -39533,6 +41909,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 104.14 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 104.14 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 104.14 434.34 0)
 			(hide yes)
 			(show_name no)
@@ -39731,6 +42129,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 149.86 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 149.86 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e6320957-bcc0-5fcb-bad3-fca9470c868e")
 		)
@@ -39852,6 +42272,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 205.74 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 205.74 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1103b32e-a456-557b-9fd7-1377fe74fe1a")
 		)
@@ -39963,6 +42405,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 261.62 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 261.62 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 261.62 434.34 0)
 			(hide yes)
 			(show_name no)
@@ -40161,6 +42625,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 307.34 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 307.34 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bd220d26-7c49-5672-96d4-0a4f46ced5d8")
 		)
@@ -40282,6 +42768,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 360.68 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 360.68 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "471da6f0-dae1-587b-8766-599593bf006b")
 		)
@@ -40393,6 +42901,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 416.56 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 416.56 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 416.56 434.34 0)
 			(hide yes)
 			(show_name no)
@@ -40591,6 +43121,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 462.28 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 462.28 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "56bfe037-a736-524b-bffd-5aee19a00e00")
 		)
@@ -40712,6 +43264,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 515.62 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 515.62 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f658d969-31da-5aed-85e9-fdc61a8bb831")
 		)
@@ -40823,6 +43397,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 571.5 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 571.5 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 571.5 434.34 0)
 			(hide yes)
 			(show_name no)
@@ -41021,6 +43617,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 617.22 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 617.22 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e9fa5203-6109-514a-848c-75c2f9373a89")
 		)
@@ -41132,6 +43750,28 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
+			(at 670.56 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 670.56 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
 			(at 670.56 434.34 0)
 			(hide yes)
 			(show_name no)

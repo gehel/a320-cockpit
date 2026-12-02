@@ -32,7 +32,16 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-from panel.commons.electronics import DATASHEETS, FOOTPRINTS, POTS, PWM_LINES, RAILS, Cable, map_blocks
+from panel.commons.electronics import (
+    DATASHEETS,
+    FOOTPRINTS,
+    POTS,
+    PWM_LINES,
+    RAILS,
+    Cable,
+    add_part_numbers,
+    map_blocks,
+)
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import Board, Placement, Text, text_extent
 from panel.commons.kicad.footprints import Footprints, Pad
@@ -222,6 +231,7 @@ def circuit() -> Circuit:
     for part in parts:
         if part.datasheet is None and part.footprint in DATASHEETS:
             part.datasheet = DATASHEETS[part.footprint]
+    add_part_numbers(parts)
     return Circuit(PROJECT, 'A320 cockpit controller', parts, generator='python -m panel.commons.controller')
 
 

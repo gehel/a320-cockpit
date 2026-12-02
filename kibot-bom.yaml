@@ -54,6 +54,8 @@ outputs:
         - Part
         - Description
         - Footprint
+        - Manufacturer
+        - MPN
         - {field: Source BoM, name: Boards}
       aggregate:
         - {file: panel/overhead/fire_hyd_fuel/pcb/a320-overhead-fire-hyd-fuel.kicad_sch, name: fire-hyd-fuel, ref_id: 'fire-hyd-fuel:'}
@@ -81,6 +83,8 @@ outputs:
         - Part
         - Description
         - Footprint
+        - Manufacturer
+        - MPN
         - {field: Source BoM, name: Boards}
         - References
         - Datasheet

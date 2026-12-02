@@ -4,6 +4,7 @@ from pathlib import Path
 from schematic_nets import read_nets
 
 from panel.commons.controller import (
+    ARDUINO,
     DIMMING_PINS,
     HEADERS,
     PCB_DIR,
@@ -15,7 +16,7 @@ from panel.commons.controller import (
     port_pins,
     ports,
 )
-from panel.commons.electronics import POTS, PWM_LINES
+from panel.commons.electronics import PART_NUMBERS, POTS, PWM_LINES
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
@@ -188,3 +189,28 @@ def test_bill_of_materials_takes_every_board() -> None:
     names = re.findall(r'name: ([a-z-]+), ref_id: .([a-z-]+):.\}', config)
     assert len(names) == len(files) and all(name == ref_id for name, ref_id in names)
     assert (PCB_DIR / f'{PROJECT}.kicad_sch').relative_to(root).as_posix() not in files  # the main project
+
+
+# Parts with no part number: bought elsewhere than DigiKey, or not settled yet (see PART_NUMBERS)
+UNORDERED = {
+    'a320:Korry_Switch',
+    'Switch:SW_SPDT',
+    'a320:SW_Rotary_4x3',
+    'Switch:SW_Rotary_1x12',
+    'Device:R_Potentiometer_MountingPin',
+    ARDUINO,
+    'Mechanical:MountingHole',
+    'power:PWR_FLAG',
+}
+
+
+def test_every_part_has_a_part_number_but_those_bought_elsewhere() -> None:
+    """The DigiKey BoM takes the parts with an MPN: on every board, all but UNORDERED, and every number is used."""
+    parts = [part for panel in all_panels() for part in panel.circuit().parts] + circuit().parts
+    assert {part.lib_id for part in parts if 'MPN' not in part.fields} <= UNORDERED
+    used = {
+        (part.lib_id, part.value if (part.lib_id, part.value) in PART_NUMBERS else None)
+        for part in parts
+        if 'MPN' in part.fields
+    }
+    assert used == set(PART_NUMBERS)

@@ -141,6 +141,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0be3507f-aa34-5681-bdea-faf42db07791")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "61200621621"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e2750f7c-f4ea-5dcc-a946-b0ae94a3c3ea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1b40bd82-161f-5106-acae-a35994dab6d6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -521,6 +549,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "1e6ff7dd-dae4-58bf-be51-6af73c83aef4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "880ea0b6-10c5-5adf-9f62-c92315aed551")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "61201021621"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c614b474-49fd-533d-bfea-dec818b4a9df")
 			(effects
 				(font
 					(size 1 1)
@@ -971,6 +1027,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "JST"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6f18d692-3cdc-5063-bb2d-366d7a74937a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "B3B-XH-A(LF)(SN)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2131d66d-fc9c-5998-8181-913089848295")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f4b4bcc1-969f-5be4-b7c2-39116d3aeba6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -1227,6 +1311,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "f9b4d43e-c839-573b-8296-75b9d69b11af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "845f390b-ff1d-5f12-b103-8408fdb51060")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "860020472003"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a959d12c-5663-5253-bc5f-1662b2f701d3")
 			(effects
 				(font
 					(size 1 1)
@@ -2456,6 +2568,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "be4ef4ed-22c8-5d81-a162-f79e2cce8495")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "860020472003"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "978d470d-a6a8-57a9-889f-965345ef9fc3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/2f74935f-d008-52be-92e7-2720d35c99f6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -3669,6 +3809,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7dfd1aae-6ba9-5504-8ce4-ce6e34b16c53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c018f3df-249f-540c-befe-721711686342")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "860020472003"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0767e746-c3b6-5b6b-b3ac-92b08c6e5bbd")
 			(effects
 				(font
 					(size 1 1)
@@ -9035,6 +9203,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "860e1d90-ceab-5884-9793-8b3944a7fdaa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7ea41f93-1bd7-5ee6-999e-7d65fbc982d1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/18b3f30f-3d5c-5173-8bf5-28b503a6e861")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -9194,6 +9390,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b97f019d-6524-5103-af1f-aa23500d4fbf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b18afe2c-0d58-53e3-8f47-4ab766d39550")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8f31489f-8450-50d0-aa3c-71c29465f66e")
 			(effects
 				(font
 					(size 1 1)
@@ -9369,6 +9593,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6cea6fe4-9660-5e29-b532-94b6a8356999")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cb6f2539-5742-5463-a2d6-114c9fdb8b9b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e36e70fc-6677-5591-a5af-6d7e11688484")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -9528,6 +9780,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "ba327e93-1130-5081-ae48-74985c341e6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fe7b9914-bf13-5b67-b181-112c5b709f09")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d6d66df8-47c6-510a-8c2a-da2724c90a70")
 			(effects
 				(font
 					(size 1 1)
@@ -9703,6 +9983,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "81f26d41-fda6-5b88-85b2-a1983b5402c4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e3a5735c-856e-59c2-b52a-c12c5de63b45")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/5f0140bb-b3b7-5e52-b643-301a810ca84e")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -9870,6 +10178,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e9cc7883-2668-545a-a4f4-173aa7e2dc4e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0541ea66-150c-5c3e-80dd-f76ab65c5f31")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d50bfe1a-aae5-5b14-afa0-f36d9d716dfe")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -10029,6 +10365,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2f83b8c2-3242-5d9c-ab3e-446864c8d8af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d4c15ae1-5677-5c7e-827d-abebf8177153")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ca445b8f-b33f-5bc7-b452-fa2c56cd8219")
 			(effects
 				(font
 					(size 1 1)
@@ -10730,6 +11094,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "380eb172-f32c-581e-bd4b-c97416b68a27")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fab360b4-ca11-5af3-91c7-6b822155762c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/da37cb98-9cb7-586d-8048-017f82a20bb0")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -10889,6 +11281,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "701b3d3b-7298-5a07-b4ce-4277728a98c6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c370f19f-a20d-507f-8c0f-dbd3898ca0d7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cbc0f0cc-362f-5df1-b229-6411c56ffadb")
 			(effects
 				(font
 					(size 1 1)
@@ -11064,6 +11484,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9fe02e84-ba96-5688-ae23-a691c09b89da")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "745a47b2-0f3f-59cc-ba60-d2b69557721a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3d171ba8-3356-5309-9d73-c2c70c540e80")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -11223,6 +11671,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "9647dab0-bcfb-5bba-bddd-d031eefa78e3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b144994b-2d37-57d9-9dd9-cd78355f1104")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cf1ea7cf-2062-5bee-a3f4-25f6e9018607")
 			(effects
 				(font
 					(size 1 1)
@@ -11398,6 +11874,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "80836a02-2ea0-5fef-a8b0-8366d99c97f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3e002325-824c-5db6-8d91-cba8855a8514")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/85420cee-c32e-50d9-bf75-0c6a7c70bb41")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -11557,6 +12061,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "cefd933c-30d2-5d53-bfd7-33be4d815d9a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "be89f509-2906-5f47-a744-645ffefb8daa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3f034f7c-bdcc-54df-bc8f-578e1b6f8335")
 			(effects
 				(font
 					(size 1 1)
@@ -12736,6 +13268,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7b76722c-b947-5564-93be-2663c262e3fa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "SN74HC165N"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c2bbc2d0-ee53-52db-b93c-32690c681abf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/c94033d4-1716-5541-889e-4427a3ab9e30")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -13095,6 +13655,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "191f8a3c-5ae7-570c-8be3-b68ed76f8a2b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6a14d3e5-caf1-55f9-b64b-9f8b7b7ec005")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/b9a645f5-5beb-5620-a0f7-9db0ee4ab7dc")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -13240,6 +13828,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "69ac7156-33a7-5af3-8427-03c93d9b9be2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5afe1f21-0b11-5d46-9b60-c9f0f8d0b81a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "SN74HC165N"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f5b86b8c-5343-538d-b2c5-55638d4d7f60")
 			(effects
 				(font
 					(size 1 1)
@@ -13607,6 +14223,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dac0f839-106c-5709-b85d-a6ef892da1eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d31c8942-8078-51c3-9006-df9ca88e38cd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/586ba917-91a0-5d3e-9d7e-048fc1987f7d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -13752,6 +14396,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "50579a81-325d-5342-990a-0758ccb0e654")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cb0684ed-4fda-5ed4-b0a6-c1dfe0d41843")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TLC5917IN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "35d2a01c-2082-55ea-8a3e-8840272a4a9d")
 			(effects
 				(font
 					(size 1 1)
@@ -14119,6 +14791,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3e470b9e-3d7f-5e33-8227-8bff9baf32a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dadddf09-fe5e-5545-adf8-2b0c92475e44")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/0f61f693-7118-5045-abe7-b0ec96388e4b")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -14286,6 +14986,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "58a7f81a-2940-51ac-b8c4-28ebeedb532d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "857e475b-b442-536c-bd63-1604e937f3f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/6b5f2250-2d33-556e-9f61-20c640620b23")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -14431,6 +15159,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "5cda7a7a-7931-5fcb-8733-b4a762ae7ec2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f2c93d24-f3f6-5e1f-8fcf-099203ed6c71")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TLC5917IN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5373e4b2-72de-5acf-b1f4-6fe16cb49a41")
 			(effects
 				(font
 					(size 1 1)
@@ -14798,6 +15554,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bd1b8763-0106-572e-9fe4-2e975753ee1e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "68a08eed-ddd0-5567-8440-df3777dcae8a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/59a63792-ec72-57eb-8b81-fb225f54eda3")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -14965,6 +15749,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a64c9582-d6ee-597d-9e85-ace8c127edb9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c4768057-9ef0-5266-9b01-5525ec7b7ed4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/0db0b3a6-2787-5af4-a29d-e2c463a546cb")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -15110,6 +15922,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "3447538f-1556-575a-a6dc-985875de00d4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fb04cf27-8c06-542a-9944-3c6143b481c2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TLC5917IN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "457ce53b-a6ab-5d36-8f9e-7ac3aee788a1")
 			(effects
 				(font
 					(size 1 1)
@@ -15477,6 +16317,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0e72bb85-e39d-5838-ad03-9c4a10cf3849")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0a5dd5d0-8aac-5576-bc65-e0695d486c7e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/9587e24b-20b5-5e74-9df8-7049c67f6d07")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -15644,6 +16512,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8ed39432-2032-5733-9db5-cb7e1ff694ad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e9706c9f-42b4-5af8-b45d-ab8bc11f4344")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/5c2608e6-8406-51ea-a514-6953923d1078")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -15789,6 +16685,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b17a2e4b-5c98-570c-ae45-5743a624c5d9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d6561a20-e26b-55cb-a745-fc8188a1be2a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TLC5917IN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3b1d8851-ea5a-534e-9b70-b4017fb686bf")
 			(effects
 				(font
 					(size 1 1)
@@ -16156,6 +17080,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "234def69-28b3-5ea5-9ce4-a601794e3e01")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "982c5d6c-ce98-5186-8b70-eed99f6887f8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1bd98b4b-7806-58c5-9dbf-9112453217cc")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -16323,6 +17275,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ae64e79d-9d33-59ad-8df9-1be8dddf94f5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "504686f0-57c0-5d2e-b87c-2f0f1875c670")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/ca9c28ac-f197-5fec-85dd-974fd12d3a5a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -16451,6 +17431,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b4d36d84-167b-5da8-8fa4-e79e20cc491c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4538a968-4189-5b9f-8a2c-d86e139ce465")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2293ef6f-8a7a-5f37-bb74-867233b7cd8e")
 			(effects
 				(font
 					(size 1 1)
@@ -16658,6 +17664,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c18a2dd-dd90-546d-b6e7-2e9e2f3628ba")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f44cf98e-9a5d-541b-9275-d559cdb80b75")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/04d9696a-b9e1-5880-9e72-4014fdfa7f46")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -16851,6 +17883,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5adda34f-3112-5251-8fb5-5c94a0b9efcf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b41ff9b-3035-5ff9-9415-0a0a8ec1ec0d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "930422e0-a5a4-5d78-b2a2-e02802598e9a")
 			(effects
 				(font
 					(size 1 1)
@@ -17058,6 +18116,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c33f22ea-be52-57f6-b0af-1a0c6a7f2749")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5da27ec4-f112-5567-809e-845c76f84716")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/09a55a09-d373-5548-969e-f112dec0371c")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -17251,6 +18335,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cfd06118-c719-5f67-9350-0c3aacc323c2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e999452-1e58-5026-9254-d07852837beb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65bb33ea-e828-57f2-9d12-a213ab6ebb29")
 			(effects
 				(font
 					(size 1 1)
@@ -17458,6 +18568,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b49bb85-b522-5d7b-a465-de0d53d2a5cf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12cc43f4-e24d-5e0f-a0b5-16e04d408e83")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cd1b11ee-a4f2-5a54-86c1-8287f6375719")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -17651,6 +18787,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0bc46ed9-75a1-5697-afb2-2554de3eb71f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "13eff979-b6c3-547d-a5df-4c083e71beaf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "39e66d5a-42c7-5684-ae61-38c19e975cd8")
 			(effects
 				(font
 					(size 1 1)
@@ -17858,6 +19020,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "152d2340-d4db-5cb3-ab7a-deb0313d710e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22338118-25f9-5d5b-a680-a0412d0ccfdd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ca999a3b-fc35-5fdd-93f9-d1c446f30e12")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -18051,6 +19239,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "752ff200-3817-5436-bb4a-16e855a8b696")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "319bfdb7-75b3-5637-900a-2ec8332369c8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61bff39d-278b-504c-a466-84d067d10dcf")
 			(effects
 				(font
 					(size 1 1)
@@ -18258,6 +19472,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fbe85bd3-12fb-597f-bda9-1ce6e80d3381")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "84197237-c2be-59f5-9928-19f22a9f0000")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/45292674-9abd-5ec9-848b-fc0a479c126d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -18451,6 +19691,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b4cd56b8-7f16-5b7f-ae04-58844f274353")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2826f884-c55b-5e46-9b25-bb778201c0f6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "727b774b-3752-51ef-b482-c9fb4295588f")
 			(effects
 				(font
 					(size 1 1)
@@ -18658,6 +19924,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9930713-5c2e-5afd-923e-c533784c1390")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c978b830-ed4e-537b-9d24-805a9267cd86")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/a08f3479-4b22-5482-8a7c-1248f02e2073")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -18851,6 +20143,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "380ef7c5-386d-5172-8287-f051242862ea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "186ff209-95a0-516d-8d17-caf5da8c60f6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "605a7434-8fcc-5cdc-a868-58b5396c9785")
 			(effects
 				(font
 					(size 1 1)
@@ -19058,6 +20376,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a63d5051-c15b-5b1e-9db7-b434fb07a33e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69b1febc-4322-5630-a57d-0a36cb49cca8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/aaabef45-6ec2-5206-a6cb-eb550ab7a27d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -19251,6 +20595,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "57a32037-3a54-5480-a94c-ea69c2bf5bba")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c603786d-d32d-5711-8a15-9f9c4a9daf4f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "92fa7705-d049-5da6-9198-88dd408c021b")
 			(effects
 				(font
 					(size 1 1)
@@ -19458,6 +20828,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd32c79a-dace-572c-b0dd-db2d1ce906e5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "704e2f43-71df-5908-8b47-9a7d9ebf8d7e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ed528242-fc85-50b7-933b-bc997e62e4e6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -19651,6 +21047,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5442260c-7d3f-593b-aa7d-7d406f13ac86")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e360c9d4-81a4-5859-9fc1-c89fcdf92979")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9af8951b-a140-5eeb-aa3e-6b3bea7a0a90")
 			(effects
 				(font
 					(size 1 1)
@@ -19858,6 +21280,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "968c7fce-b23a-5720-86f2-edd064f66bb0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f18af03-a442-5857-a35b-e7ca48ee724e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b9d3e46e-e826-5634-a196-033400bd9007")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -20051,6 +21499,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d44aa00c-3e38-5e61-b301-d519b898258a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "508f4aac-fbf9-5610-8561-ffd573906bc5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80895f55-f70a-5664-8d33-a62ee72013a6")
 			(effects
 				(font
 					(size 1 1)
@@ -20258,6 +21732,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0af42ef4-3646-5abd-9870-895c2db8d8c7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f7472e3-a349-53b5-9b29-24cb9a84d891")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/859c8b84-8a3f-530a-ada3-d4aaa3afabe2")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -20451,6 +21951,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9b9bbf32-b223-511a-852e-6d0d17a4499e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93a18d38-0dc5-59c7-845d-7f817714e153")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aa3d1947-61c2-531f-ad5e-f98875478621")
 			(effects
 				(font
 					(size 1 1)
@@ -20658,6 +22184,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ecebcd69-4fb2-5e25-9e44-49f7d4b36902")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ff37254-238c-5fad-80ae-50975a1cdd9e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e8b8ac99-9882-54b2-9c13-6725d1eaa6cf")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -20851,6 +22403,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3cd2424a-93b4-5422-986b-c8d48e000041")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df16b491-f13e-5fdf-aca2-e1e153c9a0c4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c853b176-9ae9-58ab-bd51-0f78e261c40d")
 			(effects
 				(font
 					(size 1 1)
@@ -21058,6 +22636,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bcab766f-6d3f-5bf5-8ae7-9ed55fec88b2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c272ee6e-4245-59a5-a4b4-5f3416a29629")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/3cf8b82b-afdd-5546-8a45-a4681789ebbe")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -21251,6 +22855,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3c61da92-2c45-5655-8a9c-73181008cc11")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e185317a-5001-52b0-ac7b-e27131572d2f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9cdb5c24-6f57-5023-83ea-abdcb619581a")
 			(effects
 				(font
 					(size 1 1)
@@ -21458,6 +23088,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d06d65d-d3ac-5c6f-94ec-b8e35a49e47c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7aa4e65d-9fbf-5330-9e3c-f9e90f9fa13b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cfab67b4-b813-5039-8eb6-588a393453bd")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -21651,6 +23307,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c7b80481-fbd3-5a9e-ac6a-ebc5d1e0803e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ee06f22-ddfb-5e88-ac43-0d7215307fee")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d4bcc225-ce77-574a-bc78-de304d247b50")
 			(effects
 				(font
 					(size 1 1)
@@ -21858,6 +23540,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0aea2d0-37ef-5648-8776-83c7091f23e6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad780485-aaac-550b-88e5-e5a1e87e149b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4aca3486-e8fc-5ba1-b7d9-7d71abd5100e")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -22058,6 +23766,32 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "752a7878-dd9b-5ed4-b9f9-6bc4e10a45be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fec7b16b-4e23-52cb-ad17-4aa9aea5dead")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b1b641cf-2a19-5296-9c08-9059c81e1c40")
 		(sheetname "/")
 		(sheetfile "a320-overhead-air-cond.kicad_sch")
@@ -22251,6 +23985,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "31c136e2-ba90-5bf2-9ff7-965a5f91104b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TT Electronics/Optek"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a695b4e-bca8-5ef4-94a1-0f15c09aa443")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "OVLAW4CB7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc2c108b-de6a-5353-abb4-bf77db5b87fd")
 			(effects
 				(font
 					(size 1 1)

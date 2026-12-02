@@ -46,6 +46,37 @@ DATASHEETS = {
     'Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal': 'https://gct.co/files/drawings/dcj200-10.pdf',
 }
 
+
+# What to order, as (manufacturer, part number), by symbol and value: a None value stands for any, where the symbol
+# tells the part. All of them sold by DigiKey (checked in 2026-12). The Korry and toggle switches, the rotary
+# selectors and the Arduino have none: they come from elsewhere. Nor have the pots: the PTV09A snaps in, while the
+# faceplate's pot hole is counterbored for a bushing's nut, so that is to settle first.
+PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
+    ('74xx:74HC165', None): ('Texas Instruments', 'SN74HC165N'),
+    ('Driver_LED:TLC5917', None): ('Texas Instruments', 'TLC5917IN'),
+    ('Driver_LED:MAX7219', None): ('Analog Devices', 'MAX7219CNG+'),
+    ('Display_Character:SC39-11EWA', None): ('Kingbright', 'SC39-11EWA'),
+    ('Device:LED', None): ('TT Electronics/Optek', 'OVLAW4CB7'),  # the backlight's: 3 mm, white, 45°
+    # 1/4 W carbon film, 5 %
+    ('Device:R', '10k'): ('Yageo', 'CFR-25JB-52-10K'),
+    ('Device:R', '1.6k'): ('Yageo', 'CFR-25JB-52-1K6'),
+    ('Device:R', '4.7k'): ('Yageo', 'CFR-25JB-52-4K7'),
+    ('Device:R', '27k'): ('Yageo', 'CFR-25JB-52-27K'),
+    ('Device:C', '100n'): ('KEMET', 'C320C104K5R5TA7301'),  # 50 V, X7R, 2.54 mm pitch
+    ('Device:C_Polarized', '10u'): ('Würth Elektronik', '860020472003'),  # 25 V, Ø5 mm, 2 mm pitch
+    # Box headers for the ribbons, and the power cable's header
+    ('Connector_Generic:Conn_02x03_Odd_Even', None): ('Würth Elektronik', '61200621621'),
+    ('Connector_Generic:Conn_02x04_Odd_Even', None): ('Würth Elektronik', '61200821621'),
+    ('Connector_Generic:Conn_02x05_Odd_Even', None): ('Würth Elektronik', '61201021621'),
+    ('Connector_Generic:Conn_01x03', None): ('JST', 'B3B-XH-A(LF)(SN)'),
+    # The controller's 12 V input and LED supply. The jack's pin is Ø2 mm, for a 5.5/2.1 mm plug
+    ('Connector:Barrel_Jack_Switch', None): ('GCT', 'DCJ200-10-A-K1-K'),
+    ('Device:Polyfuse', '0ZRE0150FF'): ('Bel Fuse', '0ZRE0150FF1A'),
+    ('Diode:1N5822', None): ('Vishay', '1N5822-E3/54'),
+    ('Device:D_TVS', 'P6KE18CA'): ('Littelfuse', 'P6KE18CA'),
+    ('Converter_DCDC:OKI-78SR-5_1.5-W36-C', None): ('Murata Power Solutions', 'OKI-78SR-5/1.5-W36-C'),
+}
+
 FOOTPRINTS = {
     'toggle': 'a320:ToggleSwitch_MTS-102_SPDT',
     'korry': 'a320:Korry Switch',
@@ -502,7 +533,16 @@ def panel_circuit(
     parts.sort(key=lambda part: order.index(part.section))
     for part in parts:
         part.datasheet = DATASHEETS.get(part.footprint)
+    add_part_numbers(parts)
     return PanelCircuit(project, title, parts, generator, assignments, cables)
+
+
+def add_part_numbers(parts: list[Part]) -> None:
+    """Give each part what to order, from PART_NUMBERS: its `Manufacturer` and `MPN` fields."""
+    for part in parts:
+        found = PART_NUMBERS.get((part.lib_id, part.value)) or PART_NUMBERS.get((part.lib_id, None))
+        if found:
+            part.fields['Manufacturer'], part.fields['MPN'] = found
 
 
 def _displays(

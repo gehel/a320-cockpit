@@ -159,6 +159,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - `Part.position` puts a front part at a faceplate position.
   - `Part.near` places a satellite next to its part: pull-ups, capacitors, `REXT`, `RSET`, the display resistors.
   - `Part.attached = (part, pin)` draws a resistor off that pin in the schematic.
+- **Part numbers:** `PART_NUMBERS` gives each part DigiKey sells its `Manufacturer` and `MPN` fields, by symbol and value. The others are listed in the tests' `UNORDERED`: a new part needs one or the other.
 - **Names:** net names come from component ids (`ENG 1` → `ENG_1_PUSH`), and collisions are an error. `DATASHEETS` gives parts drawn with a generic symbol their own datasheet, by footprint.
 
 ## Board layout (`panel/commons/layout.py`)
