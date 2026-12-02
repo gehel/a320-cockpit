@@ -2,11 +2,11 @@
 
 3D-printed panels and their PCBs for a home A320 cockpit simulator, driven by [MobiFlight](https://www.mobiflight.com/).
 
-Each panel is described once, in Python, as a list of positioned components. Its faceplate (OpenSCAD), its schematic and its board's placement (KiCad) are generated from that description; the boards are then routed by hand in KiCad.
+Each panel is described once, in Python, as a list of positioned components. Its faceplate (OpenSCAD), its schematic and its board's placement (KiCad) are generated from that description; [Freerouting](https://freerouting.app/) then routes the boards.
 
 ## Status
 
-The overhead panel's forward lanes are described: their faceplates and schematics are generated, and their boards have their parts placed but aren't routed yet.
+The overhead panel's forward lanes are described: their faceplates, schematics and boards are generated, and the boards routed.
 
 - The center lane has four panels: FIRE, HYD and FUEL stacked; ELEC; AIR COND; and the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS).
 - The side lanes, narrower, have the rest of the forward overhead in four panels. On the left: ADIRS and FLT CTL; EVAC, EMER ELEC PWR, GPWS and RCDR; OXYGEN, CALLS, RAIN RPLNT and WIPER. On the right: FLT CTL, CARGO SMOKE, VENTILATION, ENG MAN START, WIPER and RAIN RPLNT.
@@ -59,7 +59,10 @@ make generate    # generate the faceplates, schematics, boards and the overhead'
 make faceplates  # render the faceplate pieces to build/faceplates/
 make parts       # render the Korry's printed parts to build/parts/
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
+make route       # route the boards with Freerouting, then regenerate them
 ```
+
+`make route` needs KiCad 10, with the Freerouting plugin from its Plugin and Content Manager, and Java.
 
 `make help` lists every target.
 
@@ -67,7 +70,7 @@ make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 
 Edit its `__init__.py`, run `make generate` (or `.venv/bin/python -m panel.overhead.lights`, from the repo root, for one panel), and commit the generated files with it. The tests check that the committed faceplate, schematic, board and `io-map.md` match the description, and that the faceplate's holes line up with the board's parts.
 
-To route a board, open its `pcb/` project in KiCad 10, route and save, then run `make generate` again before committing: regenerating keeps the routing, and writes the file as the tests expect it.
+Regenerating keeps a board's routing, even if its parts moved: after changing a panel's layout, route its board again with `make route BOARDS=panel/overhead/lights/pcb/a320-overhead-lights.kicad_pcb`. To edit the routing by hand, open the `pcb/` project in KiCad 10, save, and run `make generate` before committing: it keeps the tracks, and writes the file as the tests expect it.
 
 ## CI
 

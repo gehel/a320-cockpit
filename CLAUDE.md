@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-3D-printed panels and their PCBs for a home A320 cockpit simulator. Each panel is one Python description, positioned components with their labels and electrical details (e.g. `panel/overhead/lights/__init__.py`), that generates its 3 mm OpenSCAD faceplate (cut in pieces that fit the printer), its KiCad schematic and its board's placement. Boards are routed by hand in KiCad. The overhead's forward lanes are described (see Panels); their boards are placed, not routed.
+3D-printed panels and their PCBs for a home A320 cockpit simulator. Each panel is one Python description, positioned components with their labels and electrical details (e.g. `panel/overhead/lights/__init__.py`), that generates its 3 mm OpenSCAD faceplate (cut in pieces that fit the printer), its KiCad schematic and its board's placement. Freerouting routes the boards. The overhead's forward lanes are described (see Panels); their boards are placed and routed.
 
 The boards are built for [MobiFlight](https://www.mobiflight.com/): the controller's Arduino runs its firmware, so every chip must be one it supports (74HC165 inputs, TLC5917 LED drivers, MAX7219 displays), within its limits (see Panel electronics).
 
@@ -17,6 +17,7 @@ make format       # ruff format + safe fixes
 make generate     # every __main__.py: the panels, the overhead's overview, the controller
 make faceplates   # render every print/*.scad to build/faceplates/ (OpenSCAD in Docker)
 make parts        # render the Korry's printed parts to build/parts/
+make route        # Freerouting: route the boards (BOARDS=… for some), then make generate
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
 .venv/bin/pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # one test
 .venv/bin/python -m panel.overhead.lights                                 # one generator, from the repo root
@@ -25,7 +26,7 @@ make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/
 ## Rules
 
 - After changing a description or a generator, run `make generate` and commit the generated files with it: the tests compare the committed faceplate, pieces, schematic, board and `io-map.md` with what the description generates. Never edit a generated `.scad` or `.kicad_sch`, nor a board's placement, by hand.
-- To route a board: route in KiCad 10 and save, then `make generate` again before committing. It keeps the routing (setup, tracks, vias, zones) and writes the file as the tests expect.
+- Regenerating keeps a board's routing (setup, tracks, vias, zones), even when its parts move: after changing a panel's placement, route its board again (`make route BOARDS=…`). Tracks edited in KiCad 10 survive `make generate` the same way.
 - The controller is generated from the panels' cables: `make generate` covers it, a single panel's generator doesn't.
 - Imports are absolute (`from panel.commons import …`): run everything from the repo root.
 - pytest turns warnings into errors. Ruff's formatter removes blank lines inside a bracketed list, so panel descriptions group their components with `# …` comments.
@@ -51,7 +52,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - `layout.py`: its board layout and faceplate cuts;
 - `geometry.py`: `Box`;
 - `overview.py`: the lanes as SVG;
-- `kicad/`: the schematic, board and project writers, the 3D models and the library vendoring;
+- `kicad/`: the schematic, board and project writers, the 3D models, the library vendoring and the routing (`route.py`);
 - `panels.scad`: the OpenSCAD modules and every physical dimension, with BOSL2 as a submodule pinned to a release tag;
 - `kicad-lib/`: the shared KiCad libraries;
 - `controller/`: the controller board.
@@ -76,7 +77,6 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - Preview a faceplate: `openscad --render --backend=manifold --projection=ortho --camera=0,0,0,0,0,0,0 --viewall --autocenter --imgsize=2000,1300 -o top.png <project>.scad`, then compare it with the reference picture.
 - **KiBot** (`KIBOT_IMAGE`: KiBot 1.9.1, KiCad 10.0.5, config `kibot.yaml`): ERC and DRC first, then schematic PDF, layer prints, renders, BoM, iBoM and gerbers.
   - DRC's `dont_stop` and `kibot -D` keep building outputs after a failure; `-F` fails the run at the end.
-  - `ignore_unconnected` stays until the boards are routed.
 - **KiCad 10** is installed from KiCad's PPA (`ppa:kicad/kicad-10.0-releases`), with `kicad-symbols`, `kicad-footprints` and `kicad-packages3d`: `kicad-cli`, its libraries in `/usr/share/kicad`. Write its outputs to the repo's `build/` (gitignored), never `/tmp` nor the home directory. Its messages are in French here, its report summaries in English (`Errors 0  Warnings 0`).
 
   ```bash
@@ -88,6 +88,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   ```
 
   ERC and DRC need KiCad's global library tables, which its GUI writes to `~/.config/kicad/10.0/` on first start: without them they warn about every stock part. To check in a clean environment, point `KICAD_CONFIG_HOME` at a folder in `build/` holding `/usr/share/kicad/template/{fp,sym}-lib-table` in a `10.0/` subfolder.
+- **Freerouting** comes with its KiCad plugin (Plugin and Content Manager). `make route` runs the plugin's jar (`FREEROUTING_JAR`) as the plugin's DSN mode does, with Java: `route.py` rips up a board's tracks, exports a Specctra DSN, routes it headless and imports the session. It runs in KiCad's Python (`KICAD_PYTHON`, for `pcbnew`), so it is outside the project's environment and coverage. Freerouting reads the net classes' widths from the `.kicad_pro`, and clears a keepout or a board cut-out by the default clearance only: keep tracks further away with a rule area in the footprint (the Korry's), never by editing the DSN.
 - **kicad-happy review skills** are pinned in `skills-lock.json`, installed in the gitignored `.agents/skills/`: `npx skills experimental_install`.
 - **CI** (`.github/workflows/`, on pull requests and pushes to `main`):
   - `python.yml`: lint, typecheck and test on Python 3.10 and 3.14, with pyenv pinned by `PYENV_TAG` and cached by `make toolchain-key`;
@@ -248,4 +249,4 @@ A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the 
 
 ## PCB status
 
-The boards are placed, not routed. DRC finds no errors; the warnings are silkscreen overlaps (digits side by side, references over bodies). The Korry footprint has its LEDs on pads 1/2 and 9/10, the DPDT switch on 3–8 (2.5 mm pitch), and Edge.Cuts slots at x = ±9.5 for the housing's tabs, each in a rule area (the slot grown by the 0.5 mm edge clearance) that keeps tracks, vias and pours out.
+Freerouting routed every board, power nets 0.5 mm wide. DRC finds no errors and no unconnected pads; the warnings are silkscreen overlaps (digits side by side, references over bodies). The Korry footprint has its LEDs on pads 1/2 and 9/10, the DPDT switch on 3–8 (2.5 mm pitch), and Edge.Cuts slots at x = ±9.5 for the housing's tabs, each in a rule area (the slot grown by the 0.5 mm edge clearance) that keeps tracks, vias and pours out.

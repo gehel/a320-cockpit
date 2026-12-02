@@ -46,7 +46,7 @@ addopts = ["--cov=panel", "--cov-report=term-missing"]
 filterwarnings = ["error"]
 
 [tool.coverage.run]
-omit = ["panel/commons/BOSL2/*"]
+omit = ["panel/commons/BOSL2/*", "panel/commons/kicad/route.py"]  # route.py runs in KiCad's Python
 
 [tool.mypy]
 python_version = "3.10"

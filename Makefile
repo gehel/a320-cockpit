@@ -44,7 +44,13 @@ KIBOT ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/
 # PCB projects: panel/<area>/<panel>/pcb/<name>.kicad_pro
 PCB_PROJECTS := $(shell find panel -path '*/pcb/*.kicad_pro')
 
-.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts pcbs clean distclean
+# Freerouting, from its KiCad plugin, routes the boards: run with Java and KiCad's Python, which has pcbnew
+FREEROUTING_JAR ?= $(lastword $(sort $(wildcard \
+	$(HOME)/.local/share/kicad/10.0/3rdparty/plugins/app_freerouting_kicad-plugin/jar/freerouting-*.jar)))
+KICAD_PYTHON ?= /usr/bin/python3
+BOARDS ?= $(PCB_PROJECTS:.kicad_pro=.kicad_pcb)
+
+.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts route pcbs clean distclean
 
 help:  ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -103,6 +109,12 @@ parts: $(PART_STLS)  ## Render the printed parts (the Korry's button, housing an
 build/parts/korry-%.stl: parts/korry-switch/korry.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
 	$(OPENSCAD) --hardwarnings --backend=manifold -D 'part="$*"' -o $@ $<
+
+# Routing replaces a board's tracks: commit or stash them first. Regenerating then writes the boards as the tests expect.
+route:  ## Route the boards with Freerouting (BOARDS=… for some), then regenerate them
+	@test -n "$(FREEROUTING_JAR)" || { echo 'Freerouting not found: install its KiCad plugin, or set FREEROUTING_JAR' >&2; exit 1; }
+	$(KICAD_PYTHON) panel/commons/kicad/route.py $(FREEROUTING_JAR) build/route $(BOARDS)
+	$(MAKE) generate
 
 # -D: keep going when an output fails; -F: then fail at the end, as for a check (DRC with dont_stop)
 # that found errors. Every project is built even if an earlier one fails.

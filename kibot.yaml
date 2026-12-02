@@ -7,9 +7,6 @@ kibot:
 preflight:
   erc: true
   drc:
-    # The board isn't routed yet: its tracks were ripped up when the Korry
-    # switches were added. Remove this once routing is done.
-    ignore_unconnected: true
     # Build the outputs even when DRC finds errors; `kibot -F` (see the
     # Makefile) still fails the run at the end.
     dont_stop: true
