@@ -38,7 +38,7 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 
 ## Hardware
 
-`make bom` lists every board's parts together, how many of each and on which boards, in `build/pcb/bom/` (HTML and CSV), with `a320-cockpit-digikey.csv` to upload to DigiKey's BOM Manager: every part DigiKey sells, by part number. The Korry and toggle switches, the rotary selectors, the pots and the Arduino come from elsewhere. `make pcbs` also gives each board's own BoM. Besides those parts, you need:
+`make bom` lists every board's parts together, how many of each and on which boards, in `build/pcb/bom/` (HTML and CSV), with `a320-cockpit-digikey.csv` to upload to DigiKey's BOM Manager: every part DigiKey sells, by part number, but those already ordered (the `not_ordered` filter in `kibot-bom.yaml`: empty it for a new order). The Korry and toggle switches, the rotary selectors, the pots and the Arduino come from elsewhere. `make pcbs` also gives each board's own BoM. Besides those parts, you need:
 
 - for each lane, two 1515 aluminium profiles, with M3 T-nuts and countersunk screws for the faceplates' rail holes;
 - for each board, 12 mm M3 standoffs: a countersunk screw through the faceplate, a screw through the board;

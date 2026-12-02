@@ -28,6 +28,14 @@ filters:
       - column: MPN
         regex: '.'
 
+  - name: not_ordered
+    comment: Parts not ordered yet, for the DigiKey file. Empty the list for a new order
+    type: generic
+    exclude_any:
+      # Ordered in 2026-12: the backlight LEDs, the IDC sockets, the MAX7219, the resettable fuse, the 74HC165s
+      - column: MPN
+        regex: '^(OVLAW4CB7|71600-006LF|71600-008LF|71600-010LF|MAX7219CNG\+|0ZRE0150FF1A|SN74HC165N)$'
+
   - name: unlabelled
     comment: Drop their label, so the same parts group together, by their symbol, footprint and type
     type: field_modify
@@ -105,7 +113,7 @@ outputs:
       <<: *bom
       format: CSV
       output: a320-cockpit-digikey.%x
-      exclude_filter: [_mechanical, orderable]
+      exclude_filter: [_mechanical, orderable, not_ordered]
       group_fields: ['Manufacturer', 'MPN']
       sort_style: field
       sort_field: [Manufacturer, MPN]
