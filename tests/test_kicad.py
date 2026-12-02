@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -7,12 +8,12 @@ import pytest
 from schematic_nets import read_nets
 
 from panel.commons.geometry import Box
-from panel.commons.kicad.board import Board, Placement, Text, board_net, text_extent, write_board
+from panel.commons.kicad.board import CORNER_RADIUS, Board, Placement, Text, board_net, text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.models import BLACK, box, cylinder, models
 from panel.commons.kicad.project import EMPTY_BOARD, write_project
 from panel.commons.kicad.schematic import Circuit, Part, symbol_uuid, write_schematic
-from panel.commons.kicad.sexpr import Node, QStr, child, children, dumps, number, parse
+from panel.commons.kicad.sexpr import Node, QStr, child, children, dumps, head, number, parse
 from panel.commons.kicad.symbols import KICAD_LIB, Libraries
 from panel.commons.kicad.vendor import vendor_footprints, vendor_symbols
 
@@ -337,6 +338,31 @@ def test_footprints_give_pads_and_keepouts() -> None:
     # The Korry's body (silkscreen) and slots (board cutouts) are wider than its courtyard
     assert korry.keepout == Box(-11, -10, 11, 10)
     assert korry.courtyard.max_x < 7
+
+
+def test_board_edge_has_rounded_corners(tmp_path: Path, libraries: Libraries) -> None:
+    """The edge is closed, around the outline: four sides, and an arc of CORNER_RADIUS at each corner."""
+    board = Board({'U1': Placement(20, 20), 'R1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
+    path = tmp_path / 'test.kicad_pcb'
+    write_board(_board_circuit(), board, path, libraries=libraries)
+    items = [item for item in parse(path.read_text()) if isinstance(item, list)]
+    edge = [item for item in items if child(item, 'layer') == ['layer', 'Edge.Cuts']]
+    assert [head(item) for item in edge] == ['gr_line', 'gr_arc'] * 4
+
+    def point(item: list[Node], name: str) -> tuple[float, float]:
+        node = child(item, name)
+        assert node
+        return number(node[1]), number(node[2])
+
+    for item, after in zip(edge, edge[1:] + edge[:1], strict=True):
+        assert point(item, 'end') == point(after, 'start')
+    xs, ys = zip(*(point(item, 'start') for item in edge), strict=True)
+    assert (min(xs), min(ys), max(xs), max(ys)) == (0, 0, 80, 40)
+    # Each arc's middle lies CORNER_RADIUS from the center of its corner's circle
+    for item, (cx, cy) in zip(edge[1::2], [(77, 3), (77, 37), (3, 37), (3, 3)], strict=True):
+        x, y = point(item, 'mid')
+        assert math.hypot(x - cx, y - cy) == pytest.approx(CORNER_RADIUS, abs=1e-4)
+        assert abs(x - cx) == pytest.approx(abs(y - cy))  # halfway round
 
 
 def test_footprints_get_their_symbols_fields(tmp_path: Path, libraries: Libraries) -> None:

@@ -165,7 +165,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 
 1. **Faceplate cuts:** vertical, outside every keepout grown by 1 mm, into pieces that fit `PRINT_BED` (Prusa MK3S) less `PRINT_MARGIN`.
 2. **Rail screws.**
-3. **Board size:** panels as wide share their columns (`board_columns(width)`): 290 mm in the center lane, 128 mm on the sides. Each board is as tall as its parts need, grown 5 mm at a time, and stays 3 mm inside the faceplate.
+3. **Board size:** panels as wide share their columns (`board_columns(width)`): 290 mm in the center lane, 128 mm on the sides. Each board is as tall as its parts need, grown 5 mm at a time, and stays 3 mm inside the faceplate. Its corners are rounded (`CORNER_RADIUS`, 3 mm), less than the screws' 5 mm from the edges.
 4. **Screws:** at least 3 per piece, near the board's corners and every `SCREW_PITCH`, clear of the faceplate's holes and markings and of the front parts. The board holds the pieces together.
 5. **Supports:** the parts `near` a front part go on the back, closest to it, before the backlight takes the room.
 6. **Backlight:** one LED per `pitch` cell, chained into strings; LEDs past a whole number of strings are dropped.

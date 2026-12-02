@@ -43770,16 +43770,89 @@
 		)
 		(embedded_fonts no)
 	)
-	(gr_rect
-		(start 58 56.6)
-		(end 348 238.1)
+	(gr_line
+		(start 61 56.6)
+		(end 345 56.6)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
-		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "7f56eccb-c0e4-551f-a073-06d5d1e21bcf")
+		(uuid "17124a30-8b68-5752-a487-144b64cf2b5b")
+	)
+	(gr_arc
+		(start 345 56.6)
+		(mid 347.1213 57.4787)
+		(end 348 59.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "145da1f8-5cb9-5a0e-b542-71ac8828e74d")
+	)
+	(gr_line
+		(start 348 59.6)
+		(end 348 235.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "41855f0c-f3af-5595-acfb-4237a6efb493")
+	)
+	(gr_arc
+		(start 348 235.1)
+		(mid 347.1213 237.2213)
+		(end 345 238.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "507b5e2c-ac8c-5192-9fee-3e95263c6159")
+	)
+	(gr_line
+		(start 345 238.1)
+		(end 61 238.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "8090d015-6c75-598d-886f-5dcfd2489ae2")
+	)
+	(gr_arc
+		(start 61 238.1)
+		(mid 58.8787 237.2213)
+		(end 58 235.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7cad7ac2-d843-539f-9368-10a7b89ed818")
+	)
+	(gr_line
+		(start 58 235.1)
+		(end 58 59.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "63fb4539-e577-5944-b98b-953cf63babfa")
+	)
+	(gr_arc
+		(start 58 59.6)
+		(mid 58.8787 57.4787)
+		(end 61 56.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "907d7e2f-5022-5c60-8a9a-2d703b891865")
 	)
 	(gr_text "J1 INPUTS CABLE\n1 +5V\n2 GND\n3 IN_A_CLK\n4 IN_A_LATCH\n5 IN_A_DATA\n6 GND"
 		(at 181.48 139.6 0)

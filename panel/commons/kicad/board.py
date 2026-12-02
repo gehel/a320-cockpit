@@ -13,6 +13,7 @@ plot settings): placement comes from the generator, routing from KiCad.
 from __future__ import annotations
 
 import copy
+import math
 import uuid
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -25,6 +26,8 @@ from panel.commons.kicad.sexpr import Node, QStr, child, dumps, head, number, pa
 from panel.commons.kicad.symbols import Libraries, Pin
 
 _COORDINATES = ('at', 'start', 'end', 'center', 'mid', 'xy')
+# The board's corners are rounded: the screws, 5 mm from both edges, stay as far from them
+CORNER_RADIUS = 3.0  # mm
 # What KiCad adds to a board, kept when the board is rewritten
 _ROUTING = ('segment', 'arc', 'via', 'zone')
 
@@ -283,6 +286,39 @@ class _Writer:
         for item in node[4:]:
             walk(item)
 
+    def _outline(self) -> list[Node]:
+        """The board's edge: a rectangle with rounded corners, as lines and arcs."""
+        left, top, right, bottom = self.board.outline
+        r = CORNER_RADIUS
+        inset = r * (1 - math.sqrt(0.5))  # an arc's middle, from the corner, along each side
+        sides = [
+            ((left + r, top), (right - r, top)),
+            ((right, top + r), (right, bottom - r)),
+            ((right - r, bottom), (left + r, bottom)),
+            ((left, bottom - r), (left, top + r)),
+        ]
+        corners = [
+            ((right - r, top), (right - inset, top + inset), (right, top + r)),
+            ((right, bottom - r), (right - inset, bottom - inset), (right - r, bottom)),
+            ((left + r, bottom), (left + inset, bottom - inset), (left, bottom - r)),
+            ((left, top + r), (left + inset, top + inset), (left + r, top)),
+        ]
+        edge: list[Node] = []
+        for (start, end), (arc_start, mid, arc_end) in zip(sides, corners, strict=True):
+            edge.append(['gr_line', ['start', *map(_fmt, start)], ['end', *map(_fmt, end)]])
+            edge.append(
+                ['gr_arc', ['start', *map(_fmt, arc_start)], ['mid', *map(_fmt, mid)], ['end', *map(_fmt, arc_end)]]
+            )
+        return [
+            [
+                *item,
+                ['stroke', ['width', '0.05'], ['type', 'default']],
+                ['layer', QStr('Edge.Cuts')],
+                ['uuid', self._uuid(f'outline/{i}')],
+            ]
+            for i, item in enumerate(edge)
+        ]
+
     def build(self) -> list[Node]:
         template = parse(EMPTY_BOARD.read_text())
         doc: list[Node] = [item for item in template if head(item) not in ('net', 'embedded_fonts', 'paper')]
@@ -294,18 +330,7 @@ class _Writer:
         if setup:
             doc = [setup if head(item) == 'setup' else item for item in doc]
         doc += [self.footprint(part) for part in self.parts]
-        left, top, right, bottom = self.board.outline
-        doc.append(
-            [
-                'gr_rect',
-                ['start', _fmt(left), _fmt(top)],
-                ['end', _fmt(right), _fmt(bottom)],
-                ['stroke', ['width', '0.05'], ['type', 'default']],
-                ['fill', 'no'],
-                ['layer', QStr('Edge.Cuts')],
-                ['uuid', self._uuid('outline')],
-            ]
-        )
+        doc += self._outline()
         for i, label in enumerate(self.board.texts):
             size = _fmt(label.size)
             effects: list[Node] = ['effects', ['font', ['size', size, size], ['thickness', _fmt(label.thickness)]]]
