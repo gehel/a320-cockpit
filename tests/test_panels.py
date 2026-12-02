@@ -24,6 +24,7 @@ from panel.commons.layout import (
     RAIL_CLEARANCE,
     RAIL_STRIP,
     board_area,
+    board_point,
     silk_keepouts,
 )
 from panel.commons.panel import Panel, all_panels
@@ -291,9 +292,15 @@ def _close(a: tuple[float, float], b: tuple[float, float]) -> bool:
 
 @pytest.mark.parametrize('kind', ['korry', 'switch', 'pot', 'selector', 'screw'])
 def test_each_hole_has_its_part_behind_it(panel: Panel, kind: str) -> None:
-    """Every hole of a kind has its part centered behind it, and every such part has its hole."""
+    """Every hole of a kind has its part centered behind it, and every such part has its hole: but the holes of a
+    board the panel carries, which the faceplate doesn't have."""
     holes = [(x, y) for hole_kind, x, y, _ in _holes(panel) if hole_kind == kind]
     centers = [_footprint_center(node) for node in _front_footprints(panel, HOLE_FOOTPRINTS[kind])]
+    if kind == 'screw':
+        mounts = [board_point(mount, panel.height) for mount in panel.layout().mounts]
+        carried = [center for center in centers if any(_close(center, mount) for mount in mounts)]
+        assert len(carried) == len(mounts)
+        centers = [center for center in centers if center not in carried]
     assert len(centers) == len(holes)
     for hole in holes:
         matching = [center for center in centers if _close(center, hole)]

@@ -20,7 +20,7 @@ Each lane's faceplates (330 mm wide in the center, 170 mm on each side) screw on
 
 Each panel board reads its switches through 74HC165 shift registers, and drives its Korry LEDs and backlight through TLC5917 LED drivers and its 7-segment displays through MAX7219s, all chips that MobiFlight supports. Its pots go straight to the Arduino's analog inputs.
 
-The controller board, an Arduino Mega 2560 Pro, has a port for each of the center lane's panels; the side lanes' aren't wired yet. Each panel connects to its port with up to three cables: an input ribbon and an output ribbon, each sized to the lines the panel uses, and a power cable.
+The controller board, an Arduino Mega 2560 Pro fixed behind the AIR COND board, has a port for each of the center lane's panels; the side lanes' aren't wired yet. Each panel connects to its port with up to three cables: an input ribbon and an output ribbon, each sized to the lines the panel uses, and a power cable.
 
 The Arduino runs from the PC's USB and powers the panels' logic and pots: the Arduino's pins only meet chips it powers itself, and the pots share its ADC's reference. A 12 V supply on the controller powers the backlight and, through a regulator, the Korry LEDs and displays, on each panel's power cable.
 
@@ -44,7 +44,7 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 - for each board, 12 mm M3 standoffs: a countersunk screw through the faceplate, a screw through the board;
 - for each Korry, its three printed parts, and its legend printed on a transparent sheet, glued in the button's face (the switch and LEDs are on the board's BoM, as one part);
 - for each panel, two IDC ribbon cables and a 3-wire JST XH cable to the controller;
-- for the controller, a 12 V supply with a barrel plug.
+- for the controller, four 30 mm M3 standoffs and eight M3 screws, to fix it behind the AIR COND board, and a 12 V supply with a barrel plug.
 
 ## Building
 

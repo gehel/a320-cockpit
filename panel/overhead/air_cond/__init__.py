@@ -7,6 +7,7 @@ The green synoptic (air ducts and flow arrows) is drawn with raised lines.
 """
 
 from panel.commons import Arc, Arrow, Component, KorrySwitch, Label, Line, Polyline, Potentiometer, RotarySelector
+from panel.commons.controller import HOLE_SPAN
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 
@@ -128,4 +129,6 @@ PANEL = Panel(
     height=panel_y,
     components=components,
     backlight=Backlight(),
+    # The controller is fixed behind this panel's board, on standoffs
+    carries=HOLE_SPAN,
 )

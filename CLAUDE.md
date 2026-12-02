@@ -170,6 +170,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 2. **Rail screws.**
 3. **Board size:** panels as wide share their columns (`board_columns(width)`): 290 mm in the center lane, 128 mm on the sides. Each board is as tall as its parts need, grown 5 mm at a time, and stays 3 mm inside the faceplate. Its corners are rounded (`CORNER_RADIUS`, 3 mm), less than the screws' 5 mm from the edges.
 4. **Screws:** at least 3 per piece, near the board's corners and every `SCREW_PITCH`, clear of the faceplate's holes and markings and of the front parts. The board holds the pieces together.
+   - A panel that carries a board behind its own (`Panel.carries`, the span of that board's holes: AIR COND carries the controller) gets its four holes too, nearest the board's center, clear of the front parts and the screws, `SCREW_INSET` from the edges. They are mounting holes on the board, not in the faceplate (`Layout.mounts`).
 5. **Supports:** the parts `near` a front part go on the back, closest to it, before the backlight takes the room.
 6. **Backlight:** one LED per `pitch` cell, chained into strings; LEDs past a whole number of strings are dropped.
 7. **Back parts:** flipped as KiCad flips them, in circuit order, each at the free 1.27 mm grid point closest to its `near` part or to the parts it shares nets with.
@@ -249,7 +250,7 @@ A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the 
   - An OKI-78SR-5/1.5 regulator makes `+5VL`: the 87 Korry LEDs draw about 1 A, all lit.
   - The two 5 V supplies share only their ground. The port lines have no series resistors.
 - **Board:** the Arduino in the middle, each port's connectors by its pins, the power parts on the left. On the back, each port's pin map and its panel's MobiFlight I/O map (`map_blocks`). The vendored Arduino footprint has two mirrored-text DRC warnings of its own.
-  - Its size is fixed (`SIZE`, 225 × 96 mm), with a hole in each corner (`HOLE_SPAN` apart), so that a board can carry it on matching holes. The generator raises if its parts or the text on its back no longer fit: then grow `SIZE`.
+  - Its size is fixed (`SIZE`, 225 × 96 mm), with a hole in each corner (`HOLE_SPAN` apart), so that the AIR COND board can carry it. The generator raises if its parts or the text on its back no longer fit: then grow `SIZE`.
 
 ## PCB status
 

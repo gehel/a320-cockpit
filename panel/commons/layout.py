@@ -88,6 +88,9 @@ class Layout:
     rails: list[Point]  # the screws into the rails, down each side of the faceplate
     pinouts: list[tuple[SilkBlock, Point, Box]] = field(default_factory=list)  # each block, its anchor and its area
     title: Point | None = None  # where the board's title goes, on the back
+    mounts: list[Point] = field(
+        default_factory=list
+    )  # the holes of a board carried behind this one: not the faceplate's
 
     def texts(self) -> list[Text]:
         """The board's silkscreen texts, on the back: its cables' pinouts and its title."""
@@ -273,6 +276,33 @@ def _screws(
         if found < 3:
             raise NoRoom(f'only {found} screws fit behind the faceplate piece from x = {left} to {right}')
     return screws
+
+
+def _mounts(board: Box, span: Point, taken: Sequence[Box]) -> list[Point]:
+    """The holes of a board carried behind this one, `span` apart across and down, clear of the `taken` boxes and at
+    least SCREW_INSET from the board's edges: as close to its center as they fit. NoRoom if they don't."""
+    half_x, half_y = span[0] / 2, span[1] / 2
+    mounting = 3.45 + CLEARANCE  # the mounting hole footprint's courtyard
+    center_x, center_y = board.center
+    room_x = (board.max_x - board.min_x) / 2 - SCREW_INSET - half_x
+    room_y = (board.max_y - board.min_y) / 2 - SCREW_INSET - half_y
+    shifts = (
+        sorted(
+            (
+                (dx, dy)
+                for dx in range(-math.floor(room_x), math.floor(room_x) + 1)
+                for dy in range(-math.floor(room_y), math.floor(room_y) + 1)
+            ),
+            key=lambda shift: shift[0] ** 2 + shift[1] ** 2,
+        )
+        if room_x >= 0 and room_y >= 0
+        else []
+    )
+    for dx, dy in shifts:
+        holes = [(center_x + dx + sx * half_x, center_y + dy + sy * half_y) for sy in (1, -1) for sx in (-1, 1)]
+        if not any(box.overlaps(Box.around(x, y, mounting)) for x, y in holes for box in taken):
+            return holes
+    raise NoRoom(f'no room for the holes of the board carried behind, {span[0]} x {span[1]} mm apart')
 
 
 def rail_screws(plate: Box, faceplate: Sequence[Box], lines: Sequence[tuple[Point, Point]]) -> list[Point]:
@@ -525,11 +555,12 @@ def lay_out(
     build: Callable[[Sequence[Point], Sequence[Point]], PanelCircuit],
     backlight: Backlight | None,
     footprints: Footprints | None = None,
+    carried: Point | None = None,
 ) -> Layout:
     """Lay out a panel: cut its faceplate and screw it to the rails, then size its board, put in the screws, the
-    backlight and the back parts.
+    holes of the board it carries if any (`carried` apart, across and down), the backlight and the back parts.
 
-    `build(leds, screws)` makes the panel's circuit with those backlight LEDs and mounting holes.
+    `build(leds, holes)` makes the panel's circuit with those backlight LEDs and mounting holes.
     """
     footprints = footprints or Footprints()
     faceplate = [box for component in components for box in component.keepouts()]
@@ -547,10 +578,13 @@ def lay_out(
         their connector 'after' the parts; or 'none'. NoRoom if a part doesn't fit."""
         screws = _screws(board, cuts, plate, faceplate, lines, front_boxes)
         screw_boxes = [Box.around(x, y, 3.45) for x, y in screws]
-        supports = _place_supports(build((), screws), board, footprints)
+        mounts = _mounts(board, carried, front_boxes + screw_boxes) if carried else []
+        holes = [*screws, *mounts]
+        screw_boxes += [Box.around(x, y, 3.45) for x, y in mounts]
+        supports = _place_supports(build((), holes), board, footprints)
         support_boxes = [box for _, _, box in supports.values()]
         leds = _leds(board, backlight, front_boxes + screw_boxes + support_boxes, footprints) if backlight else []
-        circuit = build(leds, screws)
+        circuit = build(leds, holes)
         spots = {part.ref: front_spot(part) for part in circuit.parts if part.position}
         boxes = {ref: keepout(part, spots[ref], footprints) for part in circuit.parts if (ref := part.ref) in spots}
         through = [
@@ -575,7 +609,7 @@ def lay_out(
         # The title, bottom left on the back, as KiCad prints the back mirrored
         half_width = len(circuit.title) * TEXT_SIZE * 0.5
         title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), (board.max_x, board.min_y), text=True)
-        return Layout(board, cuts, screws, leds, circuit, spots, boxes, plate, rails, labels, title)
+        return Layout(board, cuts, screws, leds, circuit, spots, boxes, plate, rails, labels, title, mounts)
 
     def grow(bottom: float, top: float, pinouts: str) -> tuple[Layout, float, float]:
         """The layout on the smallest board from `bottom` to `top` that fits, grown GROWTH at a time toward the

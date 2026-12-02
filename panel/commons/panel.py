@@ -32,6 +32,9 @@ class Panel:
     height: int
     components: list[Component]
     backlight: Backlight | None = None
+    carries: Point | None = (
+        None  # the holes of a board fixed behind this one's, apart across and down: the controller's
+    )
     directory: Path = field(init=False)
     _layout: Layout | None = field(init=False, default=None, repr=False)
 
@@ -83,7 +86,9 @@ class Panel:
 
     def layout(self) -> Layout:
         if self._layout is None:
-            self._layout = lay_out(self.plate, self.components, board_columns(self.width), self.build, self.backlight)
+            self._layout = lay_out(
+                self.plate, self.components, board_columns(self.width), self.build, self.backlight, carried=self.carries
+            )
         return self._layout
 
     def circuit(self) -> PanelCircuit:

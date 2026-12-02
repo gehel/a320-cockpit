@@ -1,14 +1,17 @@
 import re
 from pathlib import Path
 
+import pytest
 from schematic_nets import read_nets
 
 from panel.commons.controller import (
     ARDUINO,
     DIMMING_PINS,
     HEADERS,
+    HOLE_SPAN,
     PCB_DIR,
     PROJECT,
+    SIZE,
     board,
     circuit,
     pin_map,
@@ -214,3 +217,23 @@ def test_every_part_has_a_part_number_but_those_bought_elsewhere() -> None:
         if 'MPN' in part.fields
     }
     assert used == set(PART_NUMBERS)
+
+
+def test_a_panel_carries_the_controller_on_holes_matching_its_own() -> None:
+    """The carrier's board has the controller's holes, HOLE_SPAN apart in its corners, its faceplate doesn't."""
+    (carrier,) = [panel for panel in all_panels() if panel.carries]
+    layout = carrier.layout()
+    xs, ys = sorted({x for x, _ in layout.mounts}), sorted({y for _, y in layout.mounts})
+    assert len(layout.mounts) == 4 and (xs[1] - xs[0], ys[1] - ys[0]) == pytest.approx(HOLE_SPAN)
+    assert all(mount not in layout.screws for mount in layout.mounts)
+    holes = {part.position for part in carrier.circuit().parts if part.lib_id == 'Mechanical:MountingHole'}
+    assert set(layout.mounts) <= holes
+    area = layout.board
+    assert area.min_x + 5 <= xs[0] and xs[1] <= area.max_x - 5 and area.min_y + 5 <= ys[0] and ys[1] <= area.max_y - 5
+    controller = board(circuit())
+    corners = [controller.placements[f'H{n}'] for n in range(1, 5)]
+    across = max(hole.x for hole in corners) - min(hole.x for hole in corners)
+    down = max(hole.y for hole in corners) - min(hole.y for hole in corners)
+    assert (across, down) == pytest.approx(HOLE_SPAN)
+    left, top, right, bottom = controller.outline
+    assert (right - left, bottom - top) == SIZE
