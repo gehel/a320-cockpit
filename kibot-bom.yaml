@@ -21,6 +21,13 @@ filters:
       - column: Reference
         regex: '^(SW|RV|DS|J)\d'
 
+  - name: orderable
+    comment: Parts with a part number, the ones DigiKey sells (see PART_NUMBERS in panel/commons/electronics.py)
+    type: generic
+    include_only:
+      - column: MPN
+        regex: '.'
+
   - name: unlabelled
     comment: Drop their label, so the same parts group together, by their symbol, footprint and type
     type: field_modify
@@ -88,3 +95,25 @@ outputs:
         - {field: Source BoM, name: Boards}
         - References
         - Datasheet
+
+  - name: bom_digikey
+    comment: The parts DigiKey sells, to upload to its BOM Manager (digikey.ch, myLists), matched by part number
+    type: bom
+    options:
+      <<: *bom
+      format: CSV
+      output: a320-cockpit-digikey.%x
+      exclude_filter: [_mechanical, orderable]
+      group_fields: ['Manufacturer', 'MPN']
+      sort_style: field
+      sort_field: [Manufacturer, MPN]
+      # A plain table: no project nor statistics lines after it
+      csv:
+        hide_pcb_info: true
+        hide_stats_info: true
+      columns:
+        - {field: Quantity Per PCB, name: Quantity}
+        - {field: MPN, name: Manufacturer Part Number}
+        - Manufacturer
+        - {field: Value, name: Customer Reference}
+        - Description
