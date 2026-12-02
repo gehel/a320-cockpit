@@ -62,7 +62,7 @@ def vendor_symbols(source: Path, dest: Path = KICAD_LIB / 'stock') -> None:
             'kicad_symbol_lib',
             ['version', version[1]],
             ['generator', QStr('a320-cockpit')],
-            ['generator_version', QStr('9.0')],
+            ['generator_version', QStr('10.0')],
             *[flatten(name, raw) for name in names],
         ]
         (dest / f'{library}.kicad_sym').write_text(dumps(out) + '\n')

@@ -277,12 +277,19 @@
   },
   "schematic": {
     "legacy_lib_dir": "",
-    "legacy_lib_list": []
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "a320-overhead-cargo-smoke.kicad_sch",
+        "name": "a320-overhead-cargo-smoke",
+        "uuid": "cfcb6ded-5b06-5207-802f-833ac81b634f"
+      }
+    ]
   },
   "sheets": [
     [
       "cfcb6ded-5b06-5207-802f-833ac81b634f",
-      "Root"
+      "a320-overhead-cargo-smoke"
     ]
   ],
   "text_variables": {}

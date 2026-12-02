@@ -277,12 +277,19 @@
   },
   "schematic": {
     "legacy_lib_dir": "",
-    "legacy_lib_list": []
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "a320-overhead-calls.kicad_sch",
+        "name": "a320-overhead-calls",
+        "uuid": "23835872-095b-5b65-8b9e-2d29c3d98821"
+      }
+    ]
   },
   "sheets": [
     [
       "23835872-095b-5b65-8b9e-2d29c3d98821",
-      "Root"
+      "a320-overhead-calls"
     ]
   ],
   "text_variables": {}

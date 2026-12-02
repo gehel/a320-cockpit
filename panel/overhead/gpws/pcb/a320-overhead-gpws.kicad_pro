@@ -277,12 +277,19 @@
   },
   "schematic": {
     "legacy_lib_dir": "",
-    "legacy_lib_list": []
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "a320-overhead-gpws.kicad_sch",
+        "name": "a320-overhead-gpws",
+        "uuid": "89d044d0-4f25-5289-a248-ebb2f5694764"
+      }
+    ]
   },
   "sheets": [
     [
       "89d044d0-4f25-5289-a248-ebb2f5694764",
-      "Root"
+      "a320-overhead-gpws"
     ]
   ],
   "text_variables": {}

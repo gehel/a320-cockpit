@@ -67,7 +67,7 @@ make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 
 Edit its `__init__.py`, run `make generate` (or `.venv/bin/python -m panel.overhead.lights`, from the repo root, for one panel), and commit the generated files with it. The tests check that the committed faceplate, schematic, board and `io-map.md` match the description, and that the faceplate's holes line up with the board's parts.
 
-To route a board, open its `pcb/` project in KiCad 9, route and save, then run `make generate` again before committing: regenerating keeps the routing, and writes the file as the tests expect it.
+To route a board, open its `pcb/` project in KiCad 10, route and save, then run `make generate` again before committing: regenerating keeps the routing, and writes the file as the tests expect it.
 
 ## CI
 

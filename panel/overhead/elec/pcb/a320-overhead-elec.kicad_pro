@@ -277,12 +277,19 @@
   },
   "schematic": {
     "legacy_lib_dir": "",
-    "legacy_lib_list": []
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "a320-overhead-elec.kicad_sch",
+        "name": "a320-overhead-elec",
+        "uuid": "0e6249c9-c9ff-565a-af80-c9ad691cf680"
+      }
+    ]
   },
   "sheets": [
     [
       "0e6249c9-c9ff-565a-af80-c9ad691cf680",
-      "Root"
+      "a320-overhead-elec"
     ]
   ],
   "text_variables": {}

@@ -277,12 +277,19 @@
   },
   "schematic": {
     "legacy_lib_dir": "",
-    "legacy_lib_list": []
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "a320-overhead-adirs.kicad_sch",
+        "name": "a320-overhead-adirs",
+        "uuid": "9e048ba7-595e-5b5d-9fb6-7c5371d93036"
+      }
+    ]
   },
   "sheets": [
     [
       "9e048ba7-595e-5b5d-9fb6-7c5371d93036",
-      "Root"
+      "a320-overhead-adirs"
     ]
   ],
   "text_variables": {}

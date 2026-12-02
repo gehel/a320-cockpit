@@ -1,7 +1,7 @@
 (kicad_symbol_lib
-	(version 20231120)
-	(generator "a320-cockpit")
-	(generator_version "9.0")
+	(version 20251024)
+	(generator "kicad_symbol_editor")
+	(generator_version "10.0")
 	(symbol "Clone_Mega2560_Pro_Socket"
 		(pin_names
 			(offset 1.016)
@@ -9,8 +9,12 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "A"
 			(at 0 -62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.524 1.524)
@@ -19,6 +23,8 @@
 		)
 		(property "Value" "Clone_Mega2560_Pro_Socket"
 			(at 0 -66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.524 1.524)
@@ -27,47 +33,57 @@
 		)
 		(property "Footprint" "arduino-library:Clone_Mega2560_Pro_Socket"
 			(at 0 -73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.524 1.524)
 				)
-				(hide yes)
 			)
 		)
 		(property "Datasheet" "https://www.pcboard.ca/mega-2560-pro"
 			(at 0 -69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.524 1.524)
 				)
-				(hide yes)
 			)
 		)
 		(property "Description" "Socket for Common Unofficial Mega2560 Pro Clone"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "ki_keywords" "Clone MPU Shield"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "ki_fp_filters" "Clone_Mega2560_Pro_Shield"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(symbol "Clone_Mega2560_Pro_Socket_0_0"
@@ -82,9 +98,10 @@
 					(type background)
 				)
 			)
-			(rectangle
-				(start -20.32 -34.29)
-				(end -12.7 -34.29)
+			(polyline
+				(pts
+					(xy -21.59 21.59) (xy -12.7 21.59)
+				)
 				(stroke
 					(width 0)
 					(type default)
@@ -94,8 +111,8 @@
 				)
 			)
 			(rectangle
-				(start -19.05 -52.07)
-				(end -12.7 -52.07)
+				(start -20.32 -34.29)
+				(end -12.7 -34.29)
 				(stroke
 					(width 0)
 					(type default)
@@ -116,8 +133,8 @@
 				)
 			)
 			(rectangle
-				(start -17.78 -27.94)
-				(end -16.51 -27.94)
+				(start -19.05 -52.07)
+				(end -12.7 -52.07)
 				(stroke
 					(width 0)
 					(type default)
@@ -138,18 +155,7 @@
 				)
 			)
 			(rectangle
-				(start -16.51 -26.67)
-				(end -13.97 -26.67)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -16.51 -25.4)
+				(start -17.78 -27.94)
 				(end -16.51 -27.94)
 				(stroke
 					(width 0)
@@ -171,8 +177,8 @@
 				)
 			)
 			(rectangle
-				(start -15.24 33.02)
-				(end -13.97 33.02)
+				(start -16.51 -25.4)
+				(end -16.51 -27.94)
 				(stroke
 					(width 0)
 					(type default)
@@ -182,8 +188,8 @@
 				)
 			)
 			(rectangle
-				(start -15.24 34.29)
-				(end -15.24 31.75)
+				(start -16.51 -26.67)
+				(end -13.97 -26.67)
 				(stroke
 					(width 0)
 					(type default)
@@ -204,8 +210,65 @@
 				)
 			)
 			(rectangle
-				(start -12.7 -48.26)
-				(end -12.7 -52.07)
+				(start -15.24 34.29)
+				(end -15.24 31.75)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -15.24 33.02)
+				(end -13.97 33.02)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -12.7 49.53)
+				(end -12.7 54.61)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -12.7 41.91)
+				(end -12.7 36.83)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -12.7 6.35) (xy -12.7 21.59)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -12.7 -19.05) (xy -12.7 -3.81)
+				)
 				(stroke
 					(width 0)
 					(type default)
@@ -226,19 +289,8 @@
 				)
 			)
 			(rectangle
-				(start -12.7 41.91)
-				(end -12.7 36.83)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -12.7 49.53)
-				(end -12.7 54.61)
+				(start -12.7 -48.26)
+				(end -12.7 -52.07)
 				(stroke
 					(width 0)
 					(type default)
@@ -269,119 +321,9 @@
 					(type none)
 				)
 			)
-			(polyline
-				(pts
-					(xy -21.59 21.59)
-					(xy -12.7 21.59)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -12.7 -19.05)
-					(xy -12.7 -3.81)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -12.7 6.35)
-					(xy -12.7 21.59)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 12.7 -54.61)
-					(xy 16.51 -54.61)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 12.7 54.61)
-					(xy 16.51 54.61)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 17.78 -34.29)
-					(xy 16.51 -34.29)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 15.24 36.83)
-					(xy 15.24 27.94)
-					(xy 20.32 26.67)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 15.24 44.45)
-					(xy 15.24 53.34)
-					(xy 16.51 54.61)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 20.32 -31.75)
-					(xy 17.78 -33.02)
-					(xy 17.78 -35.56)
-					(xy 20.32 -36.83)
-				)
+			(rectangle
+				(start 6.35 48.26)
+				(end 6.35 45.72)
 				(stroke
 					(width 0)
 					(type default)
@@ -401,9 +343,10 @@
 					(type none)
 				)
 			)
-			(rectangle
-				(start 6.35 48.26)
-				(end 6.35 45.72)
+			(polyline
+				(pts
+					(xy 12.7 54.61) (xy 16.51 54.61)
+				)
 				(stroke
 					(width 0)
 					(type default)
@@ -412,8 +355,68 @@
 					(type none)
 				)
 			)
-			(text "Analog"
-				(at -12.7 1.27 900)
+			(polyline
+				(pts
+					(xy 12.7 -54.61) (xy 16.51 -54.61)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 15.24 44.45) (xy 15.24 53.34) (xy 16.51 54.61)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 15.24 36.83) (xy 15.24 27.94) (xy 20.32 26.67)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 17.78 -34.29) (xy 16.51 -34.29)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 20.32 -31.75) (xy 17.78 -33.02) (xy 17.78 -35.56) (xy 20.32 -36.83)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(text "Serial"
+				(at -12.7 45.72 900)
 				(effects
 					(font
 						(size 1.524 1.524)
@@ -422,6 +425,14 @@
 			)
 			(text "I²C"
 				(at -12.7 33.02 900)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(text "Analog"
+				(at -12.7 1.27 900)
 				(effects
 					(font
 						(size 1.524 1.524)
@@ -444,8 +455,8 @@
 					)
 				)
 			)
-			(text "PWM"
-				(at 15.24 -34.29 900)
+			(text "SPI"
+				(at 0 45.72 0)
 				(effects
 					(font
 						(size 1.524 1.524)
@@ -460,16 +471,8 @@
 					)
 				)
 			)
-			(text "Serial"
-				(at -12.7 45.72 900)
-				(effects
-					(font
-						(size 1.524 1.524)
-					)
-				)
-			)
-			(text "SPI"
-				(at 0 45.72 0)
+			(text "PWM"
+				(at 15.24 -34.29 900)
 				(effects
 					(font
 						(size 1.524 1.524)
@@ -479,8 +482,8 @@
 		)
 		(symbol "Clone_Mega2560_Pro_Socket_1_0"
 			(rectangle
-				(start 12.7 -54.61)
-				(end 12.7 -3.81)
+				(start 12.7 54.61)
+				(end 12.7 3.81)
 				(stroke
 					(width 0)
 					(type default)
@@ -490,8 +493,8 @@
 				)
 			)
 			(rectangle
-				(start 12.7 54.61)
-				(end 12.7 3.81)
+				(start 12.7 -54.61)
+				(end 12.7 -3.81)
 				(stroke
 					(width 0)
 					(type default)
@@ -629,114 +632,6 @@
 					)
 				)
 				(number "A1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -33.02 -3.81 0)
-				(length 7.62)
-				(name "A10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "A10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -33.02 -6.35 0)
-				(length 7.62)
-				(name "A11"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "A11"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -33.02 -8.89 0)
-				(length 7.62)
-				(name "A12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "A12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -33.02 -11.43 0)
-				(length 7.62)
-				(name "A13"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "A13"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -33.02 -13.97 0)
-				(length 7.62)
-				(name "A14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "A14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -33.02 -16.51 0)
-				(length 7.62)
-				(name "A15"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "A15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -888,6 +783,114 @@
 					)
 				)
 			)
+			(pin bidirectional line
+				(at -33.02 -3.81 0)
+				(length 7.62)
+				(name "A10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -33.02 -6.35 0)
+				(length 7.62)
+				(name "A11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -33.02 -8.89 0)
+				(length 7.62)
+				(name "A12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -33.02 -11.43 0)
+				(length 7.62)
+				(name "A13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -33.02 -13.97 0)
+				(length 7.62)
+				(name "A14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -33.02 -16.51 0)
+				(length 7.62)
+				(name "A15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin input line
 				(at -33.02 -19.05 0)
 				(length 7.62)
@@ -935,6 +938,150 @@
 					)
 				)
 				(number "D1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 33.02 54.61 180)
+				(length 7.62)
+				(name "D2_INT0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 33.02 52.07 180)
+				(length 7.62)
+				(name "D3_INT1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 33.02 49.53 180)
+				(length 7.62)
+				(name "D4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 33.02 46.99 180)
+				(length 7.62)
+				(name "D5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 33.02 44.45 180)
+				(length 7.62)
+				(name "D6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 33.02 41.91 180)
+				(length 7.62)
+				(name "D7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 33.02 39.37 180)
+				(length 7.62)
+				(name "D8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 33.02 36.83 180)
+				(length 7.62)
+				(name "D9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1123,24 +1270,6 @@
 				)
 			)
 			(pin bidirectional line
-				(at 33.02 54.61 180)
-				(length 7.62)
-				(name "D2_INT0"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "D2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
 				(at -33.02 34.29 0)
 				(length 7.62)
 				(name "D20/SDA"
@@ -1313,24 +1442,6 @@
 					)
 				)
 				(number "D29"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 33.02 52.07 180)
-				(length 7.62)
-				(name "D3_INT1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "D3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1519,24 +1630,6 @@
 				)
 			)
 			(pin bidirectional line
-				(at 33.02 49.53 180)
-				(length 7.62)
-				(name "D4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "D4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
 				(at 33.02 -21.59 180)
 				(length 7.62)
 				(name "D40"
@@ -1717,24 +1810,6 @@
 				)
 			)
 			(pin bidirectional line
-				(at 33.02 46.99 180)
-				(length 7.62)
-				(name "D5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "D5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
 				(at 33.02 -46.99 180)
 				(length 7.62)
 				(name "D50_MISO"
@@ -1799,78 +1874,6 @@
 					)
 				)
 				(number "D53"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 33.02 44.45 180)
-				(length 7.62)
-				(name "D6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "D6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 33.02 41.91 180)
-				(length 7.62)
-				(name "D7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "D7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 33.02 39.37 180)
-				(length 7.62)
-				(name "D8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "D8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 33.02 36.83 180)
-				(length 7.62)
-				(name "D9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "D9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2059,5 +2062,6 @@
 				)
 			)
 		)
+		(embedded_fonts no)
 	)
 )

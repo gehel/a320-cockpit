@@ -204,7 +204,9 @@ def test_new_project_gets_kicad_settings_and_shared_libraries(tmp_path: Path) ->
     pcb = tmp_path / 'panel' / 'pcb'
     settings = json.loads((pcb / 'demo.kicad_pro').read_text())
     assert settings['meta']['filename'] == 'demo.kicad_pro'
-    assert settings['sheets'] == [['abc', 'Root']]
+    # The root sheet, named after the project, the only top-level sheet: KiCad 10 lists them
+    assert settings['sheets'] == [['abc', 'demo']]
+    assert settings['schematic']['top_level_sheets'] == [{'filename': 'demo.kicad_sch', 'name': 'demo', 'uuid': 'abc'}]
     assert 'pcbnew' in settings  # KiBot reads the page layout from there
     assert (pcb / 'demo.kicad_pcb').read_text() == EMPTY_BOARD.read_text()
     table = (pcb / 'fp-lib-table').read_text()
@@ -219,6 +221,7 @@ def test_existing_project_keeps_its_settings(tmp_path: Path) -> None:
     write_project(tmp_path, 'demo', 'abc')
     settings = json.loads((tmp_path / 'demo.kicad_pro').read_text())
     assert settings['board'] == {'x': 1}
+    assert settings['schematic']['top_level_sheets'][0]['uuid'] == 'abc'
     assert (tmp_path / 'demo.kicad_pcb').read_text() == 'my layout'
 
 
@@ -254,7 +257,7 @@ def _board_nets(path: Path) -> tuple[dict[str, set[tuple[str, str]]], dict[str, 
         for pad in children(footprint, 'pad'):
             net = child(pad, 'net')
             if net:
-                nets.setdefault(str(net[2]), set()).add((ref, str(pad[1])))
+                nets.setdefault(str(net[1]), set()).add((ref, str(pad[1])))
     return nets, footprints
 
 
@@ -343,20 +346,34 @@ def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Librarie
     board = Board({'U1': Placement(20, 20), 'R1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
     path = tmp_path / 'test.kicad_pcb'
     write_board(_board_circuit(), board, path, libraries=libraries)
-    tree = parse(path.read_text())
-    codes = {str(net[2]): str(net[1]) for net in children(tree, 'net')}
-    track = f'(segment (start 20 20) (end 40 20) (width 0.25) (layer "F.Cu") (net {codes["/IN0"]}) (uuid "x"))'
-    path.write_text(path.read_text().replace('(embedded_fonts no)', track + ' (embedded_fonts no)'))
+    tracks = (
+        '(segment (start 20 20) (end 40 20) (width 0.25) (layer "F.Cu") (net "/IN0") (uuid "a"))'
+        '(segment (start 20 30) (end 40 30) (width 0.25) (layer "F.Cu") (net "/GONE") (uuid "b"))'
+    )
+    path.write_text(path.read_text().replace('(embedded_fonts no)', tracks + ' (embedded_fonts no)'))
 
-    # Another circuit: the nets are renumbered
-    circuit = _board_circuit()
-    circuit.parts[0].nets['7'] = 'Q7'
-    circuit.parts[2].nets['6'] = 'Q7'
-    write_board(circuit, board, path, libraries=libraries, routing=path)
+    # Rewritten: the tracks stay, a track on a net the board no longer has on none
+    write_board(_board_circuit(), board, path, libraries=libraries, routing=path)
+    segments = children(parse(path.read_text()), 'segment')
+    assert [child(segment, 'net') for segment in segments] == [['net', '/IN0'], ['net', '']]
+
+
+def test_rewriting_a_kicad_9_board_names_its_nets(tmp_path: Path, libraries: Libraries) -> None:
+    """KiCad 9 numbered a track's net, in a table of the board's nets, and named a zone's twice."""
+    board = Board({'U1': Placement(20, 20), 'R1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
+    old = tmp_path / 'old.kicad_pcb'
+    old.write_text(
+        '(kicad_pcb (version 20241229) (net 0 "") (net 1 "/IN0") (setup)'
+        ' (segment (start 20 20) (end 40 20) (width 0.25) (layer "F.Cu") (net 1) (uuid "a"))'
+        ' (zone (net 1) (net_name "/IN0") (layer "B.Cu") (uuid "b")))'
+    )
+    path = tmp_path / 'new.kicad_pcb'
+    write_board(_board_circuit(), board, path, libraries=libraries, routing=old)
     tree = parse(path.read_text())
-    codes = {str(net[2]): str(net[1]) for net in children(tree, 'net')}
-    (segment,) = children(tree, 'segment')
-    assert child(segment, 'net') == ['net', codes['/IN0']] and codes['/IN0'] != '0'
+    (segment,), (zone,) = children(tree, 'segment'), children(tree, 'zone')
+    assert child(segment, 'net') == child(zone, 'net') == ['net', '/IN0']
+    assert child(zone, 'net_name') is None
+    assert not [net for net in children(tree, 'net')]  # no table
 
 
 # Footprints left without a 3D model: a hole
@@ -365,8 +382,7 @@ NO_MODEL = {'MountingHole:MountingHole_3.2mm_M3'}
 
 def _kicad_models() -> Path | None:
     """KiCad's own 3D models, when KiCad is installed."""
-    candidates = [os.environ.get('KICAD9_3DMODEL_DIR', ''), '/usr/share/kicad/3dmodels']
-    candidates.append('/snap/kicad/current/usr/share/kicad/3dmodels')
+    candidates = [os.environ.get('KICAD10_3DMODEL_DIR', ''), '/usr/share/kicad/3dmodels']
     return next((Path(path) for path in candidates if path and Path(path).is_dir()), None)
 
 
@@ -390,7 +406,7 @@ def test_every_placed_footprint_has_a_3d_model() -> None:
         paths = [str(node[1]) for node in children(footprints[lib_id].tree, 'model')]
         assert paths, lib_id
         for path in paths:
-            if path.startswith('${KICAD9_3DMODEL_DIR}/'):
+            if path.startswith('${KICAD10_3DMODEL_DIR}/'):
                 if kicad_models:  # KiCad's own, checked where KiCad is installed
                     assert (kicad_models / path.split('/', 1)[1]).exists(), (lib_id, path)
             else:

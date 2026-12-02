@@ -11,7 +11,7 @@ from panel.commons.kicad.symbols import KICAD_LIB
 # The libraries every board can use, besides KiCad's own
 PROJECT_LIBRARIES = ('a320', 'arduino-library')
 
-# An empty project and board as KiCad 9 saves them: KiBot needs their settings
+# An empty project and board as KiCad saves them (the board upgraded by KiCad 10): KiBot needs their settings
 EMPTY_PROJECT = Path(__file__).resolve().parent / 'empty.kicad_pro'
 EMPTY_BOARD = Path(__file__).resolve().parent / 'empty.kicad_pcb'
 
@@ -35,8 +35,12 @@ def write_project(directory: Path, project: str, root_uuid: str) -> None:
     pro = directory / f'{project}.kicad_pro'
     settings = json.loads((pro if pro.exists() else EMPTY_PROJECT).read_text())
     settings['meta']['filename'] = pro.name
-    settings['sheets'] = [[root_uuid, 'Root']]
-    pro.write_text(json.dumps(settings, indent=2) + '\n')
+    # The root sheet, named after the project, and KiCad 10's list of top-level sheets
+    settings['sheets'] = [[root_uuid, project]]
+    settings.setdefault('schematic', {})['top_level_sheets'] = [
+        {'filename': f'{project}.kicad_sch', 'name': project, 'uuid': root_uuid}
+    ]
+    pro.write_text(json.dumps(settings, indent=2, sort_keys=True) + '\n')
 
     (directory / 'sym-lib-table').write_text(_table('sym_lib_table', '.kicad_sym', directory))
     (directory / 'fp-lib-table').write_text(_table('fp_lib_table', '.pretty', directory))

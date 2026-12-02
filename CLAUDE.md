@@ -25,7 +25,7 @@ make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/
 ## Rules
 
 - After changing a description or a generator, run `make generate` and commit the generated files with it: the tests compare the committed faceplate, pieces, schematic, board and `io-map.md` with what the description generates. Never edit a generated `.scad` or `.kicad_sch`, nor a board's placement, by hand.
-- To route a board: route in KiCad 9 and save, then `make generate` again before committing. It keeps the routing (setup, tracks, vias, zones) and writes the file as the tests expect.
+- To route a board: route in KiCad 10 and save, then `make generate` again before committing. It keeps the routing (setup, tracks, vias, zones) and writes the file as the tests expect.
 - The controller is generated from the panels' cables: `make generate` covers it, a single panel's generator doesn't.
 - Imports are absolute (`from panel.commons import …`): run everything from the repo root.
 - pytest turns warnings into errors. Ruff's formatter removes blank lines inside a bracketed list, so panel descriptions group their components with `# …` comments.
@@ -74,20 +74,20 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - `include` BOSL2, never `use`: with `use`, its special variables are undefined. `write_scad` writes the include relative to the written file, as OpenSCAD resolves it. Library paths come from the source files (`PANELS_SCAD`, `KICAD_LIB`), never from the working directory.
   - `korry.scad` is one file because a file that includes BOSL2 can't be `use`d under `--hardwarnings`. Its settings are overridden with `-D` (`-D 'part="button"'`).
   - Preview a faceplate: `openscad --render --backend=manifold --projection=ortho --camera=0,0,0,0,0,0,0 --viewall --autocenter --imgsize=2000,1300 -o top.png <project>.scad`, then compare it with the reference picture.
-- **KiBot** (`KIBOT_IMAGE`: KiBot 1.9.1, KiCad 9.0.7, config `kibot.yaml`): ERC and DRC first, then schematic PDF, layer prints, renders, BoM, iBoM and gerbers.
+- **KiBot** (`KIBOT_IMAGE`: KiBot 1.9.1, KiCad 10.0.5, config `kibot.yaml`): ERC and DRC first, then schematic PDF, layer prints, renders, BoM, iBoM and gerbers.
   - DRC's `dont_stop` and `kibot -D` keep building outputs after a failure; `-F` fails the run at the end.
   - `ignore_unconnected` stays until the boards are routed.
-- **KiCad 9** is a snap, `kicad.kicad-cli`. It has a private `/tmp`, so write its outputs to the repo's `build/` (gitignored), never `/tmp` nor the home directory. Its reports are in French here (`Erreurs 0  Avertissements 0`).
+- **KiCad 10** is installed from KiCad's PPA (`ppa:kicad/kicad-10.0-releases`), with `kicad-symbols`, `kicad-footprints` and `kicad-packages3d`: `kicad-cli`, its libraries in `/usr/share/kicad`. Write its outputs to the repo's `build/` (gitignored), never `/tmp` nor the home directory. Its messages are in French here, its report summaries in English (`Errors 0  Warnings 0`).
 
   ```bash
-  kicad.kicad-cli sch erc -o build/erc.rpt $P.kicad_sch && git checkout -- $P.kicad_pro   # P=panel/overhead/elec/pcb/a320-overhead-elec
-  kicad.kicad-cli pcb drc -o build/drc.rpt $P.kicad_pcb
-  kicad.kicad-cli sch export netlist --format kicadsexpr -o build/n.net $P.kicad_sch     # same nets as Circuit.nets(), less the power flags
-  kicad.kicad-cli sch export pdf -o build/sch.pdf $P.kicad_sch                            # then crop: pdftoppm -png -r 300 -x … -y … -W … -H … -singlefile
-  kicad.kicad-cli pcb render --perspective --rotate 310,0,20 -o build/board.png $P.kicad_pcb   # the CLI takes no negative angle
+  kicad-cli sch erc -o build/erc.rpt $P.kicad_sch                                   # P=panel/overhead/elec/pcb/a320-overhead-elec
+  kicad-cli pcb drc --schematic-parity -o build/drc.rpt $P.kicad_pcb                   # parity: what KiBot checks
+  kicad-cli sch export netlist --format kicadsexpr -o build/n.net $P.kicad_sch     # same nets as Circuit.nets(), less the power flags
+  kicad-cli sch export pdf -o build/sch.pdf $P.kicad_sch                            # then crop: pdftoppm -png -r 300 -x … -y … -W … -H … -singlefile
+  kicad-cli pcb render --perspective --rotate 310,0,20 -o build/board.png $P.kicad_pcb   # the CLI takes no negative angle
   ```
 
-  `sch erc` writes its default settings into a `.kicad_pro` that has none (all but lights' and air cond's): restore it.
+  ERC and DRC need KiCad's global library tables, which its GUI writes to `~/.config/kicad/10.0/` on first start: without them they warn about every stock part. To check in a clean environment, point `KICAD_CONFIG_HOME` at a folder in `build/` holding `/usr/share/kicad/template/{fp,sym}-lib-table` in a `10.0/` subfolder.
 - **kicad-happy review skills** are pinned in `skills-lock.json`, installed in the gitignored `.agents/skills/`: `npx skills experimental_install`.
 - **CI** (`.github/workflows/`, on pull requests and pushes to `main`):
   - `python.yml`: lint, typecheck and test on Python 3.10 and 3.14, with pyenv pinned by `PYENV_TAG` and cached by `make toolchain-key`;
@@ -178,16 +178,16 @@ Keepouts are a footprint's courtyard, silkscreen and cutouts (`Footprint.keepout
 
 ## KiCad writers (`panel/commons/kicad/`)
 
-They write KiCad 9 files from a `Circuit` of `Part`s: reference, library id, value, footprint, the net on each pin, layout hints.
+They write KiCad 10 files from a `Circuit` of `Part`s: reference, library id, value, footprint, the net on each pin, layout hints.
 
 - `sexpr.py`: S-expressions. Atoms stay text, so numbers round-trip exactly.
 - `schematic.py` lays the parts out in titled sections, on the smallest paper from A3 to A0 that fits, unrotated on a 2.54 mm grid.
   - Pins aren't wired to each other: each gets a stub ending in a net label or a power symbol (`POWER_NETS`), and unconnected pins a no-connect flag.
   - An `attached` part is drawn off its host's pin instead, with the net's label on the joint.
   - `Circuit.check` rejects unknown pins, duplicate references and single-pin signal nets.
-- `board.py` embeds each footprint on the circuit's nets, linked to its symbol, with the symbol's datasheet and description and the part's fields, as KiCad's update from the schematic copies them. Back footprints are flipped. `routing=` keeps the replaced board's setup, tracks, vias and zones.
+- `board.py` embeds each footprint on the circuit's nets, named (KiCad 10 has no net numbers), and linked to its symbol, with the symbol's datasheet and description and the part's fields, as KiCad's update from the schematic copies them: KiCad 10's parity check compares them. Back footprints are flipped. `routing=` keeps the replaced board's setup, tracks, vias and zones; a KiCad 9 board's numbered nets are named.
 - UUIDs are `uuid5` of the project and the element, so an unchanged circuit regenerates identical files and KiCad keeps the schematic–board links.
-- `project.py` starts a new project from `empty.kicad_pro` and `empty.kicad_pcb`, saved by KiCad 9's pcbnew: KiBot crashes on minimal hand-written ones. The lib tables use `${KIPRJMOD}`-relative paths.
+- `project.py` starts a new project from `empty.kicad_pro` and `empty.kicad_pcb`, saved by KiCad (the board upgraded by KiCad 10's `kicad-cli pcb upgrade`): KiBot crashes on minimal hand-written ones. It lists the schematic in the project's `top_level_sheets`, as KiCad 10 does: KiBot maps the schematic to its UUID from there. The lib tables use `${KIPRJMOD}`-relative paths.
 
 ## KiCad libraries (`panel/commons/kicad-lib/`)
 
@@ -195,11 +195,11 @@ Their sources and licenses are in its `README.md`.
 
 - `a320`: the project's symbols and footprints (Korry, MTS-102 toggle, PTV09A pot, Lorlin CK rotary switch, SC39-11 digit), with models in `a320.3dshapes/`, referenced as `../a320.3dshapes/…`.
 - `arduino-library`: the Mega 2560 Pro socket (CC-BY-SA 4.0).
-- Both are in KiCad 9 format (`kicad.kicad-cli fp upgrade --force`).
+- Both are in KiCad 10 format (`kicad-cli fp upgrade --force`, `kicad-cli sym upgrade --force`).
 - The 3D models KiCad lacks are written by `python -m panel.commons.kicad.models` (not part of `make generate`): VRML from the datasheets' sizes, the Korry's from the settings of `korry.scad` and `panels.scad`. Run it after changing those; a test checks the models are current.
-- `stock/`: copies of the KiCad 9.0.7 stock symbols and footprints the generators place, so generation runs without KiCad. Generated files keep the stock library ids, so KiCad links its own libraries. To add or refresh one:
+- `stock/`: copies of the KiCad 10.0.8 stock symbols and footprints the generators place (their 3D models are STEP files under `${KICAD10_3DMODEL_DIR}`), so generation runs without KiCad. Generated files keep the stock library ids, so KiCad links its own libraries. To add or refresh one:
   1. edit `STOCK` or `STOCK_FOOTPRINTS` in `vendor.py`;
-  2. run `python -m panel.commons.kicad.vendor /snap/kicad/current/usr/share/kicad`;
+  2. run `python -m panel.commons.kicad.vendor /usr/share/kicad`;
   3. `git rm` the files you dropped: the script doesn't delete them.
 
 ## Panels

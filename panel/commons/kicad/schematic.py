@@ -28,7 +28,7 @@ from panel.commons.kicad.sexpr import Node, QStr, dumps
 from panel.commons.kicad.symbols import Libraries, LibSymbol, Pin
 
 POWER_NETS = ('+5V', '+5VL', '+12V', 'GND')
-SCHEMATIC_VERSION = '20250114'  # KiCad 9
+SCHEMATIC_VERSION = '20260306'  # KiCad 10
 
 GRID = 2.54
 STUB = 2.54
@@ -120,6 +120,14 @@ def root_uuid(project: str) -> str:
 def _fmt(value: float) -> str:
     text = f'{value:.4f}'.rstrip('0').rstrip('.')
     return '0' if text in ('-0', '') else text
+
+
+def _property(name: str, value: str, x: float, y: float, hidden: bool, effects: Node) -> Node:
+    """A symbol's field, as KiCad 10 writes it."""
+    node: list[Node] = ['property', QStr(name), QStr(value), ['at', _fmt(x), _fmt(y), '0']]
+    if hidden:
+        node.append(['hide', 'yes'])
+    return [*node, ['show_name', 'no'], ['do_not_autoplace', 'no'], effects]
 
 
 def _snap(value: float) -> float:
@@ -308,10 +316,7 @@ class _Writer:
 
     def _properties(self, part: Part, symbol: LibSymbol, x: float, y: float, box: Box) -> list[Node]:
         def prop(name: str, value: str, px: float, py: float, hidden: bool) -> Node:
-            effects: list[Node] = ['effects', ['font', ['size', '1.27', '1.27']]]
-            if hidden:
-                effects.append(['hide', 'yes'])
-            return ['property', QStr(name), QStr(value), ['at', _fmt(px), _fmt(py), '0'], effects]
+            return _property(name, value, px, py, hidden, ['effects', ['font', ['size', '1.27', '1.27']]])
 
         cx = x + (box.min_x + box.max_x) / 2
         power = symbol.is_power
@@ -334,11 +339,9 @@ class _Writer:
 
         def prop(name: str, value: str, px: float, py: float, hidden: bool) -> Node:
             effects: list[Node] = ['effects', ['font', ['size', '1.27', '1.27']]]
-            if hidden:
-                effects.append(['hide', 'yes'])
-            else:
+            if not hidden:
                 effects.append(justify)
-            return ['property', QStr(name), QStr(value), ['at', _fmt(px), _fmt(py), '0'], effects]
+            return _property(name, value, px, py, hidden, effects)
 
         part, symbol = attachment.part, attachment.symbol
         tx = x + dx * 2.54
@@ -367,9 +370,11 @@ class _Writer:
             ['lib_id', QStr(part.lib_id)],
             ['at', _fmt(x), _fmt(y), str(angle)],
             ['unit', '1'],
+            ['body_style', '1'],
             ['exclude_from_sim', 'no'],
             ['in_bom', symbol.flag('in_bom')],
             ['on_board', symbol.flag('on_board')],
+            ['in_pos_files', symbol.flag('in_pos_files')],
             ['dnp', 'no'],
             ['uuid', self._uuid(key)],
             *(properties if properties is not None else self._properties(part, symbol, x, y, box)),
@@ -406,7 +411,6 @@ class _Writer:
                 'label',
                 QStr(net),
                 ['at', _fmt(x), _fmt(y), str(direction)],
-                ['fields_autoplaced', 'yes'],
                 ['effects', ['font', ['size', '1.27', '1.27']], justify],
                 ['uuid', self._uuid(f'label/{key}')],
             ]
@@ -489,7 +493,7 @@ class _Writer:
             'kicad_sch',
             ['version', SCHEMATIC_VERSION],
             ['generator', QStr('a320-cockpit')],
-            ['generator_version', QStr('9.0')],
+            ['generator_version', QStr('10.0')],
             ['uuid', self.root],
             ['paper', QStr(paper)],
             [
@@ -500,7 +504,6 @@ class _Writer:
             ['lib_symbols', *[self.libraries[lib_id].embedded() for lib_id in used_ids]],
             *self.items,
             ['sheet_instances', ['path', QStr('/'), ['page', QStr('1')]]],
-            ['embedded_fonts', 'no'],
         ]
 
     def _attach(self, attachment: _Attachment, x: float, y: float, key: str) -> None:

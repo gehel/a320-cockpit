@@ -277,12 +277,19 @@
   },
   "schematic": {
     "legacy_lib_dir": "",
-    "legacy_lib_list": []
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "a320-overhead-fire-hyd-fuel.kicad_sch",
+        "name": "a320-overhead-fire-hyd-fuel",
+        "uuid": "554118fc-c868-5a4c-8833-c1cc66dfe323"
+      }
+    ]
   },
   "sheets": [
     [
       "554118fc-c868-5a4c-8833-c1cc66dfe323",
-      "Root"
+      "a320-overhead-fire-hyd-fuel"
     ]
   ],
   "text_variables": {}

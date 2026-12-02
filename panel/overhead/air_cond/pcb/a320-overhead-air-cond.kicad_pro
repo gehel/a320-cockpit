@@ -607,12 +607,19 @@
     "spice_save_all_dissipations": false,
     "spice_save_all_voltages": false,
     "subpart_first_id": 65,
-    "subpart_id_separator": 0
+    "subpart_id_separator": 0,
+    "top_level_sheets": [
+      {
+        "filename": "a320-overhead-air-cond.kicad_sch",
+        "name": "a320-overhead-air-cond",
+        "uuid": "9963fdd3-8f5e-5eae-8890-99bda6fa6181"
+      }
+    ]
   },
   "sheets": [
     [
       "9963fdd3-8f5e-5eae-8890-99bda6fa6181",
-      "Root"
+      "a320-overhead-air-cond"
     ]
   ],
   "text_variables": {}

@@ -123,24 +123,27 @@ def _mirror(node: Node) -> None:
         _mirror(item)
 
 
-def _routing(path: Path, codes: dict[str, int]) -> tuple[Node | None, list[Node]]:
-    """The setup and the routing of an existing board, its nets renumbered to `codes`; no net if gone."""
-    tree = parse(path.read_text())
-    names = {text(net[1]): text(net[2]) for net in tree if head(net) == 'net' and isinstance(net, list)}
+def _routing(path: Path, nets: set[str]) -> tuple[Node | None, list[Node]]:
+    """The setup and the routing of an existing board, on the board's `nets`: none if its net is gone.
 
-    def renumber(node: Node) -> None:
+    KiCad 10 names a track's net; KiCad 9 numbered it, in a table of the board's nets, and named a zone's twice.
+    """
+    tree = parse(path.read_text())
+    numbered = {text(net[1]): text(net[2]) for net in tree if head(net) == 'net' and len(net) == 3}
+
+    def rename(node: Node) -> None:
         if not isinstance(node, list):
             return
         if head(node) == 'net' and len(node) == 2:
-            node[1] = str(codes.get(names.get(text(node[1]), ''), 0))
-        elif head(node) == 'net_name' and text(node[1]) not in codes:
-            node[1] = QStr('')
+            name = numbered.get(text(node[1]), text(node[1]))
+            node[1] = QStr(name if name in nets else '')
+        node[:] = [item for item in node if head(item) != 'net_name']
         for item in node:
-            renumber(item)
+            rename(item)
 
     routing = [item for item in tree if head(item) in _ROUTING]
     for item in routing:
-        renumber(item)
+        rename(item)
     return child(tree, 'setup'), routing
 
 
@@ -154,7 +157,7 @@ class _Writer:
         self.libraries = libraries
         self.routing = routing
         self.parts = [part for part in circuit.parts if part.footprint and not part.ref.startswith('#')]
-        self.net_codes = self._net_codes()
+        self.nets = self._nets()
 
     def _uuid(self, key: str) -> QStr:
         return QStr(str(uuid.uuid5(_UUID_NAMESPACE, f'{self.circuit.project}/board/{key}')))
@@ -169,11 +172,11 @@ class _Writer:
                 nets[pad.number] = unconnected_net(part.ref, pins[pad.number], pad.number)
         return nets
 
-    def _net_codes(self) -> dict[str, int]:
-        names = set()
+    def _nets(self) -> set[str]:
+        names: set[str] = set()
         for part in self.parts:
             names |= set(self._pad_nets(part, self.footprints[part.footprint]).values())
-        return {name: code for code, name in enumerate(sorted(names), 1)}
+        return names
 
     def footprint(self, part: Part) -> Node:
         footprint = self.footprints[part.footprint]
@@ -209,9 +212,10 @@ class _Writer:
                 number = text(item[1])
                 if number in pad_nets:
                     name = pad_nets[number]
-                    item.append(['net', str(self.net_codes[name]), QStr(name)])
+                    item.append(['net', QStr(name)])
                     if number in pins:
-                        item.append(['pinfunction', QStr(pins[number].name)])
+                        if pins[number].name not in ('', '~'):  # KiCad leaves an unnamed pin's out
+                            item.append(['pinfunction', QStr(pins[number].name)])
                         item.append(['pintype', QStr(pins[number].electrical_type)])
             items.append(item)
         # A field the footprint lacks is added, hidden, as KiCad adds it
@@ -272,11 +276,9 @@ class _Writer:
         setup: Node | None = None
         routing: list[Node] = []
         if self.routing and self.routing.exists():
-            setup, routing = _routing(self.routing, self.net_codes)
+            setup, routing = _routing(self.routing, self.nets)
         if setup:
             doc = [setup if head(item) == 'setup' else item for item in doc]
-        doc.append(['net', '0', QStr('')])
-        doc += [['net', str(code), QStr(name)] for name, code in self.net_codes.items()]
         doc += [self.footprint(part) for part in self.parts]
         left, top, right, bottom = self.board.outline
         doc.append(

@@ -37,8 +37,8 @@ STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES))
 KORRY_PARTS := button housing spacer
 PART_STLS := $(patsubst %,build/parts/korry-%.stl,$(KORRY_PARTS))
 
-# KiBot with KiCad 9, from a pinned Docker image (the one CI uses)
-KIBOT_IMAGE ?= ghcr.io/inti-cmnb/kicad9_auto_full:1.9.1-2_k9.0.7_d13.2_b4.2.4LTS
+# KiBot with KiCad 10, from a pinned Docker image (the one CI uses)
+KIBOT_IMAGE ?= ghcr.io/inti-cmnb/kicad10_auto_full:1.9.1-2_k10.0.5_d13.2_b4.2.4LTS
 KIBOT ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/work" -w /work $(KIBOT_IMAGE) kibot
 
 # PCB projects: panel/<area>/<panel>/pcb/<name>.kicad_pro

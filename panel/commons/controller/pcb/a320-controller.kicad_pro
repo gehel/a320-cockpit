@@ -277,12 +277,19 @@
   },
   "schematic": {
     "legacy_lib_dir": "",
-    "legacy_lib_list": []
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "a320-controller.kicad_sch",
+        "name": "a320-controller",
+        "uuid": "dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b"
+      }
+    ]
   },
   "sheets": [
     [
       "dbf4e981-680e-5ec0-a3b9-bb4a3b7f5a6b",
-      "Root"
+      "a320-controller"
     ]
   ],
   "text_variables": {}
