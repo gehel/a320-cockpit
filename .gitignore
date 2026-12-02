@@ -14,8 +14,9 @@ dist/
 # Build outputs: rendered faceplates, KiBot outputs
 build/
 
-# KiCad: backups, autosaves, locks and per-user state
+# KiCad: backups, local history, autosaves, locks and per-user state
 *-backups/
+.history/
 *.kicad_prl
 *.kicad_pcb-bak
 *.kicad_sch-bak
