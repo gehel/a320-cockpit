@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from schematic_nets import read_nets
@@ -20,6 +21,7 @@ from panel.commons.kicad.board import text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import write_schematic
 from panel.commons.kicad.symbols import Libraries
+from panel.commons.panel import all_panels
 
 MEGA_PWM = {f'D{n}' for n in (*range(2, 14), 44, 45, 46)}
 
@@ -175,3 +177,14 @@ def test_pin_map_and_io_maps_are_printed_on_the_back_clear_of_pads() -> None:
     for i, area in enumerate(areas):
         assert Box(left, top, right, bottom).contains(area)
         assert not [other for other in areas[i + 1 :] + pads if other.overlaps(area)], texts[i].text.split('\n')[0]
+
+
+def test_bill_of_materials_takes_every_board() -> None:
+    """`make bom` runs KiBot on the controller's project: kibot-bom.yaml adds every panel's schematic, once."""
+    root = Path(__file__).resolve().parent.parent
+    config = (root / 'kibot-bom.yaml').read_text()
+    files = re.findall(r'\{file: (\S+\.kicad_sch),', config)
+    assert sorted(files) == sorted(panel.schematic.relative_to(root).as_posix() for panel in all_panels())
+    names = re.findall(r'name: ([a-z-]+), ref_id: .([a-z-]+):.\}', config)
+    assert len(names) == len(files) and all(name == ref_id for name, ref_id in names)
+    assert (PCB_DIR / f'{PROJECT}.kicad_sch').relative_to(root).as_posix() not in files  # the main project

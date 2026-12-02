@@ -1,0 +1,86 @@
+# KiBot configuration for the bill of materials of every board together: `make bom`.
+# It runs once, on the controller's schematic, and adds every panel's components: a panel's references
+# get its name as prefix, and the Source BoM column counts each board's.
+kibot:
+  version: 1
+
+global:
+  filters:
+    # KiBot maps each schematic to its UUID in the controller's project, which lists only its own: the
+    # panels' schematics keep the UUID in their file
+    - number: 181
+    # KiBot checks the columns against the controller's fields only: these are the panels'
+    - number: 62
+      regex: 'Invalid column name `(Type|Resistance)`'
+
+filters:
+  - name: labelled
+    comment: Parts whose value is their label on the panel or the controller (switches, pots, digits, connectors)
+    type: generic
+    include_only:
+      - column: Reference
+        regex: '^(SW|RV|DS|J)\d'
+
+  - name: unlabelled
+    comment: Drop their label, so the same parts group together, by their symbol, footprint and type
+    type: field_modify
+    include: labelled
+    fields: Value
+    regex: '.*'
+    replace: ''
+
+outputs:
+  - name: bom_html
+    comment: Every board's components, for ordering, with how many each board takes
+    type: bom
+    options: &bom
+      format: HTML
+      output: a320-cockpit-bom.%x
+      pre_transform: unlabelled
+      group_fields: ['Part', 'Part Lib', 'Value', 'Footprint', 'Footprint Lib', 'Type', 'Resistance']
+      # Fields that tell apart the parts of a group: each board's, each digit's, each selector's
+      no_conflict: ['Config', 'Part', 'Panel', 'Digit', 'Positions']
+      html:
+        title: A320 cockpit, every board's components
+        datasheet_as_link: Part
+        # Most parts have no type, resistance or datasheet: not an omission
+        highlight_empty: false
+      columns:
+        - Row
+        - {field: Quantity Per PCB, name: Quantity}
+        - {field: Value, join: [{field: Hold, text_before: ', hold '}]}
+        - {field: Type, comment: A toggle switch's positions}
+        - {field: Resistance, comment: A potentiometer's}
+        - Part
+        - Description
+        - Footprint
+        - {field: Source BoM, name: Boards}
+      aggregate:
+        - {file: panel/overhead/fire_hyd_fuel/pcb/a320-overhead-fire-hyd-fuel.kicad_sch, name: fire-hyd-fuel, ref_id: 'fire-hyd-fuel:'}
+        - {file: panel/overhead/elec/pcb/a320-overhead-elec.kicad_sch, name: elec, ref_id: 'elec:'}
+        - {file: panel/overhead/air_cond/pcb/a320-overhead-air-cond.kicad_sch, name: air-cond, ref_id: 'air-cond:'}
+        - {file: panel/overhead/lights/pcb/a320-overhead-lights.kicad_sch, name: lights, ref_id: 'lights:'}
+        - {file: panel/overhead/adirs/pcb/a320-overhead-adirs.kicad_sch, name: adirs, ref_id: 'adirs:'}
+        - {file: panel/overhead/gpws/pcb/a320-overhead-gpws.kicad_sch, name: gpws, ref_id: 'gpws:'}
+        - {file: panel/overhead/calls/pcb/a320-overhead-calls.kicad_sch, name: calls, ref_id: 'calls:'}
+        - {file: panel/overhead/cargo_smoke/pcb/a320-overhead-cargo-smoke.kicad_sch, name: cargo-smoke, ref_id: 'cargo-smoke:'}
+
+
+  - name: bom_csv
+    comment: The same, for a spreadsheet or a distributor's cart, with each part's references and datasheet
+    type: bom
+    options:
+      <<: *bom
+      format: CSV
+      columns:
+        - Row
+        - {field: Quantity Per PCB, name: Quantity}
+        - {field: Value, join: [{field: Hold, text_before: ', hold '}]}
+        - Type
+        - Resistance
+        - Part
+        - Description
+        - Footprint
+        - {field: Source BoM, name: Boards}
+        - References
+        - Datasheet

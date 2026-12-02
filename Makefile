@@ -43,6 +43,8 @@ KIBOT ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/
 
 # PCB projects: panel/<area>/<panel>/pcb/<name>.kicad_pro
 PCB_PROJECTS := $(shell find panel -path '*/pcb/*.kicad_pro')
+# The BoM of every board runs on the controller's project, and adds the panels' (kibot-bom.yaml)
+CONTROLLER_PCB := panel/commons/controller/pcb/a320-controller
 
 # Freerouting, from its KiCad plugin, routes the boards: run with Java and KiCad's Python, which has pcbnew
 FREEROUTING_JAR ?= $(lastword $(sort $(wildcard \
@@ -50,7 +52,7 @@ FREEROUTING_JAR ?= $(lastword $(sort $(wildcard \
 KICAD_PYTHON ?= /usr/bin/python3
 BOARDS ?= $(PCB_PROJECTS:.kicad_pro=.kicad_pcb)
 
-.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts route pcbs clean distclean
+.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts route pcbs bom clean distclean
 
 help:  ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -124,6 +126,9 @@ pcbs:  ## Check (ERC, DRC) and build every PCB with KiBot into build/pcb/
 		echo "== $$panel"; \
 		$(KIBOT) -D -F -c kibot.yaml -e $$base.kicad_sch -b $$base.kicad_pcb -d build/pcb/$$panel || status=1; \
 	done; exit $$status
+
+bom:  ## Bill of materials of every board together (HTML and CSV), with KiBot, into build/pcb/bom/
+	$(KIBOT) -c kibot-bom.yaml -e $(CONTROLLER_PCB).kicad_sch -b $(CONTROLLER_PCB).kicad_pcb -d build/pcb/bom
 
 clean:  ## Remove build outputs and caches
 	rm -rf build .coverage .pytest_cache .mypy_cache .ruff_cache

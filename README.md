@@ -38,7 +38,7 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 
 ## Hardware
 
-Each board's BoM comes with `make pcbs`. Besides those parts, you need:
+`make bom` lists every board's parts together, how many of each and on which boards, in `build/pcb/bom/` (HTML and CSV); `make pcbs` also gives each board's own. Besides those parts, you need:
 
 - for each lane, two 1515 aluminium profiles, with M3 T-nuts and countersunk screws for the faceplates' rail holes;
 - for each board, 12 mm M3 standoffs: a countersunk screw through the faceplate, a screw through the board;
@@ -59,6 +59,7 @@ make generate    # generate the faceplates, schematics, boards and the overhead'
 make faceplates  # render the faceplate pieces to build/faceplates/
 make parts       # render the Korry's printed parts to build/parts/
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
+make bom         # every board's parts together, to build/pcb/bom/
 make route       # route the boards with Freerouting, then regenerate them
 ```
 
@@ -74,4 +75,4 @@ Regenerating keeps a board's routing, even if its parts moved: after changing a 
 
 ## CI
 
-Every pull request and every push to `main` runs the Python checks, renders the faceplates and the printed parts, and checks and builds the PCBs with KiBot. Each run keeps its STLs and PCB outputs (gerbers, PDFs, BoM) as artifacts.
+Every pull request and every push to `main` runs the Python checks, renders the faceplates and the printed parts, and checks and builds the PCBs and the BoM with KiBot. Each run keeps its STLs and PCB outputs (gerbers, PDFs, BoM) as artifacts.

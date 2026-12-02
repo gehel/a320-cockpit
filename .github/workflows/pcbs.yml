@@ -6,6 +6,7 @@ on:
       - 'panel/**/pcb/**'
       - 'panel/commons/kicad-lib/**'
       - 'kibot.yaml'
+      - 'kibot-bom.yaml'
       - 'Makefile'
       - '.github/workflows/pcbs.yml'
   push:
@@ -20,7 +21,7 @@ concurrency:
 
 jobs:
   kibot:
-    name: ERC, DRC and fabrication outputs
+    name: ERC, DRC, fabrication outputs and BoM
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -30,6 +31,11 @@ jobs:
       # artifacts below are there to inspect even when the checks fail.
       - name: Check and build
         run: make pcbs
+
+      # Every board's parts together, also when the checks above failed
+      - name: Bill of materials
+        if: ${{ !cancelled() }}
+        run: make bom
 
       - uses: actions/upload-artifact@v7
         if: always()

@@ -19,6 +19,7 @@ make faceplates   # render every print/*.scad to build/faceplates/ (OpenSCAD in 
 make parts        # render the Korry's printed parts to build/parts/
 make route        # Freerouting: route the boards (BOARDS=… for some), then make generate
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
+make bom          # KiBot: every board's parts together, into build/pcb/bom/ (HTML, CSV)
 .venv/bin/pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # one test
 .venv/bin/python -m panel.overhead.lights                                 # one generator, from the repo root
 ```
@@ -76,6 +77,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - `korry.scad` is one file because a file that includes BOSL2 can't be `use`d under `--hardwarnings`. Its settings are overridden with `-D` (`-D 'part="button"'`).
   - Preview a faceplate: `openscad --render --backend=manifold --projection=ortho --camera=0,0,0,0,0,0,0 --viewall --autocenter --imgsize=2000,1300 -o top.png <project>.scad`, then compare it with the reference picture.
 - **KiBot** (`KIBOT_IMAGE`: KiBot 1.9.1, KiCad 10.0.5, config `kibot.yaml`): ERC and DRC first, then schematic PDF, layer prints, renders, BoM, iBoM and gerbers.
+  - `kibot-bom.yaml` (`make bom`) runs once, on the controller's project, and aggregates the panels' schematics: list a new panel there (a test checks). A filter blanks the value of the parts labelled with it (switches, pots, digits, connectors), so that they group by part, footprint and type.
   - DRC's `dont_stop` and `kibot -D` keep building outputs after a failure; `-F` fails the run at the end.
 - **KiCad 10** is installed from KiCad's PPA (`ppa:kicad/kicad-10.0-releases`), with `kicad-symbols`, `kicad-footprints` and `kicad-packages3d`: `kicad-cli`, its libraries in `/usr/share/kicad`. Write its outputs to the repo's `build/` (gitignored), never `/tmp` nor the home directory. Its messages are in French here, its report summaries in English (`Errors 0  Warnings 0`).
 
@@ -93,7 +95,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - **CI** (`.github/workflows/`, on pull requests and pushes to `main`):
   - `python.yml`: lint, typecheck and test on Python 3.10 and 3.14, with pyenv pinned by `PYENV_TAG` and cached by `make toolchain-key`;
   - `faceplates.yml`: `make faceplates` and `make parts`, the STLs as artifacts;
-  - `pcbs.yml`: `make pcbs`, `build/pcb/` as an artifact even on failure. On pull requests it runs only when PCB files change.
+  - `pcbs.yml`: `make pcbs` and `make bom`, `build/pcb/` as an artifact even on failure. On pull requests it runs only when PCB files change.
 
   Lint the workflows with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:latest`.
 
