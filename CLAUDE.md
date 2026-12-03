@@ -211,6 +211,8 @@ Their sources and licenses are in its `README.md`.
 
 Packages under `panel.overhead`; their sizes are in `overview.svg`.
 
+`panel/overhead/msfs-overhead.png`, a screenshot of Microsoft Flight Simulator's A320 overhead, is what the panels emulate: which small panels each lane holds and in what order, their controls, their labels and roughly where they sit. Where it is too blurry to read, the aviationhunt.com reference pictures (linked from `TODO.md`) fill in.
+
 - **Center lane**, top to bottom, drawn 310 mm wide:
   - `fire_hyd_fuel`: FIRE, HYD and FUEL, stacked;
   - `elec`;
