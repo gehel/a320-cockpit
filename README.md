@@ -60,12 +60,15 @@ cd a320-cockpit
 make install     # Python toolchain and dependencies, and the BOSL2 submodule
 make check       # ruff, mypy and pytest
 make generate    # generate the faceplates, schematics, boards and the overhead's overview
-make faceplates  # render the faceplate pieces to build/faceplates/
-make parts       # render the printed parts (the Korry's, the round pushbutton's) to build/parts/
+make faceplates  # render the faceplate pieces to build/faceplates/ (STL and 3MF)
+make parts       # render the printed parts (the Korry's, the round pushbutton's) to build/parts/ (STL and 3MF)
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 make bom         # every board's parts together, to build/pcb/bom/
+make kit         # all of the above, then what it takes to build the panels, to build/kit/
 make route       # route the boards with Freerouting, then regenerate them
 ```
+
+`make kit` gathers, into `build/kit/`, only what it takes to build the panels: a folder for each board, with its faceplate's pieces (STL, and 3MF with their colours), its fabrication zip for a PCB maker, its assembly guide, BoM and schematic and its MobiFlight map; the printed parts every panel shares; every board's parts together; and a README with the build steps. CI builds it on every push to `main`: download the `a320-cockpit-kit` artifact from the Kit workflow's run.
 
 `make route` needs KiCad 10, with the Freerouting plugin from its Plugin and Content Manager, and Java.
 

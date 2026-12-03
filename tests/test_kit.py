@@ -1,0 +1,66 @@
+"""The build kit: each board's files in its own folder, and a README that lists the panels and what they take."""
+
+from pathlib import Path
+
+import pytest
+
+from panel import kit
+from panel.overhead import lights
+from panel.overhead.lanes import OVERHEAD
+
+
+def _sources(board: kit.Board) -> list[Path]:
+    """The build outputs and repository files a board's kit folder is copied from."""
+    pieces = [piece.with_suffix(f'.{extension}') for piece in board.pieces for extension in kit.FORMATS]
+    outputs = [board.outputs / name.format(project=board.project) for name in kit.BOARD_FILES]
+    return [*pieces, *outputs]
+
+
+def test_a_panels_files_go_in_its_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(kit, 'BUILD', tmp_path / 'build')
+    board = kit.panel_board(lights.PANEL)
+    for source in _sources(board):
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text(source.name)
+    kit.copy_board(board, tmp_path / 'kit')
+    copied = sorted(str(path.relative_to(tmp_path / 'kit')) for path in (tmp_path / 'kit').rglob('*') if path.is_file())
+    project = 'overhead/lights/pcb/a320-overhead-lights'
+    assert copied == [
+        'overhead/lights/faceplate/a320-overhead-lights-left.3mf',
+        'overhead/lights/faceplate/a320-overhead-lights-left.stl',
+        'overhead/lights/faceplate/a320-overhead-lights-right.3mf',
+        'overhead/lights/faceplate/a320-overhead-lights-right.stl',
+        'overhead/lights/io-map.md',
+        f'{project}-assembly.pdf',
+        f'{project}-bom.csv',
+        f'{project}-bottom.png',
+        f'{project}-fabrication.zip',
+        f'{project}-ibom.html',
+        f'{project}-schematic.pdf',
+        f'{project}-top.png',
+    ]
+
+
+def test_a_missing_output_says_how_to_build_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(kit, 'BUILD', tmp_path / 'build')
+    with pytest.raises(kit.Missing, match='run `make kit`'):
+        kit.copy_board(kit.controller_board(), tmp_path / 'kit')
+
+
+def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
+    panels = kit.built_panels(OVERHEAD.stacks)
+    readme = kit.readme(panels, 'commit `abc1234`')
+    assert 'from commit `abc1234` of the repository' in readme
+    assert '| Center lane | A320 overhead lights panel | `overhead/lights/` | 2 | P4 |' in readme
+    assert (
+        '| Left lane | A320 overhead COCKPIT DOOR VIDEO and ADIRS panel | `overhead/adirs/` | 1 | not yet |' in readme
+    )
+    for item in kit.hardware():
+        assert f'   {item}' in readme
+    korrys = kit.counts(panel for _, panel in panels)['korry-button']
+    assert f'  - `korry-button`: {korrys}, opaque, face up;' in readme
+
+
+def test_the_hardware_comes_from_the_readme() -> None:
+    items = kit.hardware()
+    assert items and all(item.startswith('- for ') for item in items)

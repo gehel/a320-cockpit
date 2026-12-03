@@ -15,11 +15,12 @@ make install      # BOSL2 submodule, Python (pyenv), Poetry and the dependencies
 make check        # ruff check + format --check, mypy, pytest with coverage
 make format       # ruff format + safe fixes
 make generate     # every __main__.py: the panels, the overhead's overview, the controller
-make faceplates   # render every print/*.scad to build/faceplates/ (OpenSCAD in Docker)
-make parts        # render the printed parts (the Korry's, the round pushbutton's) to build/parts/
+make faceplates   # render every print/*.scad to build/faceplates/, STL and 3MF (OpenSCAD in Docker)
+make parts        # render the printed parts (the Korry's, the round pushbutton's) to build/parts/, STL and 3MF
 make route        # Freerouting: route the boards (BOARDS=… for some), then make generate
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
 make bom          # KiBot: every board's parts together, into build/pcb/bom/ (HTML, CSV)
+make kit          # all of the above, then what it takes to build the panels into build/kit/ (panel/kit.py)
 .venv/bin/pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # one test
 .venv/bin/python -m panel.overhead.lights                                 # one generator, from the repo root
 ```
@@ -44,6 +45,8 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - `pcb/`: the KiCad project. The schematic, the board and `io-map.md` (the MobiFlight numbers and the cables' pinouts) are generated.
 
 `panel/overhead/side.py` holds the side lanes' width and grid, `center.py` the center lane's names down the sides. `panel/overhead/lanes.py` holds each lane's stack of panels, built and planned; `python -m panel.overhead` draws them to `overview.svg`, and lists their controls in `controls.md` (`panel/commons/controls.py`): each one's kind, positions, guard and lights, and how many of each.
+
+`panel/kit.py` gathers the build kit from `build/` into `build/kit/`: a folder for each board (`overhead/<panel>/`, `controller/`) with its faceplate's pieces (STL and 3MF), its fabrication zip, assembly guide, BoM, schematic and renders (`BOARD_FILES`) and its MobiFlight map, then `bom/`, `printed-parts/` and a README it writes, the build steps (the hardware list comes from README.md's). It needs only Python's standard library (`KIT_PYTHON`, `python3`): CI runs it without the project's environment.
 
 `panel/commons/`:
 
@@ -75,29 +78,31 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - **OpenSCAD** runs from a pinned Docker image (`OPENSCAD_IMAGE`), as in CI; `make faceplates OPENSCAD=openscad` uses a local 2025+ one.
   - `--hardwarnings` always: otherwise a missing library is only a warning, and OpenSCAD exports a blank plate.
   - `--backend=manifold`: seconds instead of 10+ minutes on CGAL. Ubuntu's 2021.01 has no such option.
+  - Models come as binary STL (`--export-format binstl`: ASCII is 5 times larger) and 3MF, which keeps the faceplate's colours. `--export-format` applies to every `-o` of a run, so the 3MF takes a render of its own (`render` in the Makefile).
   - `include` BOSL2, never `use`: with `use`, its special variables are undefined. `write_scad` writes the include relative to the written file, as OpenSCAD resolves it. Library paths come from the source files (`PANELS_SCAD`, `KICAD_LIB`), never from the working directory.
   - `korry.scad` is one file because a file that includes BOSL2 can't be `use`d under `--hardwarnings`. Its settings are overridden with `-D` (`-D 'part="button"'`).
   - Preview a faceplate: `openscad --render --backend=manifold --projection=ortho --camera=0,0,0,0,0,0,0 --viewall --autocenter --imgsize=2000,1300 -o top.png <project>.scad`, then compare it with the reference picture.
 - **KiBot** (`KIBOT_IMAGE`: KiBot 1.9.1, KiCad 10.0.5, config `kibot.yaml`): ERC and DRC first, then schematic PDF, layer prints, renders, BoM, iBoM and gerbers.
   - `kibot-bom.yaml` (`make bom`) runs once, on the controller's project, and aggregates the panels' schematics: list a new panel there (a test checks). A filter blanks the value of the parts labelled with it (switches, pots, digits, connectors), so that they group by part, footprint, type and LED colours. It also writes `a320-cockpit-digikey.csv`, for DigiKey's BOM upload: the parts with an `MPN`, one line per part number, but those already ordered (`not_ordered`, by part number).
   - DRC's `dont_stop` and `kibot -D` keep building outputs after a failure; `-F` fails the run at the end.
-- **KiCad 10** is installed from KiCad's PPA (`ppa:kicad/kicad-10.0-releases`), with `kicad-symbols`, `kicad-footprints` and `kicad-packages3d`: `kicad-cli`, its libraries in `/usr/share/kicad`. Write its outputs to the repo's `build/` (gitignored), never `/tmp` nor the home directory. Its messages are in French here, its report summaries in English (`Errors 0  Warnings 0`).
+- **KiCad 10** is installed from KiCad's PPA (`ppa:kicad/kicad-10.0-releases`), with `kicad-symbols`, `kicad-footprints` and `kicad-packages3d`: `kicad-cli`, its libraries in `/usr/share/kicad`. Write its outputs to the repo's `build/tmp/` (gitignored scratch), never `/tmp` nor the home directory: the rest of `build/` holds only the make targets' outputs. Its messages are in French here, its report summaries in English (`Errors 0  Warnings 0`).
 
   ```bash
-  kicad-cli sch erc -o build/erc.rpt $P.kicad_sch                                   # P=panel/overhead/elec/pcb/a320-overhead-elec
-  kicad-cli pcb drc --schematic-parity -o build/drc.rpt $P.kicad_pcb                   # parity: what KiBot checks
-  kicad-cli sch export netlist --format kicadsexpr -o build/n.net $P.kicad_sch     # same nets as Circuit.nets(), less the power flags
-  kicad-cli sch export pdf -o build/sch.pdf $P.kicad_sch                            # then crop: pdftoppm -png -r 300 -x … -y … -W … -H … -singlefile
-  kicad-cli pcb render --perspective --rotate 310,0,20 -o build/board.png $P.kicad_pcb   # the CLI takes no negative angle
+  kicad-cli sch erc -o build/tmp/erc.rpt $P.kicad_sch                                   # P=panel/overhead/elec/pcb/a320-overhead-elec
+  kicad-cli pcb drc --schematic-parity -o build/tmp/drc.rpt $P.kicad_pcb                   # parity: what KiBot checks
+  kicad-cli sch export netlist --format kicadsexpr -o build/tmp/n.net $P.kicad_sch     # same nets as Circuit.nets(), less the power flags
+  kicad-cli sch export pdf -o build/tmp/sch.pdf $P.kicad_sch                            # then crop: pdftoppm -png -r 300 -x … -y … -W … -H … -singlefile
+  kicad-cli pcb render --perspective --rotate 310,0,20 -o build/tmp/board.png $P.kicad_pcb   # the CLI takes no negative angle
   ```
 
-  ERC and DRC need KiCad's global library tables, which its GUI writes to `~/.config/kicad/10.0/` on first start: without them they warn about every stock part. To check in a clean environment, point `KICAD_CONFIG_HOME` at a folder in `build/` holding `/usr/share/kicad/template/{fp,sym}-lib-table` in a `10.0/` subfolder.
+  ERC and DRC need KiCad's global library tables, which its GUI writes to `~/.config/kicad/10.0/` on first start: without them they warn about every stock part. To check in a clean environment, point `KICAD_CONFIG_HOME` at a folder in `build/tmp/` holding `/usr/share/kicad/template/{fp,sym}-lib-table` in a `10.0/` subfolder.
 - **Freerouting** comes with its KiCad plugin (Plugin and Content Manager). `make route` runs the plugin's jar (`FREEROUTING_JAR`) as the plugin's DSN mode does, with Java: `route.py` rips up a board's tracks, exports a Specctra DSN, routes it headless and imports the session. It runs in KiCad's Python (`KICAD_PYTHON`, for `pcbnew`), so it is outside the project's environment and coverage. Freerouting reads the net classes' widths from the `.kicad_pro`, and clears a keepout or a board cut-out by the default clearance only: keep tracks further away with a rule area in the footprint (the Korry's), never by editing the DSN.
 - **kicad-happy review skills** are pinned in `skills-lock.json`, installed in the gitignored `.agents/skills/`: `npx skills experimental_install`.
 - **CI** (`.github/workflows/`, on pull requests and pushes to `main`):
   - `python.yml`: lint, typecheck and test on Python 3.10 and 3.14, with pyenv pinned by `PYENV_TAG` and cached by `make toolchain-key`;
-  - `faceplates.yml`: `make faceplates` and `make parts`, the STLs as artifacts;
+  - `faceplates.yml`: `make faceplates` and `make parts`, the STLs and 3MFs as artifacts;
   - `pcbs.yml`: `make pcbs` and `make bom`, `build/pcb/` as an artifact even on failure. On pull requests it runs only when PCB files change.
+  - `kit.yml`, on pushes to `main` only: `make kit`, the kit as the `a320-cockpit-kit` artifact.
 
   Lint the workflows with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:latest`.
 

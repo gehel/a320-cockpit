@@ -32,6 +32,11 @@ OPENSCAD ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR
 # Faceplates to print: the pieces in each panel's print/, each one fitting the printer's bed
 FACEPLATES := $(shell find panel -path '*/print/*.scad')
 STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES))
+# Each printed model comes as binary STL (ASCII is 5 times larger) and as 3MF, which keeps its colours (a faceplate's
+# grey plate and white markings). OpenSCAD's --export-format, which binary STL needs, applies to every output of a
+# run, so each takes its own render. $(1): more options, as the part to render
+render = $(OPENSCAD) --hardwarnings --backend=manifold $(1) --export-format binstl -o $(basename $@).stl $< \
+	&& $(OPENSCAD) --hardwarnings --backend=manifold $(1) -o $(basename $@).3mf $<
 
 # Printed parts that don't belong to a panel, each a `part` of its file: the Korry's button, housing and spacer, and
 # the round pushbutton's cap
@@ -54,7 +59,10 @@ FREEROUTING_JAR ?= $(lastword $(sort $(wildcard \
 KICAD_PYTHON ?= /usr/bin/python3
 BOARDS ?= $(PCB_PROJECTS:.kicad_pro=.kicad_pcb)
 
-.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts route pcbs bom clean distclean
+# The build kit needs only Python's standard library: CI runs it without the project's environment
+KIT_PYTHON ?= python3
+
+.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts route pcbs bom kit clean distclean
 
 help:  ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -102,21 +110,21 @@ test: $(VENV_STAMP)  ## Run the tests with coverage
 generate: $(VENV_STAMP)  ## Run every generator: faceplates, boards, schematics, MobiFlight maps
 	@for module in $(PANEL_MODULES); do echo "$$module"; $(RUN) python -m $$module || exit 1; done
 
-faceplates: $(STLS)  ## Render every faceplate piece to build/faceplates/**.stl
+faceplates: $(STLS) $(STLS:.stl=.3mf)  ## Render every faceplate piece to build/faceplates/ (STL and 3MF)
 
-build/faceplates/%.stl: panel/%.scad panel/commons/panels.scad
+build/faceplates/%.stl build/faceplates/%.3mf: panel/%.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
-	$(OPENSCAD) --hardwarnings --backend=manifold -o $@ $<
+	$(call render)
 
-parts: $(PART_STLS)  ## Render the printed parts (the Korry's and the round pushbutton's) to build/parts/
+parts: $(PART_STLS) $(PART_STLS:.stl=.3mf)  ## Render the printed parts (the Korry's and the round pushbutton's) to build/parts/
 
-build/parts/korry-%.stl: parts/korry-switch/korry.scad panel/commons/panels.scad
+build/parts/korry-%.stl build/parts/korry-%.3mf: parts/korry-switch/korry.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
-	$(OPENSCAD) --hardwarnings --backend=manifold -D 'part="$*"' -o $@ $<
+	$(call render,-D 'part="$*"')
 
-build/parts/pushbutton-%.stl: parts/pushbutton/pushbutton.scad panel/commons/panels.scad
+build/parts/pushbutton-%.stl build/parts/pushbutton-%.3mf: parts/pushbutton/pushbutton.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
-	$(OPENSCAD) --hardwarnings --backend=manifold -D 'part="$*"' -o $@ $<
+	$(call render,-D 'part="$*"')
 
 # Routing replaces a board's tracks: commit or stash them first. Regenerating then writes the boards as the tests expect.
 route:  ## Route the boards with Freerouting (BOARDS=… for some), then regenerate them
@@ -135,6 +143,9 @@ pcbs:  ## Check (ERC, DRC) and build every PCB with KiBot into build/pcb/
 
 bom:  ## Bill of materials of every board together (HTML and CSV), with KiBot, into build/pcb/bom/
 	$(KIBOT) -c kibot-bom.yaml -e $(CONTROLLER_PCB).kicad_sch -b $(CONTROLLER_PCB).kicad_pcb -d build/pcb/bom
+
+kit: faceplates parts pcbs bom  ## Gather what it takes to build the panels into build/kit/: STL and 3MF, gerbers, BoM, guides
+	$(KIT_PYTHON) -m panel.kit
 
 clean:  ## Remove build outputs and caches
 	rm -rf build .coverage .pytest_cache .mypy_cache .ruff_cache

@@ -1,0 +1,34 @@
+name: Kit
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  kit:
+    name: Build kit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true  # BOSL2
+
+      # Renders the faceplates and printed parts (STL and 3MF), builds every board and the BoM with KiBot, then
+      # gathers what it takes to build the panels into build/kit/. Gathering needs only the runner's Python.
+      - name: Build the kit
+        run: make kit
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: a320-cockpit-kit
+          path: build/kit/
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,221 @@
+"""The build kit: what it takes to build the panels, gathered from build/ into build/kit/: `python -m panel.kit`.
+
+`make kit` renders and builds everything first (faceplates, printed parts, PCBs, BoM), then runs this. The kit
+holds only what a builder needs, one folder a board: what to print (STL and 3MF), what to order (each board's
+fabrication files, every board's parts together), and how to put it together (assembly guides, schematics,
+MobiFlight maps), with a README to start from. It needs only Python's standard library.
+"""
+
+import re
+import shutil
+import subprocess
+from collections.abc import Iterable
+from dataclasses import dataclass
+from pathlib import Path
+
+from panel.commons import PANELS_SCAD, KorrySwitch, PushButton
+from panel.commons.controller import PANELS as PORTS
+from panel.commons.controller import PCB_DIR as CONTROLLER_PCB
+from panel.commons.controller import PROJECT as CONTROLLER
+from panel.commons.kicad.models import scad_settings
+from panel.commons.overview import Stack
+from panel.commons.panel import Panel
+from panel.overhead.lanes import CONTROLS, OVERHEAD, OVERVIEW
+
+REPO = Path(__file__).resolve().parent.parent
+BUILD = REPO / 'build'
+KIT = BUILD / 'kit'
+FORMATS = ('stl', '3mf')
+
+# What each board's KiBot outputs (build/pcb/<path>/) give its kit folder's pcb/, and what each is for
+BOARD_FILES = {
+    'fab/{project}-fabrication.zip': 'its gerbers and drill file: upload them to a PCB maker',
+    'docs/{project}-ibom.html': 'the interactive assembly guide: where each part goes, to tick off as you solder',
+    'docs/{project}-bom.csv': "the board's parts",
+    'docs/{project}-schematic.pdf': 'the schematic',
+    'docs/{project}-assembly.pdf': "the board's copper and silkscreen layers, to print",
+    'docs/{project}-top.png': "a render of the board's front",
+    'docs/{project}-bottom.png': 'a render of its back',
+}
+BOM_FILES = ('a320-cockpit-bom.html', 'a320-cockpit-bom.csv', 'a320-cockpit-digikey.csv')
+# The printed parts that belong to no single panel (build/parts/), how to print each, and what takes one
+PRINTED_PARTS = {
+    'korry-button': ('opaque, face up', KorrySwitch),
+    'korry-housing': ('black, top down', KorrySwitch),
+    'korry-spacer': ('as it stands on the board', KorrySwitch),
+    'pushbutton-cap': ('on its face', PushButton),
+}
+
+
+class Missing(FileNotFoundError):
+    pass
+
+
+@dataclass(frozen=True)
+class Board:
+    """A board and what goes with it: its kit folder, its project, its KiBot outputs and its own files."""
+
+    folder: str
+    title: str
+    project: str
+    outputs: Path  # its KiBot outputs, in build/pcb/
+    files: tuple[Path, ...]  # copied as they are: its MobiFlight maps, its cables
+    pieces: tuple[Path, ...] = ()  # its faceplate's pieces, as rendered, without their extension
+
+
+def panel_board(panel: Panel) -> Board:
+    """A panel's board, faceplate and MobiFlight map, in overhead/fire-hyd-fuel/ for panel.overhead.fire_hyd_fuel."""
+    path = panel.directory.relative_to(REPO / 'panel')
+    folder = '/'.join([*path.parts[:-1], path.name.replace('_', '-')])
+    rendered = BUILD / 'faceplates' / path / 'print'
+    pieces = tuple(rendered / scad.stem for scad in sorted((panel.directory / 'print').glob('*.scad')))
+    return Board(folder, panel.title, panel.project, BUILD / 'pcb' / path, (panel.io_map,), pieces)
+
+
+def controller_board() -> Board:
+    outputs = BUILD / 'pcb' / CONTROLLER_PCB.parent.relative_to(REPO / 'panel')
+    files = (CONTROLLER_PCB / 'pin-map.md', CONTROLLER_PCB / 'cables.csv')
+    return Board('controller', 'A320 cockpit controller', CONTROLLER, outputs, files)
+
+
+def built_panels(stacks: Iterable[Stack]) -> list[tuple[Stack, Panel]]:
+    """The described panels, lane by lane, top to bottom: the planned ones have nothing to build yet."""
+    return [
+        (stack, panel)
+        for stack in stacks
+        for section in stack.sections
+        for panel in section.panels
+        if isinstance(panel, Panel)
+    ]
+
+
+def _copy(source: Path, target: Path) -> None:
+    if not source.is_file():
+        shown = source.relative_to(REPO) if source.is_relative_to(REPO) else source
+        raise Missing(f'{shown} is missing: run `make kit`, which builds it first')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+
+
+def copy_board(board: Board, kit: Path) -> None:
+    folder = kit / board.folder
+    for piece in board.pieces:
+        for extension in FORMATS:
+            _copy(piece.with_suffix(f'.{extension}'), folder / 'faceplate' / f'{piece.name}.{extension}')
+    for pattern in BOARD_FILES:
+        name = pattern.format(project=board.project)
+        _copy(board.outputs / name, folder / 'pcb' / Path(name).name)
+    for file in board.files:
+        _copy(file, folder / file.name)
+
+
+def _commit() -> str:
+    try:
+        found = subprocess.run(
+            ['git', 'describe', '--always', '--dirty'], cwd=REPO, capture_output=True, text=True, check=True
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return 'an unknown commit'
+    return f'commit `{found.stdout.strip()}`'
+
+
+def hardware() -> list[str]:
+    """The README's list of what the boards' BoM leaves out (rails, standoffs, screws…), as markdown items."""
+    section = (REPO / 'README.md').read_text().split('\n## Hardware\n')[1].split('\n## ')[0]
+    found = re.search(r'you need:\n\n((?:- .*\n)+)', section)
+    assert found, "README.md's Hardware section has no list of what you need"
+    return found.group(1).splitlines()
+
+
+def counts(panels: Iterable[Panel]) -> dict[str, int]:
+    """How many of each printed part the panels take."""
+    components = [component for panel in panels for component in panel.components]
+    return {
+        name: sum(isinstance(component, kind) for component in components) for name, (_, kind) in PRINTED_PARTS.items()
+    }
+
+
+def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
+    scad = scad_settings(PANELS_SCAD)
+    plate, markings = scad['backplate_thickness'], scad['outline_height']
+    rows = []
+    for stack, panel in panels:
+        board = panel_board(panel)
+        port = f'P{PORTS.index(panel.module) + 1}' if panel.module in PORTS else 'not yet'
+        rows.append(f'| {stack.title} | {panel.title} | `{board.folder}/` | {len(board.pieces)} | {port} |')
+    board_files = [f'  - `{Path(name).name.format(project="…")}`: {what};' for name, what in BOARD_FILES.items()]
+    parts = [
+        f'  - `{name}`: {count}, {PRINTED_PARTS[name][0]};' for name, count in counts(p for _, p in panels).items()
+    ]
+    parts[-1] = parts[-1][:-1] + '.'
+    lines = [
+        '# A320 cockpit: the build kit',
+        '',
+        f"What it takes to build the panels, from {commit} of the repository: `make kit` writes it, don't edit it.",
+        '',
+        "## What's here",
+        '',
+        "- `bom/`: every board's parts together: `a320-cockpit-bom.html` (and `.csv`) lists them, with their LED"
+        ' colours and switch types, and `a320-cockpit-digikey.csv` orders those DigiKey sells, through its BOM'
+        ' Manager.',
+        '- `printed-parts/`: the parts each Korry and each round pushbutton takes, whatever its panel.',
+        '- `overhead/`: a folder for each panel, `controls.md`, how each control works, and `overview.svg`, the'
+        ' lanes to scale.',
+        '- `controller/`: the controller board, with `pin-map.md`, its cables to the panels, and `cables.csv`,'
+        ' their parts.',
+        '',
+        "A board's folder holds:",
+        '',
+        '- `faceplate/`: its faceplate, in pieces that fit a Prusa MK3S bed, as STL and as 3MF (the 3MF keeps'
+        ' their colours);',
+        '- `pcb/`, its board:',
+        *board_files,
+        "- `io-map.md`: its MobiFlight inputs and outputs, and its cables' pinouts.",
+        '',
+        '## The panels',
+        '',
+        'Each lane top to bottom. The controller has a port for the center lane only so far.',
+        '',
+        '| Lane | Panel | Folder | Faceplate pieces | Controller port |',
+        '| --- | --- | --- | --- | --- |',
+        *rows,
+        '',
+        '## Building a panel',
+        '',
+        '1. **Order the board**: upload its `pcb/…-fabrication.zip` to a PCB maker: two layers, 1.6 mm thick.',
+        '2. **Order the parts**: upload `bom/a320-cockpit-digikey.csv` to DigiKey. The Korrys, toggles, rotary'
+        ' selectors, pots and the Arduino come from elsewhere: `bom/a320-cockpit-bom.html` lists them. You also'
+        ' need:',
+        *[f'   {item}' for item in hardware()],
+        f'3. **Print** its faceplate pieces face up in grey, and change to white filament at {plate:g} mm for the'
+        f' {markings:g} mm markings on top. Print the parts in `printed-parts/`, as many as all the panels take:',
+        *[f' {item}' for item in parts],
+        '4. **Assemble the board** with its `pcb/…-ibom.html`. The silkscreen marks each Korry LED with its'
+        ' colour (RED, AMB, GRN, BLU, WHT).',
+        "5. **Mount** the faceplate pieces on the board, on the standoffs, then the faceplate on its lane's rails.",
+        '6. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
+        ' after its `io-map.md`.',
+    ]
+    return '\n'.join(lines) + '\n'
+
+
+def build_kit(kit: Path = KIT) -> None:
+    """Gather the kit into `kit`, from scratch."""
+    panels = built_panels(OVERHEAD.stacks)
+    shutil.rmtree(kit, ignore_errors=True)
+    for _, panel in panels:
+        copy_board(panel_board(panel), kit)
+    copy_board(controller_board(), kit)
+    for name in BOM_FILES:
+        _copy(BUILD / 'pcb' / 'bom' / name, kit / 'bom' / name)
+    for name in PRINTED_PARTS:
+        for extension in FORMATS:
+            _copy(BUILD / 'parts' / f'{name}.{extension}', kit / 'printed-parts' / f'{name}.{extension}')
+    for file in (CONTROLS, OVERVIEW):
+        _copy(file, kit / 'overhead' / file.name)
+    (kit / 'README.md').write_text(readme(panels, _commit()))
+
+
+if __name__ == '__main__':
+    build_kit()
+    print(f'{KIT.relative_to(REPO)}/: {sum(1 for path in KIT.rglob("*") if path.is_file())} files')
