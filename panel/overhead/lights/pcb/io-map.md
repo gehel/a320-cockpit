@@ -56,33 +56,33 @@ Input cable `IN_B_LATCH`, `IN_B_CLK`, `IN_B_DATA`; 1 module (74HC165).
 Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 4 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
-| Output | Component | LED |
-| ---: | --- | --- |
-| 0 | WING ANTI ICE | FAULT |
-| 1 | WING ANTI ICE | ON |
-| 2 | ENG 1 ANTI ICE | FAULT |
-| 3 | ENG 1 ANTI ICE | ON |
-| 4 | ENG 2 ANTI ICE | FAULT |
-| 5 | ENG 2 ANTI ICE | ON |
-| 6 | PROBE/WINDOW HEAT | ON |
-| 7 | MODE SEL | FAULT |
-| 8 | MODE SEL | MAN |
-| 9 | DITCHING | ON |
-| 10 | APU MASTER SW | FAULT |
-| 11 | APU MASTER SW | ON |
-| 12 | APU START | AVAIL |
-| 13 | APU START | ON |
-| 14 | EMER EXIT LT LIGHT | OFF |
-| 16 | Backlight | string 0 |
-| 17 | Backlight | string 1 |
-| 18 | Backlight | string 2 |
-| 19 | Backlight | string 3 |
-| 20 | Backlight | string 4 |
-| 21 | Backlight | string 5 |
-| 22 | Backlight | string 6 |
-| 23 | Backlight | string 7 |
-| 24 | Backlight | string 8 |
-| 25 | Backlight | string 9 |
+| Output | Component | LED | Colour |
+| ---: | --- | --- | --- |
+| 0 | WING ANTI ICE | FAULT | amber |
+| 1 | WING ANTI ICE | ON | blue |
+| 2 | ENG 1 ANTI ICE | FAULT | amber |
+| 3 | ENG 1 ANTI ICE | ON | blue |
+| 4 | ENG 2 ANTI ICE | FAULT | amber |
+| 5 | ENG 2 ANTI ICE | ON | blue |
+| 6 | PROBE/WINDOW HEAT | ON | blue |
+| 7 | MODE SEL | FAULT | amber |
+| 8 | MODE SEL | MAN | white |
+| 9 | DITCHING | ON | white |
+| 10 | APU MASTER SW | FAULT | amber |
+| 11 | APU MASTER SW | ON | blue |
+| 12 | APU START | AVAIL | green |
+| 13 | APU START | ON | blue |
+| 14 | EMER EXIT LT LIGHT | OFF | amber |
+| 16 | Backlight | string 0 |  |
+| 17 | Backlight | string 1 |  |
+| 18 | Backlight | string 2 |  |
+| 19 | Backlight | string 3 |  |
+| 20 | Backlight | string 4 |  |
+| 21 | Backlight | string 5 |  |
+| 22 | Backlight | string 6 |  |
+| 23 | Backlight | string 7 |  |
+| 24 | Backlight | string 8 |  |
+| 25 | Backlight | string 9 |  |
 
 ## Analog inputs
 

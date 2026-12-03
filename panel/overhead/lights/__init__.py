@@ -3,7 +3,7 @@
 import math
 from collections.abc import Mapping
 
-from panel.commons import Component, FlipSwitch, KorrySwitch, Label, Line, Potentiometer
+from panel.commons import AMBER, WHITE, Component, FlipSwitch, KorrySwitch, Label, Line, Potentiometer
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 
@@ -71,7 +71,7 @@ components: list[Component] = [
     Potentiometer('LDG ELEV', 250, 100),
     Label('LDG ELEV LABEL', 250, 120, text='LDG ELEV'),
     *dial('LDG ELEV', 250, 100, LDG_ELEV_SCALE),
-    KorrySwitch('DITCHING', 280, 100, text='DITCHING', legends=(None, 'ON')),
+    KorrySwitch('DITCHING', 280, 100, text='DITCHING', legends=(None, ('ON', WHITE))),
     # Middle row (y=60)
     FlipSwitch(
         'STROBE',
@@ -143,7 +143,7 @@ components: list[Component] = [
         positions=3,
     ),
     Label('SIGNS', 242, 40, text='SIGNS', size=3),
-    KorrySwitch('EMER EXIT LT LIGHT', 250, 20, legends=(None, 'OFF')),
+    KorrySwitch('EMER EXIT LT LIGHT', 250, 20, legends=(None, ('OFF', AMBER))),
     Label('EMER_EXT_LT_LABEL', 265, 33, text='EMER EXIT LT'),
     FlipSwitch('EMER EXIT LT', 280, 20, text_right_up='ON', text_right='ARM', text_right_down='OFF', positions=3),
 ]

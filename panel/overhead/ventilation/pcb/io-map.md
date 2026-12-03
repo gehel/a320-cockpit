@@ -24,20 +24,20 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
 Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 2 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
-| Output | Component | LED |
-| ---: | --- | --- |
-| 0 | BLOWER | FAULT |
-| 1 | BLOWER | OVRD |
-| 2 | EXTRACT | FAULT |
-| 3 | EXTRACT | OVRD |
-| 4 | CAB FANS | OFF |
-| 5 | ENG 1 MAN START | ON |
-| 6 | ENG 2 MAN START | ON |
-| 8 | Backlight | string 0 |
-| 9 | Backlight | string 1 |
-| 10 | Backlight | string 2 |
-| 11 | Backlight | string 3 |
-| 12 | Backlight | string 4 |
+| Output | Component | LED | Colour |
+| ---: | --- | --- | --- |
+| 0 | BLOWER | FAULT | amber |
+| 1 | BLOWER | OVRD | white |
+| 2 | EXTRACT | FAULT | amber |
+| 3 | EXTRACT | OVRD | white |
+| 4 | CAB FANS | OFF | white |
+| 5 | ENG 1 MAN START | ON | blue |
+| 6 | ENG 2 MAN START | ON | blue |
+| 8 | Backlight | string 0 |  |
+| 9 | Backlight | string 1 |  |
+| 10 | Backlight | string 2 |  |
+| 11 | Backlight | string 3 |  |
+| 12 | Backlight | string 4 |  |
 
 ## Cables
 

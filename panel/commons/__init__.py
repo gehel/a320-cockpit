@@ -19,6 +19,33 @@ LINE_HEIGHT = 1.4
 KORRY_SIZE = 15
 OUTLINE_DISTANCE = 3
 
+# The colours of the lights, as Airbus codes them: red for a warning, amber a caution, green a system working, blue a
+# system working that is only used for a while, white a pushbutton in an abnormal position, a test or maintenance
+RED, AMBER, GREEN, BLUE, WHITE = 'red', 'amber', 'green', 'blue', 'white'
+COLOURS = (RED, AMBER, GREEN, BLUE, WHITE)
+# Each legend's usual colour in the A320, as FlyByWire's and aviationhunt.com's descriptions of its panels give them.
+# A light in another colour says so
+LEGEND_COLOURS = {
+    'FAULT': AMBER,
+    'OFF': WHITE,
+    'ON': BLUE,
+    'AVAIL': GREEN,
+    'OPEN': GREEN,
+    'MAN': WHITE,
+    'ALTN': WHITE,
+    'OVRD': WHITE,
+    'FIRE': RED,
+    'SQUIB': WHITE,
+    'DISCH': AMBER,
+    'SMOKE': AMBER,
+    'EVAC': RED,
+    'CALL': AMBER,
+    'ON BAT': AMBER,
+    'SYS ON': WHITE,
+}
+# A light's legend, in its usual colour, or (legend, colour)
+Legend = str | tuple[str, str]
+
 
 def header(scad_file: Path) -> str:
     """OpenSCAD preamble, including panels.scad relative to the file being written."""
@@ -187,6 +214,18 @@ class PositionedComponent(Component, ABC):
         return [box.shift(self.x, self.y) for box in self._keepouts()]
 
 
+def _light(id: str, legend: Legend) -> tuple[str, str]:
+    """A light's (legend, colour)."""
+    if isinstance(legend, tuple):
+        name, colour = legend
+        if colour not in COLOURS:
+            raise ValueError(f'{id}: {name} is {colour}, not one of {", ".join(COLOURS)}')
+        return name, colour
+    if legend not in LEGEND_COLOURS:
+        raise ValueError(f'{id}: what colour is {legend}? Give it as ({legend!r}, colour)')
+    return legend, LEGEND_COLOURS[legend]
+
+
 class KorrySwitch(PositionedComponent):
     def __init__(
         self,
@@ -196,14 +235,16 @@ class KorrySwitch(PositionedComponent):
         text: str | None = None,
         text_right: str | None = None,
         text_right_direction: str | None = None,
-        legends: tuple[str | None, str | None] = ('UPPER', 'LOWER'),
+        legends: tuple[Legend | None, Legend | None] = ('FAULT', 'OFF'),
     ) -> None:
         super().__init__(id, x, y)
         self.text = text
         self.text_right = text_right
         self.text_right_direction = text_right_direction
-        # Electrical: the upper and lower lights, named after their legends; None for an unlit half
-        self.legends = legends
+        # Electrical: the upper and lower lights, named after their legends, and their colours; None for an unlit half
+        upper, lower = (_light(id, legend) if legend else None for legend in legends)
+        self.lights = (upper, lower)
+        self.legends = (upper[0] if upper else None, lower[0] if lower else None)
 
     def _outline(self) -> str:
         args = []

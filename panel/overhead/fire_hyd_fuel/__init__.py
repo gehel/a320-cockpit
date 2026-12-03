@@ -8,7 +8,7 @@ section's `at` function. The green synoptics are drawn with raised lines.
 
 from collections.abc import Callable
 
-from panel.commons import Arc, Arrow, Component, KorrySwitch, Label, Line, Polyline
+from panel.commons import WHITE, Arc, Arrow, Component, KorrySwitch, Label, Line, Polyline
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.center import side_names
@@ -136,7 +136,7 @@ components: list[Component] = [
     *box(fuel, 'ENG 1', 178, 23, 53),
     *box(fuel, 'APU', 350, 23, 50),
     *box(fuel, 'ENG 2', 694, 23, 53),
-    *korry(fuel, 'X FEED', 441, 50, ('OPEN', 'ON'), 'X FEED', 9),
+    *korry(fuel, 'X FEED', 441, 50, ('OPEN', ('ON', WHITE)), 'X FEED', 9),
     Line('X FEED LEFT', fuel(178, 52), fuel(441 - 18.3, 52)),
     Line('X FEED RIGHT', fuel(441 + 18.3, 52), fuel(694, 52)),
     *feed(fuel, 'ENG 1', 178, 82, 33),

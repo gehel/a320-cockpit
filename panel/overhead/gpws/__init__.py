@@ -6,7 +6,7 @@ cables' pinouts on the board's back. The guarded pushbuttons are plain Korrys, a
 round pushbutton (HORN SHUT OFF) a Korry without lights.
 """
 
-from panel.commons import Component, FlipSwitch, KorrySwitch, Line
+from panel.commons import RED, WHITE, Component, FlipSwitch, KorrySwitch, Line
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.side import FLT_CTL, GRID, KORRY, ROW, WIDTH, columns, separator, title
@@ -35,7 +35,7 @@ components: list[Component] = [
     separator('FLT CTL LINE', EVAC_TOP),
     # EVAC, its name over HORN SHUT OFF
     title('EVAC TITLE', 'EVAC', EVAC_TOP, x=evac[1]),
-    KorrySwitch('EVAC COMMAND', evac[0], EVAC_TOP - 24, text='COMMAND', legends=('EVAC', 'ON')),
+    KorrySwitch('EVAC COMMAND', evac[0], EVAC_TOP - 24, text='COMMAND', legends=('EVAC', ('ON', WHITE))),
     KorrySwitch('HORN SHUT OFF', evac[1], EVAC_TOP - 24, text='HORN SHUT OFF', legends=PLAIN),
     FlipSwitch('CAPT & PURS', evac[2], EVAC_TOP - 24, text_top_2='CAPT & PURS', text_bottom='CAPT'),
     separator('EVAC LINE', EMER_ELEC_TOP),
@@ -44,7 +44,9 @@ components: list[Component] = [
     KorrySwitch('EMER GEN TEST', GRID[0], EMER_ELEC_TOP - KORRY, text='EMER GEN TEST', legends=PLAIN),
     Line('EMER ELEC SEPARATOR', (41, EMER_ELEC_TOP - 30), (41, EMER_ELEC_TOP - 12)),
     KorrySwitch('GEN 1 LINE', GRID[1], EMER_ELEC_TOP - KORRY, text='GEN 1 LINE', legends=('SMOKE', 'OFF')),
-    KorrySwitch('RAT & EMER GEN', GRID[2], EMER_ELEC_TOP - KORRY, text='RAT & EMER GEN', legends=('FAULT', None)),
+    KorrySwitch(
+        'RAT & EMER GEN', GRID[2], EMER_ELEC_TOP - KORRY, text='RAT & EMER GEN', legends=(('FAULT', RED), None)
+    ),
     KorrySwitch(
         'EMER ELEC MAN ON',
         GRID[3],
@@ -62,7 +64,7 @@ components: list[Component] = [
     KorrySwitch('GPWS SYS', gpws[1], GPWS_TOP - KORRY, text='SYS', legends=FAULT_OFF),
     KorrySwitch('G/S MODE', gpws[2], GPWS_TOP - KORRY, text='G/S MODE', legends=(None, 'OFF')),
     KorrySwitch('FLAP MODE', gpws[3], GPWS_TOP - KORRY, text='FLAP MODE', legends=(None, 'OFF')),
-    KorrySwitch('LDG FLAP 3', gpws[4], GPWS_TOP - KORRY, text='LDG FLAP 3', legends=(None, 'ON')),
+    KorrySwitch('LDG FLAP 3', gpws[4], GPWS_TOP - KORRY, text='LDG FLAP 3', legends=(None, ('ON', WHITE))),
 ]
 
 PANEL = Panel(

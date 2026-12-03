@@ -7304,6 +7304,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / white"
+			(at 60.96 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fdf3d102-dcd9-56e5-88c5-760322a64dd4")
 		)
@@ -7851,6 +7862,17 @@
 				)
 			)
 		)
+		(property "LEDs" "amber / none"
+			(at 137.16 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "23013930-4b09-5469-b969-d4acb28978c4")
 		)
@@ -8388,6 +8410,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 198.12 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / white"
 			(at 198.12 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9046,6 +9079,17 @@
 				)
 			)
 		)
+		(property "LEDs" "amber / white"
+			(at 254 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "872934a1-7ff7-5a25-9526-bf513c8fafae")
 		)
@@ -9684,6 +9728,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 312.42 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / white"
 			(at 312.42 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10342,6 +10397,17 @@
 				)
 			)
 		)
+		(property "LEDs" "amber / white"
+			(at 370.84 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d2964de3-a42f-55d5-b5c0-16f2871a3ad5")
 		)
@@ -10990,6 +11056,17 @@
 				)
 			)
 		)
+		(property "LEDs" "amber / white"
+			(at 431.8 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2b94ffc9-414d-5a67-9f82-08617ab99e3f")
 		)
@@ -11628,6 +11705,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 492.76 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / white"
 			(at 492.76 116.84 0)
 			(hide yes)
 			(show_name no)

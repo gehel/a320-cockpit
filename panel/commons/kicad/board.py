@@ -250,6 +250,21 @@ class _Writer:
             for name, value in fields.items()
             if name not in present
         ]
+        # The part's own texts on the silkscreen, after the footprint's graphics
+        first_pad = next((i for i, item in enumerate(items) if head(item) == 'pad'), len(items))
+        items[first_pad:first_pad] = [
+            [
+                'fp_text',
+                'user',
+                QStr(mark),
+                ['at', _fmt(x), _fmt(y), '0'],
+                ['unlocked', 'yes'],
+                ['layer', QStr('F.SilkS')],
+                ['uuid', QStr('')],  # numbered below
+                ['effects', ['font', ['size', '1', '1'], ['thickness', '0.15']]],
+            ]
+            for mark, x, y in part.marks
+        ]
         # The link to the schematic symbol, after the properties
         last_property = max((i for i, item in enumerate(items) if head(item) == 'property'), default=-1)
         items[last_property + 1 : last_property + 1] = [

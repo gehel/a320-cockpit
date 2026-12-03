@@ -64,6 +64,8 @@ class Part:
     attached: tuple[str, str] | None = None
     # The part's own datasheet, when its symbol is a generic one
     datasheet: str | None = None
+    # Texts to print on the board with the footprint, on its silkscreen: (text, x, y) in footprint coordinates
+    marks: tuple[tuple[str, float, float], ...] = ()
 
 
 @dataclass

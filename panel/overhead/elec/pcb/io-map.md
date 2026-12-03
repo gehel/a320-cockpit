@@ -27,38 +27,38 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
 Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 5 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
-| Output | Component | LED |
-| ---: | --- | --- |
-| 0 | COMMERCIAL | OFF |
-| 1 | GALY & CAB | FAULT |
-| 2 | GALY & CAB | OFF |
-| 3 | IDG 1 | FAULT |
-| 4 | BAT 1 | FAULT |
-| 5 | BAT 1 | OFF |
-| 6 | BAT 2 | FAULT |
-| 7 | BAT 2 | OFF |
-| 8 | AC ESS FEED | FAULT |
-| 9 | AC ESS FEED | ALTN |
-| 10 | BUS TIE | OFF |
-| 11 | GEN 1 | FAULT |
-| 12 | GEN 1 | OFF |
-| 13 | APU GEN | FAULT |
-| 14 | APU GEN | OFF |
-| 15 | EXT PWR | AVAIL |
-| 16 | EXT PWR | ON |
-| 17 | GEN 2 | FAULT |
-| 18 | GEN 2 | OFF |
-| 19 | IDG 2 | FAULT |
-| 24 | Backlight | string 0 |
-| 25 | Backlight | string 1 |
-| 26 | Backlight | string 2 |
-| 27 | Backlight | string 3 |
-| 28 | Backlight | string 4 |
-| 29 | Backlight | string 5 |
-| 30 | Backlight | string 6 |
-| 31 | Backlight | string 7 |
-| 32 | Backlight | string 8 |
-| 33 | Backlight | string 9 |
+| Output | Component | LED | Colour |
+| ---: | --- | --- | --- |
+| 0 | COMMERCIAL | OFF | white |
+| 1 | GALY & CAB | FAULT | amber |
+| 2 | GALY & CAB | OFF | white |
+| 3 | IDG 1 | FAULT | amber |
+| 4 | BAT 1 | FAULT | amber |
+| 5 | BAT 1 | OFF | white |
+| 6 | BAT 2 | FAULT | amber |
+| 7 | BAT 2 | OFF | white |
+| 8 | AC ESS FEED | FAULT | amber |
+| 9 | AC ESS FEED | ALTN | white |
+| 10 | BUS TIE | OFF | white |
+| 11 | GEN 1 | FAULT | amber |
+| 12 | GEN 1 | OFF | white |
+| 13 | APU GEN | FAULT | amber |
+| 14 | APU GEN | OFF | white |
+| 15 | EXT PWR | AVAIL | green |
+| 16 | EXT PWR | ON | blue |
+| 17 | GEN 2 | FAULT | amber |
+| 18 | GEN 2 | OFF | white |
+| 19 | IDG 2 | FAULT | amber |
+| 24 | Backlight | string 0 |  |
+| 25 | Backlight | string 1 |  |
+| 26 | Backlight | string 2 |  |
+| 27 | Backlight | string 3 |  |
+| 28 | Backlight | string 4 |  |
+| 29 | Backlight | string 5 |  |
+| 30 | Backlight | string 6 |  |
+| 31 | Backlight | string 7 |  |
+| 32 | Backlight | string 8 |  |
+| 33 | Backlight | string 9 |  |
 
 ## 7-segment displays
 

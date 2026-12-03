@@ -77,7 +77,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - `korry.scad` is one file because a file that includes BOSL2 can't be `use`d under `--hardwarnings`. Its settings are overridden with `-D` (`-D 'part="button"'`).
   - Preview a faceplate: `openscad --render --backend=manifold --projection=ortho --camera=0,0,0,0,0,0,0 --viewall --autocenter --imgsize=2000,1300 -o top.png <project>.scad`, then compare it with the reference picture.
 - **KiBot** (`KIBOT_IMAGE`: KiBot 1.9.1, KiCad 10.0.5, config `kibot.yaml`): ERC and DRC first, then schematic PDF, layer prints, renders, BoM, iBoM and gerbers.
-  - `kibot-bom.yaml` (`make bom`) runs once, on the controller's project, and aggregates the panels' schematics: list a new panel there (a test checks). A filter blanks the value of the parts labelled with it (switches, pots, digits, connectors), so that they group by part, footprint and type. It also writes `a320-cockpit-digikey.csv`, for DigiKey's BOM upload: the parts with an `MPN`, one line per part number, but those already ordered (`not_ordered`, by part number).
+  - `kibot-bom.yaml` (`make bom`) runs once, on the controller's project, and aggregates the panels' schematics: list a new panel there (a test checks). A filter blanks the value of the parts labelled with it (switches, pots, digits, connectors), so that they group by part, footprint, type and LED colours. It also writes `a320-cockpit-digikey.csv`, for DigiKey's BOM upload: the parts with an `MPN`, one line per part number, but those already ordered (`not_ordered`, by part number).
   - DRC's `dont_stop` and `kibot -D` keep building outputs after a failure; `-F` fails the run at the end.
 - **KiCad 10** is installed from KiCad's PPA (`ppa:kicad/kicad-10.0-releases`), with `kicad-symbols`, `kicad-footprints` and `kicad-packages3d`: `kicad-cli`, its libraries in `/usr/share/kicad`. Write its outputs to the repo's `build/` (gitignored), never `/tmp` nor the home directory. Its messages are in French here, its report summaries in English (`Errors 0  Warnings 0`).
 
@@ -151,6 +151,8 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - **Components:**
   - `FlipSwitch(positions=2|3)`: ON-ON uses contact C; ON-OFF-ON uses A and C; B is the common.
   - `KorrySwitch(legends=(upper, lower))`: the push contact is an input, each legend's LED an output named after it. A `None` legend leaves its LED off, so `(None, None)` is a plain pushbutton.
+    - Each LED takes its legend's usual colour in the A320 (`LEGEND_COLOURS`, after Airbus's code: red warning, amber caution, green working, blue on for a while, white abnormal position), or its own: `(legend, colour)`, as DITCHING's white `ON`. An unknown legend is an error.
+    - The part's `LEDs` field (upper / lower, a BoM column) and `io-map.md` give the colours, and the board's front silkscreen marks each beside its LED (`AMB`, `WHT`…: `Part.marks`, footprint texts).
   - `SevenSegmentDisplay`: SC39-11 digits on a MAX7219. Each chip takes 8 digits, a display never spans two chips, and MobiFlight chains 8 chips. MobiFlight writes from the highest digit line down, so digits are wired left to right on descending DIG lines.
   - `RotarySelector(positions)`: a Lorlin CK with as many ways as positions, so its stop allows no other (`ROTARY_SWITCHES`). 3 positions take a 4P3T (pole A), 12 a 1P12T; other counts are an error.
   - `Potentiometer`: MobiFlight reads pots on analog pins only, so a panel takes 3 at most.

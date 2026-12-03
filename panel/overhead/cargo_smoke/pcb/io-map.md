@@ -30,32 +30,32 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
 Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 3 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
-| Output | Component | LED |
-| ---: | --- | --- |
-| 0 | ELAC 2 | FAULT |
-| 1 | ELAC 2 | OFF |
-| 2 | SEC 2 | FAULT |
-| 3 | SEC 2 | OFF |
-| 4 | SEC 3 | FAULT |
-| 5 | SEC 3 | OFF |
-| 6 | FAC 2 | FAULT |
-| 7 | FAC 2 | OFF |
-| 8 | CARGO HOT AIR | FAULT |
-| 9 | CARGO HOT AIR | OFF |
-| 10 | AFT ISOL VALVE | FAULT |
-| 11 | AFT ISOL VALVE | OFF |
-| 12 | CARGO SMOKE FWD | SMOKE |
-| 13 | CARGO SMOKE AFT | SMOKE |
-| 14 | CARGO AGENT 1 DISCH | DISCH |
-| 15 | CARGO AGENT 2 DISCH | DISCH |
-| 16 | Backlight | string 0 |
-| 17 | Backlight | string 1 |
-| 18 | Backlight | string 2 |
-| 19 | Backlight | string 3 |
-| 20 | Backlight | string 4 |
-| 21 | Backlight | string 5 |
-| 22 | Backlight | string 6 |
-| 23 | Backlight | string 7 |
+| Output | Component | LED | Colour |
+| ---: | --- | --- | --- |
+| 0 | ELAC 2 | FAULT | amber |
+| 1 | ELAC 2 | OFF | white |
+| 2 | SEC 2 | FAULT | amber |
+| 3 | SEC 2 | OFF | white |
+| 4 | SEC 3 | FAULT | amber |
+| 5 | SEC 3 | OFF | white |
+| 6 | FAC 2 | FAULT | amber |
+| 7 | FAC 2 | OFF | white |
+| 8 | CARGO HOT AIR | FAULT | amber |
+| 9 | CARGO HOT AIR | OFF | white |
+| 10 | AFT ISOL VALVE | FAULT | amber |
+| 11 | AFT ISOL VALVE | OFF | white |
+| 12 | CARGO SMOKE FWD | SMOKE | red |
+| 13 | CARGO SMOKE AFT | SMOKE | red |
+| 14 | CARGO AGENT 1 DISCH | DISCH | amber |
+| 15 | CARGO AGENT 2 DISCH | DISCH | amber |
+| 16 | Backlight | string 0 |  |
+| 17 | Backlight | string 1 |  |
+| 18 | Backlight | string 2 |  |
+| 19 | Backlight | string 3 |  |
+| 20 | Backlight | string 4 |  |
+| 21 | Backlight | string 5 |  |
+| 22 | Backlight | string 6 |  |
+| 23 | Backlight | string 7 |  |
 
 ## Analog inputs
 

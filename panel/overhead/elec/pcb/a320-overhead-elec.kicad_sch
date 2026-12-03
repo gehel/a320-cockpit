@@ -7175,6 +7175,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / white"
+			(at 53.34 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4841165f-13e9-56fc-bb76-9f82a4e342bb")
 		)
@@ -7712,6 +7723,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 121.92 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / white"
 			(at 121.92 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -8370,6 +8392,17 @@
 				)
 			)
 		)
+		(property "LEDs" "amber / none"
+			(at 185.42 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2eecde68-ceee-5036-9c7b-9a6bff3c9bf3")
 		)
@@ -8907,6 +8940,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 243.84 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / white"
 			(at 243.84 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9565,6 +9609,17 @@
 				)
 			)
 		)
+		(property "LEDs" "amber / white"
+			(at 304.8 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d6f201a7-e3f3-509d-9fd3-74ab38deecc3")
 		)
@@ -10203,6 +10258,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 370.84 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / white"
 			(at 370.84 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10861,6 +10927,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / white"
+			(at 436.88 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3fc83581-7c2a-564e-ae20-dcc2d5440aea")
 		)
@@ -11398,6 +11475,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 500.38 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / white"
 			(at 500.38 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -12056,6 +12144,17 @@
 				)
 			)
 		)
+		(property "LEDs" "amber / white"
+			(at 561.34 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8bed9603-2235-5e05-8540-bd47b11f2fe4")
 		)
@@ -12694,6 +12793,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 624.84 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "green / blue"
 			(at 624.84 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -13352,6 +13462,17 @@
 				)
 			)
 		)
+		(property "LEDs" "amber / white"
+			(at 688.34 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "409ca94e-7252-58cf-9fa5-728ea6c862b2")
 		)
@@ -13990,6 +14111,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 746.76 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / none"
 			(at 746.76 116.84 0)
 			(hide yes)
 			(show_name no)

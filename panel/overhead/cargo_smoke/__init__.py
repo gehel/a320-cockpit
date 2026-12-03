@@ -14,7 +14,7 @@ is a Korry without lights, the lights Korrys, and the discharge controls
 momentary three-position toggles: up for AGENT1, down for AGENT2.
 """
 
-from panel.commons import Component, FlipSwitch, KorrySwitch, Label, Line, Polyline, Potentiometer
+from panel.commons import RED, Component, FlipSwitch, KorrySwitch, Label, Line, Polyline, Potentiometer
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.side import FLT_CTL, GRID, KORRY, ROW, WIDTH, separator, title
@@ -62,9 +62,9 @@ components: list[Component] = [
     separator('CARGO HEAT LINE', CARGO_SMOKE_TOP),
     # CARGO SMOKE
     title('CARGO SMOKE TITLE', 'CARGO SMOKE', CARGO_SMOKE_TOP),
-    KorrySwitch('CARGO SMOKE FWD', SMOKE[0], SMOKE_ROWS[0], text='FWD', legends=('SMOKE', None)),
+    KorrySwitch('CARGO SMOKE FWD', SMOKE[0], SMOKE_ROWS[0], text='FWD', legends=(('SMOKE', RED), None)),
     KorrySwitch('CARGO SMOKE TEST', SMOKE[1], SMOKE_ROWS[0], text='TEST', legends=PLAIN),
-    KorrySwitch('CARGO SMOKE AFT', SMOKE[2], SMOKE_ROWS[0], text='AFT', legends=('SMOKE', None)),
+    KorrySwitch('CARGO SMOKE AFT', SMOKE[2], SMOKE_ROWS[0], text='AFT', legends=(('SMOKE', RED), None)),
     KorrySwitch('CARGO AGENT 1 DISCH', SMOKE[1], SMOKE_ROWS[1], legends=('DISCH', None)),
     KorrySwitch('CARGO AGENT 2 DISCH', SMOKE[1], SMOKE_ROWS[2], legends=('DISCH', None)),
     FlipSwitch(

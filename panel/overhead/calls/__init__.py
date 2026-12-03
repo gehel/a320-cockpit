@@ -7,7 +7,7 @@ pinouts on the board's back. The guarded pushbuttons are plain Korrys, the round
 pushbuttons Korrys without lights, and the PASSENGER light a Korry.
 """
 
-from panel.commons import Component, KorrySwitch, Label, Line, RotarySelector
+from panel.commons import WHITE, Component, KorrySwitch, Label, Line, RotarySelector
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.side import GRID, KORRY, ROW, WIDTH, columns, separator, title
@@ -58,7 +58,7 @@ components: list[Component] = [
         KorrySwitch(f'CALLS {call}', x, CALLS_TOP - KORRY, text=call, legends=PLAIN)
         for call, x in zip(('MECH', 'ALL', 'FWD', 'AFT'), calls, strict=False)
     ],
-    KorrySwitch('CALLS EMER', calls[4], CALLS_TOP - KORRY, text='EMER', legends=('CALL', 'ON')),
+    KorrySwitch('CALLS EMER', calls[4], CALLS_TOP - KORRY, text='EMER', legends=('CALL', ('ON', WHITE))),
     separator('CALLS LINE', WIPER_TOP),
     # The captain's RAIN RPLNT and WIPER
     title('RAIN RPLNT TITLE', 'RAIN RPLNT', WIPER_TOP, x=RAIN_RPLNT),

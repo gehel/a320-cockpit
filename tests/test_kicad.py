@@ -382,6 +382,19 @@ def test_footprints_get_their_symbols_fields(tmp_path: Path, libraries: Librarie
     assert child(fields['Panel'], 'layer') == ['layer', 'F.Fab'] and child(fields['Panel'], 'hide') == ['hide', 'yes']
 
 
+def test_footprints_carry_their_parts_marks(tmp_path: Path, libraries: Libraries) -> None:
+    """A part's marks go on the front silkscreen, with its footprint: the colour beside each of a Korry's LEDs."""
+    korry = Part('SW1', 'a320:Korry_Switch', 'TEST', 'a320:Korry Switch', marks=(('AMB', 5.75, -5.0),))
+    circuit = Circuit('test', 'Test', [korry], generator='test')
+    path = tmp_path / 'test.kicad_pcb'
+    write_board(circuit, Board({'SW1': Placement(50, 30)}, (0, 0, 120, 60)), path, libraries=libraries)
+    _, footprints = _board_nets(path)
+    marks = [item for item in children(footprints['SW1'], 'fp_text') if item[2] == 'AMB']
+    assert len(marks) == 1
+    assert child(marks[0], 'at') == ['at', '5.75', '-5', '0']
+    assert child(marks[0], 'layer') == ['layer', 'F.SilkS']
+
+
 def test_footprint_zones_are_placed_with_their_footprint(tmp_path: Path, libraries: Libraries) -> None:
     """KiCad keeps a footprint's zones in board coordinates: the Korry's keepouts, by its tab slots, 9.5 mm aside."""
     korry = Part('SW1', 'a320:Korry_Switch', 'TEST', 'a320:Korry Switch', nets={'4': 'GND'})

@@ -31,20 +31,20 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
 Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 2 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
-| Output | Component | LED |
-| ---: | --- | --- |
-| 0 | GND CTL | ON |
-| 1 | HIGH ALT LANDING | ON |
-| 2 | PASSENGER | SYS ON |
-| 3 | CREW SUPPLY | OFF |
-| 4 | CALLS EMER | CALL |
-| 5 | CALLS EMER | ON |
-| 8 | Backlight | string 0 |
-| 9 | Backlight | string 1 |
-| 10 | Backlight | string 2 |
-| 11 | Backlight | string 3 |
-| 12 | Backlight | string 4 |
-| 13 | Backlight | string 5 |
+| Output | Component | LED | Colour |
+| ---: | --- | --- | --- |
+| 0 | GND CTL | ON | blue |
+| 1 | HIGH ALT LANDING | ON | blue |
+| 2 | PASSENGER | SYS ON | white |
+| 3 | CREW SUPPLY | OFF | white |
+| 4 | CALLS EMER | CALL | amber |
+| 5 | CALLS EMER | ON | white |
+| 8 | Backlight | string 0 |  |
+| 9 | Backlight | string 1 |  |
+| 10 | Backlight | string 2 |  |
+| 11 | Backlight | string 3 |  |
+| 12 | Backlight | string 4 |  |
+| 13 | Backlight | string 5 |  |
 
 ## Cables
 

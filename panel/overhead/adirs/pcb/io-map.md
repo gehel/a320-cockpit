@@ -32,28 +32,28 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 3 modules (74HC165).
 Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 3 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
-| Output | Component | LED |
-| ---: | --- | --- |
-| 0 | COCKPIT DOOR VIDEO | OFF |
-| 1 | ON BAT | ON BAT |
-| 2 | IR 1 | FAULT |
-| 3 | IR 1 | OFF |
-| 4 | IR 3 | FAULT |
-| 5 | IR 3 | OFF |
-| 6 | IR 2 | FAULT |
-| 7 | IR 2 | OFF |
-| 8 | ADR 1 | FAULT |
-| 9 | ADR 1 | OFF |
-| 10 | ADR 3 | FAULT |
-| 11 | ADR 3 | OFF |
-| 12 | ADR 2 | FAULT |
-| 13 | ADR 2 | OFF |
-| 16 | Backlight | string 0 |
-| 17 | Backlight | string 1 |
-| 18 | Backlight | string 2 |
-| 19 | Backlight | string 3 |
-| 20 | Backlight | string 4 |
-| 21 | Backlight | string 5 |
+| Output | Component | LED | Colour |
+| ---: | --- | --- | --- |
+| 0 | COCKPIT DOOR VIDEO | OFF | white |
+| 1 | ON BAT | ON BAT | amber |
+| 2 | IR 1 | FAULT | amber |
+| 3 | IR 1 | OFF | white |
+| 4 | IR 3 | FAULT | amber |
+| 5 | IR 3 | OFF | white |
+| 6 | IR 2 | FAULT | amber |
+| 7 | IR 2 | OFF | white |
+| 8 | ADR 1 | FAULT | amber |
+| 9 | ADR 1 | OFF | white |
+| 10 | ADR 3 | FAULT | amber |
+| 11 | ADR 3 | OFF | white |
+| 12 | ADR 2 | FAULT | amber |
+| 13 | ADR 2 | OFF | white |
+| 16 | Backlight | string 0 |  |
+| 17 | Backlight | string 1 |  |
+| 18 | Backlight | string 2 |  |
+| 19 | Backlight | string 3 |  |
+| 20 | Backlight | string 4 |  |
+| 21 | Backlight | string 5 |  |
 
 ## Cables
 

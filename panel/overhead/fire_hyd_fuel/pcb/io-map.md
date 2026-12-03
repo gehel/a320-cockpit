@@ -40,66 +40,66 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 4 modules (74HC165).
 Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 8 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
-| Output | Component | LED |
-| ---: | --- | --- |
-| 0 | ENG 1 AGENT 1 | SQUIB |
-| 1 | ENG 1 AGENT 1 | DISCH |
-| 2 | ENG 1 FIRE | FIRE |
-| 3 | ENG 1 AGENT 2 | SQUIB |
-| 4 | ENG 1 AGENT 2 | DISCH |
-| 5 | APU FIRE | FIRE |
-| 6 | APU AGENT | SQUIB |
-| 7 | APU AGENT | DISCH |
-| 8 | ENG 2 AGENT 1 | SQUIB |
-| 9 | ENG 2 AGENT 1 | DISCH |
-| 10 | ENG 2 FIRE | FIRE |
-| 11 | ENG 2 AGENT 2 | SQUIB |
-| 12 | ENG 2 AGENT 2 | DISCH |
-| 13 | ENG 1 PUMP | FAULT |
-| 14 | ENG 1 PUMP | OFF |
-| 15 | BLUE ELEC PUMP | FAULT |
-| 16 | BLUE ELEC PUMP | OFF |
-| 17 | PTU | FAULT |
-| 18 | PTU | OFF |
-| 19 | ENG 2 PUMP | FAULT |
-| 20 | ENG 2 PUMP | OFF |
-| 21 | YELLOW ELEC PUMP | FAULT |
-| 22 | YELLOW ELEC PUMP | ON |
-| 23 | X FEED | OPEN |
-| 24 | X FEED | ON |
-| 25 | L TK PUMP 1 | FAULT |
-| 26 | L TK PUMP 1 | OFF |
-| 27 | L TK PUMP 2 | FAULT |
-| 28 | L TK PUMP 2 | OFF |
-| 29 | CTR TK L XFR | FAULT |
-| 30 | CTR TK L XFR | OFF |
-| 31 | MODE SEL | FAULT |
-| 32 | MODE SEL | MAN |
-| 33 | CTR TK R XFR | FAULT |
-| 34 | CTR TK R XFR | OFF |
-| 35 | R TK PUMP 1 | FAULT |
-| 36 | R TK PUMP 1 | OFF |
-| 37 | R TK PUMP 2 | FAULT |
-| 38 | R TK PUMP 2 | OFF |
-| 40 | Backlight | string 0 |
-| 41 | Backlight | string 1 |
-| 42 | Backlight | string 2 |
-| 43 | Backlight | string 3 |
-| 44 | Backlight | string 4 |
-| 45 | Backlight | string 5 |
-| 46 | Backlight | string 6 |
-| 47 | Backlight | string 7 |
-| 48 | Backlight | string 8 |
-| 49 | Backlight | string 9 |
-| 50 | Backlight | string 10 |
-| 51 | Backlight | string 11 |
-| 52 | Backlight | string 12 |
-| 53 | Backlight | string 13 |
-| 54 | Backlight | string 14 |
-| 55 | Backlight | string 15 |
-| 56 | Backlight | string 16 |
-| 57 | Backlight | string 17 |
-| 58 | Backlight | string 18 |
+| Output | Component | LED | Colour |
+| ---: | --- | --- | --- |
+| 0 | ENG 1 AGENT 1 | SQUIB | white |
+| 1 | ENG 1 AGENT 1 | DISCH | amber |
+| 2 | ENG 1 FIRE | FIRE | red |
+| 3 | ENG 1 AGENT 2 | SQUIB | white |
+| 4 | ENG 1 AGENT 2 | DISCH | amber |
+| 5 | APU FIRE | FIRE | red |
+| 6 | APU AGENT | SQUIB | white |
+| 7 | APU AGENT | DISCH | amber |
+| 8 | ENG 2 AGENT 1 | SQUIB | white |
+| 9 | ENG 2 AGENT 1 | DISCH | amber |
+| 10 | ENG 2 FIRE | FIRE | red |
+| 11 | ENG 2 AGENT 2 | SQUIB | white |
+| 12 | ENG 2 AGENT 2 | DISCH | amber |
+| 13 | ENG 1 PUMP | FAULT | amber |
+| 14 | ENG 1 PUMP | OFF | white |
+| 15 | BLUE ELEC PUMP | FAULT | amber |
+| 16 | BLUE ELEC PUMP | OFF | white |
+| 17 | PTU | FAULT | amber |
+| 18 | PTU | OFF | white |
+| 19 | ENG 2 PUMP | FAULT | amber |
+| 20 | ENG 2 PUMP | OFF | white |
+| 21 | YELLOW ELEC PUMP | FAULT | amber |
+| 22 | YELLOW ELEC PUMP | ON | blue |
+| 23 | X FEED | OPEN | green |
+| 24 | X FEED | ON | white |
+| 25 | L TK PUMP 1 | FAULT | amber |
+| 26 | L TK PUMP 1 | OFF | white |
+| 27 | L TK PUMP 2 | FAULT | amber |
+| 28 | L TK PUMP 2 | OFF | white |
+| 29 | CTR TK L XFR | FAULT | amber |
+| 30 | CTR TK L XFR | OFF | white |
+| 31 | MODE SEL | FAULT | amber |
+| 32 | MODE SEL | MAN | white |
+| 33 | CTR TK R XFR | FAULT | amber |
+| 34 | CTR TK R XFR | OFF | white |
+| 35 | R TK PUMP 1 | FAULT | amber |
+| 36 | R TK PUMP 1 | OFF | white |
+| 37 | R TK PUMP 2 | FAULT | amber |
+| 38 | R TK PUMP 2 | OFF | white |
+| 40 | Backlight | string 0 |  |
+| 41 | Backlight | string 1 |  |
+| 42 | Backlight | string 2 |  |
+| 43 | Backlight | string 3 |  |
+| 44 | Backlight | string 4 |  |
+| 45 | Backlight | string 5 |  |
+| 46 | Backlight | string 6 |  |
+| 47 | Backlight | string 7 |  |
+| 48 | Backlight | string 8 |  |
+| 49 | Backlight | string 9 |  |
+| 50 | Backlight | string 10 |  |
+| 51 | Backlight | string 11 |  |
+| 52 | Backlight | string 12 |  |
+| 53 | Backlight | string 13 |  |
+| 54 | Backlight | string 14 |  |
+| 55 | Backlight | string 15 |  |
+| 56 | Backlight | string 16 |  |
+| 57 | Backlight | string 17 |  |
+| 58 | Backlight | string 18 |  |
 
 ## Cables
 

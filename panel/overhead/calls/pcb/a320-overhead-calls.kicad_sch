@@ -7304,6 +7304,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / blue"
+			(at 48.26 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3b83d4f5-97f1-5f0e-bda6-3db07cbcd824")
 		)
@@ -7851,6 +7862,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / none"
+			(at 101.6 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7818ff03-6e1e-58a2-abe4-b0fbf9c1cc85")
 		)
@@ -8297,6 +8319,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / none"
+			(at 160.02 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b70b47b2-16df-568c-8631-6d2484443ab1")
 		)
@@ -8733,6 +8766,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 231.14 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "none / blue"
 			(at 231.14 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9290,6 +9334,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / none"
+			(at 297.18 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a59d3b8b-6d3d-5a37-9a43-04e7b0bd3f30")
 		)
@@ -9726,6 +9781,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 368.3 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "white / none"
 			(at 368.3 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10283,6 +10349,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / white"
+			(at 436.88 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "08bcf490-d42a-5f15-8b27-af6c8b0eff2b")
 		)
@@ -10830,6 +10907,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / none"
+			(at 495.3 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f76fa5f5-662d-58a1-9dbc-3ae0d861ff42")
 		)
@@ -11266,6 +11354,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 553.72 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "none / none"
 			(at 553.72 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -11722,6 +11821,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / none"
+			(at 612.14 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d13818d5-3f29-5e6e-aca8-29dde442d678")
 		)
@@ -12168,6 +12278,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / none"
+			(at 668.02 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "87a28e68-cf78-526d-9da3-83dc27018b3e")
 		)
@@ -12604,6 +12725,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 736.6 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / white"
 			(at 736.6 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -13252,6 +13384,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 795.02 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "none / none"
 			(at 795.02 116.84 0)
 			(hide yes)
 			(show_name no)

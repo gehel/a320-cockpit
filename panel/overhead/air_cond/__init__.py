@@ -6,7 +6,18 @@ and scaled to the panel's width: x = px * 310 / 820, y = (295 - py) * 310 / 820.
 The green synoptic (air ducts and flow arrows) is drawn with raised lines.
 """
 
-from panel.commons import Arc, Arrow, Component, KorrySwitch, Label, Line, Polyline, Potentiometer, RotarySelector
+from panel.commons import (
+    WHITE,
+    Arc,
+    Arrow,
+    Component,
+    KorrySwitch,
+    Label,
+    Line,
+    Polyline,
+    Potentiometer,
+    RotarySelector,
+)
 from panel.commons.controller import HOLE_SPAN
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
@@ -115,7 +126,7 @@ components: list[Component] = [
     *bleed('ENG 2 BLEED', PACK_2, 231.2, 257.7, 'ENG 2 BLEED'),
     # Bottom row
     KorrySwitch('ENG 1 BLEED', PACK_1, 20.8, legends=FAULT_OFF),
-    KorrySwitch('RAM AIR', RAM_AIR, 20.8, legends=(None, 'ON')),
+    KorrySwitch('RAM AIR', RAM_AIR, 20.8, legends=(None, ('ON', WHITE))),
     KorrySwitch('APU BLEED', APU_BLEED, 20.8, legends=('FAULT', 'ON')),
     RotarySelector('X BLEED', X_BLEED, 20.8, ['SHUT', 'AUTO', 'OPEN'], span=130),
     KorrySwitch('ENG 2 BLEED', PACK_2, 20.8, legends=FAULT_OFF),

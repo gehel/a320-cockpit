@@ -7304,6 +7304,17 @@
 				)
 			)
 		)
+		(property "LEDs" "amber / white"
+			(at 50.8 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "462bc1d6-9cb5-5d18-9791-123b6a7c318b")
 		)
@@ -7942,6 +7953,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 114.3 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "amber / white"
 			(at 114.3 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -8600,6 +8622,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / white"
+			(at 175.26 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "342d1d15-92e2-58ac-8d8a-9b488581284f")
 		)
@@ -9137,6 +9170,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 246.38 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "none / blue"
 			(at 246.38 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9694,6 +9738,17 @@
 				)
 			)
 		)
+		(property "LEDs" "none / blue"
+			(at 325.12 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "87854eaa-3332-5970-a931-7f0107903600")
 		)
@@ -10231,6 +10286,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 388.62 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LEDs" "none / none"
 			(at 388.62 116.84 0)
 			(hide yes)
 			(show_name no)

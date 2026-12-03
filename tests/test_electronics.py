@@ -3,7 +3,15 @@ from itertools import pairwise
 
 import pytest
 
-from panel.commons import FlipSwitch, KorrySwitch, Potentiometer, RotarySelector, SevenSegmentDisplay
+from panel.commons import (
+    RED,
+    WHITE,
+    FlipSwitch,
+    KorrySwitch,
+    Potentiometer,
+    RotarySelector,
+    SevenSegmentDisplay,
+)
 from panel.commons.electronics import (
     DISPLAY_SERIES,
     FOOTPRINTS,
@@ -12,6 +20,7 @@ from panel.commons.electronics import (
     Backlight,
     PanelCircuit,
     cable_blocks,
+    io_map,
     map_blocks,
     panel_circuit,
 )
@@ -213,6 +222,32 @@ def test_korry_lights_follow_the_legends() -> None:
     assert fire.nets == {'4': 'ENG_1_FIRE_PUSH', '3': 'GND', '1': 'ENG_1_FIRE_FIRE', '2': '+5VL'}
     assert test.nets == {'4': 'TEST_PUSH', '3': 'GND'}
     assert [(a.component, a.signal) for a in board.assignments if a.device == 'LED'] == [('ENG 1 FIRE', 'FIRE')]
+
+
+def test_korry_lights_say_their_colour() -> None:
+    """Each light takes its legend's usual colour, or its own: the board and the I/O map say which LED goes in."""
+    board = panel_circuit(
+        't',
+        'T',
+        [
+            KorrySwitch('X FEED', 0, 0, legends=('OPEN', ('ON', WHITE))),
+            KorrySwitch('SMOKE', 0, 0, legends=(('SMOKE', RED), None)),
+            KorrySwitch('TEST', 0, 0, legends=(None, None)),
+        ],
+    )
+    feed, smoke, test = _parts(board, 'a320:Korry_Switch')
+    assert feed.fields['LEDs'] == 'green / white'
+    assert feed.marks == (('GRN', 5.75, -5.0), ('WHT', 5.75, 5.08))
+    assert (smoke.fields['LEDs'], smoke.marks) == ('red / none', (('RED', 5.75, -5.0),))
+    assert (test.fields['LEDs'], test.marks) == ('none / none', ())
+    assert '| 1 | X FEED | ON | white |' in io_map(board)
+
+
+def test_a_light_needs_a_known_colour() -> None:
+    with pytest.raises(ValueError, match='what colour is BLINK'):
+        KorrySwitch('K', 0, 0, legends=('BLINK', None))
+    with pytest.raises(ValueError, match='ON is pink'):
+        KorrySwitch('K', 0, 0, legends=(None, ('ON', 'pink')))
 
 
 def test_display_lines_reach_every_chained_driver_through_one_resistor() -> None:

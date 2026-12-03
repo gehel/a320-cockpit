@@ -106,6 +106,9 @@ LED_OUTPUTS = ('5', '6', '7', '8', '9', '10', '11', '12')
 # Korry switch LEDs: upper and lower cathodes and anodes
 KORRY_CATHODES = ('1', '9')
 KORRY_ANODES = ('2', '10')
+# Where the board says which colour of LED goes in, beside each LED (footprint coordinates, y down), and how
+KORRY_COLOUR_MARKS = ((5.75, -5.0), (5.75, 5.08))
+COLOUR_CODES = {'red': 'RED', 'amber': 'AMB', 'green': 'GRN', 'blue': 'BLU', 'white': 'WHT'}
 # TLC5917 current: I = 15 * 1.25 V / R-EXT, about 12 mA with 1.6k
 REXT = '1.6k'
 # 7-segment displays: MAX7219 chips on their own lines of the input ribbon
@@ -196,6 +199,7 @@ class Assignment:
     number: int  # MobiFlight pin number within the device
     component: str
     signal: str  # contact or LED name
+    detail: str = ''  # an LED's colour
 
 
 @dataclass
@@ -231,10 +235,10 @@ def _contacts(component: Component) -> list[tuple[str, str]]:
     return []
 
 
-def _leds(component: Component) -> list[tuple[str, str]]:
-    """The (signal name, cathode pin) LEDs of a component."""
+def _leds(component: Component) -> list[tuple[str, str, str]]:
+    """The (signal name, cathode pin, colour) LEDs of a component."""
     if isinstance(component, KorrySwitch):
-        return [(legend, pin) for legend, pin in zip(component.legends, KORRY_CATHODES, strict=True) if legend]
+        return [(light[0], pin, light[1]) for light, pin in zip(component.lights, KORRY_CATHODES, strict=True) if light]
     return []
 
 
@@ -252,7 +256,7 @@ def panel_circuit(
     parts: list[Part] = []
     assignments: list[Assignment] = []
     inputs: list[tuple[str, str, str]] = []  # (net, component id, signal)
-    outputs: list[tuple[str, str, str]] = []
+    outputs: list[tuple[str, str, str, str]] = []  # (net, component id, signal, colour)
     pots: list[tuple[str, str]] = []  # (net, component id)
     contacts: dict[str, tuple[Part, str]] = {}  # each input net's switch, and the pin it's on
 
@@ -263,9 +267,9 @@ def panel_circuit(
         for signal, pin in _contacts(component):
             nets[pin] = net_name(component.id, signal)
             inputs.append((nets[pin], component.id, signal))
-        for signal, pin in _leds(component):
+        for signal, pin, colour in _leds(component):
             nets[pin] = net_name(component.id, signal)
-            outputs.append((nets[pin], component.id, signal))
+            outputs.append((nets[pin], component.id, signal, colour))
         if isinstance(component, FlipSwitch):
             nets['2'] = 'GND'
             kind = SWITCH_TYPES[component.positions, component.momentary]
@@ -294,7 +298,14 @@ def panel_circuit(
                     FOOTPRINTS['korry'],
                     nets,
                     'Korry switches',
+                    # The LEDs' colours, upper / lower, and on the board, beside each LED, which one goes in
+                    {'LEDs': ' / '.join(light[1] if light else 'none' for light in component.lights)},
                     position=(component.x, component.y),
+                    marks=tuple(
+                        (COLOUR_CODES[light[1]], *at)
+                        for light, at in zip(component.lights, KORRY_COLOUR_MARKS, strict=True)
+                        if light
+                    ),
                 )
             )
         elif isinstance(component, RotarySelector):
@@ -333,11 +344,11 @@ def panel_circuit(
             switch = parts[-1]
             contacts.update({switch.nets[pin]: (switch, pin) for _, pin in _contacts(component)})
 
-    if len({net for net, _, _ in inputs + outputs}) != len(inputs) + len(outputs):
+    if len({net for net, *_ in inputs + outputs}) != len(inputs) + len(outputs):
         raise ValueError('component ids collide once turned into net names')
 
     # Backlight: strings of LEDs from +12V to a driver output
-    backlight_outputs: list[tuple[str, str, str]] = []
+    backlight_outputs: list[tuple[str, str, str, str]] = []
     if backlight:
         per_string = backlight.leds_per_string
         if len(leds) % per_string:
@@ -359,7 +370,7 @@ def panel_circuit(
                     )
                 )
                 anode = cathode
-            backlight_outputs.append((f'BACKLIGHT_{string}', 'Backlight', f'string {string}'))
+            backlight_outputs.append((f'BACKLIGHT_{string}', 'Backlight', f'string {string}', ''))
 
     # Input shift registers
     chips = math.ceil(len(inputs) / 8)
@@ -416,7 +427,7 @@ def panel_circuit(
 
     # LED drivers: Korry LEDs first, then the backlight, each group with its own dimming line
     groups = [('ANNUN_OE', outputs), ('BACKLIGHT_OE', backlight_outputs)]
-    led_chain: list[tuple[str, list[tuple[str, str, str]]]] = []
+    led_chain: list[tuple[str, list[tuple[str, str, str, str]]]] = []
     for oe, group in groups:
         for start in range(0, len(group), 8):
             led_chain.append((oe, group[start : start + 8]))
@@ -436,9 +447,9 @@ def panel_circuit(
         }
         if module < len(led_chain) - 1:
             nets['14'] = f'LED_SERIAL_{module + 1}'
-        for bit, (net, component_id, signal) in enumerate(driven):
+        for bit, (net, component_id, signal, colour) in enumerate(driven):
             nets[LED_OUTPUTS[bit]] = net
-            assignments.append(Assignment('LED', 8 * module + bit, component_id, signal))
+            assignments.append(Assignment('LED', 8 * module + bit, component_id, signal, colour))
         parts.append(Part(ref, 'Driver_LED:TLC5917', 'TLC5917', FOOTPRINTS['dip16'], nets, 'LED drivers'))
         parts.append(
             Part(
@@ -749,10 +760,10 @@ def io_map(circuit: PanelCircuit) -> str:
             f'Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; {_modules(modules)} (TLC5917).',
             'Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).',
             '',
-            '| Output | Component | LED |',
-            '| ---: | --- | --- |',
+            '| Output | Component | LED | Colour |',
+            '| ---: | --- | --- | --- |',
         ]
-        lines += [f'| {a.number} | {a.component} | {a.signal} |' for a in by_device['LED']]
+        lines += [f'| {a.number} | {a.component} | {a.signal} | {a.detail} |' for a in by_device['LED']]
 
     if 'DISPLAY' in by_device:
         modules = sum(1 for part in circuit.parts if part.lib_id == 'Driver_LED:MAX7219')

@@ -11,7 +11,7 @@ global:
     - number: 181
     # KiBot checks the columns against the controller's fields only: these are the panels'
     - number: 62
-      regex: 'Invalid column name `(Type|Resistance)`'
+      regex: 'Invalid column name `(Type|Resistance|LEDs)`'
 
 filters:
   - name: labelled
@@ -53,7 +53,7 @@ outputs:
       format: HTML
       output: a320-cockpit-bom.%x
       pre_transform: unlabelled
-      group_fields: ['Part', 'Part Lib', 'Value', 'Footprint', 'Footprint Lib', 'Type', 'Resistance']
+      group_fields: ['Part', 'Part Lib', 'Value', 'Footprint', 'Footprint Lib', 'Type', 'Resistance', 'LEDs']
       # Fields that tell apart the parts of a group: each board's, each digit's, each selector's
       no_conflict: ['Config', 'Part', 'Panel', 'Digit', 'Positions']
       html:
@@ -67,6 +67,7 @@ outputs:
         - {field: Value, join: [{field: Hold, text_before: ', hold '}]}
         - {field: Type, comment: A toggle switch's positions}
         - {field: Resistance, comment: A potentiometer's}
+        - {field: LEDs, comment: "A Korry's LED colours, upper / lower: 3 mm LEDs, bought with the switch"}
         - Part
         - Description
         - Footprint
@@ -99,6 +100,7 @@ outputs:
         - {field: Value, join: [{field: Hold, text_before: ', hold '}]}
         - Type
         - Resistance
+        - LEDs
         - Part
         - Description
         - Footprint

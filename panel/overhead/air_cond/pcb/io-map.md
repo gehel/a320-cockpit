@@ -28,31 +28,31 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
 Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 4 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
-| Output | Component | LED |
-| ---: | --- | --- |
-| 0 | HOT AIR | FAULT |
-| 1 | HOT AIR | OFF |
-| 2 | PACK 1 | FAULT |
-| 3 | PACK 1 | OFF |
-| 4 | PACK 2 | FAULT |
-| 5 | PACK 2 | OFF |
-| 6 | ENG 1 BLEED | FAULT |
-| 7 | ENG 1 BLEED | OFF |
-| 8 | RAM AIR | ON |
-| 9 | APU BLEED | FAULT |
-| 10 | APU BLEED | ON |
-| 11 | ENG 2 BLEED | FAULT |
-| 12 | ENG 2 BLEED | OFF |
-| 16 | Backlight | string 0 |
-| 17 | Backlight | string 1 |
-| 18 | Backlight | string 2 |
-| 19 | Backlight | string 3 |
-| 20 | Backlight | string 4 |
-| 21 | Backlight | string 5 |
-| 22 | Backlight | string 6 |
-| 23 | Backlight | string 7 |
-| 24 | Backlight | string 8 |
-| 25 | Backlight | string 9 |
+| Output | Component | LED | Colour |
+| ---: | --- | --- | --- |
+| 0 | HOT AIR | FAULT | amber |
+| 1 | HOT AIR | OFF | white |
+| 2 | PACK 1 | FAULT | amber |
+| 3 | PACK 1 | OFF | white |
+| 4 | PACK 2 | FAULT | amber |
+| 5 | PACK 2 | OFF | white |
+| 6 | ENG 1 BLEED | FAULT | amber |
+| 7 | ENG 1 BLEED | OFF | white |
+| 8 | RAM AIR | ON | white |
+| 9 | APU BLEED | FAULT | amber |
+| 10 | APU BLEED | ON | blue |
+| 11 | ENG 2 BLEED | FAULT | amber |
+| 12 | ENG 2 BLEED | OFF | white |
+| 16 | Backlight | string 0 |  |
+| 17 | Backlight | string 1 |  |
+| 18 | Backlight | string 2 |  |
+| 19 | Backlight | string 3 |  |
+| 20 | Backlight | string 4 |  |
+| 21 | Backlight | string 5 |  |
+| 22 | Backlight | string 6 |  |
+| 23 | Backlight | string 7 |  |
+| 24 | Backlight | string 8 |  |
+| 25 | Backlight | string 9 |  |
 
 ## Analog inputs
 

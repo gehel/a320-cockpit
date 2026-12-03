@@ -30,32 +30,32 @@ Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
 Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 4 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
-| Output | Component | LED |
-| ---: | --- | --- |
-| 0 | ELAC 1 | FAULT |
-| 1 | ELAC 1 | OFF |
-| 2 | SEC 1 | FAULT |
-| 3 | SEC 1 | OFF |
-| 4 | FAC 1 | FAULT |
-| 5 | FAC 1 | OFF |
-| 6 | EVAC COMMAND | EVAC |
-| 7 | EVAC COMMAND | ON |
-| 8 | GEN 1 LINE | SMOKE |
-| 9 | GEN 1 LINE | OFF |
-| 10 | RAT & EMER GEN | FAULT |
-| 11 | GPWS TERR | FAULT |
-| 12 | GPWS TERR | OFF |
-| 13 | GPWS SYS | FAULT |
-| 14 | GPWS SYS | OFF |
-| 15 | G/S MODE | OFF |
-| 16 | FLAP MODE | OFF |
-| 17 | LDG FLAP 3 | ON |
-| 24 | Backlight | string 0 |
-| 25 | Backlight | string 1 |
-| 26 | Backlight | string 2 |
-| 27 | Backlight | string 3 |
-| 28 | Backlight | string 4 |
-| 29 | Backlight | string 5 |
+| Output | Component | LED | Colour |
+| ---: | --- | --- | --- |
+| 0 | ELAC 1 | FAULT | amber |
+| 1 | ELAC 1 | OFF | white |
+| 2 | SEC 1 | FAULT | amber |
+| 3 | SEC 1 | OFF | white |
+| 4 | FAC 1 | FAULT | amber |
+| 5 | FAC 1 | OFF | white |
+| 6 | EVAC COMMAND | EVAC | red |
+| 7 | EVAC COMMAND | ON | white |
+| 8 | GEN 1 LINE | SMOKE | amber |
+| 9 | GEN 1 LINE | OFF | white |
+| 10 | RAT & EMER GEN | FAULT | red |
+| 11 | GPWS TERR | FAULT | amber |
+| 12 | GPWS TERR | OFF | white |
+| 13 | GPWS SYS | FAULT | amber |
+| 14 | GPWS SYS | OFF | white |
+| 15 | G/S MODE | OFF | white |
+| 16 | FLAP MODE | OFF | white |
+| 17 | LDG FLAP 3 | ON | white |
+| 24 | Backlight | string 0 |  |
+| 25 | Backlight | string 1 |  |
+| 26 | Backlight | string 2 |  |
+| 27 | Backlight | string 3 |  |
+| 28 | Backlight | string 4 |  |
+| 29 | Backlight | string 5 |  |
 
 ## Cables
 
