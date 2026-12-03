@@ -157,7 +157,7 @@ def test_schematic_has_the_circuit_connectivity(panel: Panel) -> None:
 
 
 # The pinouts that don't fit beside their connector, left out: io-map.md has them
-MISSING_PINOUTS = {'panel.overhead.calls': {'J2 OUTPUTS CABLE', 'J3 POWER CABLE'}}
+MISSING_PINOUTS: dict[str, set[str]] = {}
 
 
 def test_cable_pinouts_are_printed_beside_their_connectors_clear_of_parts_and_pads(panel: Panel) -> None:

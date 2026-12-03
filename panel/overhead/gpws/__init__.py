@@ -1,50 +1,53 @@
-"""EVAC, EMER ELEC PWR, GPWS and RCDR: the middle of the overhead panel's left lane, stacked into one panel.
+"""FLT CTL, EVAC, EMER ELEC PWR and GPWS: the middle of the overhead panel's left lane, stacked into one panel.
 
-As in the A320, top to bottom. Laid out after the aviationhunt.com reference
-pictures (a320-evacuation-panel, a320-emergency-electric-power-panel,
-a320-gpws-control-panel, a320-voice-recorder-panel), on the side lanes' grid
-(see panel.overhead.side), with a little more room between the sections for
-the board's I/O map. The guarded pushbuttons are plain Korrys, and the
-round pushbuttons (HORN SHUT OFF, the tests, CVR ERASE) Korrys without lights.
+As in the MSFS overhead (msfs-overhead.png), top to bottom, on the side lanes'
+grid (see panel.overhead.side), with more room between the sections for the
+cables' pinouts on the board's back. The guarded pushbuttons are plain Korrys, and the
+round pushbutton (HORN SHUT OFF) a Korry without lights.
 """
 
 from panel.commons import Component, FlipSwitch, KorrySwitch, Line
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
-from panel.overhead.side import KORRY, ROW, WIDTH, columns, separator, title
+from panel.overhead.side import FLT_CTL, GRID, KORRY, ROW, WIDTH, columns, separator, title
 
 panel_x = WIDTH
-panel_y = 160
+panel_y = 172
 
 FAULT_OFF = ('FAULT', 'OFF')
 PLAIN = (None, None)
-SECTION = ROW + 2
-EVAC_TOP = panel_y
+SECTION = ROW + 5
+FLT_CTL_TOP = panel_y
+EVAC_TOP = FLT_CTL_TOP - SECTION
 EMER_ELEC_TOP = EVAC_TOP - SECTION - 8  # the toggle switch's labels take more room than a Korry's
 GPWS_TOP = EMER_ELEC_TOP - SECTION
-RCDR_TOP = GPWS_TOP - SECTION
 
-evac = columns(3)
-emer_elec = columns(4)
+evac = GRID[1:]
 gpws = columns(5)
-rcdr = columns(3)
 
 components: list[Component] = [
-    # EVAC
-    title('EVAC TITLE', 'EVAC', EVAC_TOP),
+    # FLT CTL, the captain's side: on the right, under the first officer's three last
+    title('FLT CTL TITLE', 'FLT CTL', FLT_CTL_TOP),
+    *[
+        KorrySwitch(computer, x, FLT_CTL_TOP - KORRY, text=computer, legends=FAULT_OFF)
+        for computer, x in zip(('ELAC 1', 'SEC 1', 'FAC 1'), FLT_CTL[1:], strict=True)
+    ],
+    separator('FLT CTL LINE', EVAC_TOP),
+    # EVAC, its name over HORN SHUT OFF
+    title('EVAC TITLE', 'EVAC', EVAC_TOP, x=evac[1]),
     KorrySwitch('EVAC COMMAND', evac[0], EVAC_TOP - 24, text='COMMAND', legends=('EVAC', 'ON')),
     KorrySwitch('HORN SHUT OFF', evac[1], EVAC_TOP - 24, text='HORN SHUT OFF', legends=PLAIN),
     FlipSwitch('CAPT & PURS', evac[2], EVAC_TOP - 24, text_top_2='CAPT & PURS', text_bottom='CAPT'),
     separator('EVAC LINE', EMER_ELEC_TOP),
     # EMER ELEC PWR
     title('EMER ELEC TITLE', 'EMER ELEC PWR', EMER_ELEC_TOP),
-    KorrySwitch('EMER GEN TEST', emer_elec[0], EMER_ELEC_TOP - KORRY, text='EMER GEN TEST', legends=PLAIN),
-    Line('EMER ELEC SEPARATOR', (49, EMER_ELEC_TOP - 30), (49, EMER_ELEC_TOP - 12)),
-    KorrySwitch('GEN 1 LINE', emer_elec[1], EMER_ELEC_TOP - KORRY, text='GEN 1 LINE', legends=('SMOKE', 'OFF')),
-    KorrySwitch('RAT & EMER GEN', emer_elec[2], EMER_ELEC_TOP - KORRY, text='RAT & EMER GEN', legends=('FAULT', None)),
+    KorrySwitch('EMER GEN TEST', GRID[0], EMER_ELEC_TOP - KORRY, text='EMER GEN TEST', legends=PLAIN),
+    Line('EMER ELEC SEPARATOR', (41, EMER_ELEC_TOP - 30), (41, EMER_ELEC_TOP - 12)),
+    KorrySwitch('GEN 1 LINE', GRID[1], EMER_ELEC_TOP - KORRY, text='GEN 1 LINE', legends=('SMOKE', 'OFF')),
+    KorrySwitch('RAT & EMER GEN', GRID[2], EMER_ELEC_TOP - KORRY, text='RAT & EMER GEN', legends=('FAULT', None)),
     KorrySwitch(
         'EMER ELEC MAN ON',
-        emer_elec[3],
+        GRID[3],
         EMER_ELEC_TOP - KORRY,
         text='MAN ON',
         text_right='AUTO',
@@ -60,25 +63,11 @@ components: list[Component] = [
     KorrySwitch('G/S MODE', gpws[2], GPWS_TOP - KORRY, text='G/S MODE', legends=(None, 'OFF')),
     KorrySwitch('FLAP MODE', gpws[3], GPWS_TOP - KORRY, text='FLAP MODE', legends=(None, 'OFF')),
     KorrySwitch('LDG FLAP 3', gpws[4], GPWS_TOP - KORRY, text='LDG FLAP 3', legends=(None, 'ON')),
-    separator('GPWS LINE', RCDR_TOP),
-    # RCDR
-    title('RCDR TITLE', 'RCDR', RCDR_TOP),
-    KorrySwitch(
-        'GND CTL',
-        rcdr[0],
-        RCDR_TOP - KORRY,
-        text='GND CTL',
-        text_right='AUTO',
-        text_right_direction='ttb',
-        legends=(None, 'ON'),
-    ),
-    KorrySwitch('CVR ERASE', rcdr[1], RCDR_TOP - KORRY, text='CVR ERASE', legends=PLAIN),
-    KorrySwitch('CVR TEST', rcdr[2], RCDR_TOP - KORRY, text='CVR TEST', legends=PLAIN),
 ]
 
 PANEL = Panel(
     project='a320-overhead-gpws',
-    title='A320 overhead EVAC, EMER ELEC PWR, GPWS and RCDR panel',
+    title='A320 overhead FLT CTL, EVAC, EMER ELEC PWR and GPWS panel',
     module=__name__,
     width=panel_x,
     height=panel_y,

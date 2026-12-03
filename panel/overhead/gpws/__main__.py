@@ -1,4 +1,4 @@
-"""Generate the overhead EVAC, EMER ELEC PWR, GPWS and RCDR panel: `python -m panel.overhead.gpws`."""
+"""Generate the overhead FLT CTL, EVAC, EMER ELEC PWR and GPWS panel: `python -m panel.overhead.gpws`."""
 
 from panel.overhead.gpws import PANEL
 
