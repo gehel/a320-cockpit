@@ -53,9 +53,10 @@ def korry(
     label: str | None,
     ly: float,
     momentary: bool = False,
+    guard: str | None = None,
 ):
     """A Korry switch, and its label at `ly` in the picture."""
-    parts: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends, momentary=momentary)]
+    parts: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends, momentary=momentary, guard=guard)]
     if label:
         parts.append(Label(f'{id} LABEL', *at(px, ly), text=label, size=2.5))
     return parts
@@ -97,17 +98,17 @@ components: list[Component] = [
     Line('ENG 2 SEPARATOR', fire(507, 15), fire(507, 170)),
     Label('ENG 1', *fire(177, 42), text='ENG 1', size=4),
     *korry(fire, 'ENG 1 AGENT 1', 62, 78, AGENT, 'AGENT 1', 37, momentary=True),
-    *korry(fire, 'ENG 1 FIRE', 177, 115, ('FIRE', None), None, 0),
+    *korry(fire, 'ENG 1 FIRE', 177, 115, ('FIRE', None), None, 0, guard='red'),
     *korry(fire, 'ENG 1 AGENT 2', 293, 78, AGENT, 'AGENT 2', 37, momentary=True),
     *test('ENG 1 TEST', 62, 143, 112),
     Label('APU', *fire(422, 18), text='APU', size=4),
-    *korry(fire, 'APU FIRE', 422, 75, ('FIRE', None), None, 0),
+    *korry(fire, 'APU FIRE', 422, 75, ('FIRE', None), None, 0, guard='red'),
     *korry(fire, 'APU AGENT', 370, 154, AGENT, None, 0, momentary=True),
     Label('APU AGENT LABEL', *fire(428, 168), text='AGENT', size=2.5),
     *test('APU TEST', 483, 154, 123),
     Label('ENG 2', *fire(663, 42), text='ENG 2', size=4),
     *korry(fire, 'ENG 2 AGENT 1', 542, 78, AGENT, 'AGENT 1', 37, momentary=True),
-    *korry(fire, 'ENG 2 FIRE', 663, 115, ('FIRE', None), None, 0),
+    *korry(fire, 'ENG 2 FIRE', 663, 115, ('FIRE', None), None, 0, guard='red'),
     *korry(fire, 'ENG 2 AGENT 2', 775, 78, AGENT, 'AGENT 2', 37, momentary=True),
     *test('ENG 2 TEST', 775, 143, 112),
     # HYD
@@ -118,11 +119,11 @@ components: list[Component] = [
     *korry(hyd, 'ENG 1 PUMP', 172, 135, FAULT_OFF, 'ENG 1 PUMP', 97),
     bracket(hyd, 'ENG 1 PUMP BRACKET', 138, 208, 90),
     *feed(hyd, 'GREEN', 173, 90, 31),
-    *korry(hyd, 'RAT MAN ON', 293, 145, PLAIN, 'RAT MAN ON', 67, momentary=True),
+    *korry(hyd, 'RAT MAN ON', 293, 145, PLAIN, 'RAT MAN ON', 67, momentary=True, guard='red'),
     Polyline('RAT MAN ON BRACKET', [hyd(338, 57), hyd(343, 57), hyd(343, 75), hyd(338, 75)]),
     Arrow('RAT MAN ON ARROW', hyd(343, 66), hyd(382, 66)),
     Line('RAT MAN ON LINE', hyd(382, 66), hyd(422, 66)),
-    *korry(hyd, 'BLUE ELEC PUMP', 425, 135, FAULT_OFF, 'ELEC PUMP', 86),
+    *korry(hyd, 'BLUE ELEC PUMP', 425, 135, FAULT_OFF, 'ELEC PUMP', 86, guard='clear'),
     bracket(hyd, 'BLUE ELEC PUMP BRACKET', 388, 455, 80),
     Label('BLUE ELEC PUMP AUTO', *hyd(462, 130), text='AUTO', size=2, direction='ttb'),
     *feed(hyd, 'BLUE', 422, 80, 31),

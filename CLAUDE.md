@@ -43,7 +43,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - `<project>.scad`: the whole faceplate, to preview; `print/`: its pieces, what gets printed.
 - `pcb/`: the KiCad project. The schematic, the board and `io-map.md` (the MobiFlight numbers and the cables' pinouts) are generated.
 
-`panel/overhead/side.py` holds the side lanes' width and grid, `center.py` the center lane's names down the sides. `panel/overhead/lanes.py` holds each lane's stack of panels, built and planned; `python -m panel.overhead` draws them to `overview.svg`.
+`panel/overhead/side.py` holds the side lanes' width and grid, `center.py` the center lane's names down the sides. `panel/overhead/lanes.py` holds each lane's stack of panels, built and planned; `python -m panel.overhead` draws them to `overview.svg`, and lists their controls in `controls.md` (`panel/commons/controls.py`): each one's kind, positions, guard and lights, and how many of each.
 
 `panel/commons/`:
 
@@ -53,6 +53,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - `layout.py`: its board layout and faceplate cuts;
 - `geometry.py`: `Box`;
 - `overview.py`: the lanes as SVG;
+- `controls.py`: their controls, as markdown;
 - `kicad/`: the schematic, board and project writers, the 3D models, the library vendoring and the routing (`route.py`);
 - `panels.scad`: the OpenSCAD modules and every physical dimension, with BOSL2 as a submodule pinned to a release tag;
 - `kicad-lib/`: the shared KiCad libraries;
@@ -115,7 +116,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - each display window has its digits behind it;
   - each selector's pin hole matches the switch's stop.
 
-`tests/schematic_nets.py` rebuilds connectivity from a written schematic's geometry, independently of the writer, to compare with the `Circuit`. Other tests check that the lanes, the overview, the controller and the 3D models are up to date.
+`tests/schematic_nets.py` rebuilds connectivity from a written schematic's geometry, independently of the writer, to compare with the `Circuit`. Other tests check that the lanes, the overview, the control list, the controller and the 3D models are up to date.
 
 ## Faceplates (`panel/commons/__init__.py`, `panels.scad`)
 
@@ -233,7 +234,7 @@ Packages under `panel.overhead`; their sizes are in `overview.svg`.
 
   Each panel stacks the A320's small panels as sections: a name, a row of controls on `side.GRID` (or `side.columns`), a line under it. The sections are as tall as the boards need to print their cables' pinouts.
 - **Stand-ins:**
-  - guarded pushbuttons are plain Korrys;
+  - guarded controls are plain Korrys and toggles, their `guard` (red, black or clear, as the screenshot shows it) only listed in `controls.md` so far;
   - CARGO SMOKE's guarded discharge controls (AGENT1, AGENT2) are momentary three-position toggles;
   - round pushbuttons (FIRE and CARGO SMOKE TEST, HORN SHUT OFF, CVR ERASE and TEST, CALLS, RAIN RPLNT) are `PushButton`s: tactile switches and printed plungers;
   - lights without a switch (ON BAT, …) are `KorryLight`s: Korrys whose push contact is unused.

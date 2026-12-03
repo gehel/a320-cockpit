@@ -35,13 +35,21 @@ components: list[Component] = [
     separator('FLT CTL LINE', EVAC_TOP),
     # EVAC, its name over HORN SHUT OFF
     title('EVAC TITLE', 'EVAC', EVAC_TOP, x=evac[1]),
-    KorrySwitch('EVAC COMMAND', evac[0], EVAC_TOP - 24, text='COMMAND', legends=('EVAC', ('ON', WHITE))),
+    KorrySwitch('EVAC COMMAND', evac[0], EVAC_TOP - 24, text='COMMAND', legends=('EVAC', ('ON', WHITE)), guard='clear'),
     PushButton('HORN SHUT OFF', evac[1], EVAC_TOP - 24, text='HORN SHUT OFF'),
     FlipSwitch('CAPT & PURS', evac[2], EVAC_TOP - 24, text_top_2='CAPT & PURS', text_bottom='CAPT'),
     separator('EVAC LINE', EMER_ELEC_TOP),
     # EMER ELEC PWR
     title('EMER ELEC TITLE', 'EMER ELEC PWR', EMER_ELEC_TOP),
-    KorrySwitch('EMER GEN TEST', GRID[0], EMER_ELEC_TOP - KORRY, text='EMER GEN TEST', legends=PLAIN, momentary=True),
+    KorrySwitch(
+        'EMER GEN TEST',
+        GRID[0],
+        EMER_ELEC_TOP - KORRY,
+        text='EMER GEN TEST',
+        legends=PLAIN,
+        momentary=True,
+        guard='black',
+    ),
     Line('EMER ELEC SEPARATOR', (41, EMER_ELEC_TOP - 30), (41, EMER_ELEC_TOP - 12)),
     KorrySwitch('GEN 1 LINE', GRID[1], EMER_ELEC_TOP - KORRY, text='GEN 1 LINE', legends=('SMOKE', 'OFF')),
     KorryLight('RAT & EMER GEN', GRID[2], EMER_ELEC_TOP - KORRY, text='RAT & EMER GEN', legends=(('FAULT', RED), None)),
@@ -54,6 +62,7 @@ components: list[Component] = [
         text_right_direction='ttb',
         legends=PLAIN,
         momentary=True,
+        guard='red',
     ),
     separator('EMER ELEC LINE', GPWS_TOP),
     # GPWS

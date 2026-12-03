@@ -12,7 +12,7 @@ TODO.md), and an estimated height: as many rows as the lights panel's, our
 densest, at its pitch. The blank plate the screenshot has under the 3rd RMP is
 left out.
 
-`python -m panel.overhead` draws them to overview.svg.
+`python -m panel.overhead` draws them to overview.svg, and lists their controls in controls.md.
 """
 
 from pathlib import Path
@@ -21,6 +21,7 @@ from panel.commons.overview import Overview, PlannedPanel, Section, Stack
 from panel.overhead import adirs, air_cond, calls, cargo_smoke, elec, fire_hyd_fuel, gpws, lights, side, ventilation
 
 OVERVIEW = Path(__file__).resolve().parent / 'overview.svg'
+CONTROLS = Path(__file__).resolve().parent / 'controls.md'
 
 LIGHTS_ROWS = 3  # the lights panel's rows of controls
 ROW_HEIGHT = lights.PANEL.height / LIGHTS_ROWS

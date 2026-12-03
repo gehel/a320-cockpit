@@ -71,7 +71,7 @@ components: list[Component] = [
     Potentiometer('LDG ELEV', 250, 100),
     Label('LDG ELEV LABEL', 250, 120, text='LDG ELEV'),
     *dial('LDG ELEV', 250, 100, LDG_ELEV_SCALE),
-    KorrySwitch('DITCHING', 280, 100, text='DITCHING', legends=(None, ('ON', WHITE))),
+    KorrySwitch('DITCHING', 280, 100, text='DITCHING', legends=(None, ('ON', WHITE)), guard='clear'),
     # Middle row (y=60)
     FlipSwitch(
         'STROBE',

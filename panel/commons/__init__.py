@@ -179,6 +179,9 @@ class Arc(Component):
 
 
 class PositionedComponent(Component, ABC):
+    # The colour of the guard over the control, if it has one: not modelled yet (TODO.md), but listed in controls.md
+    guard: str | None = None
+
     def __init__(self, id: str, x: float, y: float) -> None:
         super().__init__(id)
         self.x = x
@@ -229,6 +232,16 @@ def _light(id: str, legend: Legend) -> tuple[str, str]:
     return legend, LEGEND_COLOURS[legend]
 
 
+# A guard's colour, as the A320 has them: red over the emergency controls, black or clear over the others
+GUARDS = ('red', 'black', 'clear')
+
+
+def _guard(id: str, guard: str | None) -> str | None:
+    if guard is not None and guard not in GUARDS:
+        raise ValueError(f'{id}: a guard is {", ".join(GUARDS[:-1])} or {GUARDS[-1]}, not {guard}')
+    return guard
+
+
 class KorrySwitch(PositionedComponent):
     def __init__(
         self,
@@ -240,8 +253,10 @@ class KorrySwitch(PositionedComponent):
         text_right_direction: str | None = None,
         legends: tuple[Legend | None, Legend | None] = ('FAULT', 'OFF'),
         momentary: bool = False,
+        guard: str | None = None,
     ) -> None:
         super().__init__(id, x, y)
+        self.guard = _guard(id, guard)
         self.text = text
         self.text_right = text_right
         self.text_right_direction = text_right_direction
@@ -337,8 +352,10 @@ class FlipSwitch(PositionedComponent):
         text_right_direction: str | None = None,
         positions: int = 2,
         momentary: bool = False,
+        guard: str | None = None,
     ) -> None:
         super().__init__(id, x, y)
+        self.guard = _guard(id, guard)
         if positions not in (2, 3):
             raise ValueError(f'{id}: a toggle switch has 2 or 3 positions, not {positions}')
         self.text_top_1 = text_top_1

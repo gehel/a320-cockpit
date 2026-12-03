@@ -38,7 +38,7 @@ components: list[Component] = [
     separator('RCDR LINE', OXYGEN_TOP),
     # OXYGEN, its name over PASSENGER
     title('OXYGEN TITLE', 'OXYGEN', OXYGEN_TOP, x=GRID[2]),
-    KorrySwitch('HIGH ALT LANDING', GRID[0], OXYGEN_TOP - KORRY, text='LANDING', legends=(None, 'ON')),
+    KorrySwitch('HIGH ALT LANDING', GRID[0], OXYGEN_TOP - KORRY, text='LANDING', legends=(None, 'ON'), guard='red'),
     Label('HIGH ALT LANDING LABEL', GRID[0], OXYGEN_TOP - KORRY + 14.5, text='HIGH ALT'),
     KorrySwitch(
         'MASK MAN ON',
@@ -48,6 +48,7 @@ components: list[Component] = [
         text_right='AUTO',
         text_right_direction='ttb',
         legends=PLAIN,
+        guard='red',
         momentary=True,
     ),
     KorryLight('PASSENGER', GRID[2], OXYGEN_TOP - KORRY, text='PASSENGER', legends=('SYS ON', None)),
@@ -61,7 +62,13 @@ components: list[Component] = [
         for call, x in zip(('MECH', 'ALL', 'FWD', 'AFT'), calls, strict=False)
     ],
     KorrySwitch(
-        'CALLS EMER', calls[4], CALLS_TOP - KORRY, text='EMER', legends=('CALL', ('ON', WHITE)), momentary=True
+        'CALLS EMER',
+        calls[4],
+        CALLS_TOP - KORRY,
+        text='EMER',
+        legends=('CALL', ('ON', WHITE)),
+        momentary=True,
+        guard='clear',
     ),
     separator('CALLS LINE', WIPER_TOP),
     # The captain's RAIN RPLNT and WIPER

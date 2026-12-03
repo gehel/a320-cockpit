@@ -85,8 +85,9 @@ components: list[Component] = [
         text_right_down=AGENTS[1][0],
         positions=3,
         momentary=True,
+        guard='red',
     ),
-    FlipSwitch('CARGO AFT DISCH', SMOKE[2], SMOKE_ROWS[2], positions=3, momentary=True),
+    FlipSwitch('CARGO AFT DISCH', SMOKE[2], SMOKE_ROWS[2], positions=3, momentary=True, guard='red'),
     *[Label(f'CARGO AFT DISCH {agent}', SMOKE[2] - 17.5, SMOKE_ROWS[2] + dy, text=agent) for agent, dy in AGENTS],
 ]
 

@@ -40,7 +40,7 @@ components: list[Component] = [
     title('ENG TITLE', 'ENG', ENG_TOP),
     Line('ENG SEPARATOR', (WIDTH / 2, ENG_TOP - 9), (WIDTH / 2, ENG_TOP - 33)),
     *[
-        KorrySwitch(f'ENG {n} MAN START', x, ENG_TOP - KORRY, text=str(n), legends=(None, 'ON'))
+        KorrySwitch(f'ENG {n} MAN START', x, ENG_TOP - KORRY, text=str(n), legends=(None, 'ON'), guard='clear')
         for n, x in zip((1, 2), eng, strict=True)
     ],
     Label('MAN START', *MAN_START, text='MAN START'),
