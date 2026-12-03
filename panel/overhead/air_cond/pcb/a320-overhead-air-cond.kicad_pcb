@@ -5053,7 +5053,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5694,7 +5694,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6335,7 +6335,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6976,7 +6976,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7617,7 +7617,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8246,7 +8246,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8887,7 +8887,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

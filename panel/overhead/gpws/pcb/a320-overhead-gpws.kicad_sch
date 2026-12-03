@@ -2768,7 +2768,7 @@
 					)
 				)
 			)
-			(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7255,7 +7255,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 50.8 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -7925,7 +7925,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 111.76 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -8595,7 +8595,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 170.18 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -9265,7 +9265,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 238.76 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -9935,7 +9935,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 297.18 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -10403,7 +10403,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 370.84 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -11073,7 +11073,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 444.5 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -11642,7 +11642,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 505.46 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -12110,7 +12110,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 581.66 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -12780,7 +12780,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 650.24 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -13450,7 +13450,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 713.74 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -14019,7 +14019,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 779.78 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -14588,7 +14588,7 @@
 				)
 			)
 		)
-		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
 			(at 845.82 167.64 0)
 			(hide yes)
 			(show_name no)
