@@ -20,7 +20,7 @@ from panel.commons.controller import PROJECT as CONTROLLER
 from panel.commons.kicad.models import scad_settings
 from panel.commons.overview import Stack
 from panel.commons.panel import Panel
-from panel.overhead.lanes import CONTROLS, OVERHEAD, OVERVIEW
+from panel.overhead.lanes import CONTROLS, LEGENDS, OVERHEAD, OVERVIEW
 
 REPO = Path(__file__).resolve().parent.parent
 BUILD = REPO / 'build'
@@ -45,6 +45,8 @@ PRINTED_PARTS = {
     'korry-spacer': ('as it stands on the board', KorrySwitch),
     'pushbutton-cap': ('on its face', PushButton),
 }
+# The Korrys' legends, every panel's on one sheet
+LEGEND_SHEET = 'korry-legends.svg'
 
 
 class Missing(FileNotFoundError):
@@ -158,7 +160,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         "- `bom/`: every board's parts together: `a320-cockpit-bom.html` (and `.csv`) lists them, with their LED"
         ' colours and switch types, and `a320-cockpit-digikey.csv` orders those DigiKey sells, through its BOM'
         ' Manager.',
-        '- `printed-parts/`: the parts each Korry and each round pushbutton takes, whatever its panel.',
+        '- `printed-parts/`: the parts each Korry and each round pushbutton takes, whatever its panel, and'
+        f" `{LEGEND_SHEET}`, every Korry's legend on one A4 sheet, with which switch takes each.",
         '- `overhead/`: a folder for each panel, `controls.md`, how each control works, and `overview.svg`, the'
         ' lanes to scale.',
         '- `controller/`: the controller board, with `pin-map.md`, its cables to the panels, and `cables.csv`,'
@@ -190,8 +193,12 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         f'3. **Print** its faceplate pieces face up in grey, and change to white filament at {plate:g} mm for the'
         f' {markings:g} mm markings on top. Print the parts in `printed-parts/`, as many as all the panels take:',
         *[f' {item}' for item in parts],
+        '',
+        f'   Print `printed-parts/{LEGEND_SHEET}` at its actual size on transparency film, and cut the legends'
+        ' out: the sheet says how.',
         '4. **Assemble the board** with its `pcb/…-ibom.html`. The silkscreen marks each Korry LED with its'
-        ' colour (RED, AMB, GRN, BLU, WHT).',
+        " colour (RED, AMB, GRN, BLU, WHT). Glue each Korry's legend in its button's face, the upper legend"
+        " toward the top of the panel: the legend sheet's notes say which switch takes which.",
         "5. **Mount** the faceplate pieces on the board, on the standoffs, then the faceplate on its lane's rails.",
         '6. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
         ' after its `io-map.md`.',
@@ -211,6 +218,7 @@ def build_kit(kit: Path = KIT) -> None:
     for name in PRINTED_PARTS:
         for extension in FORMATS:
             _copy(BUILD / 'parts' / f'{name}.{extension}', kit / 'printed-parts' / f'{name}.{extension}')
+    _copy(LEGENDS, kit / 'printed-parts' / LEGEND_SHEET)
     for file in (CONTROLS, OVERVIEW):
         _copy(file, kit / 'overhead' / file.name)
     (kit / 'README.md').write_text(readme(panels, _commit()))

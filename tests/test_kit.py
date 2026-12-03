@@ -57,6 +57,7 @@ def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
     )
     for item in kit.hardware():
         assert f'   {item}' in readme
+    assert f'Print `printed-parts/{kit.LEGEND_SHEET}` at its actual size' in readme
     korrys = kit.counts(panel for _, panel in panels)['korry-button']
     assert f'  - `korry-button`: {korrys}, opaque, face up;' in readme
 

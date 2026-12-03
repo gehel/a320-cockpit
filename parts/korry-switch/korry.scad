@@ -3,7 +3,8 @@
 //
 // - The button is a solid block, on the switch's stem. Each LED reaches into its own hole in the
 //   button's bottom, counterbored for its flange at the end of the stroke, which widens into a
-//   window under its half of the legend: a transparent sheet, glued in the recess on its face. A
+//   window under its half of the legend: a transparent sheet, glued in the recess on its face
+//   (panel/overhead/legends.svg lays every Korry's out, to print on transparency film). A
 //   shoulder at its bottom stops against the faceplate's back, which holds it down on the switch.
 //   Print it opaque, face up: it needs no supports (the stem's socket and the LEDs' holes open on
 //   its bottom, the socket's roof is a short bridge).
@@ -77,6 +78,7 @@ led_hole_clearance = 0.2;  // around each LED and its flange, each side
 lead_in = 0.4;  // the chamfer around the holes in the button's bottom
 legend_rim = 0.4;  // the face's rim around the legend's recess
 legend_depth = 0.3;  // the recess: the transparent sheet and its glue
+legend_fit = 0.1;  // the sheet's play in its recess, across: legends.svg cuts it this much smaller
 
 /* [Housing] */
 housing_wall = 1.45;
@@ -202,7 +204,7 @@ module korry_button() {
 // The legend, a transparent sheet, in its recess
 module korry_legend() {
     color("#ffe", 0.5) translate([0, 0, legend_bottom])
-        linear_extrude(0.2) square(legend_size - [0.1, 0.1], center=true);
+        linear_extrude(0.2) square(legend_size - [1, 1] * legend_fit, center=true);
 }
 
 // The housing, on the board

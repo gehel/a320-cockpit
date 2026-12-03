@@ -1,0 +1,289 @@
+"""The Korrys' legends, on one A4 sheet to print on transparency film: `python -m panel.overhead` writes it.
+
+A Korry's button takes its legend in a recess on its face (parts/korry-switch/korry.scad): a square of film,
+black but for its upper and lower legends, which stay clear over the button's two windows. Only the letters light
+up, in the colour of the LED behind them; unlit, they show as dark as the button. The squares abut in one block,
+with cut marks around it on every line between them, so that each cut runs across the whole block. The Korrys
+with the same legends take the same square, side by side in the block: the notes under it say which switches
+take each.
+
+SVG in mm, at the paper's size. The text takes Arial's metrics, which Liberation Sans and Helvetica share, to fit
+the legends in their windows and wrap the notes.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Iterable
+from dataclasses import dataclass
+from html import escape
+
+from panel.commons import PANELS_SCAD, KorrySwitch
+from panel.commons.kicad.models import KORRY_SCAD, scad_settings
+from panel.commons.overview import Stack
+from panel.commons.panel import Panel
+
+PAGE = (210.0, 297.0)  # A4, portrait
+MARGIN = 12.0
+FONT = 'Liberation Sans, Arial, Helvetica, sans-serif'
+CAP_HEIGHT = 0.716  # Arial's capitals, in its font size
+TITLE = "A320 cockpit: the Korrys' legends"
+
+_SCAD = scad_settings(PANELS_SCAD, KORRY_SCAD)
+# The button's face, through the faceplate's hole; the square that fits its recess, inside the rim; and the two
+# windows under it, either side of the divider, as korry.scad makes them
+BUTTON = (
+    _SCAD['korry_width'] + _SCAD['tolerance'] - 2 * _SCAD['button_clearance'],
+    _SCAD['korry_heigth'] + _SCAD['tolerance'] - 2 * _SCAD['button_clearance'],
+)
+RECESS = (BUTTON[0] - 2 * _SCAD['legend_rim'], BUTTON[1] - 2 * _SCAD['legend_rim'])
+PIECE = (RECESS[0] - _SCAD['legend_fit'], RECESS[1] - _SCAD['legend_fit'])
+WINDOW = (BUTTON[0] - 2 * _SCAD['button_wall'], BUTTON[1] / 2 - _SCAD['button_wall'] - _SCAD['button_divider'] / 2)
+WINDOW_OFFSET = _SCAD['button_divider'] / 2 + WINDOW[1] / 2  # each window's center, above and below the square's
+
+LEGEND_SIZE = 3.2  # a legend's font size, unless it is too long for its window
+LEGEND_MARGIN = 0.6  # each side of a legend, in its window
+MARK = 5.0  # the cut marks' length
+MARK_GAP = 1.5  # between the block and its cut marks
+SCALE_BAR = 50.0
+TEXT = 2.5  # the instructions' font size
+NOTE = 2.2  # the notes'
+LINE = 1.3  # line height, in font sizes
+
+
+def _widths(table: str) -> dict[str, float]:
+    return {chr(32 + i): int(width) / 1000 for i, width in enumerate(table.split())}
+
+
+# Arial's advance widths, in its font size, of the printable ASCII characters from the space on
+_REGULAR = _widths(
+    '278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 '
+    '556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 '
+    '722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 '
+    '500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'
+)
+_BOLD = _widths(
+    '278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 '
+    '556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 '
+    '722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 '
+    '556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'
+)
+_OTHER = {'—': 1.0}  # and anything else as wide as an M
+
+
+def text_width(text: str, size: float, bold: bool = False) -> float:
+    widths = _BOLD if bold else _REGULAR
+    return size * sum(widths.get(char, _OTHER.get(char, 0.833)) for char in text)
+
+
+@dataclass(frozen=True)
+class Legend:
+    """A square of film: its upper and lower legends (None leaves a half black), and the switches that take it."""
+
+    texts: tuple[str | None, str | None]
+    switches: tuple[tuple[str, str], ...]  # (panel, switch), the panel as its folder in the kit
+
+    @property
+    def name(self) -> str:
+        return 'blank' if self.texts == (None, None) else ' / '.join(text or '—' for text in self.texts)
+
+
+def legends(stacks: Iterable[Stack]) -> list[Legend]:
+    """Each square the built panels' Korrys take, the most taken first, the blank ones last."""
+    switches: dict[tuple[str | None, str | None], list[tuple[str, str]]] = {}
+    for stack in stacks:
+        for section in stack.sections:
+            for panel in section.panels:
+                if not isinstance(panel, Panel):
+                    continue
+                name = panel.directory.name.replace('_', '-')
+                for component in panel.components:
+                    if isinstance(component, KorrySwitch):
+                        switches.setdefault(component.legends, []).append((name, component.id))
+    found = [Legend(texts, tuple(taken)) for texts, taken in switches.items()]
+    return sorted(found, key=lambda legend: (legend.texts == (None, None), -len(legend.switches)))
+
+
+def legend_size(text: str) -> float:
+    """A legend's font size: LEGEND_SIZE, or as large as its window takes it."""
+    return min(LEGEND_SIZE, (WINDOW[0] - 2 * LEGEND_MARGIN) / text_width(text, 1, bold=True))
+
+
+def _n(value: float) -> str:
+    return f'{round(value, 3):g}'
+
+
+def _text(x: float, y: float, content: str, size: float, extra: str = '') -> str:
+    return f'<text x="{_n(x)}" y="{_n(y)}" font-size="{_n(size)}"{extra}>{content}</text>'
+
+
+def _line(x1: float, y1: float, x2: float, y2: float, width: float = 0.2, colour: str = 'black') -> str:
+    return (
+        f'<line x1="{_n(x1)}" y1="{_n(y1)}" x2="{_n(x2)}" y2="{_n(y2)}" stroke="{colour}" stroke-width="{_n(width)}"/>'
+    )
+
+
+# A run of text, bold or not; a word, made of runs, that a line never breaks
+Run = tuple[str, bool]
+Word = list[Run]
+
+
+def _wrap(words: list[Word], size: float, width: float) -> list[list[Word]]:
+    space = text_width(' ', size)
+    lines: list[list[Word]] = [[]]
+    used = 0.0
+    for word in words:
+        needed = sum(text_width(text, size, bold) for text, bold in word)
+        if lines[-1] and used + space + needed > width:
+            lines.append([])
+            used = 0.0
+        used += (space if lines[-1] else 0.0) + needed
+        lines[-1].append(word)
+    return lines
+
+
+def _runs(line: list[Word]) -> str:
+    """A line's words, spaced, its bold runs in tspans."""
+    runs: list[Run] = []
+    for index, word in enumerate(line):
+        for position, (text, bold) in enumerate(word):
+            text = (' ' if index and not position else '') + text
+            if runs and runs[-1][1] == bold:
+                runs[-1] = (runs[-1][0] + text, bold)
+            else:
+                runs.append((text, bold))
+    return ''.join(f'<tspan font-weight="bold">{escape(text)}</tspan>' if bold else escape(text) for text, bold in runs)
+
+
+def _paragraph(text: str, x: float, y: float, size: float, width: float) -> tuple[list[str], float]:
+    """A paragraph wrapped to `width`, its first baseline at `y`: its elements, and the next baseline."""
+    lines = _wrap([[(word, False)] for word in text.split()], size, width)
+    elements = [_text(x, y + index * size * LINE, _runs(line), size) for index, line in enumerate(lines)]
+    return elements, y + len(lines) * size * LINE
+
+
+def _piece(legend: Legend, x: float, y: float) -> list[str]:
+    """A square, its top-left corner at (x, y): black, its legends clear, each centered in its window."""
+    out = [f'<rect x="{_n(x)}" y="{_n(y)}" width="{_n(PIECE[0])}" height="{_n(PIECE[1])}" fill="black"/>']
+    middle = (x + PIECE[0] / 2, y + PIECE[1] / 2)
+    for text, side in zip(legend.texts, (-1, 1), strict=True):
+        if text:
+            size = legend_size(text)
+            baseline = middle[1] + side * WINDOW_OFFSET + size * CAP_HEIGHT / 2
+            out.append(
+                _text(middle[0], baseline, escape(text), size, ' font-weight="bold" text-anchor="middle" fill="white"')
+            )
+    return out
+
+
+def _block(legends: list[Legend], top: float) -> tuple[list[str], float]:
+    """Every square, the legends' side by side, in a block centered across the page, its cut marks around it.
+
+    Between the squares, a thin clear line: on its square's edge, over the button's rim, where nothing shows
+    through. Returns the elements, and the bottom of the cut marks below the block.
+    """
+    pieces = [legend for legend in legends for _ in legend.switches]
+    reach = MARK_GAP + MARK
+    columns = int((PAGE[0] - 2 * MARGIN - 2 * reach) // PIECE[0])
+    rows = math.ceil(len(pieces) / columns)
+    left, top = (PAGE[0] - columns * PIECE[0]) / 2, top + reach
+    right, bottom = left + columns * PIECE[0], top + rows * PIECE[1]
+    out: list[str] = []
+    for index, legend in enumerate(pieces):
+        out += _piece(legend, left + index % columns * PIECE[0], top + index // columns * PIECE[1])
+    xs = [left + column * PIECE[0] for column in range(columns + 1)]
+    ys = [top + row * PIECE[1] for row in range(rows + 1)]
+    out += [_line(x, top, x, bottom, 0.15, 'white') for x in xs[1:-1]]
+    out += [_line(left, y, right, y, 0.15, 'white') for y in ys[1:-1]]
+    for x in xs:
+        out += [_line(x, top - reach, x, top - MARK_GAP), _line(x, bottom + MARK_GAP, x, bottom + reach)]
+    for y in ys:
+        out += [_line(left - reach, y, left - MARK_GAP, y), _line(right + MARK_GAP, y, right + reach, y)]
+    return out, bottom + reach
+
+
+def _notes(legends: list[Legend], y: float) -> tuple[list[str], float]:
+    """Each square, how many, and the switches that take it by panel: the elements, and the next baseline."""
+    width = PAGE[0] - 2 * MARGIN
+    name = max(text_width(legend.name, NOTE, bold=True) for legend in legends) + 2
+    count = text_width('00', NOTE) + 2
+    out: list[str] = []
+    for legend in legends:
+        panels: dict[str, list[str]] = {}
+        for panel, switch in legend.switches:
+            panels.setdefault(panel, []).append(switch)
+        words: list[Word] = []
+        for index, (panel, switches) in enumerate(panels.items()):
+            end = ';' if index < len(panels) - 1 else ''
+            for position, switch in enumerate(switches):
+                text = switch + (',' if position < len(switches) - 1 else end)
+                words.append([(f'{panel}:', True), (f' {text}', False)] if not position else [(text, False)])
+        lines = _wrap(words, NOTE, width - name - count)
+        out += [
+            _text(MARGIN, y, escape(legend.name), NOTE, ' font-weight="bold"'),
+            _text(MARGIN + name + count - 2, y, str(len(legend.switches)), NOTE, ' text-anchor="end"'),
+        ]
+        out += [
+            _text(MARGIN + name + count, y + index * NOTE * LINE, _runs(line), NOTE) for index, line in enumerate(lines)
+        ]
+        y += len(lines) * NOTE * LINE + 0.6
+    return out, y
+
+
+def sheet(legends: list[Legend]) -> str:
+    """The sheet: what to do with it, the block of squares, and which switches take each square."""
+    width = PAGE[0] - 2 * MARGIN
+    korrys = sum(len(legend.switches) for legend in legends)
+    out = [_text(MARGIN, MARGIN + 4, escape(TITLE), 5, ' font-weight="bold"')]
+    # The scale bar, top right
+    bar = (PAGE[0] - MARGIN - SCALE_BAR, MARGIN + 1.5)
+    out += [
+        _line(bar[0], bar[1], bar[0] + SCALE_BAR, bar[1], 0.3),
+        _line(bar[0], bar[1] - 1, bar[0], bar[1] + 1, 0.3),
+        _line(bar[0] + SCALE_BAR, bar[1] - 1, bar[0] + SCALE_BAR, bar[1] + 1, 0.3),
+        _text(bar[0] + SCALE_BAR / 2, bar[1] + 3.5, f'{SCALE_BAR:g} mm', NOTE, ' text-anchor="middle"'),
+    ]
+    y = MARGIN + 11
+    fit = _SCAD['legend_fit']
+    for paragraph in (
+        f"{korrys} squares of film, one for each Korry's button: print the sheet at its actual size (100 %, not"
+        ' fit to the page), on transparency film for your printer, as black as it prints. The bar above is'
+        f' {SCALE_BAR:g} mm long. If light shows through the black, print it twice, and stack the two squares.',
+        'Cut along the marks, each cut across the whole block, a steel rule on the marks either side: a square is'
+        f" {PIECE[0]:g} by {PIECE[1]:g} mm, {fit:g} mm smaller than its button's recess. The thin clear lines in"
+        " the black fall on the squares' edges, over the button's rim.",
+        "Glue each square in its button's recess, its upper legend toward the top of the panel. The letters stay"
+        ' clear: the LED behind each lights it in its colour. The squares with the same legends are the same.',
+    ):
+        elements, y = _paragraph(paragraph, MARGIN, y, TEXT, width)
+        out += elements
+        y += 1
+    elements, y = _block(legends, y - TEXT)
+    out += elements
+    y += 6
+    out.append(_text(MARGIN, y, f'Which switches take each square: {len(legends)} kinds', 3, ' font-weight="bold"'))
+    elements, y = _notes(legends, y + 4.5)
+    out += elements
+    if y - NOTE * LINE > PAGE[1] - MARGIN:
+        raise ValueError(f'the legends take {y - NOTE * LINE:.0f} mm, more than an A4 sheet')
+    out.append(
+        _text(
+            MARGIN,
+            PAGE[1] - MARGIN / 2,
+            "Generated by python -m panel.overhead from the panels' descriptions: don't edit it.",
+            1.8,
+            ' fill="#666"',
+        )
+    )
+    return (
+        '\n'.join(
+            [
+                f'<svg xmlns="http://www.w3.org/2000/svg" width="{_n(PAGE[0])}mm" height="{_n(PAGE[1])}mm"'
+                f' viewBox="0 0 {_n(PAGE[0])} {_n(PAGE[1])}" font-family="{FONT}">',
+                f'<title>{escape(TITLE)}</title>',
+                *out,
+                '</svg>',
+            ]
+        )
+        + '\n'
+    )
