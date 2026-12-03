@@ -4,10 +4,13 @@ As in the A320, the forward overhead has three lanes side by side: the center
 one, and a narrower one each side (see panel.overhead.side), each top to
 bottom. The aft overhead's panels go above the center lane, on its rails.
 
-The built panels are the described ones. The others are planned: what each of
-their rows of controls will hold, counted on the aviationhunt.com reference
-pages (see TODO.md), and an estimated height: as many rows as the lights
-panel's, our densest, at its pitch.
+The lanes hold the panels of the MSFS overhead (msfs-overhead.png), in its
+order. The built panels are the described ones. The others are planned: what
+each of their rows of controls will hold, counted on the screenshot or, for the
+aft overhead it doesn't show, on the aviationhunt.com reference pages (see
+TODO.md), and an estimated height: as many rows as the lights panel's, our
+densest, at its pitch. The blank plate the screenshot has under the 3rd RMP is
+left out.
 
 `python -m panel.overhead` draws them to overview.svg.
 """
@@ -49,7 +52,16 @@ CENTER = Stack(
                 planned('ELT, CKPT DOOR, DATA LOADING', ['ELT, CKPT DOOR, DATA LOADING'], 9, CENTER_WIDTH),
             ),
         ),
-        Section('Forward overhead', (fire_hyd_fuel.PANEL, elec.PANEL, air_cond.PANEL, lights.PANEL)),
+        Section(
+            'Forward overhead',
+            (
+                planned('CKPT DOOR BK UP', ['CKPT DOOR BK UP (NORM, BK UP, OFF), CTL'], 2, CENTER_WIDTH),
+                fire_hyd_fuel.PANEL,
+                elec.PANEL,
+                air_cond.PANEL,
+                lights.PANEL,
+            ),
+        ),
     ),
     aligned=1,
 )
@@ -68,6 +80,16 @@ RIGHT = Stack(
                         'reception knobs, VOR to ADF',
                     ],
                     25,
+                    side.WIDTH,
+                ),
+                planned(
+                    '3rd RMP',
+                    [
+                        'ACTIVE and STBY/CRS displays, transfer key',
+                        'VHF 1 to 3, HF 1, HF 2 and AM keys, SEL light, tuning knob',
+                        'NAV, VOR, LS, GLS, ADF and BFO keys, ON/OFF switch',
+                    ],
+                    18,
                     side.WIDTH,
                 ),
                 cargo_smoke.PANEL,

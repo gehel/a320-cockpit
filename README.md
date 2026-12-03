@@ -10,7 +10,7 @@ The overhead panel's forward lanes are described: their faceplates, schematics a
 
 - The center lane has four panels: FIRE, HYD and FUEL stacked; ELEC; AIR COND; and the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS).
 - The side lanes, narrower, have the rest of the forward overhead in five panels. On the left: COCKPIT DOOR VIDEO and ADIRS; FLT CTL, EVAC, EMER ELEC PWR and GPWS; RCDR, OXYGEN, CALLS, RAIN RPLNT and WIPER. On the right: FLT CTL, CARGO HEAT and CARGO SMOKE; VENTILATION, ENG MAN START, WIPER and RAIN RPLNT.
-- The aft overhead and the 3rd audio control panel are planned, their sizes only estimated so far. `TODO.md` lists what's left.
+- The CKPT DOOR BK UP panel above FIRE, the 3rd audio control and radio management panels, and the aft overhead are planned, their sizes only estimated so far. `TODO.md` lists what's left.
 
 Each lane's faceplates (330 mm wide in the center, 170 mm on each side) screw onto two 1515 aluminium profiles, one down each side:
 

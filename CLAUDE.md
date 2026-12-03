@@ -233,7 +233,8 @@ Packages under `panel.overhead`; their sizes are in `overview.svg`.
 
   Not modeled: the guards, the large FIRE pushbuttons and the round TEST pushbuttons.
 - **Planned** in `lanes.py`, each estimated from its rows by `planned(title, rows, controls, width)`:
-  - the 3rd audio control panel, at the top of the right lane;
+  - CKPT DOOR BK UP, at the top of the center lane, above FIRE;
+  - the 3rd audio control and radio management panels, at the top of the right lane (the screenshot's blank plate under them is left out: a planned panel has controls);
   - the aft overhead (MAINT; ELT, CKPT DOOR, DATA LOADING), above the center lane.
 
   To build one, describe it and replace its `planned` with its `PANEL`. Tests check each panel is in one lane, and that the overview is up to date. The circuit breaker panels are left out.
