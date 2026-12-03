@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1219.44" height="988.8" viewBox="0 0 1016.2 824">
+<svg xmlns="http://www.w3.org/2000/svg" width="1181.16" height="988.8" viewBox="0 0 984.3 824">
 <!-- Generated from the panels' descriptions by python -m panel.overhead: do not edit. -->
 <defs><pattern id="planned" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#e37400" stroke-width="1" stroke-opacity="0.35"/></pattern></defs>
-<rect width="1016.2" height="824" fill="white"/>
+<rect width="984.3" height="824" fill="white"/>
 <text x="15" y="24" font-size="9" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">A320 overhead: the panels on their rails, lane by lane</text>
 <text x="15" y="33" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">To scale. Each lane is a stack of panels on its own two rails (15 x 15 mm aluminium profiles); a faceplate is its panel as drawn, and a 10 mm strip down each side over its rail.</text>
 <g transform="translate(15 43)"><rect width="14" height="8" rx="1" fill="#5f6368"/></g>
@@ -558,114 +558,144 @@
 <text x="628" y="236.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">10   170 x ~130 mm (est.)</text>
 <rect x="609" y="359" width="170" height="196" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
 
-<rect x="647.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="673.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="699.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="725.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="634.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="660.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="686.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="712.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="738.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="645.45" y="449.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="677.45" y="449.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="725.45" y="449.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="673.45" y="487.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="699.45" y="487.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="641.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="671.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="701.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="731.45" y="373.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
 
+<rect x="703.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="737.45" y="411.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<circle cx="664" cy="537" r="5.2" fill="#e8eaed"/><circle cx="673.5" cy="537" r="1.65" fill="#e8eaed"/>
 
-<rect x="716.45" y="529.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="635" cy="546.6" r="1.7" fill="#e8eaed"/>
-<circle cx="753" cy="546.6" r="1.7" fill="#e8eaed"/>
-<circle cx="635" cy="460.8" r="1.7" fill="#e8eaed"/>
-<circle cx="753" cy="460.8" r="1.7" fill="#e8eaed"/>
-<circle cx="635" cy="375" r="1.7" fill="#e8eaed"/>
-<circle cx="753" cy="375" r="1.7" fill="#e8eaed"/>
+<circle cx="728" cy="453" r="3.55" fill="#e8eaed"/>
+
+
+<rect x="641.45" y="483.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="686.45" y="483.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="731.45" y="483.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="686.45" y="508.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="686.45" y="533.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="649" cy="541" r="6.05" fill="#e8eaed"/>
+<circle cx="739" cy="541" r="6.05" fill="#e8eaed"/>
+
+
+<circle cx="635" cy="525" r="1.7" fill="#e8eaed"/>
+<circle cx="753" cy="525" r="1.7" fill="#e8eaed"/>
+<circle cx="635" cy="461" r="1.7" fill="#e8eaed"/>
+<circle cx="753" cy="461" r="1.7" fill="#e8eaed"/>
+<circle cx="635" cy="401" r="1.7" fill="#e8eaed"/>
+<circle cx="753" cy="401" r="1.7" fill="#e8eaed"/>
 <circle cx="616.5" cy="547.5" r="1.7" fill="#1a73e8"/>
 <circle cx="616.5" cy="457" r="1.7" fill="#1a73e8"/>
 <circle cx="616.5" cy="366.5" r="1.7" fill="#1a73e8"/>
 <circle cx="771.5" cy="547.5" r="1.7" fill="#1a73e8"/>
 <circle cx="771.5" cy="457" r="1.7" fill="#1a73e8"/>
 <circle cx="771.5" cy="366.5" r="1.7" fill="#1a73e8"/>
-<rect x="630" y="370" width="128" height="181.59" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="630" y="370" width="128" height="182" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
 <rect x="626" y="361" width="50.75" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="628" y="366.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">11   170 x 196 mm</text>
-<rect x="609" y="229" width="15" height="326" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="764" y="229" width="15" height="326" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<text x="609" y="563" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">196 mm built, ~326 mm with the planned panels</text>
+<rect x="609" y="555" width="170" height="120" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+
+<rect x="635.45" y="569.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="669.45" y="569.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+<rect x="737.45" y="569.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+
+
+<rect x="635.45" y="607.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="669.45" y="607.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+
+
+
+
+<circle cx="664" cy="657" r="5.2" fill="#e8eaed"/><circle cx="673.5" cy="657" r="1.65" fill="#e8eaed"/>
+
+<rect x="703.45" y="649.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="635" cy="666.6" r="1.7" fill="#e8eaed"/>
+<circle cx="753" cy="666.6" r="1.7" fill="#e8eaed"/>
+<circle cx="659" cy="571" r="1.7" fill="#e8eaed"/>
+<circle cx="753" cy="597" r="1.7" fill="#e8eaed"/>
+<circle cx="616.5" cy="667.5" r="1.7" fill="#1a73e8"/>
+<circle cx="616.5" cy="562.5" r="1.7" fill="#1a73e8"/>
+<circle cx="771.5" cy="667.5" r="1.7" fill="#1a73e8"/>
+<circle cx="771.5" cy="562.5" r="1.7" fill="#1a73e8"/>
+<rect x="630" y="566" width="128" height="105.59" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="626" y="557" width="50.75" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="628" y="562.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">12   170 x 120 mm</text>
+<rect x="609" y="229" width="15" height="446" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="764" y="229" width="15" height="446" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<text x="609" y="683" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">316 mm built, ~446 mm with the planned panels</text>
 <text x="609" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">#</text>
 <text x="624.8" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Panel</text>
-<text x="832" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Lane</text>
-<text x="873.9" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Faceplate (mm)</text>
-<text x="924.5" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Status</text>
-<line x1="609" y1="85.5" x2="1001.2" y2="85.5" stroke="#999" stroke-width="0.4"/>
+<text x="800.1" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Lane</text>
+<text x="842" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Faceplate (mm)</text>
+<text x="892.6" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Status</text>
+<line x1="609" y1="85.5" x2="969.3" y2="85.5" stroke="#999" stroke-width="0.4"/>
 <text x="609" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">1</text>
 <text x="624.8" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead COCKPIT DOOR VIDEO and ADIRS panel</text>
-<text x="832" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
-<text x="873.9" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 187</text>
-<text x="924.5" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="800.1" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
+<text x="842" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 187</text>
+<text x="892.6" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
 <text x="609" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">2</text>
 <text x="624.8" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FLT CTL, EVAC, EMER ELEC PWR and GPWS panel</text>
-<text x="832" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
-<text x="873.9" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 172</text>
-<text x="924.5" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="800.1" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
+<text x="842" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 172</text>
+<text x="892.6" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
 <text x="609" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">3</text>
 <text x="624.8" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead RCDR, OXYGEN, CALLS and WIPER panel</text>
-<text x="832" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
-<text x="873.9" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 164</text>
-<text x="924.5" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="800.1" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
+<text x="842" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 164</text>
+<text x="892.6" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
 <text x="609" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">4</text>
 <text x="624.8" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">MAINT</text>
-<text x="832" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
-<text x="873.9" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~87</text>
-<text x="924.5" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="800.1" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
+<text x="842" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~87</text>
+<text x="892.6" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
 <text x="609" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">5</text>
 <text x="624.8" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">ELT, CKPT DOOR, DATA LOADING</text>
-<text x="832" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
-<text x="873.9" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~43</text>
-<text x="924.5" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="800.1" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
+<text x="842" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~43</text>
+<text x="892.6" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
 <text x="609" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">6</text>
 <text x="624.8" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FIRE, HYD and FUEL panel</text>
-<text x="832" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="873.9" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 203</text>
-<text x="924.5" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="800.1" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="842" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 203</text>
+<text x="892.6" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
 <text x="609" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">7</text>
 <text x="624.8" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead ELEC panel</text>
-<text x="832" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="873.9" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 99</text>
-<text x="924.5" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="800.1" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="842" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 99</text>
+<text x="892.6" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
 <text x="609" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">8</text>
 <text x="624.8" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead AIR COND panel</text>
-<text x="832" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="873.9" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 112</text>
-<text x="924.5" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="800.1" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="842" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 112</text>
+<text x="892.6" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
 <text x="609" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">9</text>
 <text x="624.8" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead lights panel</text>
-<text x="832" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="873.9" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 130</text>
-<text x="924.5" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="800.1" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="842" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 130</text>
+<text x="892.6" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
 <text x="609" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">10</text>
 <text x="624.8" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">3rd ACP</text>
-<text x="832" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Right lane</text>
-<text x="873.9" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">170 x ~130</text>
-<text x="924.5" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="800.1" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Right lane</text>
+<text x="842" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">170 x ~130</text>
+<text x="892.6" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
 <text x="609" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">11</text>
-<text x="624.8" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FLT CTL, CARGO SMOKE, VENTILATION, ENG and WIPER panel</text>
-<text x="832" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Right lane</text>
-<text x="873.9" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 196</text>
-<text x="924.5" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="624.8" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FLT CTL, CARGO HEAT and CARGO SMOKE panel</text>
+<text x="800.1" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Right lane</text>
+<text x="842" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 196</text>
+<text x="892.6" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="609" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">12</text>
+<text x="624.8" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead VENTILATION, ENG and WIPER panel</text>
+<text x="800.1" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Right lane</text>
+<text x="842" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 120</text>
+<text x="892.6" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
 <text x="15" y="795" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Planned heights are estimates, from the lights panel: each row of controls as tall as one of its 3 (130 mm). A panel takes its own size once it is described.</text>
 <text x="15" y="802" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">The forward overhead&#x27;s lanes line up at its top; the aft overhead&#x27;s panels go above the center lane, on its rails. Not counted: the circuit breaker panels (CB PNL).</text>
 </svg>

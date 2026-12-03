@@ -82,6 +82,7 @@ outputs:
         - {file: panel/overhead/gpws/pcb/a320-overhead-gpws.kicad_sch, name: gpws, ref_id: 'gpws:'}
         - {file: panel/overhead/calls/pcb/a320-overhead-calls.kicad_sch, name: calls, ref_id: 'calls:'}
         - {file: panel/overhead/cargo_smoke/pcb/a320-overhead-cargo-smoke.kicad_sch, name: cargo-smoke, ref_id: 'cargo-smoke:'}
+        - {file: panel/overhead/ventilation/pcb/a320-overhead-ventilation.kicad_sch, name: ventilation, ref_id: 'ventilation:'}
         # The cables from the controller to the panels, written with the controller
         - {file: panel/commons/controller/pcb/cables.csv, name: cables, ref_id: 'cables:'}
 

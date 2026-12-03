@@ -1,91 +1,88 @@
-"""FLT CTL, CARGO SMOKE, VENTILATION, ENG and WIPER: the overhead panel's right lane, stacked into one panel.
+"""FLT CTL, CARGO HEAT and CARGO SMOKE: the middle of the overhead panel's right lane, stacked into one panel.
 
-As in the A320, top to bottom (the 3rd audio control panel above it is still
-to do), the first officer's WIPER and RAIN RPLNT side by side. Laid out after
-the aviationhunt.com reference pictures (a320-flight-control-panel,
-a320-cargo-smoke-panel, a320-ventilation-control-panel,
-a320-engine-manual-start-panel, a320-wiper-panel), on the side lanes' grid
-(see panel.overhead.side), with a little more room between the sections for
-the board's I/O map. The guarded pushbuttons are plain Korrys, the TEST
-pushbutton a Korry without lights, and the SMOKE lights Korrys.
+As in the MSFS overhead (msfs-overhead.png), top to bottom, under the 3rd
+audio control and radio management panels (still to do), on the side lanes'
+grid (see panel.overhead.side), with a little more room between the sections
+for the board's I/O map.
+
+CARGO HEAT has its controls on its right half, past a line: HOT AIR, AFT ISOL
+VALVE and, under them, the AFT compartment's temperature knob. CARGO SMOKE is
+the two-agent one: the compartments' SMOKE lights, the TEST pushbutton between
+them, the agents' DISCH lights down the middle, and low on each side the
+compartment's guarded discharge control, AGENT1 or AGENT2. The TEST pushbutton
+is a Korry without lights, the lights Korrys, and the discharge controls
+momentary three-position toggles: up for AGENT1, down for AGENT2.
 """
 
-from panel.commons import Component, KorrySwitch, Label, Line, Polyline, RotarySelector
+from panel.commons import Component, FlipSwitch, KorrySwitch, Label, Line, Polyline, Potentiometer
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
-from panel.overhead.side import KORRY, ROW, WIDTH, columns, separator, title
+from panel.overhead.side import FLT_CTL, GRID, KORRY, ROW, WIDTH, separator, title
 
 panel_x = WIDTH
 panel_y = 196
 
 FAULT_OFF = ('FAULT', 'OFF')
-FAULT_OVRD = ('FAULT', 'OVRD')
 PLAIN = (None, None)
 SECTION = ROW + 2  # a little more room than the grid's, for the board's I/O map
 FLT_CTL_TOP = panel_y
-CARGO_SMOKE_TOP = FLT_CTL_TOP - SECTION
-VENTILATION_TOP = CARGO_SMOKE_TOP - SECTION
-ENG_TOP = VENTILATION_TOP - SECTION
-WIPER_TOP = ENG_TOP - SECTION
-WIPER_ROW = WIPER_TOP - 26  # the selector's position labels take more room than a Korry's
+CARGO_HEAT_TOP = FLT_CTL_TOP - SECTION
+CARGO_SMOKE_TOP = CARGO_HEAT_TOP - 72  # the AFT knob under the Korrys
 
-cargo = columns(5)
-eng = columns(2)
-MAN_START = ENG_TOP - KORRY + 11.5  # MAN START, between the engines' numbers
+# CARGO HEAT: the AFT knob between HOT AIR and AFT ISOL VALVE, its name boxed over it
+AFT = (GRID[2] + GRID[3]) / 2
+AFT_KNOB = CARGO_HEAT_TOP - 56
+AFT_BOX = CARGO_HEAT_TOP - 40
+# CARGO SMOKE: FWD, the middle and AFT; three rows down the middle
+SMOKE = (30, WIDTH / 2, 120)
+SMOKE_ROWS = (CARGO_SMOKE_TOP - KORRY, CARGO_SMOKE_TOP - 47, CARGO_SMOKE_TOP - 72)
+AGENTS = (('AGENT1', 8), ('AGENT2', -8))  # beside each discharge control, up and down: as its labels on the right
 
 components: list[Component] = [
     # FLT CTL, the first officer's side
     title('FLT CTL TITLE', 'FLT CTL', FLT_CTL_TOP),
     *[
         KorrySwitch(computer, x, FLT_CTL_TOP - KORRY, text=computer, legends=FAULT_OFF)
-        for computer, x in zip(('ELAC 2', 'SEC 2', 'SEC 3', 'FAC 2'), columns(4), strict=True)
+        for computer, x in zip(('ELAC 2', 'SEC 2', 'SEC 3', 'FAC 2'), FLT_CTL, strict=True)
     ],
-    separator('FLT CTL LINE', CARGO_SMOKE_TOP),
-    # CARGO SMOKE: the agent's discharge pushbuttons each side, the compartments' lights and the test between
+    separator('FLT CTL LINE', CARGO_HEAT_TOP),
+    # CARGO HEAT: its name over the line, the controls right of it
+    title('CARGO HEAT TITLE', 'CARGO HEAT', CARGO_HEAT_TOP),
+    Line('CARGO HEAT SEPARATOR', (WIDTH / 2, CARGO_HEAT_TOP - 9), (WIDTH / 2, CARGO_SMOKE_TOP + 4)),
+    KorrySwitch('CARGO HOT AIR', GRID[2], CARGO_HEAT_TOP - KORRY, text='HOT AIR', legends=FAULT_OFF),
+    KorrySwitch('AFT ISOL VALVE', GRID[3], CARGO_HEAT_TOP - KORRY, text='AFT ISOL VALVE', legends=FAULT_OFF),
+    Polyline(
+        'AFT BOX',
+        [(AFT - 6, AFT_BOX - 3), (AFT + 6, AFT_BOX - 3), (AFT + 6, AFT_BOX + 3), (AFT - 6, AFT_BOX + 3)],
+        closed=True,
+    ),
+    Label('AFT BOX LABEL', AFT, AFT_BOX, text='AFT', size=2.5),
+    Line('AFT INDEX', (AFT, AFT_BOX - 3), (AFT, AFT_KNOB + 9)),
+    Potentiometer('CARGO HEAT AFT', AFT, AFT_KNOB, text_bottom_left='COLD', text_bottom_right='HOT'),
+    separator('CARGO HEAT LINE', CARGO_SMOKE_TOP),
+    # CARGO SMOKE
     title('CARGO SMOKE TITLE', 'CARGO SMOKE', CARGO_SMOKE_TOP),
-    KorrySwitch('CARGO DISCH FWD', cargo[0], CARGO_SMOKE_TOP - KORRY, text='DISCH', legends=PLAIN),
-    KorrySwitch('CARGO SMOKE FWD', cargo[1], CARGO_SMOKE_TOP - KORRY, text='FWD', legends=('SMOKE', 'DISCH')),
-    KorrySwitch('CARGO SMOKE TEST', cargo[2], CARGO_SMOKE_TOP - KORRY, text='TEST', legends=PLAIN),
-    KorrySwitch('CARGO SMOKE AFT', cargo[3], CARGO_SMOKE_TOP - KORRY, text='AFT', legends=('SMOKE', 'DISCH')),
-    KorrySwitch('CARGO DISCH AFT', cargo[4], CARGO_SMOKE_TOP - KORRY, text='DISCH', legends=PLAIN),
-    separator('CARGO SMOKE LINE', VENTILATION_TOP),
-    # VENTILATION
-    title('VENTILATION TITLE', 'VENTILATION', VENTILATION_TOP),
-    *[
-        KorrySwitch(
-            fan,
-            x,
-            VENTILATION_TOP - KORRY,
-            text=fan,
-            text_right='AUTO',
-            text_right_direction='ttb',
-            legends=FAULT_OVRD,
-        )
-        for fan, x in (('BLOWER', 34), ('EXTRACT', 66))
-    ],
-    Line('VENTILATION SEPARATOR', (92, VENTILATION_TOP - 30), (92, VENTILATION_TOP - 12)),
-    KorrySwitch('CAB FANS', 114, VENTILATION_TOP - KORRY, text='CAB FANS', legends=(None, 'OFF')),
-    separator('VENTILATION LINE', ENG_TOP),
-    # ENG MAN START
-    title('ENG TITLE', 'ENG', ENG_TOP),
-    *[
-        KorrySwitch(f'ENG {n} MAN START', x, ENG_TOP - KORRY, text=str(n), legends=(None, 'ON'))
-        for n, x in zip((1, 2), eng, strict=True)
-    ],
-    Label('MAN START', WIDTH / 2, MAN_START, text='MAN START'),
-    Polyline('MAN START 1', [(eng[0] - 12, MAN_START - 2.5), (eng[0] - 12, MAN_START), (eng[0] - 3, MAN_START)]),
-    Polyline('MAN START 2', [(eng[1] + 3, MAN_START), (eng[1] + 12, MAN_START), (eng[1] + 12, MAN_START - 2.5)]),
-    separator('ENG LINE', WIPER_TOP),
-    # The first officer's WIPER and RAIN RPLNT
-    title('WIPER TITLE', 'WIPER', WIPER_TOP, x=45),
-    RotarySelector('F/O WIPER', 45, WIPER_ROW, ['OFF', 'SLOW', 'FAST']),
-    title('RAIN RPLNT TITLE', 'RAIN RPLNT', WIPER_TOP, x=105),
-    KorrySwitch('F/O RAIN RPLNT', 105, WIPER_ROW, legends=PLAIN),
+    KorrySwitch('CARGO SMOKE FWD', SMOKE[0], SMOKE_ROWS[0], text='FWD', legends=('SMOKE', None)),
+    KorrySwitch('CARGO SMOKE TEST', SMOKE[1], SMOKE_ROWS[0], text='TEST', legends=PLAIN),
+    KorrySwitch('CARGO SMOKE AFT', SMOKE[2], SMOKE_ROWS[0], text='AFT', legends=('SMOKE', None)),
+    KorrySwitch('CARGO AGENT 1 DISCH', SMOKE[1], SMOKE_ROWS[1], legends=('DISCH', None)),
+    KorrySwitch('CARGO AGENT 2 DISCH', SMOKE[1], SMOKE_ROWS[2], legends=('DISCH', None)),
+    FlipSwitch(
+        'CARGO FWD DISCH',
+        SMOKE[0],
+        SMOKE_ROWS[2],
+        text_right_up=AGENTS[0][0],
+        text_right_down=AGENTS[1][0],
+        positions=3,
+        momentary=True,
+    ),
+    FlipSwitch('CARGO AFT DISCH', SMOKE[2], SMOKE_ROWS[2], positions=3, momentary=True),
+    *[Label(f'CARGO AFT DISCH {agent}', SMOKE[2] - 17.5, SMOKE_ROWS[2] + dy, text=agent) for agent, dy in AGENTS],
 ]
 
 PANEL = Panel(
     project='a320-overhead-cargo-smoke',
-    title='A320 overhead FLT CTL, CARGO SMOKE, VENTILATION, ENG and WIPER panel',
+    title='A320 overhead FLT CTL, CARGO HEAT and CARGO SMOKE panel',
     module=__name__,
     width=panel_x,
     height=panel_y,

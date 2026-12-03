@@ -15,7 +15,7 @@ panel's, our densest, at its pitch.
 from pathlib import Path
 
 from panel.commons.overview import Overview, PlannedPanel, Section, Stack
-from panel.overhead import adirs, air_cond, calls, cargo_smoke, elec, fire_hyd_fuel, gpws, lights, side
+from panel.overhead import adirs, air_cond, calls, cargo_smoke, elec, fire_hyd_fuel, gpws, lights, side, ventilation
 
 OVERVIEW = Path(__file__).resolve().parent / 'overview.svg'
 
@@ -71,6 +71,7 @@ RIGHT = Stack(
                     side.WIDTH,
                 ),
                 cargo_smoke.PANEL,
+                ventilation.PANEL,
             ),
         ),
     ),

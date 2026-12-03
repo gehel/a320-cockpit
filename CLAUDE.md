@@ -222,11 +222,12 @@ Packages under `panel.overhead`; their sizes are in `overview.svg`.
   Their layouts follow the aviationhunt.com reference pictures (linked from `TODO.md`), scaled to 310 mm by an `at(px, py)` function. The synoptics, vertical names, and boxed and bracketed labels are copied from the pictures. Our Korrys are smaller than the real ones, so labels sit at the pictures' positions.
 - **Side lanes**, drawn 150 mm wide (`side.WIDTH`, the narrowest that takes five Korrys 26 mm apart):
   - left: `adirs` (COCKPIT DOOR VIDEO, ADIRS, a blank strip), `gpws` (FLT CTL, EVAC, EMER ELEC PWR, GPWS), `calls` (RCDR, OXYGEN, CALLS; RAIN RPLNT, WIPER);
-  - right: `cargo_smoke` (FLT CTL, CARGO SMOKE, VENTILATION, ENG MAN START; WIPER, RAIN RPLNT).
+  - right: `cargo_smoke` (FLT CTL, CARGO HEAT, CARGO SMOKE), `ventilation` (VENTILATION, ENG MAN START; WIPER, RAIN RPLNT).
 
   Each panel stacks the A320's small panels as sections: a name, a row of controls on `side.GRID` (or `side.columns`), a line under it. The sections are as tall as the boards need to print their cables' pinouts.
 - **Stand-ins:**
   - guarded pushbuttons are plain Korrys;
+  - CARGO SMOKE's guarded discharge controls (AGENT1, AGENT2) are momentary three-position toggles;
   - round pushbuttons (tests, CVR ERASE, CALLS, RAIN RPLNT) are Korrys without lights;
   - lights without a switch (ON BAT, …) are Korrys whose push contact is unused.
 
