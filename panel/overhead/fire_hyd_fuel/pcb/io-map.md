@@ -6,34 +6,36 @@ are in the controller board pin map.
 ## Input shift register A
 
 Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 4 modules (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | ENG 1 AGENT 1 | PUSH |
-| 1 | ENG 1 FIRE | PUSH |
-| 2 | ENG 1 AGENT 2 | PUSH |
-| 3 | ENG 1 TEST | PUSH |
-| 4 | APU FIRE | PUSH |
-| 5 | APU AGENT | PUSH |
-| 6 | APU TEST | PUSH |
-| 7 | ENG 2 AGENT 1 | PUSH |
-| 8 | ENG 2 FIRE | PUSH |
-| 9 | ENG 2 AGENT 2 | PUSH |
-| 10 | ENG 2 TEST | PUSH |
-| 11 | ENG 1 PUMP | PUSH |
-| 12 | RAT MAN ON | PUSH |
-| 13 | BLUE ELEC PUMP | PUSH |
-| 14 | PTU | PUSH |
-| 15 | ENG 2 PUMP | PUSH |
-| 16 | YELLOW ELEC PUMP | PUSH |
-| 17 | X FEED | PUSH |
-| 18 | L TK PUMP 1 | PUSH |
-| 19 | L TK PUMP 2 | PUSH |
-| 20 | CTR TK L XFR | PUSH |
-| 21 | MODE SEL | PUSH |
-| 22 | CTR TK R XFR | PUSH |
-| 23 | R TK PUMP 1 | PUSH |
-| 24 | R TK PUMP 2 | PUSH |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | ENG 1 AGENT 1 | PUSH | momentary |
+| 1 | ENG 1 FIRE | PUSH | latching |
+| 2 | ENG 1 AGENT 2 | PUSH | momentary |
+| 3 | ENG 1 TEST | PUSH | momentary |
+| 4 | APU FIRE | PUSH | latching |
+| 5 | APU AGENT | PUSH | momentary |
+| 6 | APU TEST | PUSH | momentary |
+| 7 | ENG 2 AGENT 1 | PUSH | momentary |
+| 8 | ENG 2 FIRE | PUSH | latching |
+| 9 | ENG 2 AGENT 2 | PUSH | momentary |
+| 10 | ENG 2 TEST | PUSH | momentary |
+| 11 | ENG 1 PUMP | PUSH | latching |
+| 12 | RAT MAN ON | PUSH | momentary |
+| 13 | BLUE ELEC PUMP | PUSH | latching |
+| 14 | PTU | PUSH | latching |
+| 15 | ENG 2 PUMP | PUSH | latching |
+| 16 | YELLOW ELEC PUMP | PUSH | latching |
+| 17 | X FEED | PUSH | latching |
+| 18 | L TK PUMP 1 | PUSH | latching |
+| 19 | L TK PUMP 2 | PUSH | latching |
+| 20 | CTR TK L XFR | PUSH | latching |
+| 21 | MODE SEL | PUSH | latching |
+| 22 | CTR TK R XFR | PUSH | latching |
+| 23 | R TK PUMP 1 | PUSH | latching |
+| 24 | R TK PUMP 2 | PUSH | latching |
 
 ## Output shift register
 

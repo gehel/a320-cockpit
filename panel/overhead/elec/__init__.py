@@ -34,9 +34,16 @@ def at(px: float, py: float) -> tuple[float, float]:
     return round(px * SCALE, 1), round((269 - py) * SCALE, 1)
 
 
-def korry(id: str, px: float, py: float, legends: tuple[str | None, str | None], label: str | None = None) -> list:
+def korry(
+    id: str,
+    px: float,
+    py: float,
+    legends: tuple[str | None, str | None],
+    label: str | None = None,
+    momentary: bool = False,
+) -> list:
     """A Korry switch, and its label where the picture prints it, 38 px above."""
-    switch: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends)]
+    switch: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends, momentary=momentary)]
     if label:
         switch.append(Label(f'{id} LABEL', *at(px, py - 38), text=label, size=2.5))
     return switch
@@ -71,7 +78,7 @@ components: list[Component] = [
     *korry('COMMERCIAL', 90, 52, (None, 'OFF'), 'COMMERCIAL'),
     *korry('GALY & CAB', 90, 132, FAULT_OFF, 'GALY & CAB'),
     Label('GALY & CAB AUTO', *at(128, 130), text='AUTO', size=2, direction='ttb'),
-    *korry('IDG 1', 90, 215, ('FAULT', None), 'IDG 1'),
+    *korry('IDG 1', 90, 215, ('FAULT', None), 'IDG 1', momentary=True),
     # Batteries
     SevenSegmentDisplay('BAT 1 VOLTAGE', *at(275, 55), digits=3, text='BAT 1', unit='V'),
     *korry('BAT 1', 362, 55, FAULT_OFF, '1'),
@@ -97,11 +104,11 @@ components: list[Component] = [
     Line('IDG 1 TO GEN 1', at(90 + KORRY, 213), at(168 - KORRY, 213)),
     *korry('APU GEN', 317, 212, FAULT_OFF, 'APU GEN'),
     Polyline('APU GEN TO BUS TIE', [at(317 + KORRY, 210), at(400, 210), at(400, 172 + KORRY)]),
-    *korry('EXT PWR', 524, 213, ('AVAIL', 'ON'), 'EXT PWR'),
+    *korry('EXT PWR', 524, 213, ('AVAIL', 'ON'), 'EXT PWR', momentary=True),
     Polyline('EXT PWR TO BUS TIE', [at(524 - KORRY, 210), at(440, 210), at(440, 172 + KORRY)]),
     *korry('GEN 2', 663, 212, FAULT_OFF, 'GEN 2'),
     Line('GEN 2 TO IDG 2', at(663 + KORRY, 213), at(749 - KORRY, 213)),
-    *korry('IDG 2', 749, 215, ('FAULT', None), 'IDG 2'),
+    *korry('IDG 2', 749, 215, ('FAULT', None), 'IDG 2', momentary=True),
 ]
 
 PANEL = Panel(

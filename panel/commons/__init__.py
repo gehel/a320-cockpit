@@ -236,11 +236,15 @@ class KorrySwitch(PositionedComponent):
         text_right: str | None = None,
         text_right_direction: str | None = None,
         legends: tuple[Legend | None, Legend | None] = ('FAULT', 'OFF'),
+        momentary: bool = False,
     ) -> None:
         super().__init__(id, x, y)
         self.text = text
         self.text_right = text_right
         self.text_right_direction = text_right_direction
+        # Electrical: an alternate-action pushbutton, which stays in when pushed until pushed again (a self-locking
+        # switch), or a momentary one, out again when released, as the A320's
+        self.momentary = momentary
         # Electrical: the upper and lower lights, named after their legends, and their colours; None for an unlit half
         upper, lower = (_light(id, legend) if legend else None for legend in legends)
         self.lights = (upper, lower)
@@ -271,6 +275,23 @@ class KorrySwitch(PositionedComponent):
             else _text(right_x, 0, self.text_right, halign='left', valign='center')
         )
         return [Box.around(0, 0, outline), *_text(0, above, self.text), *right]
+
+
+class KorryLight(KorrySwitch):
+    """A light without a switch, as ON BAT: a Korry whose push contact is wired, but unused."""
+
+    def __init__(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        text: str | None = None,
+        text_right: str | None = None,
+        text_right_direction: str | None = None,
+        legends: tuple[Legend | None, Legend | None] = ('FAULT', None),
+    ) -> None:
+        # A momentary switch: its button stays out
+        super().__init__(id, x, y, text, text_right, text_right_direction, legends, momentary=True)
 
 
 class FlipSwitch(PositionedComponent):

@@ -6,18 +6,20 @@ are in the controller board pin map.
 ## Input shift register A
 
 Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | BLOWER | PUSH |
-| 1 | EXTRACT | PUSH |
-| 2 | CAB FANS | PUSH |
-| 3 | ENG 1 MAN START | PUSH |
-| 4 | ENG 2 MAN START | PUSH |
-| 5 | F/O WIPER | OFF |
-| 6 | F/O WIPER | SLOW |
-| 7 | F/O WIPER | FAST |
-| 8 | F/O RAIN RPLNT | PUSH |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | BLOWER | PUSH | latching |
+| 1 | EXTRACT | PUSH | latching |
+| 2 | CAB FANS | PUSH | latching |
+| 3 | ENG 1 MAN START | PUSH | latching |
+| 4 | ENG 2 MAN START | PUSH | latching |
+| 5 | F/O WIPER | OFF | latching |
+| 6 | F/O WIPER | SLOW | latching |
+| 7 | F/O WIPER | FAST | latching |
+| 8 | F/O RAIN RPLNT | PUSH | momentary |
 
 ## Output shift register
 

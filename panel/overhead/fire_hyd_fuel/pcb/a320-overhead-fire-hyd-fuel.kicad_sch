@@ -6477,6 +6477,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 58.42 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "white / amber"
 			(at 58.42 116.84 0)
 			(hide yes)
@@ -7136,6 +7147,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 132.08 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "red / none"
 			(at 132.08 116.84 0)
 			(hide yes)
@@ -7684,6 +7706,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 205.74 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "momentary"
 			(at 205.74 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -8353,6 +8386,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 266.7 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 266.7 116.84 0)
 			(hide yes)
@@ -8800,6 +8844,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 335.28 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "latching"
 			(at 335.28 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9358,6 +9413,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 401.32 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "momentary"
 			(at 401.32 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10027,6 +10093,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 459.74 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 459.74 116.84 0)
 			(hide yes)
@@ -10474,6 +10551,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 530.86 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "momentary"
 			(at 530.86 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -11143,6 +11231,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 604.52 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "red / none"
 			(at 604.52 116.84 0)
 			(hide yes)
@@ -11691,6 +11790,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 678.18 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "momentary"
 			(at 678.18 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -12360,6 +12470,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 739.14 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 739.14 116.84 0)
 			(hide yes)
@@ -12807,6 +12928,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 810.26 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "latching"
 			(at 810.26 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -13476,6 +13608,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 868.68 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 868.68 116.84 0)
 			(hide yes)
@@ -13923,6 +14066,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 944.88 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "latching"
 			(at 944.88 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -14592,6 +14746,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 1010.92 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "amber / white"
 			(at 1010.92 116.84 0)
 			(hide yes)
@@ -15241,6 +15406,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 1074.42 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "latching"
 			(at 1074.42 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -15910,6 +16086,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 60.96 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "amber / blue"
 			(at 60.96 170.18 0)
 			(hide yes)
@@ -16559,6 +16746,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 132.08 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "latching"
 			(at 132.08 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -17228,6 +17426,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 200.66 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "amber / white"
 			(at 200.66 170.18 0)
 			(hide yes)
@@ -17877,6 +18086,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 274.32 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "latching"
 			(at 274.32 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -18546,6 +18766,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 347.98 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "amber / white"
 			(at 347.98 170.18 0)
 			(hide yes)
@@ -19195,6 +19426,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 419.1 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "latching"
 			(at 419.1 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -19864,6 +20106,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 490.22 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "amber / white"
 			(at 490.22 170.18 0)
 			(hide yes)
@@ -20523,6 +20776,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 563.88 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "amber / white"
 			(at 563.88 170.18 0)
 			(hide yes)
@@ -21172,6 +21436,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 637.54 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "latching"
 			(at 637.54 170.18 0)
 			(hide yes)
 			(show_name no)

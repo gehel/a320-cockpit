@@ -30,7 +30,15 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-from panel.commons import Component, FlipSwitch, KorrySwitch, Potentiometer, RotarySelector, SevenSegmentDisplay
+from panel.commons import (
+    Component,
+    FlipSwitch,
+    KorryLight,
+    KorrySwitch,
+    Potentiometer,
+    RotarySelector,
+    SevenSegmentDisplay,
+)
 from panel.commons.geometry import Point
 from panel.commons.kicad.schematic import Circuit, Part
 
@@ -199,7 +207,7 @@ class Assignment:
     number: int  # MobiFlight pin number within the device
     component: str
     signal: str  # contact or LED name
-    detail: str = ''  # an LED's colour
+    detail: str = ''  # an input's action (latching, momentary or unused), an LED's colour
 
 
 @dataclass
@@ -235,6 +243,15 @@ def _contacts(component: Component) -> list[tuple[str, str]]:
     return []
 
 
+def _action(component: Component) -> str:
+    """Whether a switch's inputs stay on, as a toggle's or selector's position or a latched Korry, or not."""
+    if isinstance(component, KorryLight):
+        return 'unused'
+    if isinstance(component, (FlipSwitch, KorrySwitch)) and component.momentary:
+        return 'momentary'
+    return 'latching'
+
+
 def _leds(component: Component) -> list[tuple[str, str, str]]:
     """The (signal name, cathode pin, colour) LEDs of a component."""
     if isinstance(component, KorrySwitch):
@@ -255,7 +272,7 @@ def panel_circuit(
     refs = _Refs()
     parts: list[Part] = []
     assignments: list[Assignment] = []
-    inputs: list[tuple[str, str, str]] = []  # (net, component id, signal)
+    inputs: list[tuple[str, str, str, str]] = []  # (net, component id, signal, action)
     outputs: list[tuple[str, str, str, str]] = []  # (net, component id, signal, colour)
     pots: list[tuple[str, str]] = []  # (net, component id)
     contacts: dict[str, tuple[Part, str]] = {}  # each input net's switch, and the pin it's on
@@ -266,7 +283,7 @@ def panel_circuit(
         nets: dict[str, str] = {}
         for signal, pin in _contacts(component):
             nets[pin] = net_name(component.id, signal)
-            inputs.append((nets[pin], component.id, signal))
+            inputs.append((nets[pin], component.id, signal, _action(component)))
         for signal, pin, colour in _leds(component):
             nets[pin] = net_name(component.id, signal)
             outputs.append((nets[pin], component.id, signal, colour))
@@ -298,8 +315,11 @@ def panel_circuit(
                     FOOTPRINTS['korry'],
                     nets,
                     'Korry switches',
-                    # The LEDs' colours, upper / lower, and on the board, beside each LED, which one goes in
-                    {'LEDs': ' / '.join(light[1] if light else 'none' for light in component.lights)},
+                    # Its switch, the LEDs' colours, upper / lower, and on the board, beside each LED, which one goes in
+                    {
+                        'Type': 'momentary' if component.momentary else 'latching',
+                        'LEDs': ' / '.join(light[1] if light else 'none' for light in component.lights),
+                    },
                     position=(component.x, component.y),
                     marks=tuple(
                         (COLOUR_CODES[light[1]], *at)
@@ -401,8 +421,8 @@ def panel_circuit(
             pull_ups: list[str] = []
             for bit, pin in enumerate(SR_INPUTS):
                 if remaining:
-                    net, component_id, signal = remaining.pop(0)
-                    assignments.append(Assignment(prefix, 8 * module + bit, component_id, signal))
+                    net, component_id, signal, action = remaining.pop(0)
+                    assignments.append(Assignment(prefix, 8 * module + bit, component_id, signal, action))
                     pull_ups.append(net)
                 else:
                     net = '+5V'  # An unused input reads as released
@@ -745,11 +765,13 @@ def io_map(circuit: PanelCircuit) -> str:
             f'## Input shift register {chain}',
             '',
             f'Input cable `{device}_LATCH`, `{device}_CLK`, `{device}_DATA`; {_modules(modules)} (74HC165).',
+            'An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector',
+            "position), a momentary one only while held; a light's is unused.",
             '',
-            '| Input | Component | Contact |',
-            '| ---: | --- | --- |',
+            '| Input | Component | Contact | Action |',
+            '| ---: | --- | --- | --- |',
         ]
-        lines += [f'| {a.number} | {a.component} | {a.signal} |' for a in by_device[device]]
+        lines += [f'| {a.number} | {a.component} | {a.signal} | {a.detail} |' for a in by_device[device]]
 
     if 'LED' in by_device:
         modules = sum(1 for part in circuit.parts if part.lib_id == 'Driver_LED:TLC5917')

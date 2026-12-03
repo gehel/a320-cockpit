@@ -149,9 +149,11 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - Numbered `8 × module + bit`, module 0 at the cable.
 - **Outputs:** the Korry LEDs' cathodes, then the backlight strings from a module of their own (dimmed separately), on TLC5917 constant-current outputs. `REXT` = 1.6k gives about 12 mA, so no LED resistors. The chain is one MobiFlight output shift register, numbered `8 × module + output`.
 - **Components:**
-  - `FlipSwitch(positions=2|3)`: ON-ON uses contact C; ON-OFF-ON uses A and C; B is the common.
+  - `FlipSwitch(positions=2|3, momentary)`: ON-ON uses contact C; ON-OFF-ON uses A and C; B is the common. `momentary` springs back (MAN V/S CTL).
   - `KorrySwitch(legends=(upper, lower))`: the push contact is an input, each legend's LED an output named after it. A `None` legend leaves its LED off, so `(None, None)` is a plain pushbutton.
     - Each LED takes its legend's usual colour in the A320 (`LEGEND_COLOURS`, after Airbus's code: red warning, amber caution, green working, blue on for a while, white abnormal position), or its own: `(legend, colour)`, as DITCHING's white `ON`. An unknown legend is an error.
+    - `momentary=True` for the A320's momentary pushbuttons (AGENT, IDG, EXT PWR, APU START, MAN ON…): an 8 × 8 mm momentary switch instead of the self-locking one, same footprint. The part's `Type` says which, and `io-map.md` gives each input's action: latching, momentary, or unused.
+    - `KorryLight`: a light without a switch (ON BAT, SMOKE…), a Korry whose push contact is wired but unused (a momentary switch).
     - The part's `LEDs` field (upper / lower, a BoM column) and `io-map.md` give the colours, and the board's front silkscreen marks each beside its LED (`AMB`, `WHT`…: `Part.marks`, footprint texts).
   - `SevenSegmentDisplay`: SC39-11 digits on a MAX7219. Each chip takes 8 digits, a display never spans two chips, and MobiFlight chains 8 chips. MobiFlight writes from the highest digit line down, so digits are wired left to right on descending DIG lines.
   - `RotarySelector(positions)`: a Lorlin CK with as many ways as positions, so its stop allows no other (`ROTARY_SWITCHES`). 3 positions take a 4P3T (pole A), 12 a 1P12T; other counts are an error.
@@ -231,7 +233,7 @@ Packages under `panel.overhead`; their sizes are in `overview.svg`.
   - guarded pushbuttons are plain Korrys;
   - CARGO SMOKE's guarded discharge controls (AGENT1, AGENT2) are momentary three-position toggles;
   - round pushbuttons (tests, CVR ERASE, CALLS, RAIN RPLNT) are Korrys without lights;
-  - lights without a switch (ON BAT, …) are Korrys whose push contact is unused.
+  - lights without a switch (ON BAT, …) are `KorryLight`s: Korrys whose push contact is unused.
 
   Not modeled: the guards, the large FIRE pushbuttons and the round TEST pushbuttons.
 - **Planned** in `lanes.py`, each estimated from its rows by `planned(title, rows, controls, width)`:

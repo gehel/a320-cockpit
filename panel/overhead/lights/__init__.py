@@ -3,7 +3,7 @@
 import math
 from collections.abc import Mapping
 
-from panel.commons import AMBER, WHITE, Component, FlipSwitch, KorrySwitch, Label, Line, Potentiometer
+from panel.commons import AMBER, WHITE, Component, FlipSwitch, KorryLight, KorrySwitch, Label, Line, Potentiometer
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 
@@ -129,7 +129,7 @@ components: list[Component] = [
     FlipSwitch(
         'NOSE', 110, 20, text_top_2='NOSE', text_right_up='TO', text_right='TAXI', text_right_down='OFF', positions=3
     ),
-    KorrySwitch('APU START', 150, 20, text='START', legends=('AVAIL', 'ON')),
+    KorrySwitch('APU START', 150, 20, text='START', legends=('AVAIL', 'ON'), momentary=True),
     FlipSwitch('SEAT BELTS', 190, 20, text_top_1='SEAT BELTS', text_top_2='ON', text_bottom='OFF'),
     FlipSwitch(
         'NO SMOKING',
@@ -143,7 +143,7 @@ components: list[Component] = [
         positions=3,
     ),
     Label('SIGNS', 242, 40, text='SIGNS', size=3),
-    KorrySwitch('EMER EXIT LT LIGHT', 250, 20, legends=(None, ('OFF', AMBER))),
+    KorryLight('EMER EXIT LT LIGHT', 250, 20, legends=(None, ('OFF', AMBER))),
     Label('EMER_EXT_LT_LABEL', 265, 33, text='EMER EXIT LT'),
     FlipSwitch('EMER EXIT LT', 280, 20, text_right_up='ON', text_right='ARM', text_right_down='OFF', positions=3),
 ]

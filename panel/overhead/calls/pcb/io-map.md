@@ -6,25 +6,27 @@ are in the controller board pin map.
 ## Input shift register A
 
 Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | GND CTL | PUSH |
-| 1 | CVR ERASE | PUSH |
-| 2 | CVR TEST | PUSH |
-| 3 | HIGH ALT LANDING | PUSH |
-| 4 | MASK MAN ON | PUSH |
-| 5 | PASSENGER | PUSH |
-| 6 | CREW SUPPLY | PUSH |
-| 7 | CALLS MECH | PUSH |
-| 8 | CALLS ALL | PUSH |
-| 9 | CALLS FWD | PUSH |
-| 10 | CALLS AFT | PUSH |
-| 11 | CALLS EMER | PUSH |
-| 12 | CAPT RAIN RPLNT | PUSH |
-| 13 | CAPT WIPER | OFF |
-| 14 | CAPT WIPER | SLOW |
-| 15 | CAPT WIPER | FAST |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | GND CTL | PUSH | latching |
+| 1 | CVR ERASE | PUSH | momentary |
+| 2 | CVR TEST | PUSH | momentary |
+| 3 | HIGH ALT LANDING | PUSH | latching |
+| 4 | MASK MAN ON | PUSH | momentary |
+| 5 | PASSENGER | PUSH | unused |
+| 6 | CREW SUPPLY | PUSH | latching |
+| 7 | CALLS MECH | PUSH | momentary |
+| 8 | CALLS ALL | PUSH | momentary |
+| 9 | CALLS FWD | PUSH | momentary |
+| 10 | CALLS AFT | PUSH | momentary |
+| 11 | CALLS EMER | PUSH | momentary |
+| 12 | CAPT RAIN RPLNT | PUSH | momentary |
+| 13 | CAPT WIPER | OFF | latching |
+| 14 | CAPT WIPER | SLOW | latching |
+| 15 | CAPT WIPER | FAST | latching |
 
 ## Output shift register
 

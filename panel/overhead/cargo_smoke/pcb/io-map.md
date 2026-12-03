@@ -6,24 +6,26 @@ are in the controller board pin map.
 ## Input shift register A
 
 Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | ELAC 2 | PUSH |
-| 1 | SEC 2 | PUSH |
-| 2 | SEC 3 | PUSH |
-| 3 | FAC 2 | PUSH |
-| 4 | CARGO HOT AIR | PUSH |
-| 5 | AFT ISOL VALVE | PUSH |
-| 6 | CARGO SMOKE FWD | PUSH |
-| 7 | CARGO SMOKE TEST | PUSH |
-| 8 | CARGO SMOKE AFT | PUSH |
-| 9 | CARGO AGENT 1 DISCH | PUSH |
-| 10 | CARGO AGENT 2 DISCH | PUSH |
-| 11 | CARGO FWD DISCH | A |
-| 12 | CARGO FWD DISCH | C |
-| 13 | CARGO AFT DISCH | A |
-| 14 | CARGO AFT DISCH | C |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | ELAC 2 | PUSH | latching |
+| 1 | SEC 2 | PUSH | latching |
+| 2 | SEC 3 | PUSH | latching |
+| 3 | FAC 2 | PUSH | latching |
+| 4 | CARGO HOT AIR | PUSH | latching |
+| 5 | AFT ISOL VALVE | PUSH | latching |
+| 6 | CARGO SMOKE FWD | PUSH | unused |
+| 7 | CARGO SMOKE TEST | PUSH | momentary |
+| 8 | CARGO SMOKE AFT | PUSH | unused |
+| 9 | CARGO AGENT 1 DISCH | PUSH | unused |
+| 10 | CARGO AGENT 2 DISCH | PUSH | unused |
+| 11 | CARGO FWD DISCH | A | momentary |
+| 12 | CARGO FWD DISCH | C | momentary |
+| 13 | CARGO AFT DISCH | A | momentary |
+| 14 | CARGO AFT DISCH | C | momentary |
 
 ## Output shift register
 

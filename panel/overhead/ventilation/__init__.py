@@ -58,7 +58,7 @@ components: list[Component] = [
     title('WIPER TITLE', 'WIPER', WIPER_TOP, x=WIPER),
     RotarySelector('F/O WIPER', WIPER, WIPER_ROW, ['OFF', 'SLOW', 'FAST']),
     title('RAIN RPLNT TITLE', 'RAIN RPLNT', WIPER_TOP, x=RAIN_RPLNT),
-    KorrySwitch('F/O RAIN RPLNT', RAIN_RPLNT, WIPER_ROW, legends=PLAIN),
+    KorrySwitch('F/O RAIN RPLNT', RAIN_RPLNT, WIPER_ROW, legends=PLAIN, momentary=True),
 ]
 
 PANEL = Panel(

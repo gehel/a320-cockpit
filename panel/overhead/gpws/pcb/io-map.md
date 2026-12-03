@@ -6,24 +6,26 @@ are in the controller board pin map.
 ## Input shift register A
 
 Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | ELAC 1 | PUSH |
-| 1 | SEC 1 | PUSH |
-| 2 | FAC 1 | PUSH |
-| 3 | EVAC COMMAND | PUSH |
-| 4 | HORN SHUT OFF | PUSH |
-| 5 | CAPT & PURS | C |
-| 6 | EMER GEN TEST | PUSH |
-| 7 | GEN 1 LINE | PUSH |
-| 8 | RAT & EMER GEN | PUSH |
-| 9 | EMER ELEC MAN ON | PUSH |
-| 10 | GPWS TERR | PUSH |
-| 11 | GPWS SYS | PUSH |
-| 12 | G/S MODE | PUSH |
-| 13 | FLAP MODE | PUSH |
-| 14 | LDG FLAP 3 | PUSH |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | ELAC 1 | PUSH | latching |
+| 1 | SEC 1 | PUSH | latching |
+| 2 | FAC 1 | PUSH | latching |
+| 3 | EVAC COMMAND | PUSH | latching |
+| 4 | HORN SHUT OFF | PUSH | momentary |
+| 5 | CAPT & PURS | C | latching |
+| 6 | EMER GEN TEST | PUSH | momentary |
+| 7 | GEN 1 LINE | PUSH | latching |
+| 8 | RAT & EMER GEN | PUSH | unused |
+| 9 | EMER ELEC MAN ON | PUSH | momentary |
+| 10 | GPWS TERR | PUSH | latching |
+| 11 | GPWS SYS | PUSH | latching |
+| 12 | G/S MODE | PUSH | latching |
+| 13 | FLAP MODE | PUSH | latching |
+| 14 | LDG FLAP 3 | PUSH | latching |
 
 ## Output shift register
 

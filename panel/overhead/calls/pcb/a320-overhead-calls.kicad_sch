@@ -7304,6 +7304,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 48.26 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / blue"
 			(at 48.26 116.84 0)
 			(hide yes)
@@ -7862,6 +7873,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 101.6 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 101.6 116.84 0)
 			(hide yes)
@@ -8319,6 +8341,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 160.02 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 160.02 116.84 0)
 			(hide yes)
@@ -8766,6 +8799,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 231.14 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "latching"
 			(at 231.14 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9334,6 +9378,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 297.18 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 297.18 116.84 0)
 			(hide yes)
@@ -9781,6 +9836,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 368.3 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "momentary"
 			(at 368.3 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10349,6 +10415,17 @@
 				)
 			)
 		)
+		(property "Type" "latching"
+			(at 436.88 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / white"
 			(at 436.88 116.84 0)
 			(hide yes)
@@ -10907,6 +10984,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 495.3 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 495.3 116.84 0)
 			(hide yes)
@@ -11354,6 +11442,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 553.72 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "momentary"
 			(at 553.72 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -11821,6 +11920,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 612.14 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 612.14 116.84 0)
 			(hide yes)
@@ -12278,6 +12388,17 @@
 				)
 			)
 		)
+		(property "Type" "momentary"
+			(at 668.02 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LEDs" "none / none"
 			(at 668.02 116.84 0)
 			(hide yes)
@@ -12725,6 +12846,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 736.6 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "momentary"
 			(at 736.6 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -13384,6 +13516,17 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm self-locking DPDT switch, and a 3 mm LED for each lit legend"
+			(at 795.02 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "momentary"
 			(at 795.02 116.84 0)
 			(hide yes)
 			(show_name no)

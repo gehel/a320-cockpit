@@ -6,22 +6,24 @@ are in the controller board pin map.
 ## Input shift register A
 
 Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | PACK FLOW | LO |
-| 1 | PACK FLOW | NORM |
-| 2 | PACK FLOW | HI |
-| 3 | HOT AIR | PUSH |
-| 4 | PACK 1 | PUSH |
-| 5 | PACK 2 | PUSH |
-| 6 | ENG 1 BLEED | PUSH |
-| 7 | RAM AIR | PUSH |
-| 8 | APU BLEED | PUSH |
-| 9 | X BLEED | SHUT |
-| 10 | X BLEED | AUTO |
-| 11 | X BLEED | OPEN |
-| 12 | ENG 2 BLEED | PUSH |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | PACK FLOW | LO | latching |
+| 1 | PACK FLOW | NORM | latching |
+| 2 | PACK FLOW | HI | latching |
+| 3 | HOT AIR | PUSH | latching |
+| 4 | PACK 1 | PUSH | latching |
+| 5 | PACK 2 | PUSH | latching |
+| 6 | ENG 1 BLEED | PUSH | latching |
+| 7 | RAM AIR | PUSH | latching |
+| 8 | APU BLEED | PUSH | latching |
+| 9 | X BLEED | SHUT | latching |
+| 10 | X BLEED | AUTO | latching |
+| 11 | X BLEED | OPEN | latching |
+| 12 | ENG 2 BLEED | PUSH | latching |
 
 ## Output shift register
 

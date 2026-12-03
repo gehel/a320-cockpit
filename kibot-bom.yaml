@@ -65,7 +65,7 @@ outputs:
         - Row
         - {field: Quantity Per PCB, name: Quantity}
         - {field: Value, join: [{field: Hold, text_before: ', hold '}]}
-        - {field: Type, comment: A toggle switch's positions}
+        - {field: Type, comment: "A toggle switch's positions, a Korry's switch: latching (self-locking) or momentary"}
         - {field: Resistance, comment: A potentiometer's}
         - {field: LEDs, comment: "A Korry's LED colours, upper / lower: 3 mm LEDs, bought with the switch"}
         - Part

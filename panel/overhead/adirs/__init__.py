@@ -7,7 +7,7 @@ strip, which leaves the board room for its I/O map. Laid out on the side
 lanes' grid (see panel.overhead.side).
 """
 
-from panel.commons import Component, KorrySwitch, Label, Line, RotarySelector
+from panel.commons import Component, KorryLight, KorrySwitch, Label, Line, RotarySelector
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.side import KORRY, ROW, WIDTH, columns, separator, title
@@ -31,7 +31,7 @@ components: list[Component] = [
     separator('DOOR VIDEO LINE', ADIRS_TOP),
     # ADIRS
     title('ADIRS TITLE', 'ADIRS', ADIRS_TOP),
-    KorrySwitch('ON BAT', WIDTH / 2, ADIRS_TOP - KORRY, legends=('ON BAT', None)),
+    KorryLight('ON BAT', WIDTH / 2, ADIRS_TOP - KORRY, legends=('ON BAT', None)),
     *[KorrySwitch(f'IR {n}', x, ADIRS_TOP - 50, text=f'IR{n}', legends=FAULT_OFF) for n, x in IRS],
     *[RotarySelector(f'IR {n} MODE', x, ADIRS_TOP - 80, ['OFF', 'NAV', 'ATT']) for n, x in IRS],
     *[KorrySwitch(f'ADR {n}', x, ADIRS_TOP - 107, text=f'ADR{n}', legends=FAULT_OFF) for n, x in IRS],

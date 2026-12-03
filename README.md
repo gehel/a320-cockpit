@@ -34,7 +34,7 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 
 `panel/commons/` holds what the panels share: the generator code, the OpenSCAD module library (with [BOSL2](https://github.com/BelfrySCAD/BOSL2) as a submodule), the KiCad libraries (`kicad-lib/README.md` lists their sources and licenses), and the controller board (`controller/`, with `pcb/pin-map.md` listing the Arduino pin behind each cable line).
 
-`parts/` holds the printed parts that don't belong to a single panel: the Korry pushbutton (`korry-switch/korry.scad`, our own design: a button, a housing and a spacer around an 8 × 8 mm self-locking switch and two 3 mm LEDs), and the MCDU and throttle support (FreeCAD).
+`parts/` holds the printed parts that don't belong to a single panel: the Korry pushbutton (`korry-switch/korry.scad`, our own design: a button, a housing and a spacer around an 8 × 8 mm switch, self-locking or momentary as the A320's pushbutton, and two 3 mm LEDs), and the MCDU and throttle support (FreeCAD).
 
 ## Hardware
 

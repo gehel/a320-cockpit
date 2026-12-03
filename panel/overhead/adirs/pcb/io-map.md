@@ -6,26 +6,28 @@ are in the controller board pin map.
 ## Input shift register A
 
 Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 3 modules (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | COCKPIT DOOR VIDEO | PUSH |
-| 1 | ON BAT | PUSH |
-| 2 | IR 1 | PUSH |
-| 3 | IR 3 | PUSH |
-| 4 | IR 2 | PUSH |
-| 5 | IR 1 MODE | OFF |
-| 6 | IR 1 MODE | NAV |
-| 7 | IR 1 MODE | ATT |
-| 8 | IR 3 MODE | OFF |
-| 9 | IR 3 MODE | NAV |
-| 10 | IR 3 MODE | ATT |
-| 11 | IR 2 MODE | OFF |
-| 12 | IR 2 MODE | NAV |
-| 13 | IR 2 MODE | ATT |
-| 14 | ADR 1 | PUSH |
-| 15 | ADR 3 | PUSH |
-| 16 | ADR 2 | PUSH |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | COCKPIT DOOR VIDEO | PUSH | latching |
+| 1 | ON BAT | PUSH | unused |
+| 2 | IR 1 | PUSH | latching |
+| 3 | IR 3 | PUSH | latching |
+| 4 | IR 2 | PUSH | latching |
+| 5 | IR 1 MODE | OFF | latching |
+| 6 | IR 1 MODE | NAV | latching |
+| 7 | IR 1 MODE | ATT | latching |
+| 8 | IR 3 MODE | OFF | latching |
+| 9 | IR 3 MODE | NAV | latching |
+| 10 | IR 3 MODE | ATT | latching |
+| 11 | IR 2 MODE | OFF | latching |
+| 12 | IR 2 MODE | NAV | latching |
+| 13 | IR 2 MODE | ATT | latching |
+| 14 | ADR 1 | PUSH | latching |
+| 15 | ADR 3 | PUSH | latching |
+| 16 | ADR 2 | PUSH | latching |
 
 ## Output shift register
 

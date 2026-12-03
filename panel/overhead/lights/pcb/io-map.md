@@ -6,50 +6,54 @@ are in the controller board pin map.
 ## Input shift register A
 
 Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 4 modules (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | WING ANTI ICE | PUSH |
-| 1 | ENG 1 ANTI ICE | PUSH |
-| 2 | ENG 2 ANTI ICE | PUSH |
-| 3 | PROBE/WINDOW HEAT | PUSH |
-| 4 | MAN V/S CTL | A |
-| 5 | MAN V/S CTL | C |
-| 6 | MODE SEL | PUSH |
-| 7 | DITCHING | PUSH |
-| 8 | STROBE | A |
-| 9 | STROBE | C |
-| 10 | BEACON | C |
-| 11 | EXT LT WING | C |
-| 12 | NAV & LOGO | A |
-| 13 | NAV & LOGO | C |
-| 14 | APU MASTER SW | PUSH |
-| 15 | ICE IND & STBY COMPASS | C |
-| 16 | DOME | A |
-| 17 | DOME | C |
-| 18 | ANN LT | A |
-| 19 | ANN LT | C |
-| 20 | RUNWAY TURN OFF | C |
-| 21 | LAND L | A |
-| 22 | LAND L | C |
-| 23 | LAND R | A |
-| 24 | LAND R | C |
-| 25 | NOSE | A |
-| 26 | NOSE | C |
-| 27 | APU START | PUSH |
-| 28 | SEAT BELTS | C |
-| 29 | NO SMOKING | A |
-| 30 | NO SMOKING | C |
-| 31 | EMER EXIT LT LIGHT | PUSH |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | WING ANTI ICE | PUSH | latching |
+| 1 | ENG 1 ANTI ICE | PUSH | latching |
+| 2 | ENG 2 ANTI ICE | PUSH | latching |
+| 3 | PROBE/WINDOW HEAT | PUSH | latching |
+| 4 | MAN V/S CTL | A | momentary |
+| 5 | MAN V/S CTL | C | momentary |
+| 6 | MODE SEL | PUSH | latching |
+| 7 | DITCHING | PUSH | latching |
+| 8 | STROBE | A | latching |
+| 9 | STROBE | C | latching |
+| 10 | BEACON | C | latching |
+| 11 | EXT LT WING | C | latching |
+| 12 | NAV & LOGO | A | latching |
+| 13 | NAV & LOGO | C | latching |
+| 14 | APU MASTER SW | PUSH | latching |
+| 15 | ICE IND & STBY COMPASS | C | latching |
+| 16 | DOME | A | latching |
+| 17 | DOME | C | latching |
+| 18 | ANN LT | A | latching |
+| 19 | ANN LT | C | latching |
+| 20 | RUNWAY TURN OFF | C | latching |
+| 21 | LAND L | A | latching |
+| 22 | LAND L | C | latching |
+| 23 | LAND R | A | latching |
+| 24 | LAND R | C | latching |
+| 25 | NOSE | A | latching |
+| 26 | NOSE | C | latching |
+| 27 | APU START | PUSH | momentary |
+| 28 | SEAT BELTS | C | latching |
+| 29 | NO SMOKING | A | latching |
+| 30 | NO SMOKING | C | latching |
+| 31 | EMER EXIT LT LIGHT | PUSH | unused |
 
 ## Input shift register B
 
 Input cable `IN_B_LATCH`, `IN_B_CLK`, `IN_B_DATA`; 1 module (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | EMER EXIT LT | A |
-| 1 | EMER EXIT LT | C |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | EMER EXIT LT | A | latching |
+| 1 | EMER EXIT LT | C | latching |
 
 ## Output shift register
 

@@ -7,6 +7,7 @@ from panel.commons import (
     RED,
     WHITE,
     FlipSwitch,
+    KorryLight,
     KorrySwitch,
     Potentiometer,
     RotarySelector,
@@ -241,6 +242,34 @@ def test_korry_lights_say_their_colour() -> None:
     assert (smoke.fields['LEDs'], smoke.marks) == ('red / none', (('RED', 5.75, -5.0),))
     assert (test.fields['LEDs'], test.marks) == ('none / none', ())
     assert '| 1 | X FEED | ON | white |' in io_map(board)
+
+
+def test_switches_say_whether_they_latch() -> None:
+    """A Korry takes a self-locking or a momentary switch; the I/O map says which inputs stay on."""
+    board = panel_circuit(
+        't',
+        'T',
+        [
+            KorrySwitch('PACK', 0, 0),
+            KorrySwitch('AGENT', 0, 0, legends=('SQUIB', 'DISCH'), momentary=True),
+            KorryLight('ON BAT', 0, 0, legends=('ON BAT', None)),
+            FlipSwitch('V/S', 0, 0, positions=3, momentary=True),
+        ],
+    )
+    assert [part.fields['Type'] for part in _parts(board, 'a320:Korry_Switch')] == [
+        'latching',
+        'momentary',
+        'momentary',
+    ]
+    actions = [(a.component, a.signal, a.detail) for a in board.assignments if a.device == 'IN_A']
+    assert actions == [
+        ('PACK', 'PUSH', 'latching'),
+        ('AGENT', 'PUSH', 'momentary'),
+        ('ON BAT', 'PUSH', 'unused'),
+        ('V/S', 'A', 'momentary'),
+        ('V/S', 'C', 'momentary'),
+    ]
+    assert '| 2 | ON BAT | PUSH | unused |' in io_map(board)
 
 
 def test_a_light_needs_a_known_colour() -> None:

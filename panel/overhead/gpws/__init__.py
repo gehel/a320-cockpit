@@ -6,7 +6,7 @@ cables' pinouts on the board's back. The guarded pushbuttons are plain Korrys, a
 round pushbutton (HORN SHUT OFF) a Korry without lights.
 """
 
-from panel.commons import RED, WHITE, Component, FlipSwitch, KorrySwitch, Line
+from panel.commons import RED, WHITE, Component, FlipSwitch, KorryLight, KorrySwitch, Line
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.side import FLT_CTL, GRID, KORRY, ROW, WIDTH, columns, separator, title
@@ -36,17 +36,15 @@ components: list[Component] = [
     # EVAC, its name over HORN SHUT OFF
     title('EVAC TITLE', 'EVAC', EVAC_TOP, x=evac[1]),
     KorrySwitch('EVAC COMMAND', evac[0], EVAC_TOP - 24, text='COMMAND', legends=('EVAC', ('ON', WHITE))),
-    KorrySwitch('HORN SHUT OFF', evac[1], EVAC_TOP - 24, text='HORN SHUT OFF', legends=PLAIN),
+    KorrySwitch('HORN SHUT OFF', evac[1], EVAC_TOP - 24, text='HORN SHUT OFF', legends=PLAIN, momentary=True),
     FlipSwitch('CAPT & PURS', evac[2], EVAC_TOP - 24, text_top_2='CAPT & PURS', text_bottom='CAPT'),
     separator('EVAC LINE', EMER_ELEC_TOP),
     # EMER ELEC PWR
     title('EMER ELEC TITLE', 'EMER ELEC PWR', EMER_ELEC_TOP),
-    KorrySwitch('EMER GEN TEST', GRID[0], EMER_ELEC_TOP - KORRY, text='EMER GEN TEST', legends=PLAIN),
+    KorrySwitch('EMER GEN TEST', GRID[0], EMER_ELEC_TOP - KORRY, text='EMER GEN TEST', legends=PLAIN, momentary=True),
     Line('EMER ELEC SEPARATOR', (41, EMER_ELEC_TOP - 30), (41, EMER_ELEC_TOP - 12)),
     KorrySwitch('GEN 1 LINE', GRID[1], EMER_ELEC_TOP - KORRY, text='GEN 1 LINE', legends=('SMOKE', 'OFF')),
-    KorrySwitch(
-        'RAT & EMER GEN', GRID[2], EMER_ELEC_TOP - KORRY, text='RAT & EMER GEN', legends=(('FAULT', RED), None)
-    ),
+    KorryLight('RAT & EMER GEN', GRID[2], EMER_ELEC_TOP - KORRY, text='RAT & EMER GEN', legends=(('FAULT', RED), None)),
     KorrySwitch(
         'EMER ELEC MAN ON',
         GRID[3],
@@ -55,6 +53,7 @@ components: list[Component] = [
         text_right='AUTO',
         text_right_direction='ttb',
         legends=PLAIN,
+        momentary=True,
     ),
     separator('EMER ELEC LINE', GPWS_TOP),
     # GPWS

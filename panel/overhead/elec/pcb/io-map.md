@@ -6,21 +6,23 @@ are in the controller board pin map.
 ## Input shift register A
 
 Input cable `IN_A_LATCH`, `IN_A_CLK`, `IN_A_DATA`; 2 modules (74HC165).
+An input reads low while on: a latching one stays on (a latched pushbutton, a toggle or selector
+position), a momentary one only while held; a light's is unused.
 
-| Input | Component | Contact |
-| ---: | --- | --- |
-| 0 | COMMERCIAL | PUSH |
-| 1 | GALY & CAB | PUSH |
-| 2 | IDG 1 | PUSH |
-| 3 | BAT 1 | PUSH |
-| 4 | BAT 2 | PUSH |
-| 5 | AC ESS FEED | PUSH |
-| 6 | BUS TIE | PUSH |
-| 7 | GEN 1 | PUSH |
-| 8 | APU GEN | PUSH |
-| 9 | EXT PWR | PUSH |
-| 10 | GEN 2 | PUSH |
-| 11 | IDG 2 | PUSH |
+| Input | Component | Contact | Action |
+| ---: | --- | --- | --- |
+| 0 | COMMERCIAL | PUSH | latching |
+| 1 | GALY & CAB | PUSH | latching |
+| 2 | IDG 1 | PUSH | momentary |
+| 3 | BAT 1 | PUSH | latching |
+| 4 | BAT 2 | PUSH | latching |
+| 5 | AC ESS FEED | PUSH | latching |
+| 6 | BUS TIE | PUSH | latching |
+| 7 | GEN 1 | PUSH | latching |
+| 8 | APU GEN | PUSH | latching |
+| 9 | EXT PWR | PUSH | momentary |
+| 10 | GEN 2 | PUSH | latching |
+| 11 | IDG 2 | PUSH | momentary |
 
 ## Output shift register
 
