@@ -11,6 +11,7 @@ from collections.abc import Callable
 from panel.commons import Arc, Arrow, Component, KorrySwitch, Label, Line, Polyline
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
+from panel.overhead.center import side_names
 
 Point = tuple[float, float]
 
@@ -76,28 +77,26 @@ components: list[Component] = [
     Line('FIRE SEPARATOR', (5, round(FUEL_HEIGHT + HYD_HEIGHT, 1)), (305, round(FUEL_HEIGHT + HYD_HEIGHT, 1))),
     Line('HYD SEPARATOR', (5, round(FUEL_HEIGHT, 1)), (305, round(FUEL_HEIGHT, 1))),
     # FIRE
-    Label('FIRE LEFT', *fire(20, 95), text='FIRE', size=4, direction='ttb'),
-    Label('FIRE RIGHT', *fire(815, 95), text='FIRE', size=4, direction='ttb'),
+    *side_names('FIRE', fire(20, 95), fire(815, 95)),
     Line('ENG 1 SEPARATOR', fire(334, 15), fire(334, 170)),
     Line('ENG 2 SEPARATOR', fire(507, 15), fire(507, 170)),
     Label('ENG 1', *fire(177, 42), text='ENG 1', size=4),
     *korry(fire, 'ENG 1 AGENT 1', 62, 78, AGENT, 'AGENT 1', 37),
     *korry(fire, 'ENG 1 FIRE', 177, 115, ('FIRE', None), None, 0),
     *korry(fire, 'ENG 1 AGENT 2', 293, 78, AGENT, 'AGENT 2', 37),
-    *korry(fire, 'ENG 1 TEST', 62, 143, PLAIN, 'TEST', 121),
+    *korry(fire, 'ENG 1 TEST', 62, 143, PLAIN, 'TEST', 112),
     Label('APU', *fire(422, 18), text='APU', size=4),
     *korry(fire, 'APU FIRE', 422, 75, ('FIRE', None), None, 0),
     *korry(fire, 'APU AGENT', 370, 154, AGENT, None, 0),
     Label('APU AGENT LABEL', *fire(428, 168), text='AGENT', size=2.5),
-    *korry(fire, 'APU TEST', 483, 154, PLAIN, 'TEST', 133),
+    *korry(fire, 'APU TEST', 483, 154, PLAIN, 'TEST', 123),
     Label('ENG 2', *fire(663, 42), text='ENG 2', size=4),
     *korry(fire, 'ENG 2 AGENT 1', 542, 78, AGENT, 'AGENT 1', 37),
     *korry(fire, 'ENG 2 FIRE', 663, 115, ('FIRE', None), None, 0),
     *korry(fire, 'ENG 2 AGENT 2', 775, 78, AGENT, 'AGENT 2', 37),
-    *korry(fire, 'ENG 2 TEST', 775, 143, PLAIN, 'TEST', 121),
+    *korry(fire, 'ENG 2 TEST', 775, 143, PLAIN, 'TEST', 112),
     # HYD
-    Label('HYD LEFT', *hyd(22, 115), text='HYD', size=4, direction='ttb'),
-    Label('HYD RIGHT', *hyd(814, 115), text='HYD', size=4, direction='ttb'),
+    *side_names('HYD', hyd(22, 115), hyd(814, 115)),
     *box(hyd, 'GREEN', 173, 21, 50, 19),
     *box(hyd, 'BLUE', 422, 21, 50, 19),
     *box(hyd, 'YELLOW', 665, 21, 50, 19),
@@ -133,8 +132,7 @@ components: list[Component] = [
     Arrow('YELLOW ELEC PUMP ARROW', hyd(750, 59), hyd(703, 59)),
     Line('YELLOW ELEC PUMP END', hyd(703, 59), hyd(665, 59)),
     # FUEL
-    Label('FUEL LEFT', *fuel(20, 65), text='FUEL', size=4, direction='ttb'),
-    Label('FUEL RIGHT', *fuel(850, 65), text='FUEL', size=4, direction='ttb'),
+    *side_names('FUEL', fuel(20, 65), fuel(850, 65)),
     *box(fuel, 'ENG 1', 178, 23, 53),
     *box(fuel, 'APU', 350, 23, 50),
     *box(fuel, 'ENG 2', 694, 23, 53),
@@ -159,7 +157,6 @@ components: list[Component] = [
     Line('CTR TK TO R TK LINE', fuel(600, 99), fuel(618, 99)),
     *korry(fuel, 'CTR TK L XFR', 357, 145, FAULT_OFF, 'L XFR', 104),
     *korry(fuel, 'MODE SEL', 441, 145, ('FAULT', 'MAN'), 'MODE SEL', 104),
-    Label('MODE SEL AUTO', *fuel(482, 145), text='AUTO', size=2, direction='ttb'),
     *korry(fuel, 'CTR TK R XFR', 526, 145, FAULT_OFF, 'R XFR', 104),
     bracket(fuel, 'R TK PUMPS BRACKET', 618, 768, 82, 25),
     Label('R TK PUMPS', *fuel(696, 91), text='R TK PUMPS', size=2.5),

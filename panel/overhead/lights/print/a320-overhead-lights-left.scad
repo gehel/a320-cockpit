@@ -98,20 +98,20 @@ translate([220, 60]) switch_outline(text_top_1="ICE IND &", text_top_2="STBY COM
 translate([235, 80]) label(text="INT LT", size=3);
 translate([250, 60]) switch_outline(text_top_2="DOME", text_right_up="BRT", text_right="DIM", text_right_down="OFF");
 translate([280, 60]) switch_outline(text_top_2="ANN LT", text_right_up="TEST", text_right="BRT", text_right_down="DIM");
-translate([20, 20]) switch_outline(text_top_1="RUNWAY TURN OFF", text_top_2="ON", text_bottom="OFF");
+translate([20, 20]) switch_outline(text_top_1="RWY TURN OFF", text_top_2="ON", text_bottom="OFF");
 translate([50, 20]) switch_outline(text_top_2="L");
 translate([65, 37]) label(text="LAND");
 translate([80, 20]) switch_outline(text_top_2="R");
 translate([65, 27]) label(text="ON");
 translate([65, 20]) label(text="OFF");
 translate([65, 10]) label(text="RETRACT");
-translate([110, 20]) switch_outline(text_top_2="NOSE", text_right_up="T.O", text_right="TAXI", text_right_down="OFF");
+translate([110, 20]) switch_outline(text_top_2="NOSE", text_right_up="TO", text_right="TAXI", text_right_down="OFF");
 translate([150, 20]) korry_outline(text="START");
 translate([190, 20]) switch_outline(text_top_1="SEAT BELTS", text_top_2="ON", text_bottom="OFF");
 translate([220, 20]) switch_outline(text_top_1="NO SMOKING", text_top_2="ON", text_right="AUTO", text_bottom="OFF", text_right_direction="ttb");
 translate([242, 40]) label(text="SIGNS", size=3);
 translate([250, 20]) korry_outline();
-translate([265, 33]) label(text="EMER EXT LT");
+translate([265, 33]) label(text="EMER EXIT LT");
 translate([280, 20]) switch_outline(text_right_up="ON", text_right="ARM", text_right_down="OFF");
 }
 translate([-11.0, -1, -1]) cube([175.5, 132, 20]);

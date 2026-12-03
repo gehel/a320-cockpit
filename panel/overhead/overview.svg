@@ -144,6 +144,8 @@
 
 
 
+
+
 <rect x="264.35" y="250.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 <rect x="306.75" y="263.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
@@ -164,6 +166,8 @@
 <rect x="527.45" y="250.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 <rect x="527.45" y="274.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+
+
 
 
 
@@ -220,6 +224,8 @@
 
 
 
+
+
 <rect x="397.65" y="374.85" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
@@ -248,7 +254,6 @@
 <rect x="367.95" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 <rect x="397.65" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
 
 <rect x="427.85" y="408.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
@@ -281,6 +286,8 @@
 <rect x="256" y="231" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="258" y="236.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">6   330 x 203 mm</text>
 <rect x="239" y="432" width="330" height="99" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+
+
 
 
 <rect x="274.65" y="443.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
@@ -360,6 +367,8 @@
 <rect x="256" y="434" width="45.25" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="258" y="439.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">7   330 x 99 mm</text>
 <rect x="239" y="531" width="330" height="112" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+
+
 
 
 <circle cx="279.2" cy="558.7" r="5.2" fill="#e8eaed"/><circle cx="288.7" cy="558.7" r="1.65" fill="#e8eaed"/>

@@ -33,7 +33,9 @@ translate([312.5, 7.5]) rail_hole();
 translate([312.5, 104.5]) rail_hole();
 }
 translate([9.5, 57]) label(text="AIR COND", size=4, direction="ttb");
+line([3, 32.6], [3, 81.4]);
 translate([300.5, 57]) label(text="AIR COND", size=4, direction="ttb");
+line([307, 32.6], [307, 81.4]);
 translate([30.2, 84.3]) selector_outline(text_top_1="PACK FLOW", positions=["LO", "NORM", "HI"], span=130);
 translate([108.6, 81.3]) pot_outline(text_bottom_left="COLD", text_bottom_right="HOT");
 polyline([[95.6, 100.3], [121.6, 100.3], [121.6, 107.89999999999999], [95.6, 107.89999999999999]], closed=true);

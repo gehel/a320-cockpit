@@ -19,6 +19,7 @@ from panel.commons import (
 )
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
+from panel.overhead.center import side_names
 
 SCALE = 310 / 840
 panel_x = 310
@@ -65,8 +66,7 @@ def dc_bus(side: str, px: float) -> list[Component]:
 
 
 components: list[Component] = [
-    Label('ELEC LEFT', *at(23, 130), text='ELEC', size=4, direction='ttb'),
-    Label('ELEC RIGHT', *at(814, 130), text='ELEC', size=4, direction='ttb'),
+    *side_names('ELEC', at(23, 130), at(814, 130)),
     # Left column
     *korry('COMMERCIAL', 90, 52, (None, 'OFF'), 'COMMERCIAL'),
     *korry('GALY & CAB', 90, 132, FAULT_OFF, 'GALY & CAB'),

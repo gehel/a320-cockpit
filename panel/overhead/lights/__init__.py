@@ -118,7 +118,7 @@ components: list[Component] = [
         positions=3,
     ),
     # Bottom row (y=20)
-    FlipSwitch('RUNWAY TURN OFF', 20, 20, text_top_1='RUNWAY TURN OFF', text_top_2='ON', text_bottom='OFF'),
+    FlipSwitch('RUNWAY TURN OFF', 20, 20, text_top_1='RWY TURN OFF', text_top_2='ON', text_bottom='OFF'),
     FlipSwitch('LAND L', 50, 20, text_top_2='L', positions=3),
     Label('LAND', 65, 37, text='LAND'),
     FlipSwitch('LAND R', 80, 20, text_top_2='R', positions=3),
@@ -127,7 +127,7 @@ components: list[Component] = [
     Label('LAND OFF', 65, 20, text='OFF'),
     Label('LAND RETRACT', 65, 10, text='RETRACT'),
     FlipSwitch(
-        'NOSE', 110, 20, text_top_2='NOSE', text_right_up='T.O', text_right='TAXI', text_right_down='OFF', positions=3
+        'NOSE', 110, 20, text_top_2='NOSE', text_right_up='TO', text_right='TAXI', text_right_down='OFF', positions=3
     ),
     KorrySwitch('APU START', 150, 20, text='START', legends=('AVAIL', 'ON')),
     FlipSwitch('SEAT BELTS', 190, 20, text_top_1='SEAT BELTS', text_top_2='ON', text_bottom='OFF'),
@@ -144,7 +144,7 @@ components: list[Component] = [
     ),
     Label('SIGNS', 242, 40, text='SIGNS', size=3),
     KorrySwitch('EMER EXIT LT LIGHT', 250, 20, legends=(None, 'OFF')),
-    Label('EMER_EXT_LT_LABEL', 265, 33, text='EMER EXT LT'),
+    Label('EMER_EXT_LT_LABEL', 265, 33, text='EMER EXIT LT'),
     FlipSwitch('EMER EXIT LT', 280, 20, text_right_up='ON', text_right='ARM', text_right_down='OFF', positions=3),
 ]
 

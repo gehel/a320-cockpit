@@ -39,7 +39,9 @@ translate([312.5, 7.5]) rail_hole();
 translate([312.5, 91.5]) rail_hole();
 }
 translate([8.5, 51.3]) label(text="ELEC", size=4, direction="ttb");
+line([3, 38.1], [3, 64.5]);
 translate([300.4, 51.3]) label(text="ELEC", size=4, direction="ttb");
+line([307, 38.1], [307, 64.5]);
 translate([33.2, 80.1]) korry_outline();
 translate([33.2, 94.1]) label(text="COMMERCIAL", size=2.5);
 translate([33.2, 50.6]) korry_outline();

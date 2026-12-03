@@ -10,6 +10,7 @@ from panel.commons import Arc, Arrow, Component, KorrySwitch, Label, Line, Polyl
 from panel.commons.controller import HOLE_SPAN
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
+from panel.overhead.center import side_names
 
 panel_x = 310
 panel_y = 112
@@ -70,8 +71,7 @@ def start(id: str, x: float) -> list[Component]:
 
 
 components: list[Component] = [
-    Label('AIR COND LEFT', 9.5, 57, text='AIR COND', size=4, direction='ttb'),
-    Label('AIR COND RIGHT', 300.5, 57, text='AIR COND', size=4, direction='ttb'),
+    *side_names('AIR COND', (9.5, 57), (300.5, 57)),
     # Top row
     RotarySelector('PACK FLOW', 30.2, 84.3, ['LO', 'NORM', 'HI'], text='PACK FLOW', span=130),
     *zone('COCKPIT', 108.6),

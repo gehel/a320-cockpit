@@ -43,7 +43,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - `<project>.scad`: the whole faceplate, to preview; `print/`: its pieces, what gets printed.
 - `pcb/`: the KiCad project. The schematic, the board and `io-map.md` (the MobiFlight numbers and the cables' pinouts) are generated.
 
-`panel/overhead/side.py` holds the side lanes' width and grid. `panel/overhead/lanes.py` holds each lane's stack of panels, built and planned; `python -m panel.overhead` draws them to `overview.svg`.
+`panel/overhead/side.py` holds the side lanes' width and grid, `center.py` the center lane's names down the sides. `panel/overhead/lanes.py` holds each lane's stack of panels, built and planned; `python -m panel.overhead` draws them to `overview.svg`.
 
 `panel/commons/`:
 
