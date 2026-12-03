@@ -202,7 +202,7 @@ def test_parts_carry_their_datasheets(panel: Panel) -> None:
 # The footprint behind each kind of hole: <kind>_hole() in the faceplate
 HOLE_FOOTPRINTS = {
     'korry': 'a320:Korry Switch',
-    'pushbutton': 'a320:PushButton_6mm_Plunger',
+    'pushbutton': 'Button_Switch_THT:SW_PUSH_6mm_H13mm',
     'switch': 'a320:ToggleSwitch_MTS-102_SPDT',
     'pot': 'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical',
     'selector': 'a320:rotary_switch_Lorlin_CK',

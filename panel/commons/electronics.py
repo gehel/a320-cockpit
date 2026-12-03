@@ -53,7 +53,7 @@ DATASHEETS = {
     'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical': 'https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf',
     'Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical': 'https://www.jst-mfg.com/product/pdf/eng/eXH.pdf',
     'Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal': 'https://gct.co/files/drawings/dcj200-10.pdf',
-    'a320:PushButton_6mm_Plunger': 'https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf',
+    'Button_Switch_THT:SW_PUSH_6mm_H13mm': 'https://www.sameskydevices.com/product/resource/ts02.pdf',
 }
 
 
@@ -67,7 +67,8 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
     ('Driver_LED:MAX7219', None): ('Analog Devices', 'MAX7219CNG+'),
     ('Display_Character:SC39-11EWA', None): ('Kingbright', 'SC39-11EWA'),
     ('Device:LED', None): ('TT Electronics/Optek', 'OVLAW4CB7'),  # the backlight's: 3 mm, white, 45°
-    ('Switch:SW_Push', None): ('Omron', 'B3F-1000'),  # 6 x 6 mm tactile, 4.3 mm high: a round pushbutton's
+    # A round pushbutton's: 6 x 6 mm tactile, its actuator 13 mm high, 260 gf, long crimped pins
+    ('Switch:SW_Push', None): ('Same Sky', 'TS02-66-130-BK-260-LCR-D'),
     # 1/4 W carbon film, 5 %
     ('Device:R', '10k'): ('Yageo', 'CFR-25JB-52-10K'),
     ('Device:R', '1.6k'): ('Yageo', 'CFR-25JB-52-1K6'),
@@ -91,7 +92,7 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
 FOOTPRINTS = {
     'toggle': 'a320:ToggleSwitch_MTS-102_SPDT',
     'korry': 'a320:Korry Switch',
-    'pushbutton': 'a320:PushButton_6mm_Plunger',
+    'pushbutton': 'Button_Switch_THT:SW_PUSH_6mm_H13mm',
     'pot': 'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical',
     'rotary': 'a320:rotary_switch_Lorlin_CK',
     'dip16': 'Package_DIP:DIP-16_W7.62mm',

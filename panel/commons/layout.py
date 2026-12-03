@@ -59,7 +59,7 @@ CELL = 0.635  # occupancy grid
 ORIGIN = (50.0, 40.0)  # where the faceplate's top-left corner lands on the KiCad page
 
 # Footprints whose origin isn't their center: the offset from origin to center, in footprint coordinates
-ANCHORS = {FOOTPRINTS['digit']: (3.81, 5.08), FOOTPRINTS['led']: (1.27, 0.0)}
+ANCHORS = {FOOTPRINTS['digit']: (3.81, 5.08), FOOTPRINTS['led']: (1.27, 0.0), FOOTPRINTS['pushbutton']: (3.25, 2.25)}
 
 
 class NoRoom(ValueError):

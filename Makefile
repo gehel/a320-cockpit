@@ -34,9 +34,9 @@ FACEPLATES := $(shell find panel -path '*/print/*.scad')
 STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES))
 
 # Printed parts that don't belong to a panel, each a `part` of its file: the Korry's button, housing and spacer, and
-# the round pushbutton's plunger and guide
+# the round pushbutton's cap
 KORRY_PARTS := button housing spacer
-PUSHBUTTON_PARTS := plunger guide
+PUSHBUTTON_PARTS := cap
 PART_STLS := $(patsubst %,build/parts/korry-%.stl,$(KORRY_PARTS)) $(patsubst %,build/parts/pushbutton-%.stl,$(PUSHBUTTON_PARTS))
 
 # KiBot with KiCad 10, from a pinned Docker image (the one CI uses)

@@ -15,7 +15,7 @@ korry_width=15;
 switch_dia=12;
 switch_dia_big=20;
 
-// Round pushbutton: a printed plunger on a 6 x 6 mm tactile switch (parts/pushbutton/pushbutton.scad),
+// Round pushbutton: a printed cap on a 6 x 6 mm tactile switch's tall actuator (parts/pushbutton/pushbutton.scad),
 // through a round hole, in a ring as wide as a Korry's outline (the A320's bezel), or a smaller one
 pushbutton_dia=7;
 pushbutton_ring=18;

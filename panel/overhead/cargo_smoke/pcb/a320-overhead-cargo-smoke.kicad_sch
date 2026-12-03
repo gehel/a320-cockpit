@@ -14575,7 +14575,7 @@
 				)
 			)
 		)
-		(property "Footprint" "a320:PushButton_6mm_Plunger"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
 			(at 68.58 254 0)
 			(hide yes)
 			(show_name no)
@@ -14586,7 +14586,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf"
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/ts02.pdf"
 			(at 68.58 254 0)
 			(hide yes)
 			(show_name no)
@@ -14619,7 +14619,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Omron"
+		(property "Manufacturer" "Same Sky"
 			(at 68.58 254 0)
 			(hide yes)
 			(show_name no)
@@ -14630,7 +14630,7 @@
 				)
 			)
 		)
-		(property "MPN" "B3F-1000"
+		(property "MPN" "TS02-66-130-BK-260-LCR-D"
 			(at 68.58 254 0)
 			(hide yes)
 			(show_name no)

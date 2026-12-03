@@ -18,7 +18,7 @@ LINE_HEIGHT = 1.4
 # distance its outline adds around it (outline_distance)
 KORRY_SIZE = 15
 OUTLINE_DISTANCE = 3
-# The round pushbutton's rings (pushbutton_ring, pushbutton_ring_small): its plunger's hole is narrower
+# The round pushbutton's rings (pushbutton_ring, pushbutton_ring_small): its cap's hole is narrower
 PUSHBUTTON_RING = 18
 PUSHBUTTON_RING_SMALL = 11
 
@@ -314,7 +314,7 @@ class KorryLight(KorrySwitch):
 
 class PushButton(PositionedComponent):
     """A round pushbutton without lights, as the A320's TEST, CALLS or RAIN RPLNT: a momentary tactile switch on the
-    board, pushed by a printed plunger through the faceplate (parts/pushbutton/pushbutton.scad).
+    board, its tall actuator under a printed cap in the faceplate's hole (parts/pushbutton/pushbutton.scad).
 
     Its ring is the A320's bezel: as wide as a Korry's outline, or `small` (the FIRE TESTs).
     """

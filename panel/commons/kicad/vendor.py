@@ -32,6 +32,7 @@ STOCK = {
 }
 
 STOCK_FOOTPRINTS = {
+    'Button_Switch_THT': ['SW_PUSH_6mm_H13mm'],
     'Capacitor_THT': ['C_Disc_D3.0mm_W1.6mm_P2.50mm', 'CP_Radial_D5.0mm_P2.00mm'],
     'Connector_BarrelJack': ['BarrelJack_GCT_DCJ200-10-A_Horizontal'],
     'Connector_IDC': [

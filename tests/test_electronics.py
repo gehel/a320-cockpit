@@ -277,7 +277,8 @@ def test_round_pushbuttons_are_tactile_switches() -> None:
     board = panel_circuit('t', 'T', [PushButton('CALLS MECH', 10, 20, text='MECH')])
     (button,) = _parts(board, 'Switch:SW_Push')
     assert button.nets == {'1': 'CALLS_MECH_PUSH', '2': 'GND'}
-    assert (button.footprint, button.position, button.fields['MPN']) == (FOOTPRINTS['pushbutton'], (10, 20), 'B3F-1000')
+    assert (button.footprint, button.position) == (FOOTPRINTS['pushbutton'], (10, 20))
+    assert button.fields['MPN'] == 'TS02-66-130-BK-260-LCR-D'
     assert [(a.component, a.detail) for a in board.assignments] == [('CALLS MECH', 'momentary')]
 
 
