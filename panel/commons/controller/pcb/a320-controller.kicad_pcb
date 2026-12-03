@@ -10906,7 +10906,7 @@
 			(justify left top mirror)
 		)
 	)
-	(gr_text "P1 OUTPUTS\n36 R TK PUMP 1 OFF\n37 R TK PUMP 2 FAULT\n38 R TK PUMP 2 OFF\n40-58 BACKLIGHT"
+	(gr_text "P1 OUTPUTS\n36 R TK PUMP 1 OFF\n37 R TK PUMP 2 FAULT\n38 R TK PUMP 2 OFF\n40-59 BACKLIGHT"
 		(at 150.33 75.56 0)
 		(layer "B.SilkS")
 		(uuid "5bc71139-748f-5a97-b8de-4fc19eaf5402")

@@ -3,10 +3,10 @@
 As in the MSFS overhead (msfs-overhead.png), top to bottom, on the side lanes'
 grid (see panel.overhead.side), with more room between the sections for the
 cables' pinouts on the board's back. The guarded pushbuttons are plain Korrys, and the
-round pushbutton (HORN SHUT OFF) a Korry without lights.
+round one (HORN SHUT OFF) a PushButton.
 """
 
-from panel.commons import RED, WHITE, Component, FlipSwitch, KorryLight, KorrySwitch, Line
+from panel.commons import RED, WHITE, Component, FlipSwitch, KorryLight, KorrySwitch, Line, PushButton
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.side import FLT_CTL, GRID, KORRY, ROW, WIDTH, columns, separator, title
@@ -36,7 +36,7 @@ components: list[Component] = [
     # EVAC, its name over HORN SHUT OFF
     title('EVAC TITLE', 'EVAC', EVAC_TOP, x=evac[1]),
     KorrySwitch('EVAC COMMAND', evac[0], EVAC_TOP - 24, text='COMMAND', legends=('EVAC', ('ON', WHITE))),
-    KorrySwitch('HORN SHUT OFF', evac[1], EVAC_TOP - 24, text='HORN SHUT OFF', legends=PLAIN, momentary=True),
+    PushButton('HORN SHUT OFF', evac[1], EVAC_TOP - 24, text='HORN SHUT OFF'),
     FlipSwitch('CAPT & PURS', evac[2], EVAC_TOP - 24, text_top_2='CAPT & PURS', text_bottom='CAPT'),
     separator('EVAC LINE', EMER_ELEC_TOP),
     # EMER ELEC PWR

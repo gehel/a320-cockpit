@@ -5,6 +5,8 @@ from panel.commons import (
     KORRY_SIZE,
     OUTLINE_DISTANCE,
     PANELS_SCAD,
+    PUSHBUTTON_RING,
+    PUSHBUTTON_RING_SMALL,
     Arc,
     Arrow,
     FlipSwitch,
@@ -13,6 +15,7 @@ from panel.commons import (
     Line,
     Polyline,
     Potentiometer,
+    PushButton,
     RailHole,
     RotarySelector,
     ScrewHole,
@@ -34,6 +37,8 @@ def test_korry_dimensions_match_panels_scad() -> None:
     settings = dict(re.findall(r'^(\w+)\s*=\s*(-?[\d.]+);', PANELS_SCAD.read_text(), re.MULTILINE))
     assert float(settings['korry_width']) == float(settings['korry_heigth']) == KORRY_SIZE
     assert float(settings['outline_distance']) == OUTLINE_DISTANCE
+    assert float(settings['pushbutton_ring']) == PUSHBUTTON_RING
+    assert float(settings['pushbutton_ring_small']) == PUSHBUTTON_RING_SMALL
 
 
 def test_line_has_an_outline_but_no_hole() -> None:
@@ -50,6 +55,14 @@ def test_korry_switch() -> None:
 
 def test_korry_switch_without_text() -> None:
     assert KorrySwitch('EMER', 250, 20).outline() == 'translate([250, 20]) korry_outline();'
+
+
+def test_pushbutton_draws_its_ring() -> None:
+    button = PushButton('CALLS MECH', 30, 40, text='MECH')
+    assert button.hole() == 'translate([30, 40]) pushbutton_hole();'
+    assert button.outline() == 'translate([30, 40]) pushbutton_outline(text="MECH");'
+    assert PushButton('TEST', 0, 0, small=True).outline() == 'translate([0, 0]) pushbutton_outline(ring=11);'
+    assert PushButton('TEST', 0, 0, small=True).keepouts() == [Box(-5.5, -5.5, 5.5, 5.5)]
 
 
 def test_flip_switch_passes_only_the_labels_it_has() -> None:

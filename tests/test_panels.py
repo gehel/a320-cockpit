@@ -202,6 +202,7 @@ def test_parts_carry_their_datasheets(panel: Panel) -> None:
 # The footprint behind each kind of hole: <kind>_hole() in the faceplate
 HOLE_FOOTPRINTS = {
     'korry': 'a320:Korry Switch',
+    'pushbutton': 'a320:PushButton_6mm_Plunger',
     'switch': 'a320:ToggleSwitch_MTS-102_SPDT',
     'pot': 'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical',
     'selector': 'a320:rotary_switch_Lorlin_CK',
@@ -290,7 +291,7 @@ def _close(a: tuple[float, float], b: tuple[float, float]) -> bool:
     return math.dist(a, b) <= ALIGNMENT_TOLERANCE
 
 
-@pytest.mark.parametrize('kind', ['korry', 'switch', 'pot', 'selector', 'screw'])
+@pytest.mark.parametrize('kind', ['korry', 'pushbutton', 'switch', 'pot', 'selector', 'screw'])
 def test_each_hole_has_its_part_behind_it(panel: Panel, kind: str) -> None:
     """Every hole of a kind has its part centered behind it, and every such part has its hole: but the holes of a
     board the panel carries, which the faceplate doesn't have."""

@@ -36,6 +36,7 @@ from panel.commons import (
     KorryLight,
     KorrySwitch,
     Potentiometer,
+    PushButton,
     RotarySelector,
     SevenSegmentDisplay,
 )
@@ -52,6 +53,7 @@ DATASHEETS = {
     'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical': 'https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf',
     'Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical': 'https://www.jst-mfg.com/product/pdf/eng/eXH.pdf',
     'Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal': 'https://gct.co/files/drawings/dcj200-10.pdf',
+    'a320:PushButton_6mm_Plunger': 'https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf',
 }
 
 
@@ -65,6 +67,7 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
     ('Driver_LED:MAX7219', None): ('Analog Devices', 'MAX7219CNG+'),
     ('Display_Character:SC39-11EWA', None): ('Kingbright', 'SC39-11EWA'),
     ('Device:LED', None): ('TT Electronics/Optek', 'OVLAW4CB7'),  # the backlight's: 3 mm, white, 45°
+    ('Switch:SW_Push', None): ('Omron', 'B3F-1000'),  # 6 x 6 mm tactile, 4.3 mm high: a round pushbutton's
     # 1/4 W carbon film, 5 %
     ('Device:R', '10k'): ('Yageo', 'CFR-25JB-52-10K'),
     ('Device:R', '1.6k'): ('Yageo', 'CFR-25JB-52-1K6'),
@@ -88,6 +91,7 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
 FOOTPRINTS = {
     'toggle': 'a320:ToggleSwitch_MTS-102_SPDT',
     'korry': 'a320:Korry Switch',
+    'pushbutton': 'a320:PushButton_6mm_Plunger',
     'pot': 'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical',
     'rotary': 'a320:rotary_switch_Lorlin_CK',
     'dip16': 'Package_DIP:DIP-16_W7.62mm',
@@ -237,6 +241,8 @@ def _contacts(component: Component) -> list[tuple[str, str]]:
         return [('A', '1'), ('C', '3')] if component.positions == 3 else [('C', '3')]
     if isinstance(component, KorrySwitch):
         return [('PUSH', '4')]
+    if isinstance(component, PushButton):
+        return [('PUSH', '1')]
     if isinstance(component, RotarySelector):
         # Positions on pins 1 to n, common on 13: the 1P12T's pole, or the first pole of a multi-pole switch
         return [(position, str(i + 1)) for i, position in enumerate(component.positions)]
@@ -247,7 +253,7 @@ def _action(component: Component) -> str:
     """Whether a switch's inputs stay on, as a toggle's or selector's position or a latched Korry, or not."""
     if isinstance(component, KorryLight):
         return 'unused'
-    if isinstance(component, (FlipSwitch, KorrySwitch)) and component.momentary:
+    if isinstance(component, PushButton) or (isinstance(component, (FlipSwitch, KorrySwitch)) and component.momentary):
         return 'momentary'
     return 'latching'
 
@@ -326,6 +332,20 @@ def panel_circuit(
                         for light, at in zip(component.lights, KORRY_COLOUR_MARKS, strict=True)
                         if light
                     ),
+                )
+            )
+        elif isinstance(component, PushButton):
+            nets['2'] = 'GND'
+            parts.append(
+                Part(
+                    refs.next('SW'),
+                    'Switch:SW_Push',
+                    component.id,
+                    FOOTPRINTS['pushbutton'],
+                    nets,
+                    'Pushbuttons',
+                    {'Type': 'momentary'},
+                    position=(component.x, component.y),
                 )
             )
         elif isinstance(component, RotarySelector):
@@ -553,6 +573,7 @@ def panel_circuit(
         'Cables',
         'Toggle switches',
         'Korry switches',
+        'Pushbuttons',
         'Rotary selectors',
         'Potentiometers',
         'Input shift registers',

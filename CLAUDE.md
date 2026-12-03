@@ -16,7 +16,7 @@ make check        # ruff check + format --check, mypy, pytest with coverage
 make format       # ruff format + safe fixes
 make generate     # every __main__.py: the panels, the overhead's overview, the controller
 make faceplates   # render every print/*.scad to build/faceplates/ (OpenSCAD in Docker)
-make parts        # render the Korry's printed parts to build/parts/
+make parts        # render the printed parts (the Korry's, the round pushbutton's) to build/parts/
 make route        # Freerouting: route the boards (BOARDS=… for some), then make generate
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
 make bom          # KiBot: every board's parts together, into build/pcb/bom/ (HTML, CSV)
@@ -61,6 +61,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 `parts/` holds printed parts that belong to no single panel:
 
 - `korry-switch/korry.scad`: the Korry pushbutton, our own design; its header explains it;
+- `pushbutton/pushbutton.scad`: the round pushbutton's plunger and guide, on a tactile switch, in the same style;
 - `support-mcdu-throttle.FCStd`: FreeCAD;
 - `korry-switch/korry/`: a drawsvg experiment, with its own `requirements.txt` outside the Poetry env.
 
@@ -118,12 +119,13 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 
 ## Faceplates (`panel/commons/__init__.py`, `panels.scad`)
 
-- **Components:** `PositionedComponent(id, x, y)` → `KorrySwitch`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `SevenSegmentDisplay`, `Label` (`direction='ttb'` for vertical text). `Line`, `Polyline` (brackets; boxes when closed), `Arrow` and `Arc` (hops over crossing lines; full circles for valves) take points: separators and synoptics are raised lines.
+- **Components:** `PositionedComponent(id, x, y)` → `KorrySwitch` (`KorryLight`), `PushButton`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `SevenSegmentDisplay`, `Label` (`direction='ttb'` for vertical text). `Line`, `Polyline` (brackets; boxes when closed), `Arrow` and `Arc` (hops over crossing lines; full circles for valves) take points: separators and synoptics are raised lines.
 - **Holes and markings:** each component emits `hole()`, cut from the plate, and `outline()`, raised 0.4 mm white markings on the 3 mm grey plate. Both call a module pair in `panels.scad` (`korry_hole`/`korry_outline`, …) whose parameters are its keyword arguments: a new component or label slot needs both sides. `keepouts()` and `segments()` give the room its hole, text (estimated with `CHAR_WIDTH`, `LINE_HEIGHT`) and lines take: cuts stay out of keepouts, screws out of both.
 - **Dimensions** live at the top of `panels.scad`:
   - `board_gap` = 12 mm, from the board's front to the faceplate's back. MobiFlight's 12 mm panel-mount toggles set it: it is the standoffs' length, and every front part must fit under it (the Lorlin CK doesn't: see `TODO.md`).
   - Toggle and pot holes are counterbored to leave 1 mm of plate for the nut.
   - The Korry's cut-out is 15 × 15 mm, so the footprint's LEDs, 5 mm off center, shine through a hollow button. `KORRY_SIZE` and `OUTLINE_DISTANCE` repeat it in Python; a test checks they match.
+  - The round pushbutton's hole is `pushbutton_dia` (7 mm), for its printed plunger, in a ring as wide as a Korry's outline (`pushbutton_ring`, 18 mm) or, `small`, 11 mm (the FIRE TESTs). `PUSHBUTTON_RING` and `PUSHBUTTON_RING_SMALL` repeat them.
   - The rotary selector has a hole for the Lorlin CK's M10 bushing, and one for its anti-rotation pin, 9.5 mm right of center, between positions 1 and 12. Its position labels spread over `selector_span` (90°); past 160° they would reach the pin's hole.
   - A display's window is `digits` × 10.5 mm + 2 mm wide, for SC39-11 digits.
   - `tolerance` is added to through-holes only.
@@ -155,6 +157,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
     - `momentary=True` for the A320's momentary pushbuttons (AGENT, IDG, EXT PWR, APU START, MAN ON…): an 8 × 8 mm momentary switch instead of the self-locking one, same footprint. The part's `Type` says which, and `io-map.md` gives each input's action: latching, momentary, or unused.
     - `KorryLight`: a light without a switch (ON BAT, SMOKE…), a Korry whose push contact is wired but unused (a momentary switch).
     - The part's `LEDs` field (upper / lower, a BoM column) and `io-map.md` give the colours, and the board's front silkscreen marks each beside its LED (`AMB`, `WHT`…: `Part.marks`, footprint texts).
+  - `PushButton(small)`: a round pushbutton without lights, a momentary input: an Omron B3F-1000 tactile switch (6 × 6 mm, 4.3 mm high) on `a320:PushButton_6mm_Plunger`, under a printed plunger in its guide (`parts/pushbutton/`). The footprint's silkscreen circle is the guide's outline, and its courtyard keeps other parts out of it.
   - `SevenSegmentDisplay`: SC39-11 digits on a MAX7219. Each chip takes 8 digits, a display never spans two chips, and MobiFlight chains 8 chips. MobiFlight writes from the highest digit line down, so digits are wired left to right on descending DIG lines.
   - `RotarySelector(positions)`: a Lorlin CK with as many ways as positions, so its stop allows no other (`ROTARY_SWITCHES`). 3 positions take a 4P3T (pole A), 12 a 1P12T; other counts are an error.
   - `Potentiometer`: MobiFlight reads pots on analog pins only, so a panel takes 3 at most.
@@ -202,7 +205,7 @@ They write KiCad 10 files from a `Circuit` of `Part`s: reference, library id, va
 
 Their sources and licenses are in its `README.md`.
 
-- `a320`: the project's symbols and footprints (Korry, MTS-102 toggle, PTV09A pot, Lorlin CK rotary switch, SC39-11 digit), with models in `a320.3dshapes/`, referenced as `../a320.3dshapes/…`.
+- `a320`: the project's symbols and footprints (Korry, MTS-102 toggle, PTV09A pot, Lorlin CK rotary switch, SC39-11 digit, the round pushbutton's tactile switch), with models in `a320.3dshapes/`, referenced as `../a320.3dshapes/…`.
 - `arduino-library`: the Mega 2560 Pro socket (CC-BY-SA 4.0).
 - Both are in KiCad 10 format (`kicad-cli fp upgrade --force`, `kicad-cli sym upgrade --force`).
 - The 3D models KiCad lacks are written by `python -m panel.commons.kicad.models` (not part of `make generate`): VRML from the datasheets' sizes, the Korry's from the settings of `korry.scad` and `panels.scad`. Run it after changing those; a test checks the models are current.
@@ -232,10 +235,10 @@ Packages under `panel.overhead`; their sizes are in `overview.svg`.
 - **Stand-ins:**
   - guarded pushbuttons are plain Korrys;
   - CARGO SMOKE's guarded discharge controls (AGENT1, AGENT2) are momentary three-position toggles;
-  - round pushbuttons (tests, CVR ERASE, CALLS, RAIN RPLNT) are Korrys without lights;
+  - round pushbuttons (FIRE and CARGO SMOKE TEST, HORN SHUT OFF, CVR ERASE and TEST, CALLS, RAIN RPLNT) are `PushButton`s: tactile switches and printed plungers;
   - lights without a switch (ON BAT, …) are `KorryLight`s: Korrys whose push contact is unused.
 
-  Not modeled: the guards, the large FIRE pushbuttons and the round TEST pushbuttons.
+  Not modeled: the guards and the large FIRE pushbuttons.
 - **Planned** in `lanes.py`, each estimated from its rows by `planned(title, rows, controls, width)`:
   - CKPT DOOR BK UP, at the top of the center lane, above FIRE;
   - the 3rd audio control and radio management panels, at the top of the right lane (the screenshot's blank plate under them is left out: a planned panel has controls);

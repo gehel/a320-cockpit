@@ -53,7 +53,7 @@
 
 
 <rect x="89.45" y="473.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="123.45" y="473.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="131" cy="481" r="3.55" fill="#e8eaed"/>
 <circle cx="165" cy="481" r="6.05" fill="#e8eaed"/>
 
 
@@ -72,7 +72,7 @@
 <rect x="158.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <circle cx="55" cy="552" r="1.7" fill="#e8eaed"/>
 <circle cx="173" cy="552" r="1.7" fill="#e8eaed"/>
-<circle cx="55" cy="424" r="1.7" fill="#e8eaed"/>
+<circle cx="55" cy="427" r="1.7" fill="#e8eaed"/>
 <circle cx="173" cy="453" r="1.7" fill="#e8eaed"/>
 <circle cx="36.5" cy="580.5" r="1.7" fill="#1a73e8"/>
 <circle cx="36.5" cy="502" r="1.7" fill="#1a73e8"/>
@@ -80,14 +80,14 @@
 <circle cx="191.5" cy="580.5" r="1.7" fill="#1a73e8"/>
 <circle cx="191.5" cy="502" r="1.7" fill="#1a73e8"/>
 <circle cx="191.5" cy="423.5" r="1.7" fill="#1a73e8"/>
-<rect x="50" y="419" width="128" height="166" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="50" y="422" width="128" height="163" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
 <rect x="46" y="418" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="48" y="423.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">2   170 x 172 mm</text>
 <rect x="29" y="588" width="170" height="164" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
 
 <rect x="89.45" y="602.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="123.45" y="602.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="157.45" y="602.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="131" cy="610" r="3.55" fill="#e8eaed"/>
+<circle cx="165" cy="610" r="3.55" fill="#e8eaed"/>
 
 
 <rect x="55.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
@@ -98,27 +98,27 @@
 <rect x="157.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="54.45" y="682.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="80.45" y="682.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="106.45" y="682.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="132.45" y="682.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="62" cy="690" r="3.55" fill="#e8eaed"/>
+<circle cx="88" cy="690" r="3.55" fill="#e8eaed"/>
+<circle cx="114" cy="690" r="3.55" fill="#e8eaed"/>
+<circle cx="140" cy="690" r="3.55" fill="#e8eaed"/>
 <rect x="158.45" y="682.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
 
-<rect x="89.45" y="726.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="97" cy="734" r="3.55" fill="#e8eaed"/>
 
 <circle cx="144" cy="734" r="5.2" fill="#e8eaed"/><circle cx="153.5" cy="734" r="1.65" fill="#e8eaed"/>
-<circle cx="55" cy="744" r="1.7" fill="#e8eaed"/>
-<circle cx="173" cy="744" r="1.7" fill="#e8eaed"/>
-<circle cx="55" cy="596" r="1.7" fill="#e8eaed"/>
-<circle cx="149" cy="596" r="1.7" fill="#e8eaed"/>
+<circle cx="55" cy="743.6" r="1.7" fill="#e8eaed"/>
+<circle cx="173" cy="743.6" r="1.7" fill="#e8eaed"/>
+<circle cx="55" cy="604" r="1.7" fill="#e8eaed"/>
+<circle cx="173" cy="624" r="1.7" fill="#e8eaed"/>
 <circle cx="36.5" cy="744.5" r="1.7" fill="#1a73e8"/>
 <circle cx="36.5" cy="670" r="1.7" fill="#1a73e8"/>
 <circle cx="36.5" cy="595.5" r="1.7" fill="#1a73e8"/>
 <circle cx="191.5" cy="744.5" r="1.7" fill="#1a73e8"/>
 <circle cx="191.5" cy="670" r="1.7" fill="#1a73e8"/>
 <circle cx="191.5" cy="595.5" r="1.7" fill="#1a73e8"/>
-<rect x="50" y="591" width="128" height="158" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="50" y="599" width="128" height="149.59" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
 <rect x="46" y="590" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="48" y="595.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">3   170 x 164 mm</text>
 <rect x="29" y="229" width="15" height="523" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
@@ -164,13 +164,13 @@
 <rect x="306.75" y="306.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="349.55" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="264.35" y="317.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="271.9" cy="324.7" r="3.55" fill="#e8eaed"/>
 
 
 <rect x="397.15" y="292.05" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="377.95" y="321.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="419.65" y="321.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="427.2" cy="328.7" r="3.55" fill="#e8eaed"/>
 
 
 <rect x="441.45" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
@@ -178,7 +178,7 @@
 <rect x="486.15" y="306.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="527.45" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 
-<rect x="527.45" y="317.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="535" cy="324.7" r="3.55" fill="#e8eaed"/>
 
 
 
@@ -588,7 +588,7 @@
 
 
 <rect x="641.45" y="613.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="686.45" y="613.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="694" cy="621" r="3.55" fill="#e8eaed"/>
 <rect x="731.45" y="613.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="686.45" y="638.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="686.45" y="663.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
@@ -629,7 +629,7 @@
 
 <circle cx="664" cy="787" r="5.2" fill="#e8eaed"/><circle cx="673.5" cy="787" r="1.65" fill="#e8eaed"/>
 
-<rect x="703.45" y="779.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="711" cy="787" r="3.55" fill="#e8eaed"/>
 <circle cx="635" cy="796.6" r="1.7" fill="#e8eaed"/>
 <circle cx="753" cy="796.6" r="1.7" fill="#e8eaed"/>
 <circle cx="659" cy="701" r="1.7" fill="#e8eaed"/>

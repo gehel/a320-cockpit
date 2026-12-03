@@ -15,7 +15,7 @@ translate([92.0, 136]) korry_hole();
 translate([126.0, 136]) korry_hole();
 translate([109.0, 102]) pot_hole();
 translate([30, 64]) korry_hole();
-translate([75.0, 64]) korry_hole();
+translate([75.0, 64]) pushbutton_hole();
 translate([120, 64]) korry_hole();
 translate([75.0, 39]) korry_hole();
 translate([75.0, 14]) korry_hole();
@@ -51,7 +51,7 @@ translate([109.0, 102]) pot_outline(text_bottom_left="COLD", text_bottom_right="
 line([5, 86], [145, 86]);
 translate([75.0, 81]) label(text="CARGO SMOKE", size=3);
 translate([30, 64]) korry_outline(text="FWD");
-translate([75.0, 64]) korry_outline(text="TEST");
+translate([75.0, 64]) pushbutton_outline(text="TEST");
 translate([120, 64]) korry_outline(text="AFT");
 translate([75.0, 39]) korry_outline();
 translate([75.0, 14]) korry_outline();

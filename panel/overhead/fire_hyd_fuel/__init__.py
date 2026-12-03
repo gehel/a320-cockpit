@@ -3,12 +3,13 @@
 Each section is laid out like its reference picture on aviationhunt.com
 (a320-fire-control-panel, a320-hydraulic-control-panel, a320-fuel-control-panel),
 scaled to the panel's width: positions are picture pixels, converted by the
-section's `at` function. The green synoptics are drawn with raised lines.
+section's `at` function. The green synoptics are drawn with raised lines. The
+FIRE TESTs are small round PushButtons.
 """
 
 from collections.abc import Callable
 
-from panel.commons import WHITE, Arc, Arrow, Component, KorrySwitch, Label, Line, Polyline
+from panel.commons import WHITE, Arc, Arrow, Component, KorrySwitch, Label, Line, Polyline, PushButton
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.center import side_names
@@ -60,6 +61,11 @@ def korry(
     return parts
 
 
+def test(id: str, px: float, py: float, ly: float) -> list[Component]:
+    """A FIRE TEST pushbutton, small and round, and its label at `ly` in the picture."""
+    return [PushButton(id, *fire(px, py), small=True), Label(f'{id} LABEL', *fire(px, ly), text='TEST', size=2.5)]
+
+
 def box(at: Callable[[float, float], Point], id: str, px: float, py: float, width: float, height: float = 20):
     left, right, top, bottom = px - width / 2, px + width / 2, py - height / 2, py + height / 2
     return [
@@ -93,17 +99,17 @@ components: list[Component] = [
     *korry(fire, 'ENG 1 AGENT 1', 62, 78, AGENT, 'AGENT 1', 37, momentary=True),
     *korry(fire, 'ENG 1 FIRE', 177, 115, ('FIRE', None), None, 0),
     *korry(fire, 'ENG 1 AGENT 2', 293, 78, AGENT, 'AGENT 2', 37, momentary=True),
-    *korry(fire, 'ENG 1 TEST', 62, 143, PLAIN, 'TEST', 112, momentary=True),
+    *test('ENG 1 TEST', 62, 143, 112),
     Label('APU', *fire(422, 18), text='APU', size=4),
     *korry(fire, 'APU FIRE', 422, 75, ('FIRE', None), None, 0),
     *korry(fire, 'APU AGENT', 370, 154, AGENT, None, 0, momentary=True),
     Label('APU AGENT LABEL', *fire(428, 168), text='AGENT', size=2.5),
-    *korry(fire, 'APU TEST', 483, 154, PLAIN, 'TEST', 123, momentary=True),
+    *test('APU TEST', 483, 154, 123),
     Label('ENG 2', *fire(663, 42), text='ENG 2', size=4),
     *korry(fire, 'ENG 2 AGENT 1', 542, 78, AGENT, 'AGENT 1', 37, momentary=True),
     *korry(fire, 'ENG 2 FIRE', 663, 115, ('FIRE', None), None, 0),
     *korry(fire, 'ENG 2 AGENT 2', 775, 78, AGENT, 'AGENT 2', 37, momentary=True),
-    *korry(fire, 'ENG 2 TEST', 775, 143, PLAIN, 'TEST', 112, momentary=True),
+    *test('ENG 2 TEST', 775, 143, 112),
     # HYD
     *side_names('HYD', hyd(22, 115), hyd(814, 115)),
     *box(hyd, 'GREEN', 173, 21, 50, 19),

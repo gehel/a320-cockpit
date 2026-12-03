@@ -4,10 +4,11 @@ As in the MSFS overhead (msfs-overhead.png), top to bottom, the captain's
 RAIN RPLNT and WIPER side by side, on the side lanes' grid (see
 panel.overhead.side), with more room between the sections for the cables'
 pinouts on the board's back. The guarded pushbuttons are plain Korrys, the round
-pushbuttons Korrys without lights, and the PASSENGER light a Korry.
+ones (CVR ERASE and TEST, CALLS, RAIN RPLNT) PushButtons, and the PASSENGER
+light a KorryLight.
 """
 
-from panel.commons import WHITE, Component, KorryLight, KorrySwitch, Label, Line, RotarySelector
+from panel.commons import WHITE, Component, KorryLight, KorrySwitch, Label, Line, PushButton, RotarySelector
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.side import GRID, KORRY, ROW, WIDTH, columns, separator, title
@@ -32,8 +33,8 @@ components: list[Component] = [
     # RCDR, its name over CVR ERASE
     title('RCDR TITLE', 'RCDR', RCDR_TOP, x=rcdr[1]),
     KorrySwitch('GND CTL', rcdr[0], RCDR_TOP - KORRY, text='GND CTL', legends=(None, 'ON')),
-    KorrySwitch('CVR ERASE', rcdr[1], RCDR_TOP - KORRY, text='CVR ERASE', legends=PLAIN, momentary=True),
-    KorrySwitch('CVR TEST', rcdr[2], RCDR_TOP - KORRY, text='CVR TEST', legends=PLAIN, momentary=True),
+    PushButton('CVR ERASE', rcdr[1], RCDR_TOP - KORRY, text='CVR ERASE'),
+    PushButton('CVR TEST', rcdr[2], RCDR_TOP - KORRY, text='CVR TEST'),
     separator('RCDR LINE', OXYGEN_TOP),
     # OXYGEN, its name over PASSENGER
     title('OXYGEN TITLE', 'OXYGEN', OXYGEN_TOP, x=GRID[2]),
@@ -56,7 +57,7 @@ components: list[Component] = [
     # CALLS
     title('CALLS TITLE', 'CALLS', CALLS_TOP),
     *[
-        KorrySwitch(f'CALLS {call}', x, CALLS_TOP - KORRY, text=call, legends=PLAIN, momentary=True)
+        PushButton(f'CALLS {call}', x, CALLS_TOP - KORRY, text=call)
         for call, x in zip(('MECH', 'ALL', 'FWD', 'AFT'), calls, strict=False)
     ],
     KorrySwitch(
@@ -65,7 +66,7 @@ components: list[Component] = [
     separator('CALLS LINE', WIPER_TOP),
     # The captain's RAIN RPLNT and WIPER
     title('RAIN RPLNT TITLE', 'RAIN RPLNT', WIPER_TOP, x=RAIN_RPLNT),
-    KorrySwitch('CAPT RAIN RPLNT', RAIN_RPLNT, WIPER_ROW, legends=PLAIN, momentary=True),
+    PushButton('CAPT RAIN RPLNT', RAIN_RPLNT, WIPER_ROW),
     title('WIPER TITLE', 'WIPER', WIPER_TOP, x=WIPER),
     RotarySelector('CAPT WIPER', WIPER, WIPER_ROW, ['OFF', 'SLOW', 'FAST']),
 ]

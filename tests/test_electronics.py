@@ -10,6 +10,7 @@ from panel.commons import (
     KorryLight,
     KorrySwitch,
     Potentiometer,
+    PushButton,
     RotarySelector,
     SevenSegmentDisplay,
 )
@@ -270,6 +271,14 @@ def test_switches_say_whether_they_latch() -> None:
         ('V/S', 'C', 'momentary'),
     ]
     assert '| 2 | ON BAT | PUSH | unused |' in io_map(board)
+
+
+def test_round_pushbuttons_are_tactile_switches() -> None:
+    board = panel_circuit('t', 'T', [PushButton('CALLS MECH', 10, 20, text='MECH')])
+    (button,) = _parts(board, 'Switch:SW_Push')
+    assert button.nets == {'1': 'CALLS_MECH_PUSH', '2': 'GND'}
+    assert (button.footprint, button.position, button.fields['MPN']) == (FOOTPRINTS['pushbutton'], (10, 20), 'B3F-1000')
+    assert [(a.component, a.detail) for a in board.assignments] == [('CALLS MECH', 'momentary')]
 
 
 def test_a_light_needs_a_known_colour() -> None:

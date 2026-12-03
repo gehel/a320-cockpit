@@ -23,6 +23,7 @@ from panel.commons import (
     KorrySwitch,
     PositionedComponent,
     Potentiometer,
+    PushButton,
     RailHole,
     RotarySelector,
     ScrewHole,
@@ -373,6 +374,8 @@ def _hole(component: Component, at: Callable[[float, float], tuple[str, str]], s
         return circle(settings['switch_dia'] + tolerance)
     if isinstance(component, Potentiometer):
         return circle(settings['pot_dia'] + tolerance)
+    if isinstance(component, PushButton):
+        return circle(settings['pushbutton_dia'] + tolerance)
     if isinstance(component, RotarySelector):
         angle, distance = math.radians(settings['selector_pin_angle']), settings['selector_pin_distance']
         pin = circle(

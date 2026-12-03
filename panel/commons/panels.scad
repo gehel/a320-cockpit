@@ -15,6 +15,12 @@ korry_width=15;
 switch_dia=12;
 switch_dia_big=20;
 
+// Round pushbutton: a printed plunger on a 6 x 6 mm tactile switch (parts/pushbutton/pushbutton.scad),
+// through a round hole, in a ring as wide as a Korry's outline (the A320's bezel), or a smaller one
+pushbutton_dia=7;
+pushbutton_ring=18;
+pushbutton_ring_small=11;
+
 pot_dia=7;
 pot_dia_big=12;
 
@@ -119,6 +125,26 @@ module switch_hole() {
         up(1)
             cylinder(h=backplate_thickness, d=switch_dia_big);
     }
+}
+
+module pushbutton_outline(text="", ring=pushbutton_ring) {
+    color("white")
+    up(backplate_thickness)
+    linear_extrude(outline_height)
+    union() {
+        translate([0, ring/2+2])
+            text(text, size=2, halign="center");
+        difference() {
+            circle(d=ring);
+            circle(d=ring-2*outline_width);
+        }
+    }
+}
+
+module pushbutton_hole() {
+    color("grey")
+    down(1)
+    cylinder(h=backplate_thickness+2, d=pushbutton_dia+tolerance);
 }
 
 module pot_outline(text_top_1="", text_top_2="", text_bottom_left="", text_bottom_right="") {

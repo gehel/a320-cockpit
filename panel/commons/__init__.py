@@ -18,6 +18,9 @@ LINE_HEIGHT = 1.4
 # distance its outline adds around it (outline_distance)
 KORRY_SIZE = 15
 OUTLINE_DISTANCE = 3
+# The round pushbutton's rings (pushbutton_ring, pushbutton_ring_small): its plunger's hole is narrower
+PUSHBUTTON_RING = 18
+PUSHBUTTON_RING_SMALL = 11
 
 # The colours of the lights, as Airbus codes them: red for a warning, amber a caution, green a system working, blue a
 # system working that is only used for a while, white a pushbutton in an abnormal position, a test or maintenance
@@ -292,6 +295,31 @@ class KorryLight(KorrySwitch):
     ) -> None:
         # A momentary switch: its button stays out
         super().__init__(id, x, y, text, text_right, text_right_direction, legends, momentary=True)
+
+
+class PushButton(PositionedComponent):
+    """A round pushbutton without lights, as the A320's TEST, CALLS or RAIN RPLNT: a momentary tactile switch on the
+    board, pushed by a printed plunger through the faceplate (parts/pushbutton/pushbutton.scad).
+
+    Its ring is the A320's bezel: as wide as a Korry's outline, or `small` (the FIRE TESTs).
+    """
+
+    def __init__(self, id: str, x: float, y: float, text: str | None = None, small: bool = False) -> None:
+        super().__init__(id, x, y)
+        self.text = text
+        self.ring = PUSHBUTTON_RING_SMALL if small else PUSHBUTTON_RING
+
+    def _outline(self) -> str:
+        args = [f'text="{self.text}"'] if self.text else []
+        if self.ring != PUSHBUTTON_RING:
+            args.append(f'ring={self.ring}')
+        return f'pushbutton_outline({", ".join(args)})'
+
+    def _hole(self) -> str:
+        return 'pushbutton_hole()'
+
+    def _keepouts(self) -> list[Box]:
+        return [Box.around(0, 0, self.ring / 2), *_text(0, self.ring / 2 + 2, self.text)]
 
 
 class FlipSwitch(PositionedComponent):

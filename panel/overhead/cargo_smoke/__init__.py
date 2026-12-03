@@ -9,12 +9,23 @@ CARGO HEAT has its controls on its right half, past a line: HOT AIR, AFT ISOL
 VALVE and, under them, the AFT compartment's temperature knob. CARGO SMOKE is
 the two-agent one: the compartments' SMOKE lights, the TEST pushbutton between
 them, the agents' DISCH lights down the middle, and low on each side the
-compartment's guarded discharge control, AGENT1 or AGENT2. The TEST pushbutton
-is a Korry without lights, the lights Korrys, and the discharge controls
+compartment's guarded discharge control, AGENT1 or AGENT2. The round TEST
+pushbutton is a PushButton, the lights KorryLights, and the discharge controls
 momentary three-position toggles: up for AGENT1, down for AGENT2.
 """
 
-from panel.commons import RED, Component, FlipSwitch, KorryLight, KorrySwitch, Label, Line, Polyline, Potentiometer
+from panel.commons import (
+    RED,
+    Component,
+    FlipSwitch,
+    KorryLight,
+    KorrySwitch,
+    Label,
+    Line,
+    Polyline,
+    Potentiometer,
+    PushButton,
+)
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.side import FLT_CTL, GRID, KORRY, ROW, WIDTH, separator, title
@@ -23,7 +34,6 @@ panel_x = WIDTH
 panel_y = 196
 
 FAULT_OFF = ('FAULT', 'OFF')
-PLAIN = (None, None)
 SECTION = ROW + 2  # a little more room than the grid's, for the board's I/O map
 FLT_CTL_TOP = panel_y
 CARGO_HEAT_TOP = FLT_CTL_TOP - SECTION
@@ -63,7 +73,7 @@ components: list[Component] = [
     # CARGO SMOKE
     title('CARGO SMOKE TITLE', 'CARGO SMOKE', CARGO_SMOKE_TOP),
     KorryLight('CARGO SMOKE FWD', SMOKE[0], SMOKE_ROWS[0], text='FWD', legends=(('SMOKE', RED), None)),
-    KorrySwitch('CARGO SMOKE TEST', SMOKE[1], SMOKE_ROWS[0], text='TEST', legends=PLAIN, momentary=True),
+    PushButton('CARGO SMOKE TEST', SMOKE[1], SMOKE_ROWS[0], text='TEST'),
     KorryLight('CARGO SMOKE AFT', SMOKE[2], SMOKE_ROWS[0], text='AFT', legends=(('SMOKE', RED), None)),
     KorryLight('CARGO AGENT 1 DISCH', SMOKE[1], SMOKE_ROWS[1], legends=('DISCH', None)),
     KorryLight('CARGO AGENT 2 DISCH', SMOKE[1], SMOKE_ROWS[2], legends=('DISCH', None)),

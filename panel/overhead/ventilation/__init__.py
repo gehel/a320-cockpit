@@ -5,10 +5,10 @@ its MAN START pushbuttons on its left half and the right half empty past a
 line; and the first officer's WIPER and RAIN RPLNT side by side. On the side
 lanes' grid (see panel.overhead.side), with a little more room between the
 sections for the board's I/O map. The guarded pushbuttons are plain Korrys,
-and the round RAIN RPLNT pushbutton a Korry without lights.
+and the round RAIN RPLNT pushbutton a PushButton.
 """
 
-from panel.commons import Component, KorrySwitch, Label, Line, Polyline, RotarySelector
+from panel.commons import Component, KorrySwitch, Label, Line, Polyline, PushButton, RotarySelector
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.side import GRID, KORRY, ROW, WIDTH, separator, title
@@ -17,7 +17,6 @@ panel_x = WIDTH
 panel_y = 120
 
 FAULT_OVRD = ('FAULT', 'OVRD')
-PLAIN = (None, None)
 SECTION = ROW + 2  # a little more room than the grid's, for the board's I/O map
 VENTILATION_TOP = panel_y
 ENG_TOP = VENTILATION_TOP - SECTION
@@ -58,7 +57,7 @@ components: list[Component] = [
     title('WIPER TITLE', 'WIPER', WIPER_TOP, x=WIPER),
     RotarySelector('F/O WIPER', WIPER, WIPER_ROW, ['OFF', 'SLOW', 'FAST']),
     title('RAIN RPLNT TITLE', 'RAIN RPLNT', WIPER_TOP, x=RAIN_RPLNT),
-    KorrySwitch('F/O RAIN RPLNT', RAIN_RPLNT, WIPER_ROW, legends=PLAIN, momentary=True),
+    PushButton('F/O RAIN RPLNT', RAIN_RPLNT, WIPER_ROW),
 ]
 
 PANEL = Panel(

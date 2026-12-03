@@ -27,7 +27,7 @@ STOCK = {
     'Display_Character': ['SC39-11EWA'],
     'Driver_LED': ['MAX7219', 'TLC5917'],
     'Mechanical': ['MountingHole'],
-    'Switch': ['SW_Rotary_1x12', 'SW_SPDT'],
+    'Switch': ['SW_Push', 'SW_Rotary_1x12', 'SW_SPDT'],
     'power': ['+12V', '+5V', '+5VL', 'GND', 'PWR_FLAG'],
 }
 

@@ -2,6 +2,5 @@
 * [ ] rotary selectors: the Lorlin CK's body is 12.8 mm tall (its datasheet, as in our 3D model), more than the 12 mm `board_gap` under the faceplate. Measure ours, then pick a shorter switch, or make room for it
 * [ ] controller: wire the side lanes' five panels. Each takes 6 pins (an input chain and its LED chain; the dimming lines are shared): 30, more than the 20 digital pins left, and the CARGO HEAT knob an analog pin. Their TLC5917s would also bring the Arduino's USB draw past a USB 2 port's 500 mA (about 530 mA at most with four panels). Check MobiFlight's limits on shift register devices too: a second controller for the side lanes may be simpler
 * [ ] check how many leds and which colors are neded on each korry switch. Make sure the PCB notes which color led to install
-* [ ] test butons for the fire panel need specific components
 * [ ] covers over the fire buttons (and others)
 * [ ] check each switch to document if it is momentary switch or toggle, and how many positions they have
