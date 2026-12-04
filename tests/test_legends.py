@@ -4,6 +4,11 @@ import pytest
 
 from panel.commons import KorrySwitch
 from panel.commons.legends import (
+    BOX,
+    BOX_LINE,
+    BOX_MARGIN,
+    CAP_HEIGHT,
+    LEGEND_SIZE,
     PIECE,
     RECESS,
     WINDOW,
@@ -35,7 +40,7 @@ def test_each_korry_takes_one_square_and_the_same_legends_the_same() -> None:
     ]
     found = legends(OVERHEAD.stacks)
     assert sorted(switch for legend in found for switch in legend.switches) == sorted(korrys)
-    assert len({legend.texts for legend in found}) == len(found)
+    assert len({(legend.texts, legend.boxed) for legend in found}) == len(found)
     # The most taken first, the blank ones last
     assert found[0].name == 'FAULT / OFF'
     assert found[-1].name == 'blank'
@@ -56,6 +61,36 @@ def test_every_legend_fits_its_window() -> None:
         assert text_width(text, legend_size(text), bold=True) <= WINDOW[0] - 1, text
     assert legend_size('FAULT') == 3.2
     assert legend_size('ON BAT') < 3.2
+
+
+def test_a_pushbuttons_lower_legend_is_boxed_and_a_lights_none() -> None:
+    """As the A320's: OFF, ON, ALTN… in a box, which shows how the button stands; a light has none, as EMER EXIT LT's
+    OFF, which takes a square of its own."""
+    found = {legend.texts: legend for legend in legends(OVERHEAD.stacks) if legend.boxed == (False, True)}
+    assert {('FAULT', 'OFF'), ('FAULT', 'ALTN'), ('AVAIL', 'ON'), ('SQUIB', 'DISCH'), (None, 'OFF')} <= set(found)
+    assert ('adirs', 'COCKPIT DOOR VIDEO') in found[(None, 'OFF')].switches
+    lights = {legend.texts: legend for legend in legends(OVERHEAD.stacks) if legend.boxed == (False, False)}
+    assert {('ON BAT', None), ('DISCH 1', 'DISCH 2'), (None, 'OFF'), (None, None)} <= set(lights)
+    assert ('lights', 'EMER EXIT LT LIGHT') in lights[(None, 'OFF')].switches
+    assert KorrySwitch('K', 0, 0, legends=(None, None)).boxed == (False, False)
+
+
+def test_a_box_fits_its_window_and_its_legend_the_box() -> None:
+    assert BOX[0] + BOX_LINE < WINDOW[0] - 1
+    assert BOX[1] + BOX_LINE < WINDOW[1]
+    assert BOX[1] - BOX_LINE - LEGEND_SIZE * CAP_HEIGHT > 1  # the capitals, 0.5 mm clear of the line
+    found = legends(OVERHEAD.stacks)
+    boxed = {text for legend in found for text, box in zip(legend.texts, legend.boxed, strict=True) if text and box}
+    room = BOX[0] - BOX_LINE - 2 * BOX_MARGIN
+    for text in boxed:
+        assert text_width(text, legend_size(text, boxed=True), bold=True) == pytest.approx(
+            min(room, text_width(text, LEGEND_SIZE, bold=True))
+        ), text
+    assert legend_size('OFF', boxed=True) == LEGEND_SIZE
+    assert legend_size('DISCH', boxed=True) < legend_size('DISCH')
+    # One box on the film for each boxed legend
+    pieces = sum(len(legend.switches) * sum(legend.boxed) for legend in found)
+    assert sheet(found).count(f'fill="none" stroke="white" stroke-width="{BOX_LINE:g}"') == pieces
 
 
 def test_widths_are_arials() -> None:

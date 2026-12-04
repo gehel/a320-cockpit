@@ -8,4 +8,5 @@
   - the FIRE pushbuttons stay Korrys, under a larger cover with its FIRE PUSH legend. The A320's stays out once pushed: its self-locking switch latches, and MobiFlight maps its state;
   - print one for a Korry and one for a toggle first, to check the hinge, the magnets and the Korry's travel under it
 * [ ] check the doubts the controls' research left:
+  - the FIRE panel's AGENT pushbuttons (ENG 1 and ENG 2's AGENT 1 and AGENT 2, either side of their FIRE pushbutton, and the APU's AGENT, under its own) show SQUIB over DISCH, DISCH boxed in `msfs-overhead-lights.png`, maybe filled (dark letters on amber) rather than outlined, as `legends.svg` draws it: too blurry to tell;
   - the momentary Korrys take an 8 × 8 mm momentary switch on the footprint tested with self-locking ones: check one fits

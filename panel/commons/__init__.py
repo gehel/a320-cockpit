@@ -268,6 +268,12 @@ class KorrySwitch(PositionedComponent):
         self.lights = (upper, lower)
         self.legends = (upper[0] if upper else None, lower[0] if lower else None)
 
+    @property
+    def boxed(self) -> tuple[bool, bool]:
+        """Which legends are drawn in a box, upper and lower: as the A320's, a pushbutton's lower one, which mostly
+        says how it stands (OFF, ON, ALTN…)."""
+        return (False, self.legends[1] is not None)
+
     def _outline(self) -> str:
         args = []
         if self.text:
@@ -310,6 +316,11 @@ class KorryLight(KorrySwitch):
     ) -> None:
         # A momentary switch: its button stays out
         super().__init__(id, x, y, text, text_right, text_right_direction, legends, momentary=True)
+
+    @property
+    def boxed(self) -> tuple[bool, bool]:
+        """None: a light has no position to show, as EMER EXIT LT's OFF."""
+        return (False, False)
 
 
 class PushButton(PositionedComponent):

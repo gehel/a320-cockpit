@@ -1,11 +1,13 @@
 """The Korrys' legends, on one A4 sheet to print on transparency film: `python -m panel.overhead` writes it.
 
 A Korry's button takes its legend in a recess on its face (parts/korry-switch/korry.scad): a square of film,
-black but for its upper and lower legends, which stay clear over the button's two windows. Only the letters light
-up, in the colour of the LED behind them; unlit, they show as dark as the button. The squares abut in one block,
-with cut marks around it on every line between them, so that each cut runs across the whole block. The Korrys
-with the same legends take the same square, side by side in the block: the notes under it say which switches
-take each.
+black but for its upper and lower legends, which stay clear over the button's two windows. As the A320's
+(panel/overhead/msfs-elec-lights.png), a pushbutton's lower legend is in a box, which shows how the button
+stands (OFF, ON…); a light's legends aren't. Only the letters and boxes light up, in the colour of the LED
+behind them; unlit, they show as dark as the button. The squares abut in one block, with cut marks around it
+on every line between them, so that each cut runs across the whole block. The Korrys with the same legends,
+boxed the same, take the same square, side by side in the block: the notes under it say which switches take
+each.
 
 SVG in mm, at the paper's size. The text takes Arial's metrics, which Liberation Sans and Helvetica share, to fit
 the legends in their windows and wrap the notes.
@@ -43,11 +45,17 @@ WINDOW_OFFSET = _SCAD['button_divider'] / 2 + WINDOW[1] / 2  # each window's cen
 
 LEGEND_SIZE = 3.2  # a legend's font size, unless it is too long for its window
 LEGEND_MARGIN = 0.6  # each side of a legend, in its window
+# The box around a boxed legend, centered in its window, as large for every legend as the A320's: its line's middle,
+# the line's width, and the room between the line and the legend, which shrinks to fit it
+BOX = (10.5, 4.0)
+BOX_LINE = 0.4
+BOX_MARGIN = 0.6
 MARK = 5.0  # the cut marks' length
 MARK_GAP = 1.5  # between the block and its cut marks
 SCALE_BAR = 50.0
 TEXT = 2.5  # the instructions' font size
 NOTE = 2.2  # the notes'
+NAME_PAD = 0.35  # between a boxed legend and its box, in the notes
 LINE = 1.3  # line height, in font sizes
 
 
@@ -78,10 +86,12 @@ def text_width(text: str, size: float, bold: bool = False) -> float:
 
 @dataclass(frozen=True)
 class Legend:
-    """A square of film: its upper and lower legends (None leaves a half black), and the switches that take it."""
+    """A square of film: its upper and lower legends (None leaves a half black), the switches that take it, and
+    which legends are boxed."""
 
     texts: tuple[str | None, str | None]
     switches: tuple[tuple[str, str], ...]  # (panel, switch), the panel as its folder in the kit
+    boxed: tuple[bool, bool] = (False, False)
 
     @property
     def name(self) -> str:
@@ -90,7 +100,7 @@ class Legend:
 
 def legends(stacks: Iterable[Stack]) -> list[Legend]:
     """Each square the built panels' Korrys take, the most taken first, the blank ones last."""
-    switches: dict[tuple[str | None, str | None], list[tuple[str, str]]] = {}
+    switches: dict[tuple[tuple[str | None, str | None], tuple[bool, bool]], list[tuple[str, str]]] = {}
     for stack in stacks:
         for section in stack.sections:
             for panel in section.panels:
@@ -99,14 +109,16 @@ def legends(stacks: Iterable[Stack]) -> list[Legend]:
                 name = panel.directory.name.replace('_', '-')
                 for component in panel.components:
                     if isinstance(component, KorrySwitch):
-                        switches.setdefault(component.legends, []).append((name, component.id))
-    found = [Legend(texts, tuple(taken)) for texts, taken in switches.items()]
+                        key = (component.legends, component.boxed)
+                        switches.setdefault(key, []).append((name, component.id))
+    found = [Legend(texts, tuple(taken), boxed) for (texts, boxed), taken in switches.items()]
     return sorted(found, key=lambda legend: (legend.texts == (None, None), -len(legend.switches)))
 
 
-def legend_size(text: str) -> float:
-    """A legend's font size: LEGEND_SIZE, or as large as its window takes it."""
-    return min(LEGEND_SIZE, (WINDOW[0] - 2 * LEGEND_MARGIN) / text_width(text, 1, bold=True))
+def legend_size(text: str, boxed: bool = False) -> float:
+    """A legend's font size: LEGEND_SIZE, or as large as its window, or its box, takes it."""
+    room = BOX[0] - BOX_LINE - 2 * BOX_MARGIN if boxed else WINDOW[0] - 2 * LEGEND_MARGIN
+    return min(LEGEND_SIZE, room / text_width(text, 1, bold=True))
 
 
 def _n(value: float) -> str:
@@ -115,6 +127,14 @@ def _n(value: float) -> str:
 
 def _text(x: float, y: float, content: str, size: float, extra: str = '') -> str:
     return f'<text x="{_n(x)}" y="{_n(y)}" font-size="{_n(size)}"{extra}>{content}</text>'
+
+
+def _box(x: float, y: float, width: float, height: float, line: float, colour: str) -> str:
+    """A rectangle's outline, its top-left corner at (x, y), the line's middle on its sides."""
+    return (
+        f'<rect x="{_n(x)}" y="{_n(y)}" width="{_n(width)}" height="{_n(height)}" fill="none" stroke="{colour}"'
+        f' stroke-width="{_n(line)}"/>'
+    )
 
 
 def _line(x1: float, y1: float, x2: float, y2: float, width: float = 0.2, colour: str = 'black') -> str:
@@ -163,16 +183,25 @@ def _paragraph(text: str, x: float, y: float, size: float, width: float) -> tupl
 
 
 def _piece(legend: Legend, x: float, y: float) -> list[str]:
-    """A square, its top-left corner at (x, y): black, its legends clear, each centered in its window."""
+    """A square, its top-left corner at (x, y): black, its legends clear, each centered in its window, and their
+    boxes."""
     out = [f'<rect x="{_n(x)}" y="{_n(y)}" width="{_n(PIECE[0])}" height="{_n(PIECE[1])}" fill="black"/>']
     middle = (x + PIECE[0] / 2, y + PIECE[1] / 2)
-    for text, side in zip(legend.texts, (-1, 1), strict=True):
+    for text, boxed, side in zip(legend.texts, legend.boxed, (-1, 1), strict=True):
         if text:
-            size = legend_size(text)
-            baseline = middle[1] + side * WINDOW_OFFSET + size * CAP_HEIGHT / 2
+            size = legend_size(text, boxed)
+            center = middle[1] + side * WINDOW_OFFSET
             out.append(
-                _text(middle[0], baseline, escape(text), size, ' font-weight="bold" text-anchor="middle" fill="white"')
+                _text(
+                    middle[0],
+                    center + size * CAP_HEIGHT / 2,
+                    escape(text),
+                    size,
+                    ' font-weight="bold" text-anchor="middle" fill="white"',
+                )
             )
+            if boxed:
+                out.append(_box(middle[0] - BOX[0] / 2, center - BOX[1] / 2, *BOX, BOX_LINE, 'white'))
     return out
 
 
@@ -202,10 +231,40 @@ def _block(legends: list[Legend], top: float) -> tuple[list[str], float]:
     return out, bottom + reach
 
 
+def _slot(text: str | None, boxed: bool) -> float:
+    """The width a legend takes in the notes: its own, and its box's."""
+    return text_width(text or '—', NOTE, bold=True) + (2 * NAME_PAD if text and boxed else 0)
+
+
+def _name(legend: Legend, x: float, y: float, upper: float) -> tuple[list[str], float]:
+    """A square's name, in the notes, bold: its legends either side of a slash `upper` mm right of x, each boxed one
+    centered in its box as on the film. Each part is anchored on its own, so that the font's kerning moves none of
+    them. Its elements, and its width."""
+    bold = ' font-weight="bold"'
+    if legend.texts == (None, None):
+        return [_text(x, y, legend.name, NOTE, bold)], text_width(legend.name, NOTE, bold=True)
+    space, slash = text_width(' ', NOTE, bold=True), text_width('/', NOTE, bold=True)
+    height = NOTE * CAP_HEIGHT
+    out = [_text(x + upper + space, y, '/', NOTE, bold)]
+    # Each legend's edge by the slash, and which way it goes from there
+    edges = ((x + upper, -1), (x + upper + 2 * space + slash, 1))
+    for text, boxed, (edge, side) in zip(legend.texts, legend.boxed, edges, strict=True):
+        width = _slot(text, boxed)
+        if text and boxed:
+            left = edge if side > 0 else edge - width
+            out.append(_box(left, y - height - NAME_PAD, width, height + 2 * NAME_PAD, 0.15, 'black'))
+            out.append(_text(left + width / 2, y, escape(text), NOTE, f'{bold} text-anchor="middle"'))
+        else:
+            anchor = ' text-anchor="end"' if side < 0 else ''
+            out.append(_text(edge, y, escape(text or '—'), NOTE, bold + anchor))
+    return out, edges[1][0] + _slot(legend.texts[1], legend.boxed[1]) - x
+
+
 def _notes(legends: list[Legend], y: float) -> tuple[list[str], float]:
     """Each square, how many, and the switches that take it by panel: the elements, and the next baseline."""
     width = PAGE[0] - 2 * MARGIN
-    name = max(text_width(legend.name, NOTE, bold=True) for legend in legends) + 2
+    upper = max(_slot(legend.texts[0], legend.boxed[0]) for legend in legends)
+    name = max(_name(legend, 0, 0, upper)[1] for legend in legends) + 2
     count = text_width('00', NOTE) + 2
     out: list[str] = []
     for legend in legends:
@@ -220,7 +279,7 @@ def _notes(legends: list[Legend], y: float) -> tuple[list[str], float]:
                 words.append([(f'{panel}:', True), (f' {text}', False)] if not position else [(text, False)])
         lines = _wrap(words, NOTE, width - name - count)
         out += [
-            _text(MARGIN, y, escape(legend.name), NOTE, ' font-weight="bold"'),
+            *_name(legend, MARGIN, y, upper)[0],
             _text(MARGIN + name + count - 2, y, str(len(legend.switches)), NOTE, ' text-anchor="end"'),
         ]
         out += [
@@ -252,8 +311,9 @@ def sheet(legends: list[Legend]) -> str:
         'Cut along the marks, each cut across the whole block, a steel rule on the marks either side: a square is'
         f" {PIECE[0]:g} by {PIECE[1]:g} mm, {fit:g} mm smaller than its button's recess. The thin clear lines in"
         " the black fall on the squares' edges, over the button's rim.",
-        "Glue each square in its button's recess, its upper legend toward the top of the panel. The letters stay"
-        ' clear: the LED behind each lights it in its colour. The squares with the same legends are the same.',
+        "Glue each square in its button's recess, its upper legend toward the top of the panel. The letters and"
+        ' the boxes stay clear: the LED behind each lights it in its colour. The squares with the same legends,'
+        ' boxed the same, are the same.',
     ):
         elements, y = _paragraph(paragraph, MARGIN, y, TEXT, width)
         out += elements
