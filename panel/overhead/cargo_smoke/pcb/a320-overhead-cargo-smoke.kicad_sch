@@ -5513,8 +5513,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d9835ee8-420f-5a0d-b06f-d2dd6c836b15")
-		(property "Reference" "C6"
+		(uuid "9f15f948-9bfd-58a4-a50b-e27ae31e4d38")
+		(property "Reference" "C7"
 			(at 157.48 35.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5590,15 +5590,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "4b640015-277c-5014-b0aa-afd497d5ea01")
+			(uuid "b841b68d-a1bb-5ea0-945c-2505ff92d31b")
 		)
 		(pin "2"
-			(uuid "83b31cd2-6087-534e-9522-ac99fbd9c5b0")
+			(uuid "a649fbe1-f5b8-596a-af55-b5b270d99e68")
 		)
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "C6")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -5613,7 +5613,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ec2e5781-29cc-5f68-a52d-1258922e5145")
+		(uuid "92449fda-b7d7-544d-be25-8fb732513aff")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -5625,7 +5625,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "eebcfdcc-3e60-5b15-a445-682448d731d3")
+		(uuid "e3902aa1-632f-57f6-a181-88ac8ccb0f17")
 		(property "Reference" "#PWR009"
 			(at 157.48 40.99 0)
 			(hide yes)
@@ -5681,7 +5681,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "53efed4e-6b40-5c2c-94e0-8d15fb62fc3d")
+			(uuid "7f724375-4f15-5d6a-acf9-155806d2b9be")
 		)
 		(instances
 			(project "a320-overhead-cargo-smoke"
@@ -5701,7 +5701,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "088be9b0-9467-58e8-8f13-bcbb8af8d87a")
+		(uuid "7e5b6923-22ff-52dc-9289-4ec85a97a5ad")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5713,7 +5713,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "73bbe75b-3867-5272-b1a7-00b078565645")
+		(uuid "be9c8ca1-5270-5fac-890a-b9286d361f5b")
 		(property "Reference" "#PWR010"
 			(at 157.48 63.69 0)
 			(hide yes)
@@ -5769,7 +5769,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "6ca65b50-8120-505c-bb2e-ba214c292559")
+			(uuid "b1ff51f0-945b-500c-bcab-2549f9441bc1")
 		)
 		(instances
 			(project "a320-overhead-cargo-smoke"
@@ -5790,8 +5790,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9f15f948-9bfd-58a4-a50b-e27ae31e4d38")
-		(property "Reference" "C7"
+		(uuid "32c4c0af-a4ba-5113-bdc1-dfb5f376d06a")
+		(property "Reference" "C8"
 			(at 170.18 35.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5867,15 +5867,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "b841b68d-a1bb-5ea0-945c-2505ff92d31b")
+			(uuid "5da311e4-4dab-5d78-9542-9869b9acd67d")
 		)
 		(pin "2"
-			(uuid "a649fbe1-f5b8-596a-af55-b5b270d99e68")
+			(uuid "e806fe4b-5834-50c3-8e46-2e7c34c38884")
 		)
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "C7")
+					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -5890,7 +5890,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "92449fda-b7d7-544d-be25-8fb732513aff")
+		(uuid "aa7798ac-7ec3-5b94-8cd1-004d9b7f5eb8")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -5902,7 +5902,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e3902aa1-632f-57f6-a181-88ac8ccb0f17")
+		(uuid "aca83798-a7dc-5807-828d-f1d9ed59465b")
 		(property "Reference" "#PWR011"
 			(at 170.18 40.99 0)
 			(hide yes)
@@ -5958,7 +5958,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7f724375-4f15-5d6a-acf9-155806d2b9be")
+			(uuid "88a2d8e8-2087-58f4-9ac6-42cca5ca677a")
 		)
 		(instances
 			(project "a320-overhead-cargo-smoke"
@@ -5978,7 +5978,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7e5b6923-22ff-52dc-9289-4ec85a97a5ad")
+		(uuid "a89741df-2bf5-57ae-aa9d-04346b82e9a2")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5990,7 +5990,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "be9c8ca1-5270-5fac-890a-b9286d361f5b")
+		(uuid "3cd31fa8-ce71-5285-a8db-c89111217e61")
 		(property "Reference" "#PWR012"
 			(at 170.18 63.69 0)
 			(hide yes)
@@ -6046,7 +6046,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b1ff51f0-945b-500c-bcab-2549f9441bc1")
+			(uuid "84b47085-d445-58b6-9731-9b9c8c08fde3")
 		)
 		(instances
 			(project "a320-overhead-cargo-smoke"
@@ -6067,8 +6067,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "32c4c0af-a4ba-5113-bdc1-dfb5f376d06a")
-		(property "Reference" "C8"
+		(uuid "d815be6f-3df2-5c74-809c-e2fd8338eae8")
+		(property "Reference" "C9"
 			(at 182.88 35.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6144,15 +6144,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5da311e4-4dab-5d78-9542-9869b9acd67d")
+			(uuid "c6dda7e9-b214-510a-b545-7b5e18e75497")
 		)
 		(pin "2"
-			(uuid "e806fe4b-5834-50c3-8e46-2e7c34c38884")
+			(uuid "d875c2d9-64f5-5e7d-8826-ebec4913167b")
 		)
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "C8")
+					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -6167,7 +6167,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aa7798ac-7ec3-5b94-8cd1-004d9b7f5eb8")
+		(uuid "41da1647-08a9-5a1d-8fac-f612adb45461")
 	)
 	(symbol
 		(lib_id "power:+5VL")
@@ -6179,7 +6179,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "aca83798-a7dc-5807-828d-f1d9ed59465b")
+		(uuid "4a8a8c08-6bee-5696-8d65-4592276e680d")
 		(property "Reference" "#PWR013"
 			(at 182.88 40.99 0)
 			(hide yes)
@@ -6235,7 +6235,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "88a2d8e8-2087-58f4-9ac6-42cca5ca677a")
+			(uuid "dab0c23e-6749-5def-9c5e-0ad441d61d59")
 		)
 		(instances
 			(project "a320-overhead-cargo-smoke"
@@ -6255,7 +6255,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a89741df-2bf5-57ae-aa9d-04346b82e9a2")
+		(uuid "392ee2ae-2c73-5b0a-8720-5c3078291ed7")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6267,7 +6267,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3cd31fa8-ce71-5285-a8db-c89111217e61")
+		(uuid "bd23f53e-d09f-56ca-bf2a-32e7fa609088")
 		(property "Reference" "#PWR014"
 			(at 182.88 63.69 0)
 			(hide yes)
@@ -6323,7 +6323,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "84b47085-d445-58b6-9731-9b9c8c08fde3")
+			(uuid "2c89f6c0-83c6-5a13-b138-ca25a35d2386")
 		)
 		(instances
 			(project "a320-overhead-cargo-smoke"
@@ -13408,7 +13408,7 @@
 	)
 	(symbol
 		(lib_id "a320:Korry_Switch")
-		(at 627.38 190.5 0)
+		(at 629.92 190.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13418,7 +13418,7 @@
 		(dnp no)
 		(uuid "275e7072-fb4e-567c-b7e8-759a3559c7a2")
 		(property "Reference" "SW10"
-			(at 631.275 167.99 0)
+			(at 632.715 167.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13427,8 +13427,8 @@
 				)
 			)
 		)
-		(property "Value" "CARGO AGENT 1 DISCH"
-			(at 631.275 208.534 0)
+		(property "Value" "CARGO DISCH AGENT 2"
+			(at 632.715 208.534 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13438,7 +13438,7 @@
 			)
 		)
 		(property "Footprint" "a320:Korry Switch"
-			(at 627.38 190.5 0)
+			(at 629.92 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13449,7 +13449,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 627.38 190.5 0)
+			(at 629.92 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13460,7 +13460,7 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
-			(at 627.38 190.5 0)
+			(at 629.92 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13471,7 +13471,7 @@
 			)
 		)
 		(property "Type" "momentary"
-			(at 627.38 190.5 0)
+			(at 629.92 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13481,8 +13481,8 @@
 				)
 			)
 		)
-		(property "LEDs" "amber / none"
-			(at 627.38 190.5 0)
+		(property "LEDs" "amber / amber"
+			(at 629.92 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13533,8 +13533,8 @@
 	)
 	(wire
 		(pts
+			(xy 624.84 177.8)
 			(xy 622.3 177.8)
-			(xy 619.76 177.8)
 		)
 		(stroke
 			(width 0)
@@ -13542,8 +13542,8 @@
 		)
 		(uuid "76684867-afd4-58ad-be2c-3b0b9e2584ef")
 	)
-	(label "CARGO_AGENT_1_DISCH_DISCH"
-		(at 619.76 177.8 180)
+	(label "CARGO_DISCH_AGENT_2_DISCH"
+		(at 622.3 177.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13554,8 +13554,8 @@
 	)
 	(wire
 		(pts
-			(xy 632.46 177.8)
 			(xy 635 177.8)
+			(xy 637.54 177.8)
 		)
 		(stroke
 			(width 0)
@@ -13565,7 +13565,7 @@
 	)
 	(symbol
 		(lib_id "power:+5VL")
-		(at 635 177.8 270)
+		(at 637.54 177.8 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13575,7 +13575,7 @@
 		(dnp no)
 		(uuid "e34f4bf7-28f6-5872-b33b-4079f50949ee")
 		(property "Reference" "#PWR055"
-			(at 640 179.34 0)
+			(at 642.54 179.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13586,7 +13586,7 @@
 			)
 		)
 		(property "Value" "+5VL"
-			(at 640 177.53 0)
+			(at 642.54 177.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13596,7 +13596,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 635 177.8 0)
+			(at 637.54 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13607,7 +13607,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 635 177.8 0)
+			(at 637.54 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13618,7 +13618,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5VL\""
-			(at 635 177.8 0)
+			(at 637.54 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13642,8 +13642,8 @@
 	)
 	(wire
 		(pts
+			(xy 624.84 185.42)
 			(xy 622.3 185.42)
-			(xy 619.76 185.42)
 		)
 		(stroke
 			(width 0)
@@ -13653,7 +13653,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 619.76 185.42 270)
+		(at 622.3 185.42 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13663,7 +13663,7 @@
 		(dnp no)
 		(uuid "fc25bd25-5364-57d5-92f5-1b4b13a441b7")
 		(property "Reference" "#PWR056"
-			(at 614.76 186.96 0)
+			(at 617.3 186.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13674,7 +13674,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 614.76 185.15 0)
+			(at 617.3 185.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13684,7 +13684,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 619.76 185.42 0)
+			(at 622.3 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13695,7 +13695,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 619.76 185.42 0)
+			(at 622.3 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13706,7 +13706,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 619.76 185.42 0)
+			(at 622.3 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13730,8 +13730,8 @@
 	)
 	(wire
 		(pts
-			(xy 632.46 187.96)
-			(xy 643.89 187.96)
+			(xy 635 187.96)
+			(xy 646.43 187.96)
 		)
 		(stroke
 			(width 0)
@@ -13739,8 +13739,8 @@
 		)
 		(uuid "73f47527-c1c1-57cf-b5bc-f6c744e2a9f8")
 	)
-	(label "CARGO_AGENT_1_DISCH_PUSH"
-		(at 643.89 187.96 0)
+	(label "CARGO_DISCH_AGENT_2_PUSH"
+		(at 646.43 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13751,8 +13751,8 @@
 	)
 	(wire
 		(pts
-			(xy 643.89 187.96)
-			(xy 643.89 185.42)
+			(xy 646.43 187.96)
+			(xy 646.43 185.42)
 		)
 		(stroke
 			(width 0)
@@ -13762,7 +13762,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 643.89 181.61 0)
+		(at 646.43 181.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13772,7 +13772,7 @@
 		(dnp no)
 		(uuid "d3a83ce5-2911-52a3-8546-2a4cff78a75e")
 		(property "Reference" "R10"
-			(at 646.43 180.975 0)
+			(at 648.97 180.975 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13783,7 +13783,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 646.43 183.515 0)
+			(at 648.97 183.515 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13794,7 +13794,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 643.89 181.61 0)
+			(at 646.43 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13805,7 +13805,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 643.89 181.61 0)
+			(at 646.43 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13816,7 +13816,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 643.89 181.61 0)
+			(at 646.43 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13827,7 +13827,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 643.89 181.61 0)
+			(at 646.43 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13838,7 +13838,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-10K"
-			(at 643.89 181.61 0)
+			(at 646.43 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13865,8 +13865,8 @@
 	)
 	(wire
 		(pts
-			(xy 643.89 177.8)
-			(xy 643.89 175.26)
+			(xy 646.43 177.8)
+			(xy 646.43 175.26)
 		)
 		(stroke
 			(width 0)
@@ -13876,7 +13876,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 643.89 175.26 0)
+		(at 646.43 175.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13886,7 +13886,7 @@
 		(dnp no)
 		(uuid "17a8f01e-e75b-50a7-8f4f-7b63554eaf6f")
 		(property "Reference" "#PWR057"
-			(at 643.89 171.8 0)
+			(at 646.43 171.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13897,7 +13897,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 643.89 169.99 0)
+			(at 646.43 169.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13907,7 +13907,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 643.89 175.26 0)
+			(at 646.43 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13918,7 +13918,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 643.89 175.26 0)
+			(at 646.43 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13929,7 +13929,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 643.89 175.26 0)
+			(at 646.43 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13952,32 +13952,52 @@
 		)
 	)
 	(no_connect
-		(at 632.46 182.88)
+		(at 635 182.88)
 		(uuid "7360eca1-e189-5a73-b9b1-0f5fb8994e42")
 	)
 	(no_connect
-		(at 622.3 195.58)
+		(at 624.84 195.58)
 		(uuid "6ad8ccae-18f5-5371-9e82-d316fcb6af30")
 	)
 	(no_connect
-		(at 632.46 193.04)
+		(at 635 193.04)
 		(uuid "704bad4d-6fa2-58d4-a727-d8501c929d53")
 	)
-	(no_connect
-		(at 622.3 203.2)
-		(uuid "a248a44d-89bf-5e2f-a0b0-0bd584ba8999")
+	(wire
+		(pts
+			(xy 624.84 203.2)
+			(xy 622.3 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dfda32c9-6665-5096-81d8-7d63e7ab4a4a")
 	)
-	(no_connect
-		(at 632.46 203.2)
-		(uuid "a6462ae9-0db5-5c27-bac9-9a641f5659e3")
+	(label "CARGO_DISCH_AGENT_2_AGENT 2"
+		(at 622.3 203.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5f324442-a3a2-51d8-8fad-c3773d0fab69")
 	)
-	(no_connect
-		(at 632.46 198.12)
-		(uuid "5d6f1676-f413-58ef-95b6-a0517c24e7c6")
+	(wire
+		(pts
+			(xy 635 203.2)
+			(xy 637.54 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "faf084b7-2c71-5ea2-aa4c-17435bc5bbb9")
 	)
 	(symbol
-		(lib_id "a320:Korry_Switch")
-		(at 718.82 190.5 0)
+		(lib_id "power:+5VL")
+		(at 637.54 203.2 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13985,9 +14005,10 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fba9634d-378f-536b-86b9-4a8892270e20")
-		(property "Reference" "SW11"
-			(at 722.715 167.99 0)
+		(uuid "5820d154-5c61-574b-9ef2-06709d86dc6a")
+		(property "Reference" "#PWR058"
+			(at 642.54 204.74 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13996,8 +14017,8 @@
 				)
 			)
 		)
-		(property "Value" "CARGO AGENT 2 DISCH"
-			(at 722.715 208.534 0)
+		(property "Value" "+5VL"
+			(at 642.54 202.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14006,8 +14027,8 @@
 				)
 			)
 		)
-		(property "Footprint" "a320:Korry Switch"
-			(at 718.82 190.5 0)
+		(property "Footprint" ""
+			(at 637.54 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14018,7 +14039,87 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 718.82 190.5 0)
+			(at 637.54 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5VL\""
+			(at 637.54 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "57811e04-6cee-5b05-a377-a535866cc375")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "#PWR058")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 635 198.12)
+		(uuid "5d6f1676-f413-58ef-95b6-a0517c24e7c6")
+	)
+	(symbol
+		(lib_id "a320:Korry_Switch")
+		(at 713.74 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fba9634d-378f-536b-86b9-4a8892270e20")
+		(property "Reference" "SW11"
+			(at 716.535 167.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CARGO DISCH"
+			(at 716.535 208.534 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "a320:Korry Switch"
+			(at 713.74 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 713.74 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14029,7 +14130,7 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
-			(at 718.82 190.5 0)
+			(at 713.74 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14040,7 +14141,7 @@
 			)
 		)
 		(property "Type" "momentary"
-			(at 718.82 190.5 0)
+			(at 713.74 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14050,8 +14151,8 @@
 				)
 			)
 		)
-		(property "LEDs" "amber / none"
-			(at 718.82 190.5 0)
+		(property "LEDs" "amber / amber"
+			(at 713.74 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14102,8 +14203,8 @@
 	)
 	(wire
 		(pts
-			(xy 713.74 177.8)
-			(xy 711.2 177.8)
+			(xy 708.66 177.8)
+			(xy 706.12 177.8)
 		)
 		(stroke
 			(width 0)
@@ -14111,8 +14212,8 @@
 		)
 		(uuid "b5ae7232-0589-5512-bd3e-afefa4cf07ff")
 	)
-	(label "CARGO_AGENT_2_DISCH_DISCH"
-		(at 711.2 177.8 180)
+	(label "CARGO_DISCH_DISCH 1"
+		(at 706.12 177.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14123,8 +14224,8 @@
 	)
 	(wire
 		(pts
-			(xy 723.9 177.8)
-			(xy 726.44 177.8)
+			(xy 718.82 177.8)
+			(xy 721.36 177.8)
 		)
 		(stroke
 			(width 0)
@@ -14134,7 +14235,7 @@
 	)
 	(symbol
 		(lib_id "power:+5VL")
-		(at 726.44 177.8 270)
+		(at 721.36 177.8 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14143,8 +14244,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3ccfaa6-0396-5030-813e-9915dbf608c5")
-		(property "Reference" "#PWR058"
-			(at 731.44 179.34 0)
+		(property "Reference" "#PWR059"
+			(at 726.36 179.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14155,7 +14256,7 @@
 			)
 		)
 		(property "Value" "+5VL"
-			(at 731.44 177.53 0)
+			(at 726.36 177.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14165,7 +14266,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 726.44 177.8 0)
+			(at 721.36 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14176,7 +14277,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 726.44 177.8 0)
+			(at 721.36 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14187,7 +14288,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5VL\""
-			(at 726.44 177.8 0)
+			(at 721.36 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14203,7 +14304,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR058")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -14211,8 +14312,8 @@
 	)
 	(wire
 		(pts
-			(xy 713.74 185.42)
-			(xy 711.2 185.42)
+			(xy 708.66 185.42)
+			(xy 706.12 185.42)
 		)
 		(stroke
 			(width 0)
@@ -14222,7 +14323,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 711.2 185.42 270)
+		(at 706.12 185.42 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14231,8 +14332,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bdf8b03d-b726-5ee3-bd61-ac229e1f9462")
-		(property "Reference" "#PWR059"
-			(at 706.2 186.96 0)
+		(property "Reference" "#PWR060"
+			(at 701.12 186.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14243,7 +14344,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 706.2 185.15 0)
+			(at 701.12 185.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14253,7 +14354,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 711.2 185.42 0)
+			(at 706.12 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14264,7 +14365,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 711.2 185.42 0)
+			(at 706.12 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14275,7 +14376,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 711.2 185.42 0)
+			(at 706.12 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14291,7 +14392,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR059")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -14299,8 +14400,8 @@
 	)
 	(wire
 		(pts
-			(xy 723.9 187.96)
-			(xy 735.33 187.96)
+			(xy 718.82 187.96)
+			(xy 730.25 187.96)
 		)
 		(stroke
 			(width 0)
@@ -14308,8 +14409,8 @@
 		)
 		(uuid "7d89e2ab-cb86-5095-b82a-4a6d7a72e7e8")
 	)
-	(label "CARGO_AGENT_2_DISCH_PUSH"
-		(at 735.33 187.96 0)
+	(label "CARGO_DISCH_PUSH"
+		(at 730.25 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14320,8 +14421,8 @@
 	)
 	(wire
 		(pts
-			(xy 735.33 187.96)
-			(xy 735.33 185.42)
+			(xy 730.25 187.96)
+			(xy 730.25 185.42)
 		)
 		(stroke
 			(width 0)
@@ -14331,7 +14432,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 735.33 181.61 0)
+		(at 730.25 181.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14341,7 +14442,7 @@
 		(dnp no)
 		(uuid "d4765965-2aa4-5022-8685-a3df6caa67c8")
 		(property "Reference" "R11"
-			(at 737.87 180.975 0)
+			(at 732.79 180.975 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14352,7 +14453,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 737.87 183.515 0)
+			(at 732.79 183.515 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14363,7 +14464,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 735.33 181.61 0)
+			(at 730.25 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14374,7 +14475,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 735.33 181.61 0)
+			(at 730.25 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14385,7 +14486,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 735.33 181.61 0)
+			(at 730.25 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14396,7 +14497,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 735.33 181.61 0)
+			(at 730.25 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14407,7 +14508,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-10K"
-			(at 735.33 181.61 0)
+			(at 730.25 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14434,8 +14535,8 @@
 	)
 	(wire
 		(pts
-			(xy 735.33 177.8)
-			(xy 735.33 175.26)
+			(xy 730.25 177.8)
+			(xy 730.25 175.26)
 		)
 		(stroke
 			(width 0)
@@ -14445,7 +14546,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 735.33 175.26 0)
+		(at 730.25 175.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14454,8 +14555,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e16c4b5f-d100-5821-b89a-43fd5e42408a")
-		(property "Reference" "#PWR060"
-			(at 735.33 171.8 0)
+		(property "Reference" "#PWR061"
+			(at 730.25 171.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14466,7 +14567,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 735.33 169.99 0)
+			(at 730.25 169.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14476,7 +14577,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 735.33 175.26 0)
+			(at 730.25 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14487,7 +14588,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 735.33 175.26 0)
+			(at 730.25 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14498,7 +14599,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 735.33 175.26 0)
+			(at 730.25 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14514,34 +14615,135 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR060")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(no_connect
-		(at 723.9 182.88)
+		(at 718.82 182.88)
 		(uuid "e2ab86fe-f051-577a-b424-ad8f7a3ab5c8")
 	)
 	(no_connect
-		(at 713.74 195.58)
+		(at 708.66 195.58)
 		(uuid "35f2df66-0e91-58f0-984a-7849fd87f1d3")
 	)
 	(no_connect
-		(at 723.9 193.04)
+		(at 718.82 193.04)
 		(uuid "062e2ccc-a8a3-5ad1-9d2d-e0ee275e5118")
 	)
-	(no_connect
-		(at 713.74 203.2)
-		(uuid "e29eb6b9-caf6-5644-9c09-bab8748d17cb")
+	(wire
+		(pts
+			(xy 708.66 203.2)
+			(xy 706.12 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b293745e-37f4-5c41-99dc-b9ee42e16a9e")
+	)
+	(label "CARGO_DISCH_DISCH 2"
+		(at 706.12 203.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "17b91a4e-bea3-53bd-a247-bec45607a897")
+	)
+	(wire
+		(pts
+			(xy 718.82 203.2)
+			(xy 721.36 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3bf5bba4-0673-5ad2-a19e-f22e3b9a7736")
+	)
+	(symbol
+		(lib_id "power:+5VL")
+		(at 721.36 203.2 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dfbdbdd9-2170-5197-aa2f-0ed1ff597a82")
+		(property "Reference" "#PWR062"
+			(at 726.36 204.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5VL"
+			(at 726.36 202.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 721.36 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 721.36 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5VL\""
+			(at 721.36 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c32eb330-5542-586d-9e13-df0e20017f52")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "#PWR062")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(no_connect
-		(at 723.9 203.2)
-		(uuid "d03e260e-faf6-5b6c-adc5-fb225b7e026b")
-	)
-	(no_connect
-		(at 723.9 198.12)
+		(at 718.82 198.12)
 		(uuid "eb293cff-c99c-55ce-a8e3-9badc30f551f")
 	)
 	(symbol
@@ -14813,7 +15015,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "20ae908e-58c1-5e9e-b22a-aca61749246d")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR063"
 			(at 52.07 237.84 0)
 			(hide yes)
 			(show_name no)
@@ -14873,7 +15075,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR061")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -14901,7 +15103,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e6eda452-8402-5386-a69c-ecc636689706")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR064"
 			(at 81.2 255.54 0)
 			(hide yes)
 			(show_name no)
@@ -14961,7 +15163,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR062")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -15085,7 +15287,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "87ad2dc6-d193-55d3-bfe2-075a459e8923")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR065"
 			(at 40.64 289.91 0)
 			(hide yes)
 			(show_name no)
@@ -15145,7 +15347,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR063")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -15194,7 +15396,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6ff269c4-920d-5e29-bcd0-f665ca7e48ef")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR066"
 			(at 40.64 312.61 0)
 			(hide yes)
 			(show_name no)
@@ -15254,7 +15456,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR064")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -15282,7 +15484,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "980b2bc9-f68d-55ae-b0e3-6839344e5130")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR067"
 			(at 28.02 301.26 0)
 			(hide yes)
 			(show_name no)
@@ -15342,7 +15544,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR065")
+					(reference "#PWR067")
 					(unit 1)
 				)
 			)
@@ -15643,7 +15845,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7cc7198f-614c-5651-a8fc-5ce1a27f7dc6")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR068"
 			(at 68.58 410.4 0)
 			(hide yes)
 			(show_name no)
@@ -15703,7 +15905,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR066")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -15857,7 +16059,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d2ce149b-3086-523e-b5a1-65eb1e5ba03d")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR069"
 			(at 48.34 395.24 0)
 			(hide yes)
 			(show_name no)
@@ -15917,7 +16119,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR067")
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)
@@ -15945,7 +16147,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d3f328d1-cd2e-5a46-8ed1-2ce5447758fa")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR070"
 			(at 68.58 347.06 0)
 			(hide yes)
 			(show_name no)
@@ -16005,7 +16207,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR068")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -16134,7 +16336,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e04bbe37-98f2-517e-b830-d833d601cf6d")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR071"
 			(at 104.14 348.33 0)
 			(hide yes)
 			(show_name no)
@@ -16194,7 +16396,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR069")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -16222,7 +16424,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "695a7acb-1d4f-5841-ac67-660609e29d24")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR072"
 			(at 104.14 371.03 0)
 			(hide yes)
 			(show_name no)
@@ -16282,7 +16484,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR070")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -16558,7 +16760,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5c70d0d6-95a2-5458-942c-5c397a8c97fb")
-		(property "Reference" "#PWR071"
+		(property "Reference" "#PWR073"
 			(at 137.24 382.54 0)
 			(hide yes)
 			(show_name no)
@@ -16618,7 +16820,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR071")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -16650,7 +16852,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "00f26ec4-d730-5ad6-afbd-0b3819a95206")
-		(property "Reference" "#PWR072"
+		(property "Reference" "#PWR074"
 			(at 157.48 410.4 0)
 			(hide yes)
 			(show_name no)
@@ -16710,7 +16912,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR072")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -16759,7 +16961,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a88fdb4a-e441-5a18-9f16-5cf90091b4e0")
-		(property "Reference" "#PWR073"
+		(property "Reference" "#PWR075"
 			(at 137.24 362.22 0)
 			(hide yes)
 			(show_name no)
@@ -16819,7 +17021,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR073")
+					(reference "#PWR075")
 					(unit 1)
 				)
 			)
@@ -16857,7 +17059,7 @@
 		)
 		(uuid "835515f8-2dda-54a3-b0d5-8bc8bb6b5914")
 	)
-	(label "CARGO_AGENT_1_DISCH_PUSH"
+	(label "CARGO_DISCH_AGENT_2_PUSH"
 		(at 142.24 365.76 180)
 		(effects
 			(font
@@ -16878,7 +17080,7 @@
 		)
 		(uuid "77111643-d561-5a40-93f0-1da71374dfe7")
 	)
-	(label "CARGO_AGENT_2_DISCH_PUSH"
+	(label "CARGO_DISCH_PUSH"
 		(at 142.24 368.3 180)
 		(effects
 			(font
@@ -16931,7 +17133,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "222d111e-b1fd-51d6-81bf-1fd02af56e92")
-		(property "Reference" "#PWR074"
+		(property "Reference" "#PWR076"
 			(at 137.24 395.24 0)
 			(hide yes)
 			(show_name no)
@@ -16991,7 +17193,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR074")
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -17019,7 +17221,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f8d47987-ff90-5e85-b02b-608f91bd99de")
-		(property "Reference" "#PWR075"
+		(property "Reference" "#PWR077"
 			(at 157.48 347.06 0)
 			(hide yes)
 			(show_name no)
@@ -17079,7 +17281,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR075")
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
@@ -17208,7 +17410,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0de65ccf-d811-5618-b70d-ea288253d498")
-		(property "Reference" "#PWR076"
+		(property "Reference" "#PWR078"
 			(at 200.66 348.33 0)
 			(hide yes)
 			(show_name no)
@@ -17268,7 +17470,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR076")
+					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -17296,7 +17498,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4272b7ad-7e5a-5868-9d13-5a8b3eff5fa0")
-		(property "Reference" "#PWR077"
+		(property "Reference" "#PWR079"
 			(at 200.66 371.03 0)
 			(hide yes)
 			(show_name no)
@@ -17356,7 +17558,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR077")
+					(reference "#PWR079")
 					(unit 1)
 				)
 			)
@@ -17527,7 +17729,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4c8b526b-3dad-5049-bc60-0e76d42cebd3")
-		(property "Reference" "#PWR078"
+		(property "Reference" "#PWR080"
 			(at 58.42 494.22 0)
 			(hide yes)
 			(show_name no)
@@ -17587,7 +17789,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR078")
+					(reference "#PWR080")
 					(unit 1)
 				)
 			)
@@ -18023,7 +18225,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5c40b4cd-71b7-50cf-96d0-5f2820b3d846")
-		(property "Reference" "#PWR079"
+		(property "Reference" "#PWR081"
 			(at 36.83 494.22 0)
 			(hide yes)
 			(show_name no)
@@ -18083,7 +18285,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR079")
+					(reference "#PWR081")
 					(unit 1)
 				)
 			)
@@ -18111,7 +18313,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b0d260bf-88eb-56a1-af12-532dcd151b7d")
-		(property "Reference" "#PWR080"
+		(property "Reference" "#PWR082"
 			(at 58.42 446.12 0)
 			(hide yes)
 			(show_name no)
@@ -18171,7 +18373,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR080")
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)
@@ -18300,7 +18502,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c41dc455-2004-5b29-8c72-7d1ca051b51d")
-		(property "Reference" "#PWR081"
+		(property "Reference" "#PWR083"
 			(at 96.52 447.39 0)
 			(hide yes)
 			(show_name no)
@@ -18360,7 +18562,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR081")
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -18388,7 +18590,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d10828d0-f29e-5166-8be1-eed79ec9547a")
-		(property "Reference" "#PWR082"
+		(property "Reference" "#PWR084"
 			(at 96.52 470.09 0)
 			(hide yes)
 			(show_name no)
@@ -18448,7 +18650,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR082")
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
@@ -18466,7 +18668,7 @@
 		(dnp no)
 		(uuid "b7592050-8606-52b1-b047-79b32b700d51")
 		(property "Reference" "U4"
-			(at 142.615 441.04 0)
+			(at 143.715 441.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18476,7 +18678,7 @@
 			)
 		)
 		(property "Value" "TLC5917"
-			(at 142.615 497.49 0)
+			(at 143.715 497.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18619,7 +18821,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "765454c5-be5e-5663-b50d-82a447186b5c")
-		(property "Reference" "#PWR083"
+		(property "Reference" "#PWR085"
 			(at 137.16 494.22 0)
 			(hide yes)
 			(show_name no)
@@ -18679,7 +18881,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR083")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -18885,7 +19087,7 @@
 		)
 		(uuid "f90efd7f-9ed0-5eb2-b15f-707387187993")
 	)
-	(label "CARGO_AGENT_1_DISCH_DISCH"
+	(label "CARGO_DISCH_AGENT_2_DISCH"
 		(at 149.86 472.44 0)
 		(effects
 			(font
@@ -18906,7 +19108,7 @@
 		)
 		(uuid "ed6f73c7-ec7d-5f4b-aedb-23598390134f")
 	)
-	(label "CARGO_AGENT_2_DISCH_DISCH"
+	(label "CARGO_DISCH_AGENT_2_AGENT 2"
 		(at 149.86 474.98 0)
 		(effects
 			(font
@@ -19115,7 +19317,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5c4f7df0-7265-5691-b48f-4cb1246530c3")
-		(property "Reference" "#PWR084"
+		(property "Reference" "#PWR086"
 			(at 115.57 494.22 0)
 			(hide yes)
 			(show_name no)
@@ -19175,7 +19377,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR084")
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)
@@ -19203,7 +19405,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e5da44e2-bcc9-5bd4-a75b-e36c5afb683c")
-		(property "Reference" "#PWR085"
+		(property "Reference" "#PWR087"
 			(at 137.16 446.12 0)
 			(hide yes)
 			(show_name no)
@@ -19263,7 +19465,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR085")
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -19271,7 +19473,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 190.5 457.2 0)
+		(at 193.04 457.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19281,7 +19483,7 @@
 		(dnp no)
 		(uuid "61e388f1-146f-5f45-9686-e04e1304d062")
 		(property "Reference" "C4"
-			(at 190.5 442.31 0)
+			(at 193.04 442.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19291,7 +19493,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 190.5 473.36 0)
+			(at 193.04 473.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19301,7 +19503,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
-			(at 190.5 457.2 0)
+			(at 193.04 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19312,7 +19514,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 190.5 457.2 0)
+			(at 193.04 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19323,7 +19525,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 190.5 457.2 0)
+			(at 193.04 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19334,7 +19536,7 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
-			(at 190.5 457.2 0)
+			(at 193.04 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19345,7 +19547,7 @@
 			)
 		)
 		(property "MPN" "C320C104K5R5TA7301"
-			(at 190.5 457.2 0)
+			(at 193.04 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19372,8 +19574,8 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 453.39)
-			(xy 190.5 450.85)
+			(xy 193.04 453.39)
+			(xy 193.04 450.85)
 		)
 		(stroke
 			(width 0)
@@ -19383,7 +19585,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 190.5 450.85 0)
+		(at 193.04 450.85 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19392,8 +19594,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "185b5c02-d79b-5470-8c9f-6f972eda1a44")
-		(property "Reference" "#PWR086"
-			(at 190.5 447.39 0)
+		(property "Reference" "#PWR088"
+			(at 193.04 447.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19404,7 +19606,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 190.5 445.58 0)
+			(at 193.04 445.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19414,7 +19616,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 190.5 450.85 0)
+			(at 193.04 450.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19425,7 +19627,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 190.5 450.85 0)
+			(at 193.04 450.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19436,7 +19638,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 190.5 450.85 0)
+			(at 193.04 450.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19452,7 +19654,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR086")
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -19460,8 +19662,8 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 461.01)
-			(xy 190.5 463.55)
+			(xy 193.04 461.01)
+			(xy 193.04 463.55)
 		)
 		(stroke
 			(width 0)
@@ -19471,7 +19673,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 190.5 463.55 0)
+		(at 193.04 463.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19480,8 +19682,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "71db9b31-7386-5105-a3fc-b9fd312ec1ef")
-		(property "Reference" "#PWR087"
-			(at 190.5 470.09 0)
+		(property "Reference" "#PWR089"
+			(at 193.04 470.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19492,7 +19694,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 190.5 468.28 0)
+			(at 193.04 468.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19502,7 +19704,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 190.5 463.55 0)
+			(at 193.04 463.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19513,7 +19715,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 190.5 463.55 0)
+			(at 193.04 463.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19524,7 +19726,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 190.5 463.55 0)
+			(at 193.04 463.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19540,7 +19742,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR087")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -19548,7 +19750,7 @@
 	)
 	(symbol
 		(lib_id "Driver_LED:TLC5917")
-		(at 231.14 467.36 0)
+		(at 233.68 467.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19558,7 +19760,7 @@
 		(dnp no)
 		(uuid "1dd0abdb-2206-543a-a74f-593739c36094")
 		(property "Reference" "U5"
-			(at 228.895 441.04 0)
+			(at 235.835 441.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19568,7 +19770,7 @@
 			)
 		)
 		(property "Value" "TLC5917"
-			(at 228.895 497.49 0)
+			(at 235.835 497.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19578,7 +19780,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-16_W7.62mm"
-			(at 231.14 467.36 0)
+			(at 233.68 467.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19589,7 +19791,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
-			(at 231.14 467.36 0)
+			(at 233.68 467.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19600,7 +19802,7 @@
 			)
 		)
 		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
-			(at 231.14 467.36 0)
+			(at 233.68 467.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19611,7 +19813,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 231.14 467.36 0)
+			(at 233.68 467.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19622,7 +19824,7 @@
 			)
 		)
 		(property "MPN" "TLC5917IN"
-			(at 231.14 467.36 0)
+			(at 233.68 467.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19691,8 +19893,8 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 485.14)
-			(xy 231.14 487.68)
+			(xy 233.68 485.14)
+			(xy 233.68 487.68)
 		)
 		(stroke
 			(width 0)
@@ -19702,7 +19904,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 231.14 487.68 0)
+		(at 233.68 487.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19711,8 +19913,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "858ff114-71a9-5155-9287-79b6739afc09")
-		(property "Reference" "#PWR088"
-			(at 231.14 494.22 0)
+		(property "Reference" "#PWR090"
+			(at 233.68 494.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19723,7 +19925,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 231.14 492.41 0)
+			(at 233.68 492.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19733,7 +19935,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 231.14 487.68 0)
+			(at 233.68 487.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19744,7 +19946,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 231.14 487.68 0)
+			(at 233.68 487.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19755,7 +19957,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 231.14 487.68 0)
+			(at 233.68 487.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19771,7 +19973,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR088")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -19779,8 +19981,8 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 457.2)
 			(xy 220.98 457.2)
-			(xy 218.44 457.2)
 		)
 		(stroke
 			(width 0)
@@ -19789,7 +19991,7 @@
 		(uuid "c40cd09b-3a0e-5100-83ad-19c9a9cfc0a7")
 	)
 	(label "LED_SERIAL_2"
-		(at 218.44 457.2 180)
+		(at 220.98 457.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19800,8 +20002,8 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 459.74)
 			(xy 220.98 459.74)
-			(xy 218.44 459.74)
 		)
 		(stroke
 			(width 0)
@@ -19810,7 +20012,7 @@
 		(uuid "3fbdc991-b345-57ea-942a-758684183b07")
 	)
 	(label "LED_CLK"
-		(at 218.44 459.74 180)
+		(at 220.98 459.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19821,8 +20023,8 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 462.28)
 			(xy 220.98 462.28)
-			(xy 218.44 462.28)
 		)
 		(stroke
 			(width 0)
@@ -19831,7 +20033,7 @@
 		(uuid "b2e705f1-ce74-58c9-943f-ad5f72356d1a")
 	)
 	(label "LED_LATCH"
-		(at 218.44 462.28 180)
+		(at 220.98 462.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19842,8 +20044,8 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 457.2)
 			(xy 243.84 457.2)
+			(xy 246.38 457.2)
 		)
 		(stroke
 			(width 0)
@@ -19851,8 +20053,8 @@
 		)
 		(uuid "587ee24f-b20f-5926-8330-5ce20ec3acdc")
 	)
-	(label "BACKLIGHT_0"
-		(at 243.84 457.2 0)
+	(label "CARGO_DISCH_DISCH 1"
+		(at 246.38 457.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19863,8 +20065,8 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 459.74)
 			(xy 243.84 459.74)
+			(xy 246.38 459.74)
 		)
 		(stroke
 			(width 0)
@@ -19872,8 +20074,8 @@
 		)
 		(uuid "2b5ee8a6-849f-51d4-a74a-02af2aee1a4c")
 	)
-	(label "BACKLIGHT_1"
-		(at 243.84 459.74 0)
+	(label "CARGO_DISCH_DISCH 2"
+		(at 246.38 459.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19882,136 +20084,34 @@
 		)
 		(uuid "9a2783fe-625c-50b6-bd87-7dbd433fa959")
 	)
-	(wire
-		(pts
-			(xy 241.3 462.28)
-			(xy 243.84 462.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0d2914cc-79fc-59d1-b8c7-0851b5e83cc8")
+	(no_connect
+		(at 243.84 462.28)
+		(uuid "c4de5791-72a6-5554-8901-b2333d23eb20")
 	)
-	(label "BACKLIGHT_2"
-		(at 243.84 462.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3a28699c-39fb-54fd-ad66-3bb9cacc3791")
+	(no_connect
+		(at 243.84 464.82)
+		(uuid "63b8b7b9-db09-5281-bb59-68badbd2a621")
 	)
-	(wire
-		(pts
-			(xy 241.3 464.82)
-			(xy 243.84 464.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3aea03e5-a3a1-5460-9dc5-0b5d038b8b18")
+	(no_connect
+		(at 243.84 467.36)
+		(uuid "29c507da-d14b-5d2c-97f9-147250fed447")
 	)
-	(label "BACKLIGHT_3"
-		(at 243.84 464.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "730f7254-a861-5440-bb70-b0657009223a")
+	(no_connect
+		(at 243.84 469.9)
+		(uuid "27cd28fa-ff8c-5f7b-9948-50950f3b34dd")
+	)
+	(no_connect
+		(at 243.84 472.44)
+		(uuid "7765db1d-6e6a-57db-934e-cd654f289717")
+	)
+	(no_connect
+		(at 243.84 474.98)
+		(uuid "26abc0f6-3041-529b-bcda-6937163d75bd")
 	)
 	(wire
 		(pts
-			(xy 241.3 467.36)
-			(xy 243.84 467.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1051b6d-b736-55ab-928f-1f728f5ca8e8")
-	)
-	(label "BACKLIGHT_4"
-		(at 243.84 467.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "821c8328-0af9-526d-aa0f-567ebe4265ff")
-	)
-	(wire
-		(pts
-			(xy 241.3 469.9)
-			(xy 243.84 469.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75c8a3a0-c21f-5fab-9065-2eb72dd55885")
-	)
-	(label "BACKLIGHT_5"
-		(at 243.84 469.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "72b8cc28-b92b-531a-89a2-d788351ca673")
-	)
-	(wire
-		(pts
-			(xy 241.3 472.44)
-			(xy 243.84 472.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9601d677-577f-5fb4-9955-813e04fa46fc")
-	)
-	(label "BACKLIGHT_6"
-		(at 243.84 472.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b31e2aa1-4216-5123-9c13-483e131efeb9")
-	)
-	(wire
-		(pts
-			(xy 241.3 474.98)
-			(xy 243.84 474.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "67f849cb-a75c-5125-a2c2-9bbb68f8e105")
-	)
-	(label "BACKLIGHT_7"
-		(at 243.84 474.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5792ed74-c3aa-5f2c-aaf0-7e64f121a935")
-	)
-	(wire
-		(pts
+			(xy 223.52 467.36)
 			(xy 220.98 467.36)
-			(xy 218.44 467.36)
 		)
 		(stroke
 			(width 0)
@@ -20019,8 +20119,8 @@
 		)
 		(uuid "983b7659-2516-5166-99d4-287fd6d56b98")
 	)
-	(label "BACKLIGHT_OE"
-		(at 218.44 467.36 180)
+	(label "ANNUN_OE"
+		(at 220.98 467.36 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20029,14 +20129,31 @@
 		)
 		(uuid "d4757a87-b291-57af-b830-6c3cb63d73ec")
 	)
-	(no_connect
-		(at 241.3 480.06)
-		(uuid "18f8443b-5ccd-586f-80a5-2550d21fc76d")
+	(wire
+		(pts
+			(xy 243.84 480.06)
+			(xy 246.38 480.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27968449-131e-5610-8710-96d1f5731d35")
+	)
+	(label "LED_SERIAL_3"
+		(at 246.38 480.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ffe9e3cd-b71e-5fa7-af85-44c3e0d97126")
 	)
 	(wire
 		(pts
-			(xy 220.98 474.98)
-			(xy 209.55 474.98)
+			(xy 223.52 474.98)
+			(xy 212.09 474.98)
 		)
 		(stroke
 			(width 0)
@@ -20045,7 +20162,7 @@
 		(uuid "dd8ed0d8-064f-5665-9f29-f538e0374409")
 	)
 	(label "U5_REXT"
-		(at 209.55 474.98 180)
+		(at 212.09 474.98 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20056,8 +20173,8 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 474.98)
-			(xy 209.55 477.52)
+			(xy 212.09 474.98)
+			(xy 212.09 477.52)
 		)
 		(stroke
 			(width 0)
@@ -20067,7 +20184,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 209.55 481.33 0)
+		(at 212.09 481.33 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20077,7 +20194,7 @@
 		(dnp no)
 		(uuid "e315bc68-049d-5328-ba39-585c3037b866")
 		(property "Reference" "R18"
-			(at 207.01 480.695 0)
+			(at 209.55 480.695 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20088,7 +20205,7 @@
 			)
 		)
 		(property "Value" "1.6k"
-			(at 207.01 483.235 0)
+			(at 209.55 483.235 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20099,7 +20216,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 209.55 481.33 0)
+			(at 212.09 481.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20110,7 +20227,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 209.55 481.33 0)
+			(at 212.09 481.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20121,7 +20238,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 209.55 481.33 0)
+			(at 212.09 481.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20132,7 +20249,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 209.55 481.33 0)
+			(at 212.09 481.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20143,7 +20260,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-1K6"
-			(at 209.55 481.33 0)
+			(at 212.09 481.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20170,8 +20287,8 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 485.14)
-			(xy 209.55 487.68)
+			(xy 212.09 485.14)
+			(xy 212.09 487.68)
 		)
 		(stroke
 			(width 0)
@@ -20181,7 +20298,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 209.55 487.68 0)
+		(at 212.09 487.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20190,8 +20307,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "21f1e9af-e292-59d9-8a0f-9c642f5de2fd")
-		(property "Reference" "#PWR089"
-			(at 209.55 494.22 0)
+		(property "Reference" "#PWR091"
+			(at 212.09 494.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20202,7 +20319,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 209.55 492.41 0)
+			(at 212.09 492.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20212,7 +20329,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 209.55 487.68 0)
+			(at 212.09 487.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20223,7 +20340,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 209.55 487.68 0)
+			(at 212.09 487.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20234,7 +20351,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 209.55 487.68 0)
+			(at 212.09 487.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20250,7 +20367,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR089")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -20258,8 +20375,8 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 452.12)
-			(xy 231.14 449.58)
+			(xy 233.68 452.12)
+			(xy 233.68 449.58)
 		)
 		(stroke
 			(width 0)
@@ -20269,7 +20386,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 231.14 449.58 0)
+		(at 233.68 449.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20278,8 +20395,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0700a2f6-d193-59d6-91e4-ee1d05fc569a")
-		(property "Reference" "#PWR090"
-			(at 231.14 446.12 0)
+		(property "Reference" "#PWR092"
+			(at 233.68 446.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20290,7 +20407,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 231.14 444.31 0)
+			(at 233.68 444.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20300,7 +20417,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 231.14 449.58 0)
+			(at 233.68 449.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20311,7 +20428,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 231.14 449.58 0)
+			(at 233.68 449.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20322,7 +20439,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 231.14 449.58 0)
+			(at 233.68 449.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20338,7 +20455,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR090")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -20346,7 +20463,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 269.24 457.2 0)
+		(at 279.4 457.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20356,7 +20473,7 @@
 		(dnp no)
 		(uuid "c3fb6553-b29f-5c76-a6da-caf39992d518")
 		(property "Reference" "C5"
-			(at 269.24 442.31 0)
+			(at 279.4 442.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20366,7 +20483,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 269.24 473.36 0)
+			(at 279.4 473.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20376,7 +20493,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
-			(at 269.24 457.2 0)
+			(at 279.4 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20387,7 +20504,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 269.24 457.2 0)
+			(at 279.4 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20398,7 +20515,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 269.24 457.2 0)
+			(at 279.4 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20409,7 +20526,7 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
-			(at 269.24 457.2 0)
+			(at 279.4 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20420,7 +20537,7 @@
 			)
 		)
 		(property "MPN" "C320C104K5R5TA7301"
-			(at 269.24 457.2 0)
+			(at 279.4 457.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20447,8 +20564,8 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 453.39)
-			(xy 269.24 450.85)
+			(xy 279.4 453.39)
+			(xy 279.4 450.85)
 		)
 		(stroke
 			(width 0)
@@ -20458,7 +20575,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 269.24 450.85 0)
+		(at 279.4 450.85 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20467,8 +20584,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "45a5a60f-0da7-5d03-9fcf-900f0ad6ddac")
-		(property "Reference" "#PWR091"
-			(at 269.24 447.39 0)
+		(property "Reference" "#PWR093"
+			(at 279.4 447.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20479,7 +20596,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 269.24 445.58 0)
+			(at 279.4 445.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20489,7 +20606,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 269.24 450.85 0)
+			(at 279.4 450.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20500,7 +20617,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 269.24 450.85 0)
+			(at 279.4 450.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20511,7 +20628,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 269.24 450.85 0)
+			(at 279.4 450.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20527,7 +20644,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR091")
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)
@@ -20535,8 +20652,8 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 461.01)
-			(xy 269.24 463.55)
+			(xy 279.4 461.01)
+			(xy 279.4 463.55)
 		)
 		(stroke
 			(width 0)
@@ -20546,7 +20663,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 269.24 463.55 0)
+		(at 279.4 463.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20555,8 +20672,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "33480805-c36d-50f0-82aa-ad5b010cfef8")
-		(property "Reference" "#PWR092"
-			(at 269.24 470.09 0)
+		(property "Reference" "#PWR094"
+			(at 279.4 470.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20567,7 +20684,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 269.24 468.28 0)
+			(at 279.4 468.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20577,7 +20694,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 269.24 463.55 0)
+			(at 279.4 463.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20588,7 +20705,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 269.24 463.55 0)
+			(at 279.4 463.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20599,7 +20716,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 269.24 463.55 0)
+			(at 279.4 463.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20615,7 +20732,1082 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR092")
+					(reference "#PWR094")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Driver_LED:TLC5917")
+		(at 322.58 467.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "04c23f44-8e10-5ec8-ae00-01632ce78463")
+		(property "Reference" "U6"
+			(at 320.335 441.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TLC5917"
+			(at 320.335 497.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-16_W7.62mm"
+			(at 322.58 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlc5917.pdf"
+			(at 322.58 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "8-Channel Constant-Current LED Sink Driver, Short to VLED detection"
+			(at 322.58 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 322.58 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLC5917IN"
+			(at 322.58 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "00742021-c88e-5e17-9a22-47541c9e4614")
+		)
+		(pin "2"
+			(uuid "8834f4a6-9164-553e-a3d4-e229ccc3684c")
+		)
+		(pin "3"
+			(uuid "09d0f234-e4ac-5713-aff0-29cef118011d")
+		)
+		(pin "4"
+			(uuid "a2f0df3f-da54-5720-b648-96806b306029")
+		)
+		(pin "5"
+			(uuid "c00b6df7-8d16-5a02-b0f7-ebf42ee04085")
+		)
+		(pin "6"
+			(uuid "1641dc9d-78cd-5af0-a585-cc16c8bf9c90")
+		)
+		(pin "7"
+			(uuid "6a0a3268-1161-561b-8704-6887607055f3")
+		)
+		(pin "8"
+			(uuid "baad55fe-5853-52df-9ca1-44e2ea10e8c6")
+		)
+		(pin "9"
+			(uuid "c0caa1a9-a3ab-575f-b42b-4865d1cc08a8")
+		)
+		(pin "10"
+			(uuid "4b649680-46d1-50b4-b244-21e30ac31942")
+		)
+		(pin "11"
+			(uuid "19316fc7-2d38-5f9a-a8fc-65c0d91d50e2")
+		)
+		(pin "12"
+			(uuid "71e9ea6c-866d-5f19-97b9-37e3d91bd3eb")
+		)
+		(pin "13"
+			(uuid "8d06fef2-de09-5756-bb32-da8884e69b54")
+		)
+		(pin "14"
+			(uuid "f002abad-3f5f-5223-893c-fd59e8ae1a99")
+		)
+		(pin "15"
+			(uuid "f2d792c8-0205-55b4-856c-f1aa6958e6fb")
+		)
+		(pin "16"
+			(uuid "54d2a2e0-e3f0-59a7-aa10-09c9aca6a09a")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 322.58 485.14)
+			(xy 322.58 487.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8656a155-5683-5689-8556-dd1a6c70d5b8")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 487.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "189bc406-ed95-5f0b-82d4-dc2db4a3c575")
+		(property "Reference" "#PWR095"
+			(at 322.58 494.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 322.58 492.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 487.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 487.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 322.58 487.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "59f2bffd-b34f-5488-a080-897be4b37a99")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "#PWR095")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 312.42 457.2)
+			(xy 309.88 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "503ed159-18a2-55f9-bf80-87d259ec1c48")
+	)
+	(label "LED_SERIAL_3"
+		(at 309.88 457.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0a3172d0-d5bc-5451-a3aa-1a1d1bb82fab")
+	)
+	(wire
+		(pts
+			(xy 312.42 459.74)
+			(xy 309.88 459.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e94b70c-348a-5b52-a484-9bebb03d422e")
+	)
+	(label "LED_CLK"
+		(at 309.88 459.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3fd3119e-e30d-5da3-98b2-6f384a5a78a7")
+	)
+	(wire
+		(pts
+			(xy 312.42 462.28)
+			(xy 309.88 462.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f5f3c01-d109-58d4-953b-b7c45883874d")
+	)
+	(label "LED_LATCH"
+		(at 309.88 462.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a2743ab5-e815-5f38-ba05-cc80b22fa1b9")
+	)
+	(wire
+		(pts
+			(xy 332.74 457.2)
+			(xy 335.28 457.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24cf2ddb-ad72-5d65-97b6-f7af72e02680")
+	)
+	(label "BACKLIGHT_0"
+		(at 335.28 457.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "40bbbbab-1180-5bfd-8796-4ba5fb2d80a3")
+	)
+	(wire
+		(pts
+			(xy 332.74 459.74)
+			(xy 335.28 459.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1498da7f-defa-5f75-9f1e-ef80b04957a7")
+	)
+	(label "BACKLIGHT_1"
+		(at 335.28 459.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b136bb20-1c3a-5d76-b393-732290bba384")
+	)
+	(wire
+		(pts
+			(xy 332.74 462.28)
+			(xy 335.28 462.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3996cdb7-2b04-5a00-98d8-0a858464da75")
+	)
+	(label "BACKLIGHT_2"
+		(at 335.28 462.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a214d322-69d6-5e8f-b739-784ceab45602")
+	)
+	(wire
+		(pts
+			(xy 332.74 464.82)
+			(xy 335.28 464.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "531fc607-a39a-5fb7-8618-d7f02e60baed")
+	)
+	(label "BACKLIGHT_3"
+		(at 335.28 464.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "850ba75c-639d-5786-a038-1e03561c1673")
+	)
+	(wire
+		(pts
+			(xy 332.74 467.36)
+			(xy 335.28 467.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "607eefde-1403-5cdc-93fe-343598c5cbe9")
+	)
+	(label "BACKLIGHT_4"
+		(at 335.28 467.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "35dcf8dc-611d-5c75-8852-ac53cd5122ad")
+	)
+	(wire
+		(pts
+			(xy 332.74 469.9)
+			(xy 335.28 469.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "630bd75e-9d4b-59bf-8fa1-d692a82855c5")
+	)
+	(label "BACKLIGHT_5"
+		(at 335.28 469.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f2f70e22-f968-57bf-921c-3e62c98ac772")
+	)
+	(wire
+		(pts
+			(xy 332.74 472.44)
+			(xy 335.28 472.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fcd2c40d-6cc4-5967-9dda-94d60bb5f845")
+	)
+	(label "BACKLIGHT_6"
+		(at 335.28 472.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c78b6dfb-a84a-51fc-ad49-aab78e7e66e3")
+	)
+	(wire
+		(pts
+			(xy 332.74 474.98)
+			(xy 335.28 474.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c0ce5f4-7027-53f3-865a-c6ad2e368a70")
+	)
+	(label "BACKLIGHT_7"
+		(at 335.28 474.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7e5d856d-fc32-53dc-97e2-ee99b213c41e")
+	)
+	(wire
+		(pts
+			(xy 312.42 467.36)
+			(xy 309.88 467.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e741bd71-e363-5037-9b1a-5833d65ac4ee")
+	)
+	(label "BACKLIGHT_OE"
+		(at 309.88 467.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3141a28a-145e-5abb-be58-2ed791564da6")
+	)
+	(no_connect
+		(at 332.74 480.06)
+		(uuid "95f1e5d3-b806-5118-a851-fb842dc4782c")
+	)
+	(wire
+		(pts
+			(xy 312.42 474.98)
+			(xy 300.99 474.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40e37924-73a2-5bd6-bfef-58783417e6be")
+	)
+	(label "U6_REXT"
+		(at 300.99 474.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "19349d34-2646-5a5e-b2d6-32b027ec92ca")
+	)
+	(wire
+		(pts
+			(xy 300.99 474.98)
+			(xy 300.99 477.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c573df2-055e-5274-a643-d10cca52fc92")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 300.99 481.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a8b5a37d-dfd9-560c-af09-d115d7326f6a")
+		(property "Reference" "R19"
+			(at 298.45 480.695 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1.6k"
+			(at 298.45 483.235 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 300.99 481.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 481.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 300.99 481.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 300.99 481.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-1K6"
+			(at 300.99 481.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5e54663f-5f05-5523-b4e8-2297b557fb0c")
+		)
+		(pin "2"
+			(uuid "0f635d88-158a-54e7-9efb-f35af4958aa1")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 300.99 485.14)
+			(xy 300.99 487.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76414326-c3b0-5ee6-b12b-d8c46a14bcd6")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 300.99 487.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "34478c12-8f49-54e0-b1a6-2d275b71e141")
+		(property "Reference" "#PWR096"
+			(at 300.99 494.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 300.99 492.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 487.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 487.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 300.99 487.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "16ef5322-385b-5957-8b6c-632c0ddfbffc")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "#PWR096")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 322.58 452.12)
+			(xy 322.58 449.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75ddd42a-25db-56e4-8395-9cfd37f46929")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 322.58 449.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0d892c48-7a2b-5202-9e90-084ad1ac6b4d")
+		(property "Reference" "#PWR097"
+			(at 322.58 446.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 322.58 444.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 449.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 449.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 322.58 449.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5e9ccca6-624c-5275-8f45-6cbc6c6b7f0b")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "#PWR097")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 358.14 457.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d9835ee8-420f-5a0d-b06f-d2dd6c836b15")
+		(property "Reference" "C6"
+			(at 358.14 442.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 358.14 473.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
+			(at 358.14 457.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 358.14 457.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 358.14 457.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 358.14 457.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C320C104K5R5TA7301"
+			(at 358.14 457.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4b640015-277c-5014-b0aa-afd497d5ea01")
+		)
+		(pin "2"
+			(uuid "83b31cd2-6087-534e-9522-ac99fbd9c5b0")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 358.14 453.39)
+			(xy 358.14 450.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec2e5781-29cc-5f68-a52d-1258922e5145")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 358.14 450.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eebcfdcc-3e60-5b15-a445-682448d731d3")
+		(property "Reference" "#PWR098"
+			(at 358.14 447.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 358.14 445.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 358.14 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 358.14 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 358.14 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "53efed4e-6b40-5c2c-94e0-8d15fb62fc3d")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "#PWR098")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 358.14 461.01)
+			(xy 358.14 463.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "088be9b0-9467-58e8-8f13-bcbb8af8d87a")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 358.14 463.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "73bbe75b-3867-5272-b1a7-00b078565645")
+		(property "Reference" "#PWR099"
+			(at 358.14 470.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 358.14 468.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 358.14 463.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 358.14 463.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 358.14 463.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6ca65b50-8120-505c-bb2e-ba214c292559")
+		)
+		(instances
+			(project "a320-overhead-cargo-smoke"
+				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -20765,7 +21957,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "951a2034-4104-54d5-8f30-eeb63fbd5736")
-		(property "Reference" "#PWR093"
+		(property "Reference" "#PWR100"
 			(at 62.15 527.32 0)
 			(hide yes)
 			(show_name no)
@@ -20825,7 +22017,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR093")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -21261,7 +22453,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7db531a6-61c3-5028-906f-504a660add23")
-		(property "Reference" "#PWR094"
+		(property "Reference" "#PWR101"
 			(at 212.01 527.32 0)
 			(hide yes)
 			(show_name no)
@@ -21321,7 +22513,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR094")
+					(reference "#PWR101")
 					(unit 1)
 				)
 			)
@@ -21757,7 +22949,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "84751ad9-fa1c-54db-9f95-cb8372bbb56e")
-		(property "Reference" "#PWR095"
+		(property "Reference" "#PWR102"
 			(at 361.87 527.32 0)
 			(hide yes)
 			(show_name no)
@@ -21817,7 +23009,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR095")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -22253,7 +23445,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b4000840-f688-5b35-b140-aff61a506438")
-		(property "Reference" "#PWR096"
+		(property "Reference" "#PWR103"
 			(at 511.73 527.32 0)
 			(hide yes)
 			(show_name no)
@@ -22313,7 +23505,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR096")
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -22749,7 +23941,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "01c60989-c23c-58db-ad62-b7537c136c7e")
-		(property "Reference" "#PWR097"
+		(property "Reference" "#PWR104"
 			(at 661.59 527.32 0)
 			(hide yes)
 			(show_name no)
@@ -22809,7 +24001,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR097")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -23245,7 +24437,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fe8628ce-2a9c-5af8-adf7-6c71d74c9149")
-		(property "Reference" "#PWR098"
+		(property "Reference" "#PWR105"
 			(at 811.45 527.32 0)
 			(hide yes)
 			(show_name no)
@@ -23305,7 +24497,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR098")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -23741,7 +24933,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5363ed4e-e164-5f5b-933c-f85758d611e1")
-		(property "Reference" "#PWR099"
+		(property "Reference" "#PWR106"
 			(at 963.85 527.32 0)
 			(hide yes)
 			(show_name no)
@@ -23801,7 +24993,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR099")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
@@ -24237,7 +25429,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5940284d-310b-55ef-813b-e156fc08370e")
-		(property "Reference" "#PWR100"
+		(property "Reference" "#PWR107"
 			(at 1113.71 527.32 0)
 			(hide yes)
 			(show_name no)
@@ -24297,7 +25489,7 @@
 		(instances
 			(project "a320-overhead-cargo-smoke"
 				(path "/cfcb6ded-5b06-5207-802f-833ac81b634f"
-					(reference "#PWR100")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)

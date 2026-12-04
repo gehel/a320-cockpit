@@ -122,7 +122,7 @@ On the built panels:
 | BLUE ELEC PUMP | Korry pushbutton | in, out | clear | FAULT amber / OFF white |
 | PTU | Korry pushbutton | in, out |  | FAULT amber / OFF white |
 | ENG 2 PUMP | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| YELLOW ELEC PUMP | Korry pushbutton | in, out |  | FAULT amber / ON blue |
+| YELLOW ELEC PUMP | Korry pushbutton | in, out |  | FAULT amber / ON white |
 | X FEED | Korry pushbutton | in, out |  | OPEN green / ON white |
 | L TK PUMP 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
 | L TK PUMP 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
@@ -227,8 +227,8 @@ On the built panels:
 | CARGO SMOKE FWD | Korry light |  |  | SMOKE red / — |
 | CARGO SMOKE TEST | round pushbutton | springs back |  |  |
 | CARGO SMOKE AFT | Korry light |  |  | SMOKE red / — |
-| CARGO AGENT 1 DISCH | Korry light |  |  | DISCH amber / — |
-| CARGO AGENT 2 DISCH | Korry light |  |  | DISCH amber / — |
+| CARGO DISCH AGENT 2 | Korry light |  |  | DISCH amber / AGENT 2 amber |
+| CARGO DISCH | Korry light |  |  | DISCH 1 amber / DISCH 2 amber |
 | CARGO FWD DISCH | toggle switch | 3, springs back to the middle | red |  |
 | CARGO AFT DISCH | toggle switch | 3, springs back to the middle | red |  |
 

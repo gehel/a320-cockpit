@@ -8,13 +8,15 @@ for the board's I/O map.
 CARGO HEAT has its controls on its right half, past a line: HOT AIR, AFT ISOL
 VALVE and, under them, the AFT compartment's temperature knob. CARGO SMOKE is
 the two-agent one: the compartments' SMOKE lights, the TEST pushbutton between
-them, the agents' DISCH lights down the middle, and low on each side the
-compartment's guarded discharge control, AGENT1 or AGENT2. The round TEST
-pushbutton is a PushButton, the lights KorryLights, and the discharge controls
-momentary three-position toggles: up for AGENT1, down for AGENT2.
+them, two DISCH lights down the middle (DISCH over AGENT 2, then DISCH 1 over
+DISCH 2, all amber, as msfs-overhead-lights.png shows them), and low on each
+side the compartment's guarded discharge control, AGENT1 or AGENT2. The round
+TEST pushbutton is a PushButton, the lights KorryLights, and the discharge
+controls momentary three-position toggles: up for AGENT1, down for AGENT2.
 """
 
 from panel.commons import (
+    AMBER,
     RED,
     Component,
     FlipSwitch,
@@ -75,8 +77,8 @@ components: list[Component] = [
     KorryLight('CARGO SMOKE FWD', SMOKE[0], SMOKE_ROWS[0], text='FWD', legends=(('SMOKE', RED), None)),
     PushButton('CARGO SMOKE TEST', SMOKE[1], SMOKE_ROWS[0], text='TEST'),
     KorryLight('CARGO SMOKE AFT', SMOKE[2], SMOKE_ROWS[0], text='AFT', legends=(('SMOKE', RED), None)),
-    KorryLight('CARGO AGENT 1 DISCH', SMOKE[1], SMOKE_ROWS[1], legends=('DISCH', None)),
-    KorryLight('CARGO AGENT 2 DISCH', SMOKE[1], SMOKE_ROWS[2], legends=('DISCH', None)),
+    KorryLight('CARGO DISCH AGENT 2', SMOKE[1], SMOKE_ROWS[1], legends=('DISCH', ('AGENT 2', AMBER))),
+    KorryLight('CARGO DISCH', SMOKE[1], SMOKE_ROWS[2], legends=(('DISCH 1', AMBER), ('DISCH 2', AMBER))),
     FlipSwitch(
         'CARGO FWD DISCH',
         SMOKE[0],

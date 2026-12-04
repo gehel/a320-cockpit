@@ -219,34 +219,36 @@
 <rect x="77.4" y="132.3" width="13.8" height="13.8" fill="black"/>
 <text x="84.3" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SMOKE</text>
 <rect x="91.2" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="98.1" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
+<text x="98.1" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="98.1" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OVRD</text>
 <rect x="105" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="111.9" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
+<text x="111.9" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="111.9" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OVRD</text>
 <rect x="118.8" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="125.7" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="125.7" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OVRD</text>
+<text x="125.7" y="136.836" font-size="3.105" font-weight="bold" text-anchor="middle" fill="white">ON BAT</text>
 <rect x="132.6" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="139.5" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="139.5" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OVRD</text>
+<text x="139.5" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">EVAC</text>
+<text x="139.5" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
 <rect x="146.4" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="153.3" y="136.836" font-size="3.105" font-weight="bold" text-anchor="middle" fill="white">ON BAT</text>
+<text x="153.3" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SMOKE</text>
+<text x="153.3" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
 <rect x="160.2" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="167.1" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">EVAC</text>
-<text x="167.1" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<text x="167.1" y="136.852" font-size="3.149" font-weight="bold" text-anchor="middle" fill="white">SYS ON</text>
 <rect x="174" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="180.9" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SMOKE</text>
-<text x="180.9" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<text x="180.9" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">CALL</text>
+<text x="180.9" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
 <rect x="22.2" y="146.1" width="13.8" height="13.8" fill="black"/>
-<text x="29.1" y="150.652" font-size="3.149" font-weight="bold" text-anchor="middle" fill="white">SYS ON</text>
+<text x="29.1" y="150.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OPEN</text>
+<text x="29.1" y="157.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
 <rect x="36" y="146.1" width="13.8" height="13.8" fill="black"/>
-<text x="42.9" y="150.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">CALL</text>
-<text x="42.9" y="157.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<text x="42.9" y="150.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="42.9" y="157.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ALTN</text>
 <rect x="49.8" y="146.1" width="13.8" height="13.8" fill="black"/>
-<text x="56.7" y="150.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OPEN</text>
-<text x="56.7" y="157.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<text x="56.7" y="150.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
+<text x="56.7" y="157.458" font-size="2.746" font-weight="bold" text-anchor="middle" fill="white">AGENT 2</text>
 <rect x="63.6" y="146.1" width="13.8" height="13.8" fill="black"/>
-<text x="70.5" y="150.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="70.5" y="157.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ALTN</text>
+<text x="70.5" y="150.605" font-size="3.016" font-weight="bold" text-anchor="middle" fill="white">DISCH 1</text>
+<text x="70.5" y="157.555" font-size="3.016" font-weight="bold" text-anchor="middle" fill="white">DISCH 2</text>
 <rect x="77.4" y="146.1" width="13.8" height="13.8" fill="black"/>
 <rect x="91.2" y="146.1" width="13.8" height="13.8" fill="black"/>
 <rect x="105" y="146.1" width="13.8" height="13.8" fill="black"/>
@@ -313,70 +315,73 @@
 <line x1="189.3" y1="146.1" x2="194.3" y2="146.1" stroke="black" stroke-width="0.2"/>
 <line x1="15.7" y1="159.9" x2="20.7" y2="159.9" stroke="black" stroke-width="0.2"/>
 <line x1="189.3" y1="159.9" x2="194.3" y2="159.9" stroke="black" stroke-width="0.2"/>
-<text x="12" y="172.4" font-size="3" font-weight="bold">Which switches take each square: 20 kinds</text>
+<text x="12" y="172.4" font-size="3" font-weight="bold">Which switches take each square: 21 kinds</text>
 <text x="12" y="176.9" font-size="2.2" font-weight="bold">FAULT / OFF</text>
-<text x="32.093" y="176.9" font-size="2.2" text-anchor="end">38</text>
-<text x="34.093" y="176.9" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> IR 1, IR 3, IR 2, ADR 1, ADR 3, ADR 2;<tspan font-weight="bold"> gpws:</tspan> ELAC 1, SEC 1, FAC 1, GPWS TERR, GPWS SYS;<tspan font-weight="bold"> fire-hyd-fuel:</tspan> ENG 1 PUMP, BLUE ELEC PUMP, PTU,</text>
-<text x="34.093" y="179.76" font-size="2.2">ENG 2 PUMP, L TK PUMP 1, L TK PUMP 2, CTR TK L XFR, CTR TK R XFR, R TK PUMP 1, R TK PUMP 2;<tspan font-weight="bold"> elec:</tspan> GALY &amp; CAB, BAT 1, BAT 2, GEN 1, APU GEN,</text>
-<text x="34.093" y="182.62" font-size="2.2">GEN 2;<tspan font-weight="bold"> air-cond:</tspan> HOT AIR, PACK 1, PACK 2, ENG 1 BLEED, ENG 2 BLEED;<tspan font-weight="bold"> cargo-smoke:</tspan> ELAC 2, SEC 2, SEC 3, FAC 2, CARGO HOT AIR, AFT ISOL VALVE</text>
+<text x="35.639" y="176.9" font-size="2.2" text-anchor="end">38</text>
+<text x="37.639" y="176.9" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> IR 1, IR 3, IR 2, ADR 1, ADR 3, ADR 2;<tspan font-weight="bold"> gpws:</tspan> ELAC 1, SEC 1, FAC 1, GPWS TERR, GPWS SYS;<tspan font-weight="bold"> fire-hyd-fuel:</tspan> ENG 1 PUMP, BLUE ELEC PUMP, PTU,</text>
+<text x="37.639" y="179.76" font-size="2.2">ENG 2 PUMP, L TK PUMP 1, L TK PUMP 2, CTR TK L XFR, CTR TK R XFR, R TK PUMP 1, R TK PUMP 2;<tspan font-weight="bold"> elec:</tspan> GALY &amp; CAB, BAT 1, BAT 2, GEN 1, APU GEN,</text>
+<text x="37.639" y="182.62" font-size="2.2">GEN 2;<tspan font-weight="bold"> air-cond:</tspan> HOT AIR, PACK 1, PACK 2, ENG 1 BLEED, ENG 2 BLEED;<tspan font-weight="bold"> cargo-smoke:</tspan> ELAC 2, SEC 2, SEC 3, FAC 2, CARGO HOT AIR, AFT ISOL VALVE</text>
 <text x="12" y="186.08" font-size="2.2" font-weight="bold">— / OFF</text>
-<text x="32.093" y="186.08" font-size="2.2" text-anchor="end">8</text>
-<text x="34.093" y="186.08" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> COCKPIT DOOR VIDEO;<tspan font-weight="bold"> gpws:</tspan> G/S MODE, FLAP MODE;<tspan font-weight="bold"> calls:</tspan> CREW SUPPLY;<tspan font-weight="bold"> elec:</tspan> COMMERCIAL, BUS TIE;<tspan font-weight="bold"> lights:</tspan> EMER EXIT LT LIGHT;</text>
-<text x="34.093" y="188.94" font-size="2.2"><tspan font-weight="bold">ventilation:</tspan> CAB FANS</text>
+<text x="35.639" y="186.08" font-size="2.2" text-anchor="end">8</text>
+<text x="37.639" y="186.08" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> COCKPIT DOOR VIDEO;<tspan font-weight="bold"> gpws:</tspan> G/S MODE, FLAP MODE;<tspan font-weight="bold"> calls:</tspan> CREW SUPPLY;<tspan font-weight="bold"> elec:</tspan> COMMERCIAL, BUS TIE;<tspan font-weight="bold"> lights:</tspan> EMER EXIT LT LIGHT;</text>
+<text x="37.639" y="188.94" font-size="2.2"><tspan font-weight="bold">ventilation:</tspan> CAB FANS</text>
 <text x="12" y="192.4" font-size="2.2" font-weight="bold">— / ON</text>
-<text x="32.093" y="192.4" font-size="2.2" text-anchor="end">8</text>
-<text x="34.093" y="192.4" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> LDG FLAP 3;<tspan font-weight="bold"> calls:</tspan> GND CTL, HIGH ALT LANDING;<tspan font-weight="bold"> air-cond:</tspan> RAM AIR;<tspan font-weight="bold"> lights:</tspan> PROBE/WINDOW HEAT, DITCHING;<tspan font-weight="bold"> ventilation:</tspan> ENG 1 MAN START,</text>
-<text x="34.093" y="195.26" font-size="2.2">ENG 2 MAN START</text>
+<text x="35.639" y="192.4" font-size="2.2" text-anchor="end">8</text>
+<text x="37.639" y="192.4" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> LDG FLAP 3;<tspan font-weight="bold"> calls:</tspan> GND CTL, HIGH ALT LANDING;<tspan font-weight="bold"> air-cond:</tspan> RAM AIR;<tspan font-weight="bold"> lights:</tspan> PROBE/WINDOW HEAT, DITCHING;<tspan font-weight="bold"> ventilation:</tspan> ENG 1 MAN START,</text>
+<text x="37.639" y="195.26" font-size="2.2">ENG 2 MAN START</text>
 <text x="12" y="198.72" font-size="2.2" font-weight="bold">FAULT / ON</text>
-<text x="32.093" y="198.72" font-size="2.2" text-anchor="end">6</text>
-<text x="34.093" y="198.72" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> YELLOW ELEC PUMP;<tspan font-weight="bold"> air-cond:</tspan> APU BLEED;<tspan font-weight="bold"> lights:</tspan> WING ANTI ICE, ENG 1 ANTI ICE, ENG 2 ANTI ICE, APU MASTER SW</text>
+<text x="35.639" y="198.72" font-size="2.2" text-anchor="end">6</text>
+<text x="37.639" y="198.72" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> YELLOW ELEC PUMP;<tspan font-weight="bold"> air-cond:</tspan> APU BLEED;<tspan font-weight="bold"> lights:</tspan> WING ANTI ICE, ENG 1 ANTI ICE, ENG 2 ANTI ICE, APU MASTER SW</text>
 <text x="12" y="202.18" font-size="2.2" font-weight="bold">SQUIB / DISCH</text>
-<text x="32.093" y="202.18" font-size="2.2" text-anchor="end">5</text>
-<text x="34.093" y="202.18" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> ENG 1 AGENT 1, ENG 1 AGENT 2, APU AGENT, ENG 2 AGENT 1, ENG 2 AGENT 2</text>
+<text x="35.639" y="202.18" font-size="2.2" text-anchor="end">5</text>
+<text x="37.639" y="202.18" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> ENG 1 AGENT 1, ENG 1 AGENT 2, APU AGENT, ENG 2 AGENT 1, ENG 2 AGENT 2</text>
 <text x="12" y="205.64" font-size="2.2" font-weight="bold">FAULT / —</text>
-<text x="32.093" y="205.64" font-size="2.2" text-anchor="end">3</text>
-<text x="34.093" y="205.64" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> RAT &amp; EMER GEN;<tspan font-weight="bold"> elec:</tspan> IDG 1, IDG 2</text>
+<text x="35.639" y="205.64" font-size="2.2" text-anchor="end">3</text>
+<text x="37.639" y="205.64" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> RAT &amp; EMER GEN;<tspan font-weight="bold"> elec:</tspan> IDG 1, IDG 2</text>
 <text x="12" y="209.1" font-size="2.2" font-weight="bold">FIRE / —</text>
-<text x="32.093" y="209.1" font-size="2.2" text-anchor="end">3</text>
-<text x="34.093" y="209.1" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> ENG 1 FIRE, APU FIRE, ENG 2 FIRE</text>
+<text x="35.639" y="209.1" font-size="2.2" text-anchor="end">3</text>
+<text x="37.639" y="209.1" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> ENG 1 FIRE, APU FIRE, ENG 2 FIRE</text>
 <text x="12" y="212.56" font-size="2.2" font-weight="bold">FAULT / MAN</text>
-<text x="32.093" y="212.56" font-size="2.2" text-anchor="end">2</text>
-<text x="34.093" y="212.56" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> MODE SEL;<tspan font-weight="bold"> lights:</tspan> MODE SEL</text>
+<text x="35.639" y="212.56" font-size="2.2" text-anchor="end">2</text>
+<text x="37.639" y="212.56" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> MODE SEL;<tspan font-weight="bold"> lights:</tspan> MODE SEL</text>
 <text x="12" y="216.02" font-size="2.2" font-weight="bold">AVAIL / ON</text>
-<text x="32.093" y="216.02" font-size="2.2" text-anchor="end">2</text>
-<text x="34.093" y="216.02" font-size="2.2"><tspan font-weight="bold">elec:</tspan> EXT PWR;<tspan font-weight="bold"> lights:</tspan> APU START</text>
+<text x="35.639" y="216.02" font-size="2.2" text-anchor="end">2</text>
+<text x="37.639" y="216.02" font-size="2.2"><tspan font-weight="bold">elec:</tspan> EXT PWR;<tspan font-weight="bold"> lights:</tspan> APU START</text>
 <text x="12" y="219.48" font-size="2.2" font-weight="bold">SMOKE / —</text>
-<text x="32.093" y="219.48" font-size="2.2" text-anchor="end">2</text>
-<text x="34.093" y="219.48" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO SMOKE FWD, CARGO SMOKE AFT</text>
-<text x="12" y="222.94" font-size="2.2" font-weight="bold">DISCH / —</text>
-<text x="32.093" y="222.94" font-size="2.2" text-anchor="end">2</text>
-<text x="34.093" y="222.94" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO AGENT 1 DISCH, CARGO AGENT 2 DISCH</text>
-<text x="12" y="226.4" font-size="2.2" font-weight="bold">FAULT / OVRD</text>
-<text x="32.093" y="226.4" font-size="2.2" text-anchor="end">2</text>
-<text x="34.093" y="226.4" font-size="2.2"><tspan font-weight="bold">ventilation:</tspan> BLOWER, EXTRACT</text>
-<text x="12" y="229.86" font-size="2.2" font-weight="bold">ON BAT / —</text>
-<text x="32.093" y="229.86" font-size="2.2" text-anchor="end">1</text>
-<text x="34.093" y="229.86" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> ON BAT</text>
-<text x="12" y="233.32" font-size="2.2" font-weight="bold">EVAC / ON</text>
-<text x="32.093" y="233.32" font-size="2.2" text-anchor="end">1</text>
-<text x="34.093" y="233.32" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> EVAC COMMAND</text>
-<text x="12" y="236.78" font-size="2.2" font-weight="bold">SMOKE / OFF</text>
-<text x="32.093" y="236.78" font-size="2.2" text-anchor="end">1</text>
-<text x="34.093" y="236.78" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> GEN 1 LINE</text>
-<text x="12" y="240.24" font-size="2.2" font-weight="bold">SYS ON / —</text>
-<text x="32.093" y="240.24" font-size="2.2" text-anchor="end">1</text>
-<text x="34.093" y="240.24" font-size="2.2"><tspan font-weight="bold">calls:</tspan> PASSENGER</text>
-<text x="12" y="243.7" font-size="2.2" font-weight="bold">CALL / ON</text>
-<text x="32.093" y="243.7" font-size="2.2" text-anchor="end">1</text>
-<text x="34.093" y="243.7" font-size="2.2"><tspan font-weight="bold">calls:</tspan> CALLS EMER</text>
-<text x="12" y="247.16" font-size="2.2" font-weight="bold">OPEN / ON</text>
-<text x="32.093" y="247.16" font-size="2.2" text-anchor="end">1</text>
-<text x="34.093" y="247.16" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> X FEED</text>
-<text x="12" y="250.62" font-size="2.2" font-weight="bold">FAULT / ALTN</text>
-<text x="32.093" y="250.62" font-size="2.2" text-anchor="end">1</text>
-<text x="34.093" y="250.62" font-size="2.2"><tspan font-weight="bold">elec:</tspan> AC ESS FEED</text>
-<text x="12" y="254.08" font-size="2.2" font-weight="bold">blank</text>
-<text x="32.093" y="254.08" font-size="2.2" text-anchor="end">4</text>
-<text x="34.093" y="254.08" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> EMER GEN TEST, EMER ELEC MAN ON;<tspan font-weight="bold"> calls:</tspan> MASK MAN ON;<tspan font-weight="bold"> fire-hyd-fuel:</tspan> RAT MAN ON</text>
+<text x="35.639" y="219.48" font-size="2.2" text-anchor="end">2</text>
+<text x="37.639" y="219.48" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO SMOKE FWD, CARGO SMOKE AFT</text>
+<text x="12" y="222.94" font-size="2.2" font-weight="bold">FAULT / OVRD</text>
+<text x="35.639" y="222.94" font-size="2.2" text-anchor="end">2</text>
+<text x="37.639" y="222.94" font-size="2.2"><tspan font-weight="bold">ventilation:</tspan> BLOWER, EXTRACT</text>
+<text x="12" y="226.4" font-size="2.2" font-weight="bold">ON BAT / —</text>
+<text x="35.639" y="226.4" font-size="2.2" text-anchor="end">1</text>
+<text x="37.639" y="226.4" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> ON BAT</text>
+<text x="12" y="229.86" font-size="2.2" font-weight="bold">EVAC / ON</text>
+<text x="35.639" y="229.86" font-size="2.2" text-anchor="end">1</text>
+<text x="37.639" y="229.86" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> EVAC COMMAND</text>
+<text x="12" y="233.32" font-size="2.2" font-weight="bold">SMOKE / OFF</text>
+<text x="35.639" y="233.32" font-size="2.2" text-anchor="end">1</text>
+<text x="37.639" y="233.32" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> GEN 1 LINE</text>
+<text x="12" y="236.78" font-size="2.2" font-weight="bold">SYS ON / —</text>
+<text x="35.639" y="236.78" font-size="2.2" text-anchor="end">1</text>
+<text x="37.639" y="236.78" font-size="2.2"><tspan font-weight="bold">calls:</tspan> PASSENGER</text>
+<text x="12" y="240.24" font-size="2.2" font-weight="bold">CALL / ON</text>
+<text x="35.639" y="240.24" font-size="2.2" text-anchor="end">1</text>
+<text x="37.639" y="240.24" font-size="2.2"><tspan font-weight="bold">calls:</tspan> CALLS EMER</text>
+<text x="12" y="243.7" font-size="2.2" font-weight="bold">OPEN / ON</text>
+<text x="35.639" y="243.7" font-size="2.2" text-anchor="end">1</text>
+<text x="37.639" y="243.7" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> X FEED</text>
+<text x="12" y="247.16" font-size="2.2" font-weight="bold">FAULT / ALTN</text>
+<text x="35.639" y="247.16" font-size="2.2" text-anchor="end">1</text>
+<text x="37.639" y="247.16" font-size="2.2"><tspan font-weight="bold">elec:</tspan> AC ESS FEED</text>
+<text x="12" y="250.62" font-size="2.2" font-weight="bold">DISCH / AGENT 2</text>
+<text x="35.639" y="250.62" font-size="2.2" text-anchor="end">1</text>
+<text x="37.639" y="250.62" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO DISCH AGENT 2</text>
+<text x="12" y="254.08" font-size="2.2" font-weight="bold">DISCH 1 / DISCH 2</text>
+<text x="35.639" y="254.08" font-size="2.2" text-anchor="end">1</text>
+<text x="37.639" y="254.08" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO DISCH</text>
+<text x="12" y="257.54" font-size="2.2" font-weight="bold">blank</text>
+<text x="35.639" y="257.54" font-size="2.2" text-anchor="end">4</text>
+<text x="37.639" y="257.54" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> EMER GEN TEST, EMER ELEC MAN ON;<tspan font-weight="bold"> calls:</tspan> MASK MAN ON;<tspan font-weight="bold"> fire-hyd-fuel:</tspan> RAT MAN ON</text>
 <text x="12" y="291" font-size="1.8" fill="#666">Generated by python -m panel.overhead from the panels' descriptions: don't edit it.</text>
 </svg>

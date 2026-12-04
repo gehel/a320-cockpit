@@ -66,7 +66,7 @@ Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIG
 | 19 | ENG 2 PUMP | FAULT | amber |
 | 20 | ENG 2 PUMP | OFF | white |
 | 21 | YELLOW ELEC PUMP | FAULT | amber |
-| 22 | YELLOW ELEC PUMP | ON | blue |
+| 22 | YELLOW ELEC PUMP | ON | white |
 | 23 | X FEED | OPEN | green |
 | 24 | X FEED | ON | white |
 | 25 | L TK PUMP 1 | FAULT | amber |

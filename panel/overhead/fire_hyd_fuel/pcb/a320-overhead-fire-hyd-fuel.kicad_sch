@@ -14871,7 +14871,7 @@
 				)
 			)
 		)
-		(property "LEDs" "amber / blue"
+		(property "LEDs" "amber / white"
 			(at 980.44 116.84 0)
 			(hide yes)
 			(show_name no)

@@ -20,8 +20,8 @@ position), a momentary one only while held; a light's is unused.
 | 6 | CARGO SMOKE FWD | PUSH | unused |
 | 7 | CARGO SMOKE TEST | PUSH | momentary |
 | 8 | CARGO SMOKE AFT | PUSH | unused |
-| 9 | CARGO AGENT 1 DISCH | PUSH | unused |
-| 10 | CARGO AGENT 2 DISCH | PUSH | unused |
+| 9 | CARGO DISCH AGENT 2 | PUSH | unused |
+| 10 | CARGO DISCH | PUSH | unused |
 | 11 | CARGO FWD DISCH | A | momentary |
 | 12 | CARGO FWD DISCH | C | momentary |
 | 13 | CARGO AFT DISCH | A | momentary |
@@ -29,7 +29,7 @@ position), a momentary one only while held; a light's is unused.
 
 ## Output shift register
 
-Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 3 modules (TLC5917).
+Output cable `LED_LATCH`, `LED_CLK`, `LED_DATA`; 4 modules (TLC5917).
 Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIGHT_OE` (active low).
 
 | Output | Component | LED | Colour |
@@ -48,16 +48,18 @@ Dim the Korry LEDs with a PWM output on `ANNUN_OE` and the backlight on `BACKLIG
 | 11 | AFT ISOL VALVE | OFF | white |
 | 12 | CARGO SMOKE FWD | SMOKE | red |
 | 13 | CARGO SMOKE AFT | SMOKE | red |
-| 14 | CARGO AGENT 1 DISCH | DISCH | amber |
-| 15 | CARGO AGENT 2 DISCH | DISCH | amber |
-| 16 | Backlight | string 0 |  |
-| 17 | Backlight | string 1 |  |
-| 18 | Backlight | string 2 |  |
-| 19 | Backlight | string 3 |  |
-| 20 | Backlight | string 4 |  |
-| 21 | Backlight | string 5 |  |
-| 22 | Backlight | string 6 |  |
-| 23 | Backlight | string 7 |  |
+| 14 | CARGO DISCH AGENT 2 | DISCH | amber |
+| 15 | CARGO DISCH AGENT 2 | AGENT 2 | amber |
+| 16 | CARGO DISCH | DISCH 1 | amber |
+| 17 | CARGO DISCH | DISCH 2 | amber |
+| 24 | Backlight | string 0 |  |
+| 25 | Backlight | string 1 |  |
+| 26 | Backlight | string 2 |  |
+| 27 | Backlight | string 3 |  |
+| 28 | Backlight | string 4 |  |
+| 29 | Backlight | string 5 |  |
+| 30 | Backlight | string 6 |  |
+| 31 | Backlight | string 7 |  |
 
 ## Analog inputs
 

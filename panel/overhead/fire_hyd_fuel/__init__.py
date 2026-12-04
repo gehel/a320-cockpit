@@ -142,7 +142,8 @@ components: list[Component] = [
     *korry(hyd, 'ENG 2 PUMP', 667, 140, FAULT_OFF, 'ENG 2 PUMP', 97),
     bracket(hyd, 'ENG 2 PUMP BRACKET', 633, 700, 90),
     *feed(hyd, 'YELLOW', 665, 90, 31),
-    *korry(hyd, 'YELLOW ELEC PUMP', 755, 120, ('FAULT', 'ON'), 'ELEC PUMP', 88),
+    # Its ON light is white in msfs-overhead-lights.png
+    *korry(hyd, 'YELLOW ELEC PUMP', 755, 120, ('FAULT', ('ON', WHITE)), 'ELEC PUMP', 88),
     bracket(hyd, 'YELLOW ELEC PUMP BRACKET', 718, 785, 81),
     Line('YELLOW ELEC PUMP LINE', hyd(750, 81), hyd(750, 59)),
     Arrow('YELLOW ELEC PUMP ARROW', hyd(750, 59), hyd(703, 59)),

@@ -13332,7 +13332,7 @@
 				)
 			)
 		)
-		(property "LEDs" "amber / blue"
+		(property "LEDs" "amber / white"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13705,7 +13705,7 @@
 				)
 			)
 		)
-		(fp_text user "BLU"
+		(fp_text user "WHT"
 			(at 5.75 5.08 0)
 			(unlocked yes)
 			(layer "F.SilkS")
