@@ -163,7 +163,7 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '- `printed-parts/`: the parts each Korry and each round pushbutton takes, whatever its panel, and'
         f" `{LEGEND_SHEET}`, every Korry's legend on one A4 sheet, with which switch takes each.",
         '- `overhead/`: a folder for each panel, `controls.md`, how each control works, and `overview.svg`, the'
-        ' lanes to scale.',
+        ' lanes to scale, every faceplate with its markings.',
         '- `controller/`: the controller board, with `pin-map.md`, its cables to the panels, and `cables.csv`,'
         ' their parts.',
         '',

@@ -12,8 +12,8 @@ TODO.md), and an estimated height: as many rows as the lights panel's, our
 densest, at its pitch. The blank plate the screenshot has under the 3rd RMP is
 left out.
 
-`python -m panel.overhead` draws them to overview.svg, lists their controls in controls.md, and lays their Korrys'
-legends out on legends.svg, to print.
+`python -m panel.overhead` draws them to overview.svg, every faceplate with its markings, lists their controls in
+controls.md, and lays their Korrys' legends out on legends.svg, to print.
 """
 
 from pathlib import Path

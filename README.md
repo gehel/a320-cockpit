@@ -16,7 +16,7 @@ The overhead panel's forward lanes are described: their faceplates, schematics a
 
 Each lane's faceplates (330 mm wide in the center, 170 mm on each side) screw onto two 1515 aluminium profiles, one down each side:
 
-![The overhead's lanes: the built panels and the planned ones, to scale](panel/overhead/overview.svg)
+![The overhead's lanes to scale: each built panel's faceplate with its markings and the board behind it, and the planned panels](panel/overhead/overview.svg)
 
 ## How it works
 

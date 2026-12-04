@@ -44,7 +44,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - `<project>.scad`: the whole faceplate, to preview; `print/`: its pieces, what gets printed.
 - `pcb/`: the KiCad project. The schematic, the board and `io-map.md` (the MobiFlight numbers and the cables' pinouts) are generated.
 
-`panel/overhead/side.py` holds the side lanes' width and grid, `center.py` the center lane's names down the sides. `panel/overhead/lanes.py` holds each lane's stack of panels, built and planned; `python -m panel.overhead` draws them to `overview.svg`, and lists their controls in `controls.md` (`panel/commons/controls.py`): each one's kind, positions, guard and lights, and how many of each. It also lays their Korrys' legends out on `legends.svg` (`panel/commons/legends.py`), one A4 sheet to print on transparency film: a square for each Korry, cut to its button's recess (`korry.scad`'s `legend_rim` and `legend_fit`), black but for its legends over the button's windows, a pushbutton's lower one in a box as the A320's (`KorrySwitch.boxed`: OFF, ON, ALTN…; a `KorryLight`'s aren't), the same legends side by side, in a block with cut marks on every line, and notes that say which switches take each. Its text takes Arial's metrics (`text_width`), which Liberation Sans shares, to fit the legends and wrap the notes; it raises if the sheet overflows.
+`panel/overhead/side.py` holds the side lanes' width and grid, `center.py` the center lane's names down the sides. `panel/overhead/lanes.py` holds each lane's stack of panels, built and planned; `python -m panel.overhead` draws them to `overview.svg`, each faceplate with its holes and markings (`panel/commons/drawing.py`), and lists their controls in `controls.md` (`panel/commons/controls.py`): each one's kind, positions, guard and lights, and how many of each. It also lays their Korrys' legends out on `legends.svg` (`panel/commons/legends.py`), one A4 sheet to print on transparency film: a square for each Korry, cut to its button's recess (`korry.scad`'s `legend_rim` and `legend_fit`), black but for its legends over the button's windows, a pushbutton's lower one in a box as the A320's (`KorrySwitch.boxed`: OFF, ON, ALTN…; a `KorryLight`'s aren't), the same legends side by side, in a block with cut marks on every line, and notes that say which switches take each. Its text takes Arial's metrics (`text_width`), which Liberation Sans shares, to fit the legends and wrap the notes; it raises if the sheet overflows.
 
 `panel/kit.py` gathers the build kit from `build/` into `build/kit/`: a folder for each board (`overhead/<panel>/`, `controller/`) with its faceplate's pieces (STL and 3MF), its fabrication zip, assembly guide, BoM, schematic and renders (`BOARD_FILES`) and its MobiFlight map, then `bom/`, `printed-parts/` (with the legend sheet) and a README it writes, the build steps (the hardware list comes from README.md's). It needs only Python's standard library (`KIT_PYTHON`, `python3`): CI runs it without the project's environment.
 
@@ -56,6 +56,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - `layout.py`: its board layout and faceplate cuts;
 - `geometry.py`: `Box`;
 - `overview.py`: the lanes as SVG;
+- `drawing.py`: a faceplate's holes and markings as SVG, as `panels.scad` makes them, for the overview;
 - `controls.py`: their controls, as markdown;
 - `legends.py`: their Korrys' legends, to print;
 - `kicad/`: the schematic, board and project writers, the 3D models, the library vendoring and the routing (`route.py`);
@@ -122,12 +123,12 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - each display window has its digits behind it;
   - each selector's pin hole matches the switch's stop.
 
-`tests/schematic_nets.py` rebuilds connectivity from a written schematic's geometry, independently of the writer, to compare with the `Circuit`. Other tests check that the lanes, the overview, the control list, the controller and the 3D models are up to date.
+`tests/schematic_nets.py` rebuilds connectivity from a written schematic's geometry, independently of the writer, to compare with the `Circuit`. Other tests check that the lanes, the overview, the control list, the controller and the 3D models are up to date, and that the overview draws every component with all its text.
 
 ## Faceplates (`panel/commons/__init__.py`, `panels.scad`)
 
 - **Components:** `PositionedComponent(id, x, y)` → `KorrySwitch` (`KorryLight`), `PushButton`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `SevenSegmentDisplay`, `Label` (`direction='ttb'` for vertical text). `Line`, `Polyline` (brackets; boxes when closed), `Arrow` and `Arc` (hops over crossing lines; full circles for valves) take points: separators and synoptics are raised lines.
-- **Holes and markings:** each component emits `hole()`, cut from the plate, and `outline()`, raised 0.4 mm white markings on the 3 mm grey plate. Both call a module pair in `panels.scad` (`korry_hole`/`korry_outline`, …) whose parameters are its keyword arguments: a new component or label slot needs both sides. `keepouts()` and `segments()` give the room its hole, text (estimated with `CHAR_WIDTH`, `LINE_HEIGHT`) and lines take: cuts stay out of keepouts, screws out of both.
+- **Holes and markings:** each component emits `hole()`, cut from the plate, and `outline()`, raised 0.4 mm white markings on the 3 mm grey plate. Both call a module pair in `panels.scad` (`korry_hole`/`korry_outline`, …) whose parameters are its keyword arguments: a new component or label slot needs both sides, and its drawing in `drawing.py` for the overview (a test checks every component is drawn with all its text). `keepouts()` and `segments()` give the room its hole, text (estimated with `CHAR_WIDTH`, `LINE_HEIGHT`) and lines take: cuts stay out of keepouts, screws out of both.
 - **Dimensions** live at the top of `panels.scad`:
   - `board_gap` = 12 mm, from the board's front to the faceplate's back. MobiFlight's 12 mm panel-mount toggles set it: it is the standoffs' length, and every front part must fit under it (the Lorlin CK doesn't: see `TODO.md`).
   - Toggle and pot holes are counterbored to leave 1 mm of plate for the nut.

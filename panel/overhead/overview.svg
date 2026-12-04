@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1433.16" height="1040.4" viewBox="0 0 1194.3 867">
+<svg xmlns="http://www.w3.org/2000/svg" width="3606.9" height="2601" viewBox="0 0 1202.3 867">
 <!-- Generated from the panels' descriptions by python -m panel.overhead: do not edit. -->
 <defs><pattern id="planned" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#e37400" stroke-width="1" stroke-opacity="0.35"/></pattern></defs>
-<rect width="1194.3" height="867" fill="white"/>
+<rect width="1202.3" height="867" fill="white"/>
 <text x="15" y="24" font-size="9" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">A320 overhead: the panels on their rails, lane by lane</text>
 <text x="15" y="33" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">To scale. Each lane is a stack of panels on its own two rails (15 x 15 mm aluminium profiles); a faceplate is its panel as drawn, and a 10 mm strip down each side over its rail.</text>
 <g transform="translate(15 43)"><rect width="14" height="8" rx="1" fill="#5f6368"/></g>
@@ -13,713 +13,1269 @@
 <text x="305.3" y="49.5" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">board</text>
 <g transform="translate(327.8 43)"><rect width="14" height="8" fill="none" stroke="#1a73e8" stroke-dasharray="3 1.5"/></g>
 <text x="344.8" y="49.5" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">rails, behind</text>
-<text x="29" y="217" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Left lane</text>
-<text x="29" y="225" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 170 mm wide</text>
-<rect x="29" y="229" width="170" height="187" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
-<rect x="151.45" y="243.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-<rect x="106.45" y="279.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="61.45" y="307.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="106.45" y="307.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="151.45" y="307.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="69" cy="345" r="5.2" fill="#e8eaed"/><circle cx="78.5" cy="345" r="1.65" fill="#e8eaed"/>
-<circle cx="114" cy="345" r="5.2" fill="#e8eaed"/><circle cx="123.5" cy="345" r="1.65" fill="#e8eaed"/>
-<circle cx="159" cy="345" r="5.2" fill="#e8eaed"/><circle cx="168.5" cy="345" r="1.65" fill="#e8eaed"/>
-<rect x="61.45" y="364.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="106.45" y="364.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="151.45" y="364.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<circle cx="85" cy="378" r="1.7" fill="#e8eaed"/>
-<circle cx="143" cy="378" r="1.7" fill="#e8eaed"/>
-<circle cx="55" cy="245" r="1.7" fill="#e8eaed"/>
-<circle cx="173" cy="269" r="1.7" fill="#e8eaed"/>
-<circle cx="36.5" cy="408.5" r="1.7" fill="#1a73e8"/>
-<circle cx="36.5" cy="322.5" r="1.7" fill="#1a73e8"/>
-<circle cx="36.5" cy="236.5" r="1.7" fill="#1a73e8"/>
-<circle cx="191.5" cy="408.5" r="1.7" fill="#1a73e8"/>
-<circle cx="191.5" cy="322.5" r="1.7" fill="#1a73e8"/>
-<circle cx="191.5" cy="236.5" r="1.7" fill="#1a73e8"/>
-<rect x="50" y="240" width="128" height="143" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="46" y="231" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="48" y="236.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">1   170 x 187 mm</text>
-<rect x="29" y="416" width="170" height="172" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
-
-<rect x="91.45" y="430.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="121.45" y="430.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="151.45" y="430.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="89.45" y="473.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="131" cy="481" r="3.55" fill="#e8eaed"/>
-<circle cx="165" cy="481" r="6.05" fill="#e8eaed"/>
-
-
-<rect x="55.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="89.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="123.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="157.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="54.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="80.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="106.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="132.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="158.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="55" cy="552" r="1.7" fill="#e8eaed"/>
-<circle cx="173" cy="552" r="1.7" fill="#e8eaed"/>
-<circle cx="55" cy="427" r="1.7" fill="#e8eaed"/>
-<circle cx="173" cy="453" r="1.7" fill="#e8eaed"/>
-<circle cx="36.5" cy="580.5" r="1.7" fill="#1a73e8"/>
-<circle cx="36.5" cy="502" r="1.7" fill="#1a73e8"/>
-<circle cx="36.5" cy="423.5" r="1.7" fill="#1a73e8"/>
-<circle cx="191.5" cy="580.5" r="1.7" fill="#1a73e8"/>
-<circle cx="191.5" cy="502" r="1.7" fill="#1a73e8"/>
-<circle cx="191.5" cy="423.5" r="1.7" fill="#1a73e8"/>
-<rect x="50" y="422" width="128" height="163" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="46" y="418" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="48" y="423.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">2   170 x 172 mm</text>
-<rect x="29" y="588" width="170" height="164" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
-
-<rect x="89.45" y="602.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="131" cy="610" r="3.55" fill="#e8eaed"/>
-<circle cx="165" cy="610" r="3.55" fill="#e8eaed"/>
-
-
-<rect x="55.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="89.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="123.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="157.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<circle cx="62" cy="690" r="3.55" fill="#e8eaed"/>
-<circle cx="88" cy="690" r="3.55" fill="#e8eaed"/>
-<circle cx="114" cy="690" r="3.55" fill="#e8eaed"/>
-<circle cx="140" cy="690" r="3.55" fill="#e8eaed"/>
-<rect x="158.45" y="682.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<circle cx="97" cy="734" r="3.55" fill="#e8eaed"/>
-
-<circle cx="144" cy="734" r="5.2" fill="#e8eaed"/><circle cx="153.5" cy="734" r="1.65" fill="#e8eaed"/>
-<circle cx="55" cy="743.6" r="1.7" fill="#e8eaed"/>
-<circle cx="173" cy="743.6" r="1.7" fill="#e8eaed"/>
-<circle cx="55" cy="604" r="1.7" fill="#e8eaed"/>
-<circle cx="173" cy="624" r="1.7" fill="#e8eaed"/>
-<circle cx="36.5" cy="744.5" r="1.7" fill="#1a73e8"/>
-<circle cx="36.5" cy="670" r="1.7" fill="#1a73e8"/>
-<circle cx="36.5" cy="595.5" r="1.7" fill="#1a73e8"/>
-<circle cx="191.5" cy="744.5" r="1.7" fill="#1a73e8"/>
-<circle cx="191.5" cy="670" r="1.7" fill="#1a73e8"/>
-<circle cx="191.5" cy="595.5" r="1.7" fill="#1a73e8"/>
-<rect x="50" y="599" width="128" height="149.59" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="46" y="590" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="48" y="595.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">3   170 x 164 mm</text>
-<rect x="29" y="229" width="15" height="523" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="184" y="229" width="15" height="523" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<text x="29" y="760" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">523 mm tall</text>
-<text x="239" y="87" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Center lane</text>
-<text x="239" y="95" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 330 mm wide</text>
+<g transform="translate(390.5 43)"><line x1="7" y1="0" x2="7" y2="8" stroke="#d93025" stroke-width="0.6" stroke-dasharray="1.5 2"/></g>
+<text x="407.5" y="49.5" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">cut in pieces to print</text>
+<text x="37" y="217" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Left lane</text>
+<text x="37" y="225" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 170 mm wide</text>
+<rect x="37" y="229" width="170" height="187" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="58" y="240" width="128" height="143" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="159.45" y="243.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="114.45" y="279.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="69.45" y="307.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="114.45" y="307.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="159.45" y="307.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="77" cy="345" r="8" fill="#45494e"/>
+<circle cx="77" cy="345" r="5.2" fill="#e8eaed"/>
+<circle cx="86.5" cy="345" r="1.65" fill="#e8eaed"/>
+<circle cx="122" cy="345" r="8" fill="#45494e"/>
+<circle cx="122" cy="345" r="5.2" fill="#e8eaed"/>
+<circle cx="131.5" cy="345" r="1.65" fill="#e8eaed"/>
+<circle cx="167" cy="345" r="8" fill="#45494e"/>
+<circle cx="167" cy="345" r="5.2" fill="#e8eaed"/>
+<circle cx="176.5" cy="345" r="1.65" fill="#e8eaed"/>
+<rect x="69.45" y="364.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="114.45" y="364.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="159.45" y="364.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="93" cy="378" r="3.3" fill="#45494e"/>
+<circle cx="93" cy="378" r="1.7" fill="#e8eaed"/>
+<circle cx="151" cy="378" r="3.3" fill="#45494e"/>
+<circle cx="151" cy="378" r="1.7" fill="#e8eaed"/>
+<circle cx="63" cy="245" r="3.3" fill="#45494e"/>
+<circle cx="63" cy="245" r="1.7" fill="#e8eaed"/>
+<circle cx="181" cy="269" r="3.3" fill="#45494e"/>
+<circle cx="181" cy="269" r="1.7" fill="#e8eaed"/>
+<circle cx="44.5" cy="408.5" r="3.3" fill="#45494e"/>
+<circle cx="44.5" cy="408.5" r="1.7" fill="#1a73e8"/>
+<circle cx="44.5" cy="322.5" r="3.3" fill="#45494e"/>
+<circle cx="44.5" cy="322.5" r="1.7" fill="#1a73e8"/>
+<circle cx="44.5" cy="236.5" r="3.3" fill="#45494e"/>
+<circle cx="44.5" cy="236.5" r="1.7" fill="#1a73e8"/>
+<circle cx="199.5" cy="408.5" r="3.3" fill="#45494e"/>
+<circle cx="199.5" cy="408.5" r="1.7" fill="#1a73e8"/>
+<circle cx="199.5" cy="322.5" r="3.3" fill="#45494e"/>
+<circle cx="199.5" cy="322.5" r="1.7" fill="#1a73e8"/>
+<circle cx="199.5" cy="236.5" r="3.3" fill="#45494e"/>
+<circle cx="199.5" cy="236.5" r="1.7" fill="#1a73e8"/>
+<g fill="white" font-family="Liberation Sans, Arial, sans-serif">
+<rect x="158.2" y="242.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="167" y="240.5" font-size="2.78" text-anchor="middle">DOOR VIDEO</text>
+<text x="167" y="237.46" font-size="2.78" text-anchor="middle">COCKPIT</text>
+<path d="M154,233 L154,260" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52,265 L192,265" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122" y="271.43" font-size="4.17" text-anchor="middle">ADIRS</text>
+<rect x="113.2" y="278.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="68.2" y="306.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="77" y="304.5" font-size="2.78" text-anchor="middle">IR1</text>
+<rect x="113.2" y="306.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="122" y="304.5" font-size="2.78" text-anchor="middle">IR3</text>
+<rect x="158.2" y="306.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="167" y="304.5" font-size="2.78" text-anchor="middle">IR2</text>
+<path d="M69.93,337.93 L68.51,336.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="66.39" y="335.35" font-size="2.78" text-anchor="middle">OFF</text>
+<path d="M77,335 L77,333" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="77" y="330.96" font-size="2.78" text-anchor="middle">NAV</text>
+<path d="M84.07,337.93 L85.49,336.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="87.61" y="335.35" font-size="2.78" text-anchor="middle">ATT</text>
+<path d="M114.93,337.93 L113.51,336.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="111.39" y="335.35" font-size="2.78" text-anchor="middle">OFF</text>
+<path d="M122,335 L122,333" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="122" y="330.96" font-size="2.78" text-anchor="middle">NAV</text>
+<path d="M129.07,337.93 L130.49,336.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="132.61" y="335.35" font-size="2.78" text-anchor="middle">ATT</text>
+<path d="M159.93,337.93 L158.51,336.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="156.39" y="335.35" font-size="2.78" text-anchor="middle">OFF</text>
+<path d="M167,335 L167,333" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="167" y="330.96" font-size="2.78" text-anchor="middle">NAV</text>
+<path d="M174.07,337.93 L175.49,336.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="177.61" y="335.35" font-size="2.78" text-anchor="middle">ATT</text>
+<rect x="68.2" y="363.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="77" y="361.5" font-size="2.78" text-anchor="middle">ADR1</text>
+<rect x="113.2" y="363.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="122" y="361.5" font-size="2.78" text-anchor="middle">ADR3</text>
+<rect x="158.2" y="363.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="167" y="361.5" font-size="2.78" text-anchor="middle">ADR2</text>
+<path d="M52,386 L192,386" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="27" y="230" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="31.5" y="235.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">1</text>
+<rect x="37" y="416" width="170" height="172" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="58" y="422" width="128" height="163" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="99.45" y="430.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="129.45" y="430.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="159.45" y="430.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="97.45" y="473.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="139" cy="481" r="3.55" fill="#e8eaed"/>
+<circle cx="173" cy="481" r="10" fill="#45494e"/>
+<circle cx="173" cy="481" r="6.05" fill="#e8eaed"/>
+<rect x="63.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="97.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="131.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="165.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="62.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="88.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="114.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="140.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="166.45" y="561.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="63" cy="552" r="3.3" fill="#45494e"/>
+<circle cx="63" cy="552" r="1.7" fill="#e8eaed"/>
+<circle cx="181" cy="552" r="3.3" fill="#45494e"/>
+<circle cx="181" cy="552" r="1.7" fill="#e8eaed"/>
+<circle cx="63" cy="427" r="3.3" fill="#45494e"/>
+<circle cx="63" cy="427" r="1.7" fill="#e8eaed"/>
+<circle cx="181" cy="453" r="3.3" fill="#45494e"/>
+<circle cx="181" cy="453" r="1.7" fill="#e8eaed"/>
+<circle cx="44.5" cy="580.5" r="3.3" fill="#45494e"/>
+<circle cx="44.5" cy="580.5" r="1.7" fill="#1a73e8"/>
+<circle cx="44.5" cy="502" r="3.3" fill="#45494e"/>
+<circle cx="44.5" cy="502" r="1.7" fill="#1a73e8"/>
+<circle cx="44.5" cy="423.5" r="3.3" fill="#45494e"/>
+<circle cx="44.5" cy="423.5" r="1.7" fill="#1a73e8"/>
+<circle cx="199.5" cy="580.5" r="3.3" fill="#45494e"/>
+<circle cx="199.5" cy="580.5" r="1.7" fill="#1a73e8"/>
+<circle cx="199.5" cy="502" r="3.3" fill="#45494e"/>
+<circle cx="199.5" cy="502" r="1.7" fill="#1a73e8"/>
+<circle cx="199.5" cy="423.5" r="3.3" fill="#45494e"/>
+<circle cx="199.5" cy="423.5" r="1.7" fill="#1a73e8"/>
+<g fill="white" font-family="Liberation Sans, Arial, sans-serif">
+<text x="122" y="422.43" font-size="4.17" text-anchor="middle">FLT CTL</text>
+<rect x="98.2" y="429.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="107" y="427.5" font-size="2.78" text-anchor="middle">ELAC 1</text>
+<rect x="128.2" y="429.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="137" y="427.5" font-size="2.78" text-anchor="middle">SEC 1</text>
+<rect x="158.2" y="429.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="167" y="427.5" font-size="2.78" text-anchor="middle">FAC 1</text>
+<path d="M52,457 L192,457" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="463.43" font-size="4.17" text-anchor="middle">EVAC</text>
+<rect x="96.2" y="472.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="105" y="470.5" font-size="2.78" text-anchor="middle">COMMAND</text>
+<circle cx="139" cy="481" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="139" y="470" font-size="2.78" text-anchor="middle">HORN SHUT OFF</text>
+<circle cx="173" cy="481" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="173" y="468" font-size="2.78" text-anchor="middle">CAPT &amp; PURS</text>
+<text x="173" y="495.91" font-size="2.78" text-anchor="middle">CAPT</text>
+<path d="M52,506 L192,506" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122" y="512.43" font-size="4.17" text-anchor="middle">EMER ELEC PWR</text>
+<rect x="62.2" y="519.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="71" y="517.5" font-size="2.78" text-anchor="middle">EMER GEN TEST</text>
+<path d="M88,536 L88,518" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="96.2" y="519.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="105" y="517.5" font-size="2.78" text-anchor="middle">GEN 1 LINE</text>
+<rect x="130.2" y="519.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="139" y="517.5" font-size="2.78" text-anchor="middle">RAT &amp; EMER GEN</text>
+<rect x="164.2" y="519.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="173" y="517.5" font-size="2.78" text-anchor="middle">MAN ON</text>
+<text x="185.45" y="525.04" font-size="2.78" text-anchor="middle">A</text>
+<text x="185.45" y="527.65" font-size="2.78" text-anchor="middle">U</text>
+<text x="185.45" y="530.26" font-size="2.78" text-anchor="middle">T</text>
+<text x="185.45" y="532.87" font-size="2.78" text-anchor="middle">O</text>
+<path d="M52,547 L192,547" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122" y="553.43" font-size="4.17" text-anchor="middle">GPWS</text>
+<rect x="61.2" y="560.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="70" y="558.5" font-size="2.78" text-anchor="middle">TERR</text>
+<path d="M83,577 L83,559" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="87.2" y="560.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="96" y="558.5" font-size="2.78" text-anchor="middle">SYS</text>
+<rect x="113.2" y="560.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="122" y="558.5" font-size="2.78" text-anchor="middle">G/S MODE</text>
+<rect x="139.2" y="560.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="148" y="558.5" font-size="2.78" text-anchor="middle">FLAP MODE</text>
+<rect x="165.2" y="560.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="174" y="558.5" font-size="2.78" text-anchor="middle">LDG FLAP 3</text>
+</g>
+<rect x="27" y="417" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="31.5" y="422.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">2</text>
+<rect x="37" y="588" width="170" height="164" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="58" y="599" width="128" height="149.59" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="97.45" y="602.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="139" cy="610" r="3.55" fill="#e8eaed"/>
+<circle cx="173" cy="610" r="3.55" fill="#e8eaed"/>
+<rect x="63.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="97.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="131.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="165.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="70" cy="690" r="3.55" fill="#e8eaed"/>
+<circle cx="96" cy="690" r="3.55" fill="#e8eaed"/>
+<circle cx="122" cy="690" r="3.55" fill="#e8eaed"/>
+<circle cx="148" cy="690" r="3.55" fill="#e8eaed"/>
+<rect x="166.45" y="682.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="105" cy="734" r="3.55" fill="#e8eaed"/>
+<circle cx="152" cy="734" r="8" fill="#45494e"/>
+<circle cx="152" cy="734" r="5.2" fill="#e8eaed"/>
+<circle cx="161.5" cy="734" r="1.65" fill="#e8eaed"/>
+<circle cx="63" cy="743.6" r="3.3" fill="#45494e"/>
+<circle cx="63" cy="743.6" r="1.7" fill="#e8eaed"/>
+<circle cx="181" cy="743.6" r="3.3" fill="#45494e"/>
+<circle cx="181" cy="743.6" r="1.7" fill="#e8eaed"/>
+<circle cx="63" cy="604" r="3.3" fill="#45494e"/>
+<circle cx="63" cy="604" r="1.7" fill="#e8eaed"/>
+<circle cx="181" cy="624" r="3.3" fill="#45494e"/>
+<circle cx="181" cy="624" r="1.7" fill="#e8eaed"/>
+<circle cx="44.5" cy="744.5" r="3.3" fill="#45494e"/>
+<circle cx="44.5" cy="744.5" r="1.7" fill="#1a73e8"/>
+<circle cx="44.5" cy="670" r="3.3" fill="#45494e"/>
+<circle cx="44.5" cy="670" r="1.7" fill="#1a73e8"/>
+<circle cx="44.5" cy="595.5" r="3.3" fill="#45494e"/>
+<circle cx="44.5" cy="595.5" r="1.7" fill="#1a73e8"/>
+<circle cx="199.5" cy="744.5" r="3.3" fill="#45494e"/>
+<circle cx="199.5" cy="744.5" r="1.7" fill="#1a73e8"/>
+<circle cx="199.5" cy="670" r="3.3" fill="#45494e"/>
+<circle cx="199.5" cy="670" r="1.7" fill="#1a73e8"/>
+<circle cx="199.5" cy="595.5" r="3.3" fill="#45494e"/>
+<circle cx="199.5" cy="595.5" r="1.7" fill="#1a73e8"/>
+<g fill="white" font-family="Liberation Sans, Arial, sans-serif">
+<text x="139" y="594.43" font-size="4.17" text-anchor="middle">RCDR</text>
+<rect x="96.2" y="601.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="105" y="599.5" font-size="2.78" text-anchor="middle">GND CTL</text>
+<circle cx="139" cy="610" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="139" y="599" font-size="2.78" text-anchor="middle">CVR ERASE</text>
+<circle cx="173" cy="610" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="173" y="599" font-size="2.78" text-anchor="middle">CVR TEST</text>
+<path d="M52,628 L192,628" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="634.43" font-size="4.17" text-anchor="middle">OXYGEN</text>
+<rect x="62.2" y="641.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="71" y="639.5" font-size="2.78" text-anchor="middle">LANDING</text>
+<text x="71" y="636.46" font-size="2.78" text-anchor="middle">HIGH ALT</text>
+<rect x="96.2" y="641.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="105" y="639.5" font-size="2.78" text-anchor="middle">MASK MAN ON</text>
+<text x="117.45" y="647.04" font-size="2.78" text-anchor="middle">A</text>
+<text x="117.45" y="649.65" font-size="2.78" text-anchor="middle">U</text>
+<text x="117.45" y="652.26" font-size="2.78" text-anchor="middle">T</text>
+<text x="117.45" y="654.87" font-size="2.78" text-anchor="middle">O</text>
+<rect x="130.2" y="641.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="139" y="639.5" font-size="2.78" text-anchor="middle">PASSENGER</text>
+<path d="M156,658 L156,640" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="164.2" y="641.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="173" y="639.5" font-size="2.78" text-anchor="middle">CREW SUPPLY</text>
+<path d="M52,668 L192,668" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122" y="674.43" font-size="4.17" text-anchor="middle">CALLS</text>
+<circle cx="70" cy="690" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="70" y="679" font-size="2.78" text-anchor="middle">MECH</text>
+<circle cx="96" cy="690" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="96" y="679" font-size="2.78" text-anchor="middle">ALL</text>
+<circle cx="122" cy="690" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="122" y="679" font-size="2.78" text-anchor="middle">FWD</text>
+<circle cx="148" cy="690" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="148" y="679" font-size="2.78" text-anchor="middle">AFT</text>
+<rect x="165.2" y="681.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="174" y="679.5" font-size="2.78" text-anchor="middle">EMER</text>
+<path d="M52,708 L192,708" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="714.43" font-size="4.17" text-anchor="middle">RAIN RPLNT</text>
+<circle cx="105" cy="734" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="152" y="714.43" font-size="4.17" text-anchor="middle">WIPER</text>
+<path d="M144.93,726.93 L143.51,725.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="141.39" y="724.35" font-size="2.78" text-anchor="middle">OFF</text>
+<path d="M152,724 L152,722" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="152" y="719.96" font-size="2.78" text-anchor="middle">SLOW</text>
+<path d="M159.07,726.93 L160.49,725.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="162.61" y="724.35" font-size="2.78" text-anchor="middle">FAST</text>
+</g>
+<rect x="27" y="589" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="31.5" y="594.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">3</text>
+<rect x="37" y="229" width="15" height="523" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="192" y="229" width="15" height="523" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<text x="37" y="760" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">523 mm tall</text>
+<text x="247" y="87" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Center lane</text>
+<text x="247" y="95" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 330 mm wide</text>
 <line x1="235" y1="101" x2="235" y2="227" stroke="#999" stroke-width="0.6"/>
 <text x="232" y="164" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(-90 232 164)">Aft overhead</text>
-<rect x="239.5" y="99.5" width="329" height="86" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="404" y="118" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="404" y="126" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">MAINT</text>
-<text x="404" y="134" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">FADEC GND PWR, BLUE PUMP OVRD, HYD LEAK MEASUREMENT VALVES</text>
-<text x="404" y="140.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">APU TEST and RESET, OXY TMR RESET, SVCE INT OVRD, AVIONICS COMPT LT</text>
-<rect x="256" y="101" width="67.25" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="258" y="106.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">4   330 x ~87 mm (est.)</text>
-<rect x="239.5" y="186.5" width="329" height="42" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="404" y="205" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="404" y="213" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">ELT, CKPT DOOR, DATA LOADING</text>
-<text x="404" y="221" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ELT, CKPT DOOR, DATA LOADING</text>
-<rect x="256" y="188" width="67.25" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="258" y="193.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">5   330 x ~43 mm (est.)</text>
+<rect x="247.5" y="99.5" width="329" height="86" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
+<text x="412" y="118" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
+<text x="412" y="126" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">MAINT</text>
+<text x="412" y="134" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">FADEC GND PWR, BLUE PUMP OVRD, HYD LEAK MEASUREMENT VALVES</text>
+<text x="412" y="140.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">APU TEST and RESET, OXY TMR RESET, SVCE INT OVRD, AVIONICS COMPT LT</text>
+<rect x="237" y="100" width="9" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
+<text x="241.5" y="105.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">4</text>
+<rect x="247.5" y="186.5" width="329" height="42" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
+<text x="412" y="205" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
+<text x="412" y="213" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">ELT, CKPT DOOR, DATA LOADING</text>
+<text x="412" y="221" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ELT, CKPT DOOR, DATA LOADING</text>
+<rect x="237" y="187" width="9" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
+<text x="241.5" y="192.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">5</text>
 <line x1="235" y1="231" x2="235" y2="814" stroke="#999" stroke-width="0.6"/>
 <text x="232" y="522.5" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(-90 232 522.5)">Forward overhead</text>
-<rect x="239.5" y="229.5" width="329" height="42" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="404" y="248" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="404" y="256" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">CKPT DOOR BK UP</text>
-<text x="404" y="264" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">CKPT DOOR BK UP (NORM, BK UP, OFF), CTL</text>
-<rect x="256" y="231" width="67.25" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="258" y="236.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">6   330 x ~43 mm (est.)</text>
-<rect x="239" y="272" width="330" height="203" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
-
-
-
-
-
-
-
-
-
-<rect x="264.35" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="306.75" y="306.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="349.55" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<circle cx="271.9" cy="324.7" r="3.55" fill="#e8eaed"/>
-
-
-<rect x="397.15" y="292.05" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="377.95" y="321.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<circle cx="427.2" cy="328.7" r="3.55" fill="#e8eaed"/>
-
-
-<rect x="441.45" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="486.15" y="306.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="527.45" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<circle cx="535" cy="324.7" r="3.55" fill="#e8eaed"/>
-
-
-
-
-
-
-
-
-
-
-
-<rect x="304.95" y="384.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-<rect x="349.55" y="387.95" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-<rect x="398.25" y="384.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-
-<rect x="442.55" y="371.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-
-
-
-
-
-
-
-<rect x="487.65" y="386.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-<rect x="520.05" y="378.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<rect x="397.65" y="417.85" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-
-
-
-
-
-
-
-<rect x="289.65" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="317.95" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-
-
-
-
-
-
-<rect x="367.95" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="397.65" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="427.85" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-<rect x="473.15" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="501.45" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<circle cx="262" cy="465.1" r="1.7" fill="#e8eaed"/>
-<circle cx="393" cy="444.1" r="1.7" fill="#e8eaed"/>
-<circle cx="264" cy="379.35" r="1.7" fill="#e8eaed"/>
-<circle cx="411" cy="367.35" r="1.7" fill="#e8eaed"/>
-<circle cx="288" cy="293.6" r="1.7" fill="#e8eaed"/>
-<circle cx="411" cy="314.6" r="1.7" fill="#e8eaed"/>
-<circle cx="451" cy="465.1" r="1.7" fill="#e8eaed"/>
-<circle cx="542" cy="465.1" r="1.7" fill="#e8eaed"/>
-<circle cx="435" cy="399.35" r="1.7" fill="#e8eaed"/>
-<circle cx="542" cy="369.35" r="1.7" fill="#e8eaed"/>
-<circle cx="451" cy="315.6" r="1.7" fill="#e8eaed"/>
-<circle cx="519" cy="293.6" r="1.7" fill="#e8eaed"/>
-<circle cx="246.5" cy="467.5" r="1.7" fill="#1a73e8"/>
-<circle cx="246.5" cy="373.5" r="1.7" fill="#1a73e8"/>
-<circle cx="246.5" cy="279.5" r="1.7" fill="#1a73e8"/>
-<circle cx="561.5" cy="467.5" r="1.7" fill="#1a73e8"/>
-<circle cx="561.5" cy="373.5" r="1.7" fill="#1a73e8"/>
-<circle cx="561.5" cy="279.5" r="1.7" fill="#1a73e8"/>
-<rect x="257" y="288.6" width="290" height="181.5" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<line x1="416" y1="272" x2="416" y2="475" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
-<rect x="256" y="274" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="258" y="279.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">7   330 x 203 mm</text>
-<rect x="239" y="475" width="330" height="99" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
-
-
-
-
-<rect x="274.65" y="486.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="274.65" y="515.85" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="274.65" y="546.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="333.75" y="489" width="33.5" height="12" rx="1" fill="#e8eaed"/>
-<rect x="375.05" y="487.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="397.15" y="487.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="418.65" y="489" width="33.5" height="12" rx="1" fill="#e8eaed"/>
-<rect x="459.15" y="500.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<rect x="396.45" y="530.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="303.45" y="545.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="358.45" y="545.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="434.85" y="545.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="486.15" y="545.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="517.85" y="546.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<circle cx="262" cy="560.1" r="1.7" fill="#e8eaed"/>
-<circle cx="326" cy="527.1" r="1.7" fill="#e8eaed"/>
-<circle cx="262" cy="487.9" r="1.7" fill="#e8eaed"/>
-<circle cx="305" cy="490.9" r="1.7" fill="#e8eaed"/>
-<circle cx="349" cy="560.1" r="1.7" fill="#e8eaed"/>
-<circle cx="426" cy="560.1" r="1.7" fill="#e8eaed"/>
-<circle cx="542" cy="560.1" r="1.7" fill="#e8eaed"/>
-<circle cx="361" cy="506.9" r="1.7" fill="#e8eaed"/>
-<circle cx="439" cy="506.9" r="1.7" fill="#e8eaed"/>
-<circle cx="542" cy="487.9" r="1.7" fill="#e8eaed"/>
-<circle cx="246.5" cy="566.5" r="1.7" fill="#1a73e8"/>
-<circle cx="246.5" cy="482.5" r="1.7" fill="#1a73e8"/>
-<circle cx="561.5" cy="566.5" r="1.7" fill="#1a73e8"/>
-<circle cx="561.5" cy="482.5" r="1.7" fill="#1a73e8"/>
-<rect x="257" y="482.9" width="290" height="82.2" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<line x1="331" y1="475" x2="331" y2="574" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
-<rect x="256" y="477" width="45.25" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="258" y="482.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">8   330 x 99 mm</text>
-<rect x="239" y="574" width="330" height="112" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
-
-
-
-
-<circle cx="279.2" cy="601.7" r="5.2" fill="#e8eaed"/><circle cx="288.7" cy="601.7" r="1.65" fill="#e8eaed"/>
-<circle cx="357.6" cy="604.7" r="3.55" fill="#e8eaed"/>
-
-
-
-
-<circle cx="404.9" cy="604.7" r="3.55" fill="#e8eaed"/>
-
-
-
-
-<circle cx="451.9" cy="604.7" r="3.55" fill="#e8eaed"/>
-
-
-
-
-
-<rect x="511.75" y="599.05" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="273.55" y="628.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="521.95" y="627.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<rect x="306.35" y="657.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="355.75" y="657.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="398.05" y="657.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="451.9" cy="665.2" r="5.2" fill="#e8eaed"/><circle cx="461.4" cy="665.2" r="1.65" fill="#e8eaed"/>
-<rect x="486.25" y="657.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="262" cy="674.79" r="1.7" fill="#e8eaed"/>
-<circle cx="385.5" cy="674.79" r="1.7" fill="#e8eaed"/>
-<circle cx="265" cy="620.11" r="1.7" fill="#e8eaed"/>
-<circle cx="385.5" cy="587.11" r="1.7" fill="#e8eaed"/>
-<circle cx="425.5" cy="674.79" r="1.7" fill="#e8eaed"/>
-<circle cx="542" cy="674.79" r="1.7" fill="#e8eaed"/>
-<circle cx="425.5" cy="587.11" r="1.7" fill="#e8eaed"/>
-<circle cx="542" cy="587.11" r="1.7" fill="#e8eaed"/>
-<circle cx="246.5" cy="678.5" r="1.7" fill="#1a73e8"/>
-<circle cx="246.5" cy="581.5" r="1.7" fill="#1a73e8"/>
-<circle cx="561.5" cy="678.5" r="1.7" fill="#1a73e8"/>
-<circle cx="561.5" cy="581.5" r="1.7" fill="#1a73e8"/>
-<rect x="257" y="582.11" width="290" height="97.69" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<line x1="390.5" y1="574" x2="390.5" y2="686" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
-<rect x="256" y="576" width="48" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="258" y="581.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">9   330 x 112 mm</text>
-<rect x="239" y="686" width="330" height="130" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<rect x="261.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="321.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="351.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-<rect x="391.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="439" cy="716" r="6.05" fill="#e8eaed"/>
-
-<rect x="461.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="499" cy="716" r="3.55" fill="#e8eaed"/>
-
-
-
-
-
-
-
-
-
-
-
-<rect x="521.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="269" cy="756" r="6.05" fill="#e8eaed"/>
-<circle cx="299" cy="756" r="6.05" fill="#e8eaed"/>
-
-<circle cx="329" cy="756" r="6.05" fill="#e8eaed"/>
-<circle cx="359" cy="756" r="6.05" fill="#e8eaed"/>
-
-<rect x="391.45" y="748.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="439" cy="756" r="3.55" fill="#e8eaed"/>
-<circle cx="469" cy="756" r="6.05" fill="#e8eaed"/>
-
-<circle cx="499" cy="756" r="6.05" fill="#e8eaed"/>
-<circle cx="529" cy="756" r="6.05" fill="#e8eaed"/>
-<circle cx="269" cy="796" r="6.05" fill="#e8eaed"/>
-<circle cx="299" cy="796" r="6.05" fill="#e8eaed"/>
-
-<circle cx="329" cy="796" r="6.05" fill="#e8eaed"/>
-
-
-
-<circle cx="359" cy="796" r="6.05" fill="#e8eaed"/>
-<rect x="391.45" y="788.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="439" cy="796" r="6.05" fill="#e8eaed"/>
-<circle cx="469" cy="796" r="6.05" fill="#e8eaed"/>
-
-<rect x="491.45" y="788.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<circle cx="529" cy="796" r="6.05" fill="#e8eaed"/>
-<circle cx="262" cy="773" r="1.7" fill="#e8eaed"/>
-<circle cx="408.5" cy="781" r="1.7" fill="#e8eaed"/>
-<circle cx="288" cy="710" r="1.7" fill="#e8eaed"/>
-<circle cx="383.5" cy="710" r="1.7" fill="#e8eaed"/>
-<circle cx="450.5" cy="780" r="1.7" fill="#e8eaed"/>
-<circle cx="542" cy="780" r="1.7" fill="#e8eaed"/>
-<circle cx="419.5" cy="728" r="1.7" fill="#e8eaed"/>
-<circle cx="542" cy="737" r="1.7" fill="#e8eaed"/>
-<circle cx="246.5" cy="808.5" r="1.7" fill="#1a73e8"/>
-<circle cx="246.5" cy="693.5" r="1.7" fill="#1a73e8"/>
-<circle cx="561.5" cy="808.5" r="1.7" fill="#1a73e8"/>
-<circle cx="561.5" cy="693.5" r="1.7" fill="#1a73e8"/>
-<rect x="257" y="705" width="290" height="102" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<line x1="413.5" y1="686" x2="413.5" y2="816" stroke="white" stroke-width="0.4" stroke-dasharray="1 2"/>
-<rect x="256" y="688" width="50.75" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="258" y="693.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">10   330 x 130 mm</text>
-<rect x="239" y="99" width="15" height="717" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="554" y="99" width="15" height="717" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<text x="239" y="824" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">544 mm built, ~717 mm with the planned panels</text>
-<text x="609" y="217" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Right lane</text>
-<text x="609" y="225" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 170 mm wide</text>
-<rect x="609.5" y="229.5" width="169" height="129" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="694" y="248" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="694" y="256" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">3rd ACP</text>
-<text x="694" y="264" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">transmission keys, RESET, ON VOICE, INT/RAD</text>
-<text x="694" y="270.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">reception knobs, VHF to PA</text>
-<text x="694" y="277" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">reception knobs, VOR to ADF</text>
-<rect x="626" y="231" width="72.75" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="628" y="236.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">11   170 x ~130 mm (est.)</text>
-<rect x="609.5" y="359.5" width="169" height="129" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
-<text x="694" y="378" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
-<text x="694" y="386" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">3rd RMP</text>
-<text x="694" y="394" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ACTIVE and STBY/CRS displays, transfer key</text>
-<text x="694" y="400.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">VHF 1 to 3, HF 1, HF 2 and AM keys, SEL light, tuning knob</text>
-<text x="694" y="407" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">NAV, VOR, LS, GLS, ADF and BFO keys, ON/OFF switch</text>
-<rect x="626" y="361" width="72.75" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
-<text x="628" y="366.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">12   170 x ~130 mm (est.)</text>
-<rect x="609" y="489" width="170" height="196" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
-
-<rect x="641.45" y="503.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="671.45" y="503.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="701.45" y="503.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="731.45" y="503.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-<rect x="703.45" y="541.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="737.45" y="541.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-<circle cx="728" cy="583" r="3.55" fill="#e8eaed"/>
-
-
-<rect x="641.45" y="613.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="694" cy="621" r="3.55" fill="#e8eaed"/>
-<rect x="731.45" y="613.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="686.45" y="638.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="686.45" y="663.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<circle cx="649" cy="671" r="6.05" fill="#e8eaed"/>
-<circle cx="739" cy="671" r="6.05" fill="#e8eaed"/>
-
-
-<circle cx="635" cy="655" r="1.7" fill="#e8eaed"/>
-<circle cx="753" cy="655" r="1.7" fill="#e8eaed"/>
-<circle cx="635" cy="591" r="1.7" fill="#e8eaed"/>
-<circle cx="753" cy="591" r="1.7" fill="#e8eaed"/>
-<circle cx="635" cy="531" r="1.7" fill="#e8eaed"/>
-<circle cx="753" cy="531" r="1.7" fill="#e8eaed"/>
-<circle cx="616.5" cy="677.5" r="1.7" fill="#1a73e8"/>
-<circle cx="616.5" cy="587" r="1.7" fill="#1a73e8"/>
-<circle cx="616.5" cy="496.5" r="1.7" fill="#1a73e8"/>
-<circle cx="771.5" cy="677.5" r="1.7" fill="#1a73e8"/>
-<circle cx="771.5" cy="587" r="1.7" fill="#1a73e8"/>
-<circle cx="771.5" cy="496.5" r="1.7" fill="#1a73e8"/>
-<rect x="630" y="500" width="128" height="182" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="626" y="491" width="50.75" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="628" y="496.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">13   170 x 196 mm</text>
-<rect x="609" y="685" width="170" height="120" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
-
-<rect x="635.45" y="699.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="669.45" y="699.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-<rect x="737.45" y="699.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-<rect x="635.45" y="737.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="669.45" y="737.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-
-
-
-
-
-<circle cx="664" cy="787" r="5.2" fill="#e8eaed"/><circle cx="673.5" cy="787" r="1.65" fill="#e8eaed"/>
-
-<circle cx="711" cy="787" r="3.55" fill="#e8eaed"/>
-<circle cx="635" cy="796.6" r="1.7" fill="#e8eaed"/>
-<circle cx="753" cy="796.6" r="1.7" fill="#e8eaed"/>
-<circle cx="659" cy="701" r="1.7" fill="#e8eaed"/>
-<circle cx="753" cy="727" r="1.7" fill="#e8eaed"/>
-<circle cx="616.5" cy="797.5" r="1.7" fill="#1a73e8"/>
-<circle cx="616.5" cy="692.5" r="1.7" fill="#1a73e8"/>
-<circle cx="771.5" cy="797.5" r="1.7" fill="#1a73e8"/>
-<circle cx="771.5" cy="692.5" r="1.7" fill="#1a73e8"/>
-<rect x="630" y="696" width="128" height="105.59" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="626" y="687" width="50.75" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
-<text x="628" y="692.8" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="black">14   170 x 120 mm</text>
-<rect x="609" y="229" width="15" height="576" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<rect x="764" y="229" width="15" height="576" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
-<text x="609" y="813" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">316 mm built, ~576 mm with the planned panels</text>
-<text x="819" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">#</text>
-<text x="834.8" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Panel</text>
-<text x="1010.1" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Lane</text>
-<text x="1052" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Faceplate (mm)</text>
-<text x="1102.6" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Status</text>
-<line x1="819" y1="85.5" x2="1179.3" y2="85.5" stroke="#999" stroke-width="0.4"/>
-<text x="819" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">1</text>
-<text x="834.8" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead COCKPIT DOOR VIDEO and ADIRS panel</text>
-<text x="1010.1" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
-<text x="1052" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 187</text>
-<text x="1102.6" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="819" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">2</text>
-<text x="834.8" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FLT CTL, EVAC, EMER ELEC PWR and GPWS panel</text>
-<text x="1010.1" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
-<text x="1052" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 172</text>
-<text x="1102.6" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="819" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">3</text>
-<text x="834.8" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead RCDR, OXYGEN, CALLS and WIPER panel</text>
-<text x="1010.1" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
-<text x="1052" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 164</text>
-<text x="1102.6" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="819" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">4</text>
-<text x="834.8" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">MAINT</text>
-<text x="1010.1" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
-<text x="1052" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~87</text>
-<text x="1102.6" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="819" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">5</text>
-<text x="834.8" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">ELT, CKPT DOOR, DATA LOADING</text>
-<text x="1010.1" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
-<text x="1052" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~43</text>
-<text x="1102.6" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="819" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">6</text>
-<text x="834.8" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">CKPT DOOR BK UP</text>
-<text x="1010.1" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
-<text x="1052" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~43</text>
-<text x="1102.6" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="819" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">7</text>
-<text x="834.8" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FIRE, HYD and FUEL panel</text>
-<text x="1010.1" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="1052" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 203</text>
-<text x="1102.6" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="819" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">8</text>
-<text x="834.8" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead ELEC panel</text>
-<text x="1010.1" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="1052" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 99</text>
-<text x="1102.6" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="819" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">9</text>
-<text x="834.8" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead AIR COND panel</text>
-<text x="1010.1" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="1052" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 112</text>
-<text x="1102.6" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="819" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">10</text>
-<text x="834.8" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead lights panel</text>
-<text x="1010.1" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
-<text x="1052" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 130</text>
-<text x="1102.6" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="819" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">11</text>
-<text x="834.8" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">3rd ACP</text>
-<text x="1010.1" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Right lane</text>
-<text x="1052" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">170 x ~130</text>
-<text x="1102.6" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="819" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">12</text>
-<text x="834.8" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">3rd RMP</text>
-<text x="1010.1" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Right lane</text>
-<text x="1052" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">170 x ~130</text>
-<text x="1102.6" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
-<text x="819" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">13</text>
-<text x="834.8" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FLT CTL, CARGO HEAT and CARGO SMOKE panel</text>
-<text x="1010.1" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Right lane</text>
-<text x="1052" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 196</text>
-<text x="1102.6" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
-<text x="819" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">14</text>
-<text x="834.8" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead VENTILATION, ENG and WIPER panel</text>
-<text x="1010.1" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Right lane</text>
-<text x="1052" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 120</text>
-<text x="1102.6" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<rect x="247.5" y="229.5" width="329" height="42" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
+<text x="412" y="248" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
+<text x="412" y="256" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">CKPT DOOR BK UP</text>
+<text x="412" y="264" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">CKPT DOOR BK UP (NORM, BK UP, OFF), CTL</text>
+<rect x="237" y="230" width="9" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
+<text x="241.5" y="235.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">6</text>
+<rect x="247" y="272" width="330" height="203" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="265" y="288.6" width="290" height="181.5" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="272.35" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="314.75" y="306.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="357.55" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="279.9" cy="324.7" r="3.55" fill="#e8eaed"/>
+<rect x="405.15" y="292.05" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="385.95" y="321.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="435.2" cy="328.7" r="3.55" fill="#e8eaed"/>
+<rect x="449.45" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="494.15" y="306.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="535.45" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="543" cy="324.7" r="3.55" fill="#e8eaed"/>
+<rect x="312.95" y="384.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="357.55" y="387.95" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="406.25" y="384.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="450.55" y="371.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="495.65" y="386.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="528.05" y="378.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="405.65" y="417.85" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="297.65" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="325.95" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="375.95" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="405.65" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="435.85" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="481.15" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="509.45" y="451.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="270" cy="465.1" r="3.3" fill="#45494e"/>
+<circle cx="270" cy="465.1" r="1.7" fill="#e8eaed"/>
+<circle cx="401" cy="444.1" r="3.3" fill="#45494e"/>
+<circle cx="401" cy="444.1" r="1.7" fill="#e8eaed"/>
+<circle cx="272" cy="379.35" r="3.3" fill="#45494e"/>
+<circle cx="272" cy="379.35" r="1.7" fill="#e8eaed"/>
+<circle cx="419" cy="367.35" r="3.3" fill="#45494e"/>
+<circle cx="419" cy="367.35" r="1.7" fill="#e8eaed"/>
+<circle cx="296" cy="293.6" r="3.3" fill="#45494e"/>
+<circle cx="296" cy="293.6" r="1.7" fill="#e8eaed"/>
+<circle cx="419" cy="314.6" r="3.3" fill="#45494e"/>
+<circle cx="419" cy="314.6" r="1.7" fill="#e8eaed"/>
+<circle cx="459" cy="465.1" r="3.3" fill="#45494e"/>
+<circle cx="459" cy="465.1" r="1.7" fill="#e8eaed"/>
+<circle cx="550" cy="465.1" r="3.3" fill="#45494e"/>
+<circle cx="550" cy="465.1" r="1.7" fill="#e8eaed"/>
+<circle cx="443" cy="399.35" r="3.3" fill="#45494e"/>
+<circle cx="443" cy="399.35" r="1.7" fill="#e8eaed"/>
+<circle cx="550" cy="369.35" r="3.3" fill="#45494e"/>
+<circle cx="550" cy="369.35" r="1.7" fill="#e8eaed"/>
+<circle cx="459" cy="315.6" r="3.3" fill="#45494e"/>
+<circle cx="459" cy="315.6" r="1.7" fill="#e8eaed"/>
+<circle cx="527" cy="293.6" r="3.3" fill="#45494e"/>
+<circle cx="527" cy="293.6" r="1.7" fill="#e8eaed"/>
+<circle cx="254.5" cy="467.5" r="3.3" fill="#45494e"/>
+<circle cx="254.5" cy="467.5" r="1.7" fill="#1a73e8"/>
+<circle cx="254.5" cy="373.5" r="3.3" fill="#45494e"/>
+<circle cx="254.5" cy="373.5" r="1.7" fill="#1a73e8"/>
+<circle cx="254.5" cy="279.5" r="3.3" fill="#45494e"/>
+<circle cx="254.5" cy="279.5" r="1.7" fill="#1a73e8"/>
+<circle cx="569.5" cy="467.5" r="3.3" fill="#45494e"/>
+<circle cx="569.5" cy="467.5" r="1.7" fill="#1a73e8"/>
+<circle cx="569.5" cy="373.5" r="3.3" fill="#45494e"/>
+<circle cx="569.5" cy="373.5" r="1.7" fill="#1a73e8"/>
+<circle cx="569.5" cy="279.5" r="3.3" fill="#45494e"/>
+<circle cx="569.5" cy="279.5" r="1.7" fill="#1a73e8"/>
+<g fill="white" font-family="Liberation Sans, Arial, sans-serif">
+<path d="M262,342 L562,342" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262,407.7 L562,407.7" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="264.4" y="300.99" font-size="5.56" text-anchor="middle">F</text>
+<text x="264.4" y="306.2" font-size="5.56" text-anchor="middle">I</text>
+<text x="264.4" y="311.42" font-size="5.56" text-anchor="middle">R</text>
+<text x="264.4" y="316.64" font-size="5.56" text-anchor="middle">E</text>
+<path d="M260,320.1 L260,293.7" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="557.8" y="300.99" font-size="5.56" text-anchor="middle">F</text>
+<text x="557.8" y="306.2" font-size="5.56" text-anchor="middle">I</text>
+<text x="557.8" y="311.42" font-size="5.56" text-anchor="middle">R</text>
+<text x="557.8" y="316.64" font-size="5.56" text-anchor="middle">E</text>
+<path d="M564,320.1 L564,293.7" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380.3,277.4 L380.3,334.6" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M444.1,277.4 L444.1,334.6" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="322.3" y="289.31" font-size="5.56" text-anchor="middle">ENG 1</text>
+<rect x="271.1" y="291.9" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="279.9" y="286.69" font-size="3.47" text-anchor="middle">AGENT 1</text>
+<rect x="313.5" y="305.5" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="356.3" y="291.9" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="365.1" y="286.69" font-size="3.47" text-anchor="middle">AGENT 2</text>
+<circle cx="279.9" cy="324.7" r="5.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="279.9" y="314.39" font-size="3.47" text-anchor="middle">TEST</text>
+<text x="412.7" y="280.41" font-size="5.56" text-anchor="middle">APU</text>
+<rect x="403.9" y="290.8" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="384.7" y="319.9" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="415" y="335.09" font-size="3.47" text-anchor="middle">AGENT</text>
+<circle cx="435.2" cy="328.7" r="5.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="435.2" y="318.49" font-size="3.47" text-anchor="middle">TEST</text>
+<text x="501.7" y="289.31" font-size="5.56" text-anchor="middle">ENG 2</text>
+<rect x="448.2" y="291.9" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="457" y="286.69" font-size="3.47" text-anchor="middle">AGENT 1</text>
+<rect x="492.9" y="305.5" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="534.2" y="291.9" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="543" y="286.69" font-size="3.47" text-anchor="middle">AGENT 2</text>
+<circle cx="543" cy="324.7" r="5.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="543" y="314.39" font-size="3.47" text-anchor="middle">TEST</text>
+<text x="265.1" y="381.1" font-size="5.56" text-anchor="middle">H</text>
+<text x="265.1" y="386.31" font-size="5.56" text-anchor="middle">Y</text>
+<text x="265.1" y="391.53" font-size="5.56" text-anchor="middle">D</text>
+<path d="M260,394.8 L260,374" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="557.4" y="381.1" font-size="5.56" text-anchor="middle">H</text>
+<text x="557.4" y="386.31" font-size="5.56" text-anchor="middle">Y</text>
+<text x="557.4" y="391.53" font-size="5.56" text-anchor="middle">D</text>
+<path d="M564,394.8 L564,374" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M311.6,353.3 L330.1,353.3 L330.1,346.2 L311.6,346.2 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="320.8" y="350.89" font-size="3.47" text-anchor="middle">GREEN</text>
+<path d="M403.5,353.3 L422,353.3 L422,346.2 L403.5,346.2 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412.7" y="350.89" font-size="3.47" text-anchor="middle">BLUE</text>
+<path d="M493.2,353.3 L511.6,353.3 L511.6,346.2 L493.2,346.2 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="502.4" y="350.89" font-size="3.47" text-anchor="middle">YELLOW</text>
+<rect x="311.7" y="383" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="320.5" y="378.99" font-size="3.47" text-anchor="middle">ENG 1 PUMP</text>
+<path d="M307.9,377.4 L307.9,375.2 L333.8,375.2 L333.8,377.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320.8,375.2 L320.8,358.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="320.8,354.9 319.2,358.55 320.8,358.1 322.4,358.55" fill="white"/>
+<path d="M320.8,354.9 L320.8,353.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="356.3" y="386.7" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="365.1" y="367.89" font-size="3.47" text-anchor="middle">RAT MAN ON</text>
+<path d="M381.7,363 L383.6,363 L383.6,369.7 L381.7,369.7" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M383.6,366.4 L394.8,366.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="398,366.4 394.35,364.8 394.8,366.4 394.35,368" fill="white"/>
+<path d="M398,366.4 L412.7,366.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="405" y="383" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="413.8" y="374.89" font-size="3.47" text-anchor="middle">ELEC PUMP</text>
+<path d="M400.2,373.7 L400.2,371.5 L424.9,371.5 L424.9,373.7" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427.5" y="387.04" font-size="2.78" text-anchor="middle">A</text>
+<text x="427.5" y="389.65" font-size="2.78" text-anchor="middle">U</text>
+<text x="427.5" y="392.26" font-size="2.78" text-anchor="middle">T</text>
+<text x="427.5" y="394.87" font-size="2.78" text-anchor="middle">O</text>
+<path d="M412.7,371.5 L412.7,358.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="412.7,354.9 411.1,358.55 412.7,358.1 414.3,358.55" fill="white"/>
+<path d="M412.7,354.9 L412.7,353.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="449.3" y="370.1" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="472.5" y="375.94" font-size="2.78" text-anchor="middle">A</text>
+<text x="472.5" y="378.55" font-size="2.78" text-anchor="middle">U</text>
+<text x="472.5" y="381.16" font-size="2.78" text-anchor="middle">T</text>
+<text x="472.5" y="383.77" font-size="2.78" text-anchor="middle">O</text>
+<text x="457" y="361.29" font-size="3.47" text-anchor="middle">PTU</text>
+<path d="M453,356.8 L451.5,356.8 L451.5,363.4 L453,363.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M461.1,356.8 L462.6,356.8 L462.6,363.4 L461.1,363.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M451.5,360.1 L437.3,360.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="434.1,360.1 437.75,361.7 437.3,360.1 437.75,358.5" fill="white"/>
+<path d="M434.1,360.1 L417.5,360.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M407.9,360.1 A4.8,4.8 0 0 0 417.5,360.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round"/>
+<path d="M407.9,360.1 L348.8,360.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="345.6,360.1 349.25,361.7 348.8,360.1 349.25,358.5" fill="white"/>
+<path d="M345.6,360.1 L320.8,360.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462.6,360.1 L479.7,360.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="482.9,360.1 479.25,358.5 479.7,360.1 479.25,361.7" fill="white"/>
+<path d="M482.9,360.1 L502.4,360.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="494.4" y="384.9" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="503.2" y="378.99" font-size="3.47" text-anchor="middle">ENG 2 PUMP</text>
+<path d="M490.6,377.4 L490.6,375.2 L515.3,375.2 L515.3,377.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M502.4,375.2 L502.4,358.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="502.4,354.9 500.8,358.55 502.4,358.1 504,358.55" fill="white"/>
+<path d="M502.4,354.9 L502.4,353.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="526.8" y="377.5" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="535.6" y="375.69" font-size="3.47" text-anchor="middle">ELEC PUMP</text>
+<path d="M522,374.1 L522,371.9 L546.7,371.9 L546.7,374.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M533.8,371.9 L533.8,363.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M533.8,363.8 L519.6,363.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="516.4,363.8 520.05,365.4 519.6,363.8 520.05,362.2" fill="white"/>
+<path d="M516.4,363.8 L502.4,363.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="264.1" y="424.79" font-size="5.56" text-anchor="middle">F</text>
+<text x="264.1" y="430" font-size="5.56" text-anchor="middle">U</text>
+<text x="264.1" y="435.22" font-size="5.56" text-anchor="middle">E</text>
+<text x="264.1" y="440.44" font-size="5.56" text-anchor="middle">L</text>
+<path d="M260,443.9 L260,417.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="558.1" y="424.79" font-size="5.56" text-anchor="middle">F</text>
+<text x="558.1" y="430" font-size="5.56" text-anchor="middle">U</text>
+<text x="558.1" y="435.22" font-size="5.56" text-anchor="middle">E</text>
+<text x="558.1" y="440.44" font-size="5.56" text-anchor="middle">L</text>
+<path d="M564,443.9 L564,417.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310.7,419.4 L329.5,419.4 L329.5,412.3 L310.7,412.3 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="320.1" y="416.99" font-size="3.47" text-anchor="middle">ENG 1</text>
+<path d="M372.1,419.4 L389.9,419.4 L389.9,412.3 L372.1,412.3 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="381" y="416.99" font-size="3.47" text-anchor="middle">APU</text>
+<path d="M493.5,419.4 L512.3,419.4 L512.3,412.3 L493.5,412.3 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="502.9" y="416.99" font-size="3.47" text-anchor="middle">ENG 2</text>
+<rect x="404.4" y="416.6" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="413.2" y="412.09" font-size="3.47" text-anchor="middle">X FEED</text>
+<path d="M320.1,426.1 L406.8,426.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419.7,426.1 L502.9,426.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320.1,436.7 L320.1,424" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="320.1,420.8 318.5,424.45 320.1,424 321.7,424.45" fill="white"/>
+<path d="M320.1,420.8 L320.1,419.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M381,426.1 L381,424" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="381,420.8 379.4,424.45 381,424 382.6,424.45" fill="white"/>
+<path d="M381,420.8 L381,419.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M502.9,436.7 L502.9,424" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="502.9,420.8 501.3,424.45 502.9,424 504.5,424.45" fill="white"/>
+<path d="M502.9,420.8 L502.9,419.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M293.1,445.6 L293.1,436.7 L346.3,436.7 L346.3,445.6" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="319.4" y="441.09" font-size="3.47" text-anchor="middle">L TK PUMPS</text>
+<rect x="296.4" y="450.3" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="305.2" y="445.69" font-size="3.47" text-anchor="middle">1</text>
+<rect x="324.7" y="450.3" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="333.5" y="445.69" font-size="3.47" text-anchor="middle">2</text>
+<path d="M364.3,449.1 L364.3,438.5 L374.6,438.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392.7,438.5 L434.1,438.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M456.5,438.5 L459.7,438.5 L459.7,449.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="383.5" y="439.69" font-size="3.47" text-anchor="middle">CTR TK</text>
+<text x="445.1" y="439.69" font-size="3.47" text-anchor="middle">CTR TK</text>
+<path d="M364.3,442.8 L355.9,442.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="352.7,442.8 356.35,444.4 355.9,442.8 356.35,441.2" fill="white"/>
+<path d="M352.7,442.8 L346.3,442.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M459.7,442.8 L466.4,442.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="469.6,442.8 465.95,441.2 466.4,442.8 465.95,444.4" fill="white"/>
+<path d="M469.6,442.8 L475.9,442.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="374.7" y="450.3" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="383.5" y="445.69" font-size="3.47" text-anchor="middle">L XFR</text>
+<rect x="404.4" y="450.3" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="413.2" y="445.69" font-size="3.47" text-anchor="middle">MODE SEL</text>
+<rect x="434.6" y="450.3" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="443.4" y="445.69" font-size="3.47" text-anchor="middle">R XFR</text>
+<path d="M475.9,445.6 L475.9,436.7 L529.1,436.7 L529.1,445.6" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="503.6" y="441.09" font-size="3.47" text-anchor="middle">R TK PUMPS</text>
+<rect x="479.9" y="450.3" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="488.7" y="445.69" font-size="3.47" text-anchor="middle">1</text>
+<rect x="508.2" y="450.3" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="517" y="445.69" font-size="3.47" text-anchor="middle">2</text>
+</g>
+<line x1="424" y1="272" x2="424" y2="475" stroke="#d93025" stroke-width="0.6" stroke-dasharray="1.5 2"/>
+<rect x="237" y="273" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="241.5" y="278.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">7</text>
+<rect x="247" y="475" width="330" height="99" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="265" y="482.9" width="290" height="82.2" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="282.65" y="486.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="282.65" y="515.85" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="282.65" y="546.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="341.7" y="488.95" width="33.6" height="12.1" rx="1" fill="#e8eaed"/>
+<rect x="383.05" y="487.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="405.15" y="487.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="426.6" y="488.95" width="33.6" height="12.1" rx="1" fill="#e8eaed"/>
+<rect x="467.15" y="500.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="404.45" y="530.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="311.45" y="545.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="366.45" y="545.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="442.85" y="545.75" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="494.15" y="545.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="525.85" y="546.55" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="270" cy="560.1" r="3.3" fill="#45494e"/>
+<circle cx="270" cy="560.1" r="1.7" fill="#e8eaed"/>
+<circle cx="334" cy="527.1" r="3.3" fill="#45494e"/>
+<circle cx="334" cy="527.1" r="1.7" fill="#e8eaed"/>
+<circle cx="270" cy="487.9" r="3.3" fill="#45494e"/>
+<circle cx="270" cy="487.9" r="1.7" fill="#e8eaed"/>
+<circle cx="313" cy="490.9" r="3.3" fill="#45494e"/>
+<circle cx="313" cy="490.9" r="1.7" fill="#e8eaed"/>
+<circle cx="357" cy="560.1" r="3.3" fill="#45494e"/>
+<circle cx="357" cy="560.1" r="1.7" fill="#e8eaed"/>
+<circle cx="434" cy="560.1" r="3.3" fill="#45494e"/>
+<circle cx="434" cy="560.1" r="1.7" fill="#e8eaed"/>
+<circle cx="550" cy="560.1" r="3.3" fill="#45494e"/>
+<circle cx="550" cy="560.1" r="1.7" fill="#e8eaed"/>
+<circle cx="369" cy="506.9" r="3.3" fill="#45494e"/>
+<circle cx="369" cy="506.9" r="1.7" fill="#e8eaed"/>
+<circle cx="447" cy="506.9" r="3.3" fill="#45494e"/>
+<circle cx="447" cy="506.9" r="1.7" fill="#e8eaed"/>
+<circle cx="550" cy="487.9" r="3.3" fill="#45494e"/>
+<circle cx="550" cy="487.9" r="1.7" fill="#e8eaed"/>
+<circle cx="254.5" cy="566.5" r="3.3" fill="#45494e"/>
+<circle cx="254.5" cy="566.5" r="1.7" fill="#1a73e8"/>
+<circle cx="254.5" cy="482.5" r="3.3" fill="#45494e"/>
+<circle cx="254.5" cy="482.5" r="1.7" fill="#1a73e8"/>
+<circle cx="569.5" cy="566.5" r="3.3" fill="#45494e"/>
+<circle cx="569.5" cy="566.5" r="1.7" fill="#1a73e8"/>
+<circle cx="569.5" cy="482.5" r="3.3" fill="#45494e"/>
+<circle cx="569.5" cy="482.5" r="1.7" fill="#1a73e8"/>
+<g fill="white" font-family="Liberation Sans, Arial, sans-serif">
+<text x="265.5" y="516.79" font-size="5.56" text-anchor="middle">E</text>
+<text x="265.5" y="522" font-size="5.56" text-anchor="middle">L</text>
+<text x="265.5" y="527.22" font-size="5.56" text-anchor="middle">E</text>
+<text x="265.5" y="532.44" font-size="5.56" text-anchor="middle">C</text>
+<path d="M260,535.9 L260,509.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="557.4" y="516.79" font-size="5.56" text-anchor="middle">E</text>
+<text x="557.4" y="522" font-size="5.56" text-anchor="middle">L</text>
+<text x="557.4" y="527.22" font-size="5.56" text-anchor="middle">E</text>
+<text x="557.4" y="532.44" font-size="5.56" text-anchor="middle">C</text>
+<path d="M564,535.9 L564,509.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="281.4" y="485.1" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="290.2" y="481.09" font-size="3.47" text-anchor="middle">COMMERCIAL</text>
+<rect x="281.4" y="514.6" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="290.2" y="510.59" font-size="3.47" text-anchor="middle">GALY &amp; CAB</text>
+<text x="304.2" y="519.74" font-size="2.78" text-anchor="middle">A</text>
+<text x="304.2" y="522.35" font-size="2.78" text-anchor="middle">U</text>
+<text x="304.2" y="524.96" font-size="2.78" text-anchor="middle">T</text>
+<text x="304.2" y="527.57" font-size="2.78" text-anchor="middle">O</text>
+<rect x="281.4" y="545.3" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="290.2" y="541.19" font-size="3.47" text-anchor="middle">IDG 1</text>
+<rect x="340.45" y="487.7" width="36.1" height="14.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="358.5" y="486" font-size="2.78" text-anchor="middle">BAT 1</text>
+<text x="377.75" y="491" font-size="2.78" text-anchor="start">V</text>
+<rect x="381.8" y="486.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="390.6" y="482.19" font-size="3.47" text-anchor="middle">1</text>
+<text x="401.7" y="482.19" font-size="3.47" text-anchor="middle">BAT</text>
+<rect x="403.9" y="486.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="412.7" y="482.19" font-size="3.47" text-anchor="middle">2</text>
+<rect x="425.35" y="487.7" width="36.1" height="14.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="443.4" y="486" font-size="2.78" text-anchor="middle">BAT 2</text>
+<text x="462.65" y="491" font-size="2.78" text-anchor="start">V</text>
+<rect x="465.9" y="499.1" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="474.7" y="495.09" font-size="3.47" text-anchor="middle">AC ESS FEED</text>
+<path d="M307.4,486.5 L332.1,486.5 L332.1,479.2 L307.4,479.2 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="319.7" y="483.99" font-size="3.47" text-anchor="middle">DC BUS 1</text>
+<path d="M319.7,508.3 L319.7,499" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="319.7,495.8 318.1,499.45 319.7,499 321.3,499.45" fill="white"/>
+<path d="M319.7,495.8 L319.7,486.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M316.4,493.2 L323.1,493.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M319.7,515.7 L319.7,536" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M308.3,538.2 L308.3,536 L331.2,536 L331.2,538.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489.3,486.5 L514,486.5 L514,479.2 L489.3,479.2 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="501.7" y="483.99" font-size="3.47" text-anchor="middle">DC BUS 2</text>
+<path d="M501.7,508.3 L501.7,499" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="501.7,495.8 500.1,499.45 501.7,499 503.3,499.45" fill="white"/>
+<path d="M501.7,495.8 L501.7,486.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M498.4,493.2 L505,493.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M501.7,515.7 L501.7,536" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490.2,538.2 L490.2,536 L513.1,536 L513.1,538.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M307.4,515.7 L332.1,515.7 L332.1,508.3 L307.4,508.3 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="319.7" y="513.19" font-size="3.47" text-anchor="middle">AC BUS 1</text>
+<path d="M489.3,515.7 L514,515.7 L514,508.3 L489.3,508.3 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="501.7" y="513.19" font-size="3.47" text-anchor="middle">AC BUS 2</text>
+<path d="M399.8,515.7 L428.6,515.7 L428.6,508.3 L399.8,508.3 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="414.2" y="513.19" font-size="3.47" text-anchor="middle">AC ESS BUS</text>
+<path d="M331.9,512 L396.6,512" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="399.8,512 396.15,510.4 396.6,512 396.15,513.6" fill="white"/>
+<path d="M489.1,512 L483.7,512" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M465.7,512 L431.8,512" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="428.6,512 432.25,513.6 431.8,512 432.25,510.4" fill="white"/>
+<path d="M319.7,531.9 L403,531.9" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M421,531.9 L501.7,531.9" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="403.2" y="529.4" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="412" y="525.39" font-size="3.47" text-anchor="middle">BUS TIE</text>
+<text x="426.4" y="533.44" font-size="2.78" text-anchor="middle">A</text>
+<text x="426.4" y="536.05" font-size="2.78" text-anchor="middle">U</text>
+<text x="426.4" y="538.66" font-size="2.78" text-anchor="middle">T</text>
+<text x="426.4" y="541.27" font-size="2.78" text-anchor="middle">O</text>
+<rect x="310.2" y="544.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="319" y="540.09" font-size="3.47" text-anchor="middle">GEN 1</text>
+<path d="M299.2,553.3 L310,553.3" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="365.2" y="544.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="374" y="540.09" font-size="3.47" text-anchor="middle">APU GEN</text>
+<path d="M383,552.2 L404.6,552.2 L404.6,547.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="441.6" y="544.5" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="450.4" y="540.49" font-size="3.47" text-anchor="middle">EXT PWR</text>
+<path d="M441.4,552.2 L419.4,552.2 L419.4,547.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="492.9" y="544.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="501.7" y="540.09" font-size="3.47" text-anchor="middle">GEN 2</text>
+<path d="M510.7,553.3 L524.4,553.3" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="524.6" y="545.3" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="533.4" y="541.19" font-size="3.47" text-anchor="middle">IDG 2</text>
+</g>
+<line x1="339" y1="475" x2="339" y2="574" stroke="#d93025" stroke-width="0.6" stroke-dasharray="1.5 2"/>
+<rect x="237" y="476" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="241.5" y="481.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">8</text>
+<rect x="247" y="574" width="330" height="112" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="265" y="582.11" width="290" height="97.69" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<circle cx="287.2" cy="601.7" r="8" fill="#45494e"/>
+<circle cx="287.2" cy="601.7" r="5.2" fill="#e8eaed"/>
+<circle cx="296.7" cy="601.7" r="1.65" fill="#e8eaed"/>
+<circle cx="365.6" cy="604.7" r="6" fill="#45494e"/>
+<circle cx="365.6" cy="604.7" r="3.55" fill="#e8eaed"/>
+<circle cx="412.9" cy="604.7" r="6" fill="#45494e"/>
+<circle cx="412.9" cy="604.7" r="3.55" fill="#e8eaed"/>
+<circle cx="459.9" cy="604.7" r="6" fill="#45494e"/>
+<circle cx="459.9" cy="604.7" r="3.55" fill="#e8eaed"/>
+<rect x="519.75" y="599.05" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="281.55" y="628.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="529.95" y="627.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="314.35" y="657.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="363.75" y="657.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="406.05" y="657.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="459.9" cy="665.2" r="8" fill="#45494e"/>
+<circle cx="459.9" cy="665.2" r="5.2" fill="#e8eaed"/>
+<circle cx="469.4" cy="665.2" r="1.65" fill="#e8eaed"/>
+<rect x="494.25" y="657.65" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="270" cy="674.79" r="3.3" fill="#45494e"/>
+<circle cx="270" cy="674.79" r="1.7" fill="#e8eaed"/>
+<circle cx="393.5" cy="674.79" r="3.3" fill="#45494e"/>
+<circle cx="393.5" cy="674.79" r="1.7" fill="#e8eaed"/>
+<circle cx="273" cy="620.11" r="3.3" fill="#45494e"/>
+<circle cx="273" cy="620.11" r="1.7" fill="#e8eaed"/>
+<circle cx="393.5" cy="587.11" r="3.3" fill="#45494e"/>
+<circle cx="393.5" cy="587.11" r="1.7" fill="#e8eaed"/>
+<circle cx="433.5" cy="674.79" r="3.3" fill="#45494e"/>
+<circle cx="433.5" cy="674.79" r="1.7" fill="#e8eaed"/>
+<circle cx="550" cy="674.79" r="3.3" fill="#45494e"/>
+<circle cx="550" cy="674.79" r="1.7" fill="#e8eaed"/>
+<circle cx="433.5" cy="587.11" r="3.3" fill="#45494e"/>
+<circle cx="433.5" cy="587.11" r="1.7" fill="#e8eaed"/>
+<circle cx="550" cy="587.11" r="3.3" fill="#45494e"/>
+<circle cx="550" cy="587.11" r="1.7" fill="#e8eaed"/>
+<circle cx="254.5" cy="678.5" r="3.3" fill="#45494e"/>
+<circle cx="254.5" cy="678.5" r="1.7" fill="#1a73e8"/>
+<circle cx="254.5" cy="581.5" r="3.3" fill="#45494e"/>
+<circle cx="254.5" cy="581.5" r="1.7" fill="#1a73e8"/>
+<circle cx="569.5" cy="678.5" r="3.3" fill="#45494e"/>
+<circle cx="569.5" cy="678.5" r="1.7" fill="#1a73e8"/>
+<circle cx="569.5" cy="581.5" r="3.3" fill="#45494e"/>
+<circle cx="569.5" cy="581.5" r="1.7" fill="#1a73e8"/>
+<g fill="white" font-family="Liberation Sans, Arial, sans-serif">
+<text x="266.5" y="612.66" font-size="5.56" text-anchor="middle">A</text>
+<text x="266.5" y="617.87" font-size="5.56" text-anchor="middle">I</text>
+<text x="266.5" y="623.09" font-size="5.56" text-anchor="middle">R</text>
+<text x="266.5" y="633.52" font-size="5.56" text-anchor="middle">C</text>
+<text x="266.5" y="638.74" font-size="5.56" text-anchor="middle">O</text>
+<text x="266.5" y="643.95" font-size="5.56" text-anchor="middle">N</text>
+<text x="266.5" y="649.17" font-size="5.56" text-anchor="middle">D</text>
+<path d="M260,653.4 L260,604.6" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="557.5" y="612.66" font-size="5.56" text-anchor="middle">A</text>
+<text x="557.5" y="617.87" font-size="5.56" text-anchor="middle">I</text>
+<text x="557.5" y="623.09" font-size="5.56" text-anchor="middle">R</text>
+<text x="557.5" y="633.52" font-size="5.56" text-anchor="middle">C</text>
+<text x="557.5" y="638.74" font-size="5.56" text-anchor="middle">O</text>
+<text x="557.5" y="643.95" font-size="5.56" text-anchor="middle">N</text>
+<text x="557.5" y="649.17" font-size="5.56" text-anchor="middle">D</text>
+<path d="M564,653.4 L564,604.6" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="287.2" y="582.7" font-size="2.78" text-anchor="middle">PACK FLOW</text>
+<path d="M278.14,597.47 L276.32,596.63" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="273.61" y="596.32" font-size="2.78" text-anchor="middle">LO</text>
+<path d="M287.2,591.7 L287.2,589.7" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="287.2" y="587.66" font-size="2.78" text-anchor="middle">NORM</text>
+<path d="M296.26,597.47 L298.08,596.63" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="300.79" y="596.32" font-size="2.78" text-anchor="middle">HI</text>
+<path d="M374,607.94 A9,9 0 1 0 357.81,609.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt"/>
+<polygon points="373.39,609.2 374.8,608.17 374.09,607.99 373.59,607.47" fill="white"/>
+<text x="356.6" y="613.7" font-size="2.78" text-anchor="middle">COLD</text>
+<text x="374.6" y="613.7" font-size="2.78" text-anchor="middle">HOT</text>
+<path d="M352.6,585.7 L378.6,585.7 L378.6,578.1 L352.6,578.1 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="365.6" y="583.09" font-size="3.47" text-anchor="middle">COCKPIT</text>
+<path d="M365.6,585.7 L365.6,593" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M365.6,614 L365.6,624.3" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M421.3,607.94 A9,9 0 1 0 405.11,609.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt"/>
+<polygon points="420.69,609.2 422.1,608.17 421.39,607.99 420.89,607.47" fill="white"/>
+<text x="403.9" y="613.7" font-size="2.78" text-anchor="middle">COLD</text>
+<text x="421.9" y="613.7" font-size="2.78" text-anchor="middle">HOT</text>
+<path d="M399.9,585.7 L425.9,585.7 L425.9,578.1 L399.9,578.1 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412.9" y="583.09" font-size="3.47" text-anchor="middle">FWD CABIN</text>
+<path d="M412.9,585.7 L412.9,593" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M412.9,614 L412.9,624.3" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M468.3,607.94 A9,9 0 1 0 452.11,609.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt"/>
+<polygon points="467.69,609.2 469.1,608.17 468.39,607.99 467.89,607.47" fill="white"/>
+<text x="450.9" y="613.7" font-size="2.78" text-anchor="middle">COLD</text>
+<text x="468.9" y="613.7" font-size="2.78" text-anchor="middle">HOT</text>
+<path d="M446.9,585.7 L472.9,585.7 L472.9,578.1 L446.9,578.1 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="459.9" y="583.09" font-size="3.47" text-anchor="middle">AFT CABIN</text>
+<path d="M459.9,585.7 L459.9,593" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M459.9,614 L459.9,624.3" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="527.3" y="588.89" font-size="3.47" text-anchor="middle">HOT AIR</text>
+<rect x="518.5" y="597.8" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="289.1" y="624.09" font-size="3.47" text-anchor="middle">PACK 1</text>
+<rect x="280.3" y="626.9" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="537.5" y="624.09" font-size="3.47" text-anchor="middle">PACK 2</text>
+<rect x="528.7" y="626.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<path d="M321.9,624.3 L501.8,624.3" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310.25,636.5 L333.55,636.5 L333.55,628.9 L310.25,628.9 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="321.9" y="633.89" font-size="3.47" text-anchor="middle">PACK 1</text>
+<path d="M321.9,624.3 L321.9,628.9" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M321.9,636.5 L321.9,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490.15,636.5 L513.45,636.5 L513.45,628.9 L490.15,628.9 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="501.8" y="633.89" font-size="3.47" text-anchor="middle">PACK 2</text>
+<path d="M501.8,624.3 L501.8,628.9" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M501.8,636.5 L501.8,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M321.9,639.1 L366,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M376.6,639.1 A5.3,5.3 0 0 0 366,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round"/>
+<path d="M376.6,639.1 L455.1,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="459.9" cy="639.1" r="4.8" fill="none" stroke="white" stroke-width="0.4"/>
+<path d="M464.7,639.1 L501.8,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="459.9" y="632.39" font-size="3.47" text-anchor="middle">X BLEED</text>
+<path d="M359.3,649.8 L359.3,647.9 L383.3,647.9 L383.3,649.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="371.3" y="651.89" font-size="3.47" text-anchor="middle">RAM AIR</text>
+<path d="M371.3,643.8 L371.3,632.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="371.3,629.3 369.7,632.95 371.3,632.5 372.9,632.95" fill="white"/>
+<path d="M371.3,629.3 L371.3,624.3" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M371.3,647.9 L371.3,643.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M309.7,649.8 L309.7,647.9 L335.4,647.9 L335.4,649.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="321.9" y="651.89" font-size="3.47" text-anchor="middle">ENG 1 BLEED</text>
+<path d="M321.9,647.9 L321.9,646.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="321.9,643.2 320.3,646.85 321.9,646.4 323.5,646.85" fill="white"/>
+<path d="M321.9,643.2 L321.9,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M345.6,639.1 L345.6,641.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="345.6,644.4 347.2,640.75 345.6,641.2 344,640.75" fill="white"/>
+<text x="345.6" y="650.29" font-size="3.47" text-anchor="middle">START</text>
+<path d="M383,649.8 L383,647.9 L399.6,647.9 L399.6,649.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="391.5" y="651.89" font-size="3.47" text-anchor="middle">GND HP</text>
+<path d="M391.5,647.9 L391.5,646.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="391.5,643.2 389.9,646.85 391.5,646.4 393.1,646.85" fill="white"/>
+<path d="M391.5,643.2 L391.5,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M401.9,649.8 L401.9,647.9 L425.9,647.9 L425.9,649.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="413.6" y="651.89" font-size="3.47" text-anchor="middle">APU BLEED</text>
+<path d="M413.6,647.9 L413.6,646.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="413.6,643.2 412,646.85 413.6,646.4 415.2,646.85" fill="white"/>
+<path d="M413.6,643.2 L413.6,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M477.1,639.1 L477.1,641.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="477.1,644.4 478.7,640.75 477.1,641.2 475.5,640.75" fill="white"/>
+<text x="477.1" y="650.29" font-size="3.47" text-anchor="middle">START</text>
+<path d="M488.2,649.8 L488.2,647.9 L514.7,647.9 L514.7,649.8" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="501.8" y="651.89" font-size="3.47" text-anchor="middle">ENG 2 BLEED</text>
+<path d="M501.8,647.9 L501.8,646.4" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="501.8,643.2 500.2,646.85 501.8,646.4 503.4,646.85" fill="white"/>
+<path d="M501.8,643.2 L501.8,639.1" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="313.1" y="656.4" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="362.5" y="656.4" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="404.8" y="656.4" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<path d="M450.84,660.97 L449.02,660.13" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="446.31" y="659.82" font-size="2.78" text-anchor="middle">SHUT</text>
+<path d="M459.9,655.2 L459.9,653.2" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="459.9" y="651.16" font-size="2.78" text-anchor="middle">AUTO</text>
+<path d="M468.96,660.97 L470.78,660.13" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="473.49" y="659.82" font-size="2.78" text-anchor="middle">OPEN</text>
+<rect x="493" y="656.4" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+</g>
+<line x1="398.5" y1="574" x2="398.5" y2="686" stroke="#d93025" stroke-width="0.6" stroke-dasharray="1.5 2"/>
+<rect x="237" y="575" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="241.5" y="580.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">9</text>
+<rect x="247" y="686" width="330" height="130" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="265" y="705" width="290" height="102" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="269.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="329.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="359.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="399.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="447" cy="716" r="10" fill="#45494e"/>
+<circle cx="447" cy="716" r="6.05" fill="#e8eaed"/>
+<rect x="469.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="507" cy="716" r="6" fill="#45494e"/>
+<circle cx="507" cy="716" r="3.55" fill="#e8eaed"/>
+<rect x="529.45" y="708.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="277" cy="756" r="10" fill="#45494e"/>
+<circle cx="277" cy="756" r="6.05" fill="#e8eaed"/>
+<circle cx="307" cy="756" r="10" fill="#45494e"/>
+<circle cx="307" cy="756" r="6.05" fill="#e8eaed"/>
+<circle cx="337" cy="756" r="10" fill="#45494e"/>
+<circle cx="337" cy="756" r="6.05" fill="#e8eaed"/>
+<circle cx="367" cy="756" r="10" fill="#45494e"/>
+<circle cx="367" cy="756" r="6.05" fill="#e8eaed"/>
+<rect x="399.45" y="748.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="447" cy="756" r="6" fill="#45494e"/>
+<circle cx="447" cy="756" r="3.55" fill="#e8eaed"/>
+<circle cx="477" cy="756" r="10" fill="#45494e"/>
+<circle cx="477" cy="756" r="6.05" fill="#e8eaed"/>
+<circle cx="507" cy="756" r="10" fill="#45494e"/>
+<circle cx="507" cy="756" r="6.05" fill="#e8eaed"/>
+<circle cx="537" cy="756" r="10" fill="#45494e"/>
+<circle cx="537" cy="756" r="6.05" fill="#e8eaed"/>
+<circle cx="277" cy="796" r="10" fill="#45494e"/>
+<circle cx="277" cy="796" r="6.05" fill="#e8eaed"/>
+<circle cx="307" cy="796" r="10" fill="#45494e"/>
+<circle cx="307" cy="796" r="6.05" fill="#e8eaed"/>
+<circle cx="337" cy="796" r="10" fill="#45494e"/>
+<circle cx="337" cy="796" r="6.05" fill="#e8eaed"/>
+<circle cx="367" cy="796" r="10" fill="#45494e"/>
+<circle cx="367" cy="796" r="6.05" fill="#e8eaed"/>
+<rect x="399.45" y="788.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="447" cy="796" r="10" fill="#45494e"/>
+<circle cx="447" cy="796" r="6.05" fill="#e8eaed"/>
+<circle cx="477" cy="796" r="10" fill="#45494e"/>
+<circle cx="477" cy="796" r="6.05" fill="#e8eaed"/>
+<rect x="499.45" y="788.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="537" cy="796" r="10" fill="#45494e"/>
+<circle cx="537" cy="796" r="6.05" fill="#e8eaed"/>
+<circle cx="270" cy="773" r="3.3" fill="#45494e"/>
+<circle cx="270" cy="773" r="1.7" fill="#e8eaed"/>
+<circle cx="416.5" cy="781" r="3.3" fill="#45494e"/>
+<circle cx="416.5" cy="781" r="1.7" fill="#e8eaed"/>
+<circle cx="296" cy="710" r="3.3" fill="#45494e"/>
+<circle cx="296" cy="710" r="1.7" fill="#e8eaed"/>
+<circle cx="391.5" cy="710" r="3.3" fill="#45494e"/>
+<circle cx="391.5" cy="710" r="1.7" fill="#e8eaed"/>
+<circle cx="458.5" cy="780" r="3.3" fill="#45494e"/>
+<circle cx="458.5" cy="780" r="1.7" fill="#e8eaed"/>
+<circle cx="550" cy="780" r="3.3" fill="#45494e"/>
+<circle cx="550" cy="780" r="1.7" fill="#e8eaed"/>
+<circle cx="427.5" cy="728" r="3.3" fill="#45494e"/>
+<circle cx="427.5" cy="728" r="1.7" fill="#e8eaed"/>
+<circle cx="550" cy="737" r="3.3" fill="#45494e"/>
+<circle cx="550" cy="737" r="1.7" fill="#e8eaed"/>
+<circle cx="254.5" cy="808.5" r="3.3" fill="#45494e"/>
+<circle cx="254.5" cy="808.5" r="1.7" fill="#1a73e8"/>
+<circle cx="254.5" cy="693.5" r="3.3" fill="#45494e"/>
+<circle cx="254.5" cy="693.5" r="1.7" fill="#1a73e8"/>
+<circle cx="569.5" cy="808.5" r="3.3" fill="#45494e"/>
+<circle cx="569.5" cy="808.5" r="1.7" fill="#1a73e8"/>
+<circle cx="569.5" cy="693.5" r="3.3" fill="#45494e"/>
+<circle cx="569.5" cy="693.5" r="1.7" fill="#1a73e8"/>
+<g fill="white" font-family="Liberation Sans, Arial, sans-serif">
+<path d="M262,711 L262,791" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M562,711 L562,791" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292,706 L292,726" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M322,706 L322,726" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M382,706 L382,726" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M432,706 L432,726" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M267,733 L557,733" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M389,736 L389,811" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425,736 L425,811" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294,779 L315,779" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294,779 L294,781" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M329,779 L350,779" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350,779 L350,781" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M432,773 L557,773" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M494,781 L494,811" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="322" y="697.43" font-size="4.17" text-anchor="middle">ANTI ICE</text>
+<rect x="268.2" y="707.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="277" y="705.5" font-size="2.78" text-anchor="middle">WING</text>
+<rect x="328.2" y="707.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="337" y="705.5" font-size="2.78" text-anchor="middle">ENG 1</text>
+<rect x="358.2" y="707.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="367" y="705.5" font-size="2.78" text-anchor="middle">ENG 2</text>
+<text x="407" y="697.43" font-size="4.17" text-anchor="middle">PROBE/WINDOW</text>
+<text x="407" y="702.43" font-size="4.17" text-anchor="middle">HEAT</text>
+<rect x="398.2" y="707.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="419.45" y="713.04" font-size="2.78" text-anchor="middle">A</text>
+<text x="419.45" y="715.65" font-size="2.78" text-anchor="middle">U</text>
+<text x="419.45" y="718.26" font-size="2.78" text-anchor="middle">T</text>
+<text x="419.45" y="720.87" font-size="2.78" text-anchor="middle">O</text>
+<circle cx="447" cy="716" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="447" y="700" font-size="2.78" text-anchor="middle">MAN V/S CTL</text>
+<text x="460" y="708.96" font-size="2.78" text-anchor="start">UP</text>
+<text x="460" y="724.96" font-size="2.78" text-anchor="start">DN</text>
+<text x="477" y="697.43" font-size="4.17" text-anchor="middle">CABIN PRESS</text>
+<rect x="468.2" y="707.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="477" y="705.5" font-size="2.78" text-anchor="middle">MODE SEL</text>
+<text x="489.45" y="713.04" font-size="2.78" text-anchor="middle">A</text>
+<text x="489.45" y="715.65" font-size="2.78" text-anchor="middle">U</text>
+<text x="489.45" y="718.26" font-size="2.78" text-anchor="middle">T</text>
+<text x="489.45" y="720.87" font-size="2.78" text-anchor="middle">O</text>
+<path d="M515.4,719.24 A9,9 0 1 0 499.21,720.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt"/>
+<polygon points="514.79,720.5 516.2,719.47 515.49,719.29 514.99,718.77" fill="white"/>
+<text x="507" y="696.96" font-size="2.78" text-anchor="middle">LDG ELEV</text>
+<text x="507" y="703.46" font-size="2.78" text-anchor="middle">AUTO</text>
+<text x="514.4" y="705.66" font-size="2.78" text-anchor="middle">-2</text>
+<text x="519.3" y="711.46" font-size="2.78" text-anchor="middle">0</text>
+<text x="520.3" y="719.06" font-size="2.78" text-anchor="middle">2</text>
+<text x="517" y="725.96" font-size="2.78" text-anchor="middle">4</text>
+<text x="510.5" y="729.96" font-size="2.78" text-anchor="middle">6</text>
+<text x="502.8" y="729.76" font-size="2.78" text-anchor="middle">8</text>
+<text x="496.5" y="725.46" font-size="2.78" text-anchor="middle">10</text>
+<text x="493.6" y="718.36" font-size="2.78" text-anchor="middle">12</text>
+<text x="495" y="710.86" font-size="2.78" text-anchor="middle">14</text>
+<rect x="528.2" y="707.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="537" y="705.5" font-size="2.78" text-anchor="middle">DITCHING</text>
+<circle cx="277" cy="756" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="277" y="740" font-size="2.78" text-anchor="middle">STROBE</text>
+<text x="277" y="743" font-size="2.78" text-anchor="middle">ON</text>
+<text x="290.95" y="753.04" font-size="2.78" text-anchor="middle">A</text>
+<text x="290.95" y="755.65" font-size="2.78" text-anchor="middle">U</text>
+<text x="290.95" y="758.26" font-size="2.78" text-anchor="middle">T</text>
+<text x="290.95" y="760.87" font-size="2.78" text-anchor="middle">O</text>
+<text x="277" y="770.91" font-size="2.78" text-anchor="middle">OFF</text>
+<circle cx="307" cy="756" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="307" y="740" font-size="2.78" text-anchor="middle">BEACON</text>
+<text x="307" y="743" font-size="2.78" text-anchor="middle">ON</text>
+<text x="307" y="770.91" font-size="2.78" text-anchor="middle">OFF</text>
+<text x="322" y="737.43" font-size="4.17" text-anchor="middle">EXT LT</text>
+<circle cx="337" cy="756" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="337" y="740" font-size="2.78" text-anchor="middle">WING</text>
+<text x="337" y="743" font-size="2.78" text-anchor="middle">ON</text>
+<text x="337" y="770.91" font-size="2.78" text-anchor="middle">OFF</text>
+<circle cx="367" cy="756" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="367" y="740" font-size="2.78" text-anchor="middle">NAV &amp; LOGO</text>
+<text x="367" y="743" font-size="2.78" text-anchor="middle">2</text>
+<text x="380" y="756.96" font-size="2.78" text-anchor="start">1</text>
+<text x="367" y="770.91" font-size="2.78" text-anchor="middle">OFF</text>
+<text x="407" y="737.43" font-size="4.17" text-anchor="middle">APU</text>
+<rect x="398.2" y="747.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="407" y="745.5" font-size="2.78" text-anchor="middle">MASTER SW</text>
+<path d="M455.4,759.24 A9,9 0 1 0 439.21,760.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt"/>
+<polygon points="454.79,760.5 456.2,759.47 455.49,759.29 454.99,758.77" fill="white"/>
+<text x="447" y="744" font-size="2.78" text-anchor="middle">OVHD INTEG LT</text>
+<text x="438" y="765" font-size="2.78" text-anchor="middle">OFF</text>
+<text x="456" y="765" font-size="2.78" text-anchor="middle">BRT</text>
+<circle cx="477" cy="756" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="477" y="740" font-size="2.78" text-anchor="middle">ICE IND &amp;</text>
+<text x="477" y="743" font-size="2.78" text-anchor="middle">STBY COMPASS</text>
+<text x="477" y="770.91" font-size="2.78" text-anchor="middle">OFF</text>
+<text x="492" y="737.43" font-size="4.17" text-anchor="middle">INT LT</text>
+<circle cx="507" cy="756" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="507" y="743" font-size="2.78" text-anchor="middle">DOME</text>
+<text x="520" y="748.96" font-size="2.78" text-anchor="start">BRT</text>
+<text x="520" y="756.96" font-size="2.78" text-anchor="start">DIM</text>
+<text x="520" y="764.96" font-size="2.78" text-anchor="start">OFF</text>
+<circle cx="537" cy="756" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="537" y="743" font-size="2.78" text-anchor="middle">ANN LT</text>
+<text x="550" y="748.96" font-size="2.78" text-anchor="start">TEST</text>
+<text x="550" y="756.96" font-size="2.78" text-anchor="start">BRT</text>
+<text x="550" y="764.96" font-size="2.78" text-anchor="start">DIM</text>
+<circle cx="277" cy="796" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="277" y="780" font-size="2.78" text-anchor="middle">RWY TURN OFF</text>
+<text x="277" y="783" font-size="2.78" text-anchor="middle">ON</text>
+<text x="277" y="810.91" font-size="2.78" text-anchor="middle">OFF</text>
+<circle cx="307" cy="796" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="307" y="783" font-size="2.78" text-anchor="middle">L</text>
+<text x="322" y="779.96" font-size="2.78" text-anchor="middle">LAND</text>
+<circle cx="337" cy="796" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="337" y="783" font-size="2.78" text-anchor="middle">R</text>
+<text x="322" y="789.96" font-size="2.78" text-anchor="middle">ON</text>
+<text x="322" y="796.96" font-size="2.78" text-anchor="middle">OFF</text>
+<text x="322" y="806.96" font-size="2.78" text-anchor="middle">RETRACT</text>
+<circle cx="367" cy="796" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="367" y="783" font-size="2.78" text-anchor="middle">NOSE</text>
+<text x="380" y="788.96" font-size="2.78" text-anchor="start">TO</text>
+<text x="380" y="796.96" font-size="2.78" text-anchor="start">TAXI</text>
+<text x="380" y="804.96" font-size="2.78" text-anchor="start">OFF</text>
+<rect x="398.2" y="787.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="407" y="785.5" font-size="2.78" text-anchor="middle">START</text>
+<circle cx="447" cy="796" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="447" y="780" font-size="2.78" text-anchor="middle">SEAT BELTS</text>
+<text x="447" y="783" font-size="2.78" text-anchor="middle">ON</text>
+<text x="447" y="810.91" font-size="2.78" text-anchor="middle">OFF</text>
+<circle cx="477" cy="796" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="477" y="780" font-size="2.78" text-anchor="middle">NO SMOKING</text>
+<text x="477" y="783" font-size="2.78" text-anchor="middle">ON</text>
+<text x="490.95" y="793.04" font-size="2.78" text-anchor="middle">A</text>
+<text x="490.95" y="795.65" font-size="2.78" text-anchor="middle">U</text>
+<text x="490.95" y="798.26" font-size="2.78" text-anchor="middle">T</text>
+<text x="490.95" y="800.87" font-size="2.78" text-anchor="middle">O</text>
+<text x="477" y="810.91" font-size="2.78" text-anchor="middle">OFF</text>
+<text x="499" y="777.43" font-size="4.17" text-anchor="middle">SIGNS</text>
+<rect x="498.2" y="787.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="522" y="783.96" font-size="2.78" text-anchor="middle">EMER EXIT LT</text>
+<circle cx="537" cy="796" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="550" y="788.96" font-size="2.78" text-anchor="start">ON</text>
+<text x="550" y="796.96" font-size="2.78" text-anchor="start">ARM</text>
+<text x="550" y="804.96" font-size="2.78" text-anchor="start">OFF</text>
+</g>
+<line x1="421.5" y1="686" x2="421.5" y2="816" stroke="#d93025" stroke-width="0.6" stroke-dasharray="1.5 2"/>
+<rect x="237" y="687" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="241.5" y="692.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">10</text>
+<rect x="247" y="99" width="15" height="717" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="562" y="99" width="15" height="717" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<text x="247" y="824" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">544 mm built, ~717 mm with the planned panels</text>
+<text x="617" y="217" font-size="7" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Right lane</text>
+<text x="617" y="225" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#555">Faceplates 170 mm wide</text>
+<rect x="617.5" y="229.5" width="169" height="129" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
+<text x="702" y="248" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
+<text x="702" y="256" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">3rd ACP</text>
+<text x="702" y="264" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">transmission keys, RESET, ON VOICE, INT/RAD</text>
+<text x="702" y="270.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">reception knobs, VHF to PA</text>
+<text x="702" y="277" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">reception knobs, VOR to ADF</text>
+<rect x="607" y="230" width="9" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
+<text x="611.5" y="235.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">11</text>
+<rect x="617.5" y="359.5" width="169" height="129" rx="3" fill="url(#planned)" stroke="#e37400" stroke-width="1" stroke-dasharray="5 2.5"/>
+<text x="702" y="378" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400" font-weight="bold">PLANNED: NOT DESIGNED YET, SIZE ESTIMATED</text>
+<text x="702" y="386" font-size="6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">3rd RMP</text>
+<text x="702" y="394" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ACTIVE and STBY/CRS displays, transfer key</text>
+<text x="702" y="400.5" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">VHF 1 to 3, HF 1, HF 2 and AM keys, SEL light, tuning knob</text>
+<text x="702" y="407" font-size="4.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">NAV, VOR, LS, GLS, ADF and BFO keys, ON/OFF switch</text>
+<rect x="607" y="360" width="9" height="8" rx="2" fill="white" stroke="#e37400" stroke-width="0.5"/>
+<text x="611.5" y="365.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#e37400">12</text>
+<rect x="617" y="489" width="170" height="196" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="638" y="500" width="128" height="182" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="649.45" y="503.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="679.45" y="503.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="709.45" y="503.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="739.45" y="503.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="711.45" y="541.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="745.45" y="541.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="736" cy="583" r="6" fill="#45494e"/>
+<circle cx="736" cy="583" r="3.55" fill="#e8eaed"/>
+<rect x="649.45" y="613.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="702" cy="621" r="3.55" fill="#e8eaed"/>
+<rect x="739.45" y="613.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="694.45" y="638.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="694.45" y="663.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="657" cy="671" r="10" fill="#45494e"/>
+<circle cx="657" cy="671" r="6.05" fill="#e8eaed"/>
+<circle cx="747" cy="671" r="10" fill="#45494e"/>
+<circle cx="747" cy="671" r="6.05" fill="#e8eaed"/>
+<circle cx="643" cy="655" r="3.3" fill="#45494e"/>
+<circle cx="643" cy="655" r="1.7" fill="#e8eaed"/>
+<circle cx="761" cy="655" r="3.3" fill="#45494e"/>
+<circle cx="761" cy="655" r="1.7" fill="#e8eaed"/>
+<circle cx="643" cy="591" r="3.3" fill="#45494e"/>
+<circle cx="643" cy="591" r="1.7" fill="#e8eaed"/>
+<circle cx="761" cy="591" r="3.3" fill="#45494e"/>
+<circle cx="761" cy="591" r="1.7" fill="#e8eaed"/>
+<circle cx="643" cy="531" r="3.3" fill="#45494e"/>
+<circle cx="643" cy="531" r="1.7" fill="#e8eaed"/>
+<circle cx="761" cy="531" r="3.3" fill="#45494e"/>
+<circle cx="761" cy="531" r="1.7" fill="#e8eaed"/>
+<circle cx="624.5" cy="677.5" r="3.3" fill="#45494e"/>
+<circle cx="624.5" cy="677.5" r="1.7" fill="#1a73e8"/>
+<circle cx="624.5" cy="587" r="3.3" fill="#45494e"/>
+<circle cx="624.5" cy="587" r="1.7" fill="#1a73e8"/>
+<circle cx="624.5" cy="496.5" r="3.3" fill="#45494e"/>
+<circle cx="624.5" cy="496.5" r="1.7" fill="#1a73e8"/>
+<circle cx="779.5" cy="677.5" r="3.3" fill="#45494e"/>
+<circle cx="779.5" cy="677.5" r="1.7" fill="#1a73e8"/>
+<circle cx="779.5" cy="587" r="3.3" fill="#45494e"/>
+<circle cx="779.5" cy="587" r="1.7" fill="#1a73e8"/>
+<circle cx="779.5" cy="496.5" r="3.3" fill="#45494e"/>
+<circle cx="779.5" cy="496.5" r="1.7" fill="#1a73e8"/>
+<g fill="white" font-family="Liberation Sans, Arial, sans-serif">
+<text x="702" y="495.43" font-size="4.17" text-anchor="middle">FLT CTL</text>
+<rect x="648.2" y="502.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="657" y="500.5" font-size="2.78" text-anchor="middle">ELAC 2</text>
+<rect x="678.2" y="502.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="687" y="500.5" font-size="2.78" text-anchor="middle">SEC 2</text>
+<rect x="708.2" y="502.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="717" y="500.5" font-size="2.78" text-anchor="middle">SEC 3</text>
+<rect x="738.2" y="502.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="747" y="500.5" font-size="2.78" text-anchor="middle">FAC 2</text>
+<path d="M632,527 L772,527" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="702" y="533.43" font-size="4.17" text-anchor="middle">CARGO HEAT</text>
+<path d="M702,536 L702,595" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="710.2" y="540.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="719" y="538.5" font-size="2.78" text-anchor="middle">HOT AIR</text>
+<rect x="744.2" y="540.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="753" y="538.5" font-size="2.78" text-anchor="middle">AFT ISOL VALVE</text>
+<path d="M730,570 L742,570 L742,564 L730,564 Z" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="736" y="568.19" font-size="3.47" text-anchor="middle">AFT</text>
+<path d="M736,570 L736,574" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M744.4,586.24 A9,9 0 1 0 728.21,587.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt"/>
+<polygon points="743.79,587.5 745.2,586.47 744.49,586.29 743.99,585.77" fill="white"/>
+<text x="727" y="592" font-size="2.78" text-anchor="middle">COLD</text>
+<text x="745" y="592" font-size="2.78" text-anchor="middle">HOT</text>
+<path d="M632,599 L772,599" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="702" y="605.43" font-size="4.17" text-anchor="middle">CARGO SMOKE</text>
+<rect x="648.2" y="612.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="657" y="610.5" font-size="2.78" text-anchor="middle">FWD</text>
+<circle cx="702" cy="621" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="702" y="610" font-size="2.78" text-anchor="middle">TEST</text>
+<rect x="738.2" y="612.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="747" y="610.5" font-size="2.78" text-anchor="middle">AFT</text>
+<rect x="693.2" y="637.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="693.2" y="662.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<circle cx="657" cy="671" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="670" y="663.96" font-size="2.78" text-anchor="start">AGENT1</text>
+<text x="670" y="679.96" font-size="2.78" text-anchor="start">AGENT2</text>
+<circle cx="747" cy="671" r="11.3" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="729.5" y="663.96" font-size="2.78" text-anchor="middle">AGENT1</text>
+<text x="729.5" y="679.96" font-size="2.78" text-anchor="middle">AGENT2</text>
+</g>
+<rect x="607" y="490" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="611.5" y="495.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">13</text>
+<rect x="617" y="685" width="170" height="120" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
+<rect x="638" y="696" width="128" height="105.59" fill="none" stroke="#34a853" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="643.45" y="699.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="677.45" y="699.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="745.45" y="699.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="643.45" y="737.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<rect x="677.45" y="737.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="672" cy="787" r="8" fill="#45494e"/>
+<circle cx="672" cy="787" r="5.2" fill="#e8eaed"/>
+<circle cx="681.5" cy="787" r="1.65" fill="#e8eaed"/>
+<circle cx="719" cy="787" r="3.55" fill="#e8eaed"/>
+<circle cx="643" cy="796.6" r="3.3" fill="#45494e"/>
+<circle cx="643" cy="796.6" r="1.7" fill="#e8eaed"/>
+<circle cx="761" cy="796.6" r="3.3" fill="#45494e"/>
+<circle cx="761" cy="796.6" r="1.7" fill="#e8eaed"/>
+<circle cx="667" cy="701" r="3.3" fill="#45494e"/>
+<circle cx="667" cy="701" r="1.7" fill="#e8eaed"/>
+<circle cx="761" cy="727" r="3.3" fill="#45494e"/>
+<circle cx="761" cy="727" r="1.7" fill="#e8eaed"/>
+<circle cx="624.5" cy="797.5" r="3.3" fill="#45494e"/>
+<circle cx="624.5" cy="797.5" r="1.7" fill="#1a73e8"/>
+<circle cx="624.5" cy="692.5" r="3.3" fill="#45494e"/>
+<circle cx="624.5" cy="692.5" r="1.7" fill="#1a73e8"/>
+<circle cx="779.5" cy="797.5" r="3.3" fill="#45494e"/>
+<circle cx="779.5" cy="797.5" r="1.7" fill="#1a73e8"/>
+<circle cx="779.5" cy="692.5" r="3.3" fill="#45494e"/>
+<circle cx="779.5" cy="692.5" r="1.7" fill="#1a73e8"/>
+<g fill="white" font-family="Liberation Sans, Arial, sans-serif">
+<text x="702" y="691.43" font-size="4.17" text-anchor="middle">VENTILATION</text>
+<rect x="642.2" y="698.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="651" y="696.5" font-size="2.78" text-anchor="middle">BLOWER</text>
+<rect x="676.2" y="698.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="685" y="696.5" font-size="2.78" text-anchor="middle">EXTRACT</text>
+<path d="M737,715 L737,697" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="744.2" y="698.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="753" y="696.5" font-size="2.78" text-anchor="middle">CAB FANS</text>
+<path d="M632,723 L772,723" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="702" y="729.43" font-size="4.17" text-anchor="middle">ENG</text>
+<path d="M702,732 L702,756" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="642.2" y="736.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="651" y="734.5" font-size="2.78" text-anchor="middle">1</text>
+<rect x="676.2" y="736.2" width="17.6" height="17.6" rx="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+<text x="685" y="734.5" font-size="2.78" text-anchor="middle">2</text>
+<text x="668" y="731.96" font-size="2.78" text-anchor="middle">MAN START</text>
+<path d="M641,733.5 L641,731 L658,731" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M678,731 L695,731 L695,733.5" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M632,761 L772,761" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="672" y="767.43" font-size="4.17" text-anchor="middle">WIPER</text>
+<path d="M664.93,779.93 L663.51,778.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="661.39" y="777.35" font-size="2.78" text-anchor="middle">OFF</text>
+<path d="M672,777 L672,775" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="672" y="772.96" font-size="2.78" text-anchor="middle">SLOW</text>
+<path d="M679.07,779.93 L680.49,778.51" fill="none" stroke="white" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="682.61" y="777.35" font-size="2.78" text-anchor="middle">FAST</text>
+<text x="719" y="767.43" font-size="4.17" text-anchor="middle">RAIN RPLNT</text>
+<circle cx="719" cy="787" r="8.8" fill="none" stroke="white" stroke-width="0.4"/>
+</g>
+<rect x="607" y="686" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
+<text x="611.5" y="691.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">14</text>
+<rect x="617" y="229" width="15" height="576" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="772" y="229" width="15" height="576" fill="none" stroke="#1a73e8" stroke-width="0.8" stroke-dasharray="4 2"/>
+<text x="617" y="813" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">316 mm built, ~576 mm with the planned panels</text>
+<text x="827" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">#</text>
+<text x="842.8" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Panel</text>
+<text x="1018.1" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Lane</text>
+<text x="1060" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Faceplate (mm)</text>
+<text x="1110.6" y="83" font-size="5.5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Status</text>
+<line x1="827" y1="85.5" x2="1187.3" y2="85.5" stroke="#999" stroke-width="0.4"/>
+<text x="827" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">1</text>
+<text x="842.8" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead COCKPIT DOOR VIDEO and ADIRS panel</text>
+<text x="1018.1" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
+<text x="1060" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 187</text>
+<text x="1110.6" y="92" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="827" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">2</text>
+<text x="842.8" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FLT CTL, EVAC, EMER ELEC PWR and GPWS panel</text>
+<text x="1018.1" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
+<text x="1060" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 172</text>
+<text x="1110.6" y="101" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="827" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">3</text>
+<text x="842.8" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead RCDR, OXYGEN, CALLS and WIPER panel</text>
+<text x="1018.1" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Left lane</text>
+<text x="1060" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 164</text>
+<text x="1110.6" y="110" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="827" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">4</text>
+<text x="842.8" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">MAINT</text>
+<text x="1018.1" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
+<text x="1060" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~87</text>
+<text x="1110.6" y="119" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="827" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">5</text>
+<text x="842.8" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">ELT, CKPT DOOR, DATA LOADING</text>
+<text x="1018.1" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
+<text x="1060" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~43</text>
+<text x="1110.6" y="128" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="827" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">6</text>
+<text x="842.8" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">CKPT DOOR BK UP</text>
+<text x="1018.1" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Center lane</text>
+<text x="1060" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">330 x ~43</text>
+<text x="1110.6" y="137" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="827" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">7</text>
+<text x="842.8" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FIRE, HYD and FUEL panel</text>
+<text x="1018.1" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="1060" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 203</text>
+<text x="1110.6" y="146" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="827" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">8</text>
+<text x="842.8" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead ELEC panel</text>
+<text x="1018.1" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="1060" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 99</text>
+<text x="1110.6" y="155" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="827" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">9</text>
+<text x="842.8" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead AIR COND panel</text>
+<text x="1018.1" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="1060" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 112</text>
+<text x="1110.6" y="164" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="827" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">10</text>
+<text x="842.8" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead lights panel</text>
+<text x="1018.1" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Center lane</text>
+<text x="1060" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">330 x 130</text>
+<text x="1110.6" y="173" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="827" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">11</text>
+<text x="842.8" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">3rd ACP</text>
+<text x="1018.1" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Right lane</text>
+<text x="1060" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">170 x ~130</text>
+<text x="1110.6" y="182" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="827" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">12</text>
+<text x="842.8" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">3rd RMP</text>
+<text x="1018.1" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">Right lane</text>
+<text x="1060" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">170 x ~130</text>
+<text x="1110.6" y="191" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" fill="#e37400">planned: size estimated</text>
+<text x="827" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">13</text>
+<text x="842.8" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead FLT CTL, CARGO HEAT and CARGO SMOKE panel</text>
+<text x="1018.1" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Right lane</text>
+<text x="1060" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 196</text>
+<text x="1110.6" y="200" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
+<text x="827" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">14</text>
+<text x="842.8" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A320 overhead VENTILATION, ENG and WIPER panel</text>
+<text x="1018.1" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Right lane</text>
+<text x="1060" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">170 x 120</text>
+<text x="1110.6" y="209" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">built</text>
 <text x="15" y="838" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Planned heights are estimates, from the lights panel: each row of controls as tall as one of its 3 (130 mm). A panel takes its own size once it is described.</text>
 <text x="15" y="845" font-size="5" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">The forward overhead&#x27;s lanes line up at its top; the aft overhead&#x27;s panels go above the center lane, on its rails. Not counted: the circuit breaker panels (CB PNL).</text>
 </svg>
