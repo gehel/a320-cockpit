@@ -37,6 +37,7 @@ make kit          # all of the above, then what it takes to build the panels int
 - `Lights v2.stl`, in the repo root, is a lights panel the user bought: a reference for the markings' sizes, gitignored (`*.stl`), never commit or publish it.
 - Keep new panels in the style of the lights faceplate: it was first written by hand, and the user is happy with it.
 - The Korry footprint is tested on hardware, with 8 × 8 mm self-locking switches (the LEDs stand on the switch's body): don't move its pads.
+- The boards' version is `VERSION` (`panel/commons/kicad/version.py`), which every board's back prints beside its barcode, with the commit it is built from: bump it when ordering boards, or after a significant change to them.
 
 ## Layout
 
@@ -91,6 +92,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - **KiBot** (`KIBOT_IMAGE`: KiBot 1.9.1, KiCad 10.0.5, config `kibot.yaml`): ERC and DRC first, then schematic PDF, layer prints, renders, BoM, iBoM and gerbers.
   - `kibot-bom.yaml` (`make bom`) runs once, on the controller's project, and aggregates the panels' schematics: list a new panel there (a test checks). A filter blanks the value of the parts labelled with it (switches, pots, digits, connectors), so that they group by part, footprint, type and LED colours. It also writes `a320-cockpit-digikey.csv`, for DigiKey's BOM upload: the parts with an `MPN`, one line per part number, but those already ordered (`not_ordered`, by part number).
   - DRC's `dont_stop` and `kibot -D` keep building outputs after a failure; `-F` fails the run at the end.
+  - The commit a board is built from is the KiCad text variable `COMMIT`. `make pcbs` passes it (`COMMIT`: `git describe --always --dirty --exclude='*'`, a short hash, `-dirty` with uncommitted changes) with `kibot -E COMMIT=…`, and `kibot.yaml`'s `set_text_variables` sets it in the project for the run. `restore_project` puts the project back afterwards (KiBot leaves a gitignored `.kicad_pro-bak`), and `invalidate_pcb_text_cache: 'no'` keeps KiBot from saving the board. The project's own value, written by the generator, is `unknown`.
 - **KiCad 10** is installed from KiCad's PPA (`ppa:kicad/kicad-10.0-releases`), with `kicad-symbols`, `kicad-footprints` and `kicad-packages3d`: `kicad-cli`, its libraries in `/usr/share/kicad`. Write its outputs to the repo's `build/tmp/` (gitignored scratch), never `/tmp` nor the home directory: the rest of `build/` holds only the make targets' outputs. Its messages are in French here, its report summaries in English (`Errors 0  Warnings 0`).
 
   ```bash
@@ -200,6 +202,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
    - the smallest board takes those that fit together with their connector;
    - once the parts are placed, the others go within `LABEL_REACH` of their connector;
    - the rest are left out (`io-map.md` has them all).
+9. **Title, barcode and version:** the board's title, bottom left on the back as it reads, then the square where JLCPCB prints its 2D barcode (`a320:JLCPCB_Barcode_5x5mm`: solid on the back silkscreen, which tracks may run under), placed as a back part as close to the title as it fits, with the boards' version and commit right after it as read (`v1 ${COMMIT}`, `version_beside`). When ordering at JLCPCB, ask for its 2D barcode at the specified position, 5 × 5 mm.
 
 Keepouts are a footprint's courtyard, silkscreen and cutouts (`Footprint.keepout`). They block both sides, since every part is through-hole, and parts keep `CLEARANCE` (1 mm) apart. Back text avoids only what comes through (pads, cutouts, screw heads), the back parts and the edge (`BackSide`). `ANCHORS` gives the center of footprints whose origin isn't their center.
 
@@ -214,13 +217,14 @@ They write KiCad 10 files from a `Circuit` of `Part`s: reference, library id, va
   - `Circuit.check` rejects unknown pins, duplicate references and single-pin signal nets.
 - `board.py` embeds each footprint on the circuit's nets, named (KiCad 10 has no net numbers), and linked to its symbol, with the symbol's datasheet and description and the part's fields, as KiCad's update from the schematic copies them: KiCad 10's parity check compares them. Back footprints are flipped. A footprint's zones (the Korry's rule areas) are moved to its place: KiCad keeps their outlines in board coordinates. `routing=` keeps the replaced board's setup, tracks, vias and zones; a KiCad 9 board's numbered nets are named.
 - UUIDs are `uuid5` of the project and the element, so an unchanged circuit regenerates identical files and KiCad keeps the schematic–board links.
-- `project.py` starts a new project from `empty.kicad_pro` and `empty.kicad_pcb`, saved by KiCad (the board upgraded by KiCad 10's `kicad-cli pcb upgrade`): KiBot crashes on minimal hand-written ones. It lists the schematic in the project's `top_level_sheets`, as KiCad 10 does: KiBot maps the schematic to its UUID from there. It puts the power nets (`power`: the rails, and the controller's 12 V input) in a `Power` net class with 0.5 mm tracks, about 1.5 A for a 10 °C rise; the default class's 0.2 mm carries 0.75 A. The lib tables use `${KIPRJMOD}`-relative paths.
+- `version.py`: the boards' version, and the commit text variable.
+- `project.py` starts a new project from `empty.kicad_pro` and `empty.kicad_pcb`, saved by KiCad (the board upgraded by KiCad 10's `kicad-cli pcb upgrade`): KiBot crashes on minimal hand-written ones. It lists the schematic in the project's `top_level_sheets`, as KiCad 10 does: KiBot maps the schematic to its UUID from there. It puts the power nets (`power`: the rails, and the controller's 12 V input) in a `Power` net class with 0.5 mm tracks, about 1.5 A for a 10 °C rise; the default class's 0.2 mm carries 0.75 A. The lib tables use `${KIPRJMOD}`-relative paths. It sets the `COMMIT` text variable to `unknown`, for KiBot to set (see Toolchain); the schematic's and the board's title blocks have the boards' version as their revision.
 
 ## KiCad libraries (`panel/commons/kicad-lib/`)
 
 Their sources and licenses are in its `README.md`.
 
-- `a320`: the project's symbols and footprints (Korry, MTS-102 toggle, PTV09A pot, Lorlin CK rotary switch, SC39-11 digit), with models in `a320.3dshapes/`, referenced as `../a320.3dshapes/…`.
+- `a320`: the project's symbols and footprints (Korry, MTS-102 toggle, PTV09A pot, Lorlin CK rotary switch, SC39-11 digit, JLCPCB's barcode square), with models in `a320.3dshapes/`, referenced as `../a320.3dshapes/…`.
 - `arduino-library`: the Mega 2560 Pro socket (CC-BY-SA 4.0).
 - Both are in KiCad 10 format (`kicad-cli fp upgrade --force`, `kicad-cli sym upgrade --force`).
 - The 3D models KiCad lacks are written by `python -m panel.commons.kicad.models` (not part of `make generate`): VRML from the datasheets' sizes, the Korry's from the settings of `korry.scad` and `panels.scad`. Run it after changing those; a test checks the models are current.
@@ -275,7 +279,7 @@ A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the 
   - The 12 V jack goes through a resettable fuse, then a Schottky diode against a reversed plug, to `+12V`, with a TVS diode across it.
   - An OKI-78SR-5/1.5 regulator makes `+5VL`: the 87 Korry LEDs draw about 1 A, all lit.
   - The two 5 V supplies share only their ground. The port lines have no series resistors.
-- **Board:** the Arduino in the middle, each port's connectors by its pins, the power parts on the left. On the back, each port's pin map and its panel's MobiFlight I/O map (`map_blocks`). The vendored Arduino footprint has two mirrored-text DRC warnings of its own.
+- **Board:** the Arduino in the middle, each port's connectors by its pins, the power parts on the left. On the back, each port's pin map and its panel's MobiFlight I/O map (`map_blocks`), then the title, the barcode's square and the version, as on the panels' boards. The vendored Arduino footprint has two mirrored-text DRC warnings of its own.
   - Its size is fixed (`SIZE`, 225 × 96 mm), with a hole in each corner (`HOLE_SPAN` apart), so that the AIR COND board can carry it. The generator raises if its parts or the text on its back no longer fit: then grow `SIZE`.
 - **Cables** (`cables.py`): the controller sits behind the AIR COND board on 30 mm standoffs (`STANDOFF`, past the AIR COND's plugged ribbons), its parts to the rear, flipped top to bottom.
   - Each cable's length is estimated from both connectors' places in the lane: along the boards, square to their edges, out by the controller's nearest edge for one that starts under it, plus the step to the controller and `CABLE_SLACK`. Ribbons are cut to 10 mm, power cables take the next JST lead, or past the longest, 22 AWG wire cut to 10 mm with crimped contacts.

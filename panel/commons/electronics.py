@@ -104,7 +104,10 @@ FOOTPRINTS = {
     'led': 'LED_THT:LED_D3.0mm',
     'power': 'Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical',
     'screw': 'MountingHole:MountingHole_3.2mm_M3',
+    'barcode': 'a320:JLCPCB_Barcode_5x5mm',
 }
+# The square where JLCPCB prints its 2D barcode, on every board's back
+BARCODE = 'a320:JLCPCB_Barcode'
 # Ribbon connectors: 2-row IDC headers, by pin count
 RIBBON_SIZES = (6, 8, 10)
 # Dimming lines, on PWM pins of the controller (the pots go to analog pins)
@@ -567,6 +570,7 @@ def panel_circuit(
                 position=position,
             )
         )
+    parts.append(Part(refs.next('QR'), BARCODE, 'JLCPCB_Barcode', FOOTPRINTS['barcode'], {}, 'Marking'))
     for rail in rails:
         parts.append(Part(refs.next('#FLG'), 'power:PWR_FLAG', 'PWR_FLAG', '', {'1': rail}, 'Cables'))
 
@@ -582,6 +586,7 @@ def panel_circuit(
         'Displays',
         'Backlight',
         'Mounting',
+        'Marking',
     ]
     parts.sort(key=lambda part: order.index(part.section))
     for part in parts:

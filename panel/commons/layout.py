@@ -31,6 +31,7 @@ from panel.commons.geometry import Box, Point, segment_distance
 from panel.commons.kicad.board import Placement, Text, text_extent
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import POWER_NETS, Part
+from panel.commons.kicad.version import VERSION_LENGTH, VERSION_TEXT
 
 PRINT_BED = (250.0, 210.0)  # Prusa MK3S
 PRINT_MARGIN = 3.0  # left free around a piece on the bed
@@ -91,9 +92,11 @@ class Layout:
     mounts: list[Point] = field(
         default_factory=list
     )  # the holes of a board carried behind this one: not the faceplate's
+    version: Point | None = None  # where the boards' version and commit go, on the back, beside the barcode
 
     def texts(self) -> list[Text]:
-        """The board's silkscreen texts, on the back: its cables' pinouts and its title."""
+        """The board's silkscreen texts, on the back: its cables' pinouts, its title, and the boards' version and the
+        commit they are built from, beside the barcode."""
         texts = [
             Text(
                 '\n'.join(block.lines),
@@ -107,6 +110,8 @@ class Layout:
         ]
         if self.title is not None:
             texts.append(Text(self.circuit.title, *board_point(self.title, self.plate.max_y), back=True))
+        if self.version is not None:
+            texts.append(Text(VERSION_TEXT, *board_point(self.version, self.plate.max_y), back=True))
         return texts
 
     def pieces(self) -> list[Box]:
@@ -493,7 +498,7 @@ def _place_back(
             by_net.setdefault(net, []).append(part.ref)
     labels = []
     for part in parts:
-        if part.ref in spots:
+        if part.ref in spots or part.footprint == FOOTPRINTS['barcode']:
             continue
         if part.near:
             target = boxes[part.near].center
@@ -524,6 +529,37 @@ def _place_back(
         if block and text:
             labels.append((block, (anchor[0] + spot[0], anchor[1] + spot[1]), text.shift(*spot)))
     return labels
+
+
+def _place_barcode(
+    circuit: PanelCircuit,
+    back: BackSide,
+    spots: dict[str, Spot],
+    boxes: dict[str, Box],
+    footprints: Footprints,
+    target: Point,
+) -> Point | None:
+    """The square where JLCPCB prints its 2D barcode, on the back as close to `target` as it fits, clear of the
+    parts on both sides, as a back part, with the boards' version and commit beside it: where they go."""
+    for part in circuit.parts:
+        if part.footprint == FOOTPRINTS['barcode']:
+            box = footprints[part.footprint].keepout
+            text = version_beside(box)
+            spot = back.find(box, target, label=text)
+            if spot is None:
+                raise NoRoom(f'no room for {part.ref}, the barcode, on the back of the board')
+            spots[part.ref] = Spot(*spot, back=True)
+            boxes[part.ref] = box.shift(*spot)
+            return text.shift(*spot).center
+    return None
+
+
+def version_beside(barcode: Box) -> Box:
+    """Where the boards' version and commit go, relative to the barcode's square, `barcode` its keepout: after it
+    as read on the back, mirrored, so toward the front's left."""
+    width = VERSION_LENGTH * TEXT_SIZE
+    right = barcode.min_x - CLEARANCE
+    return Box(right - width, -TEXT_SIZE * 0.8, right, TEXT_SIZE * 0.8)
 
 
 def _label_beside(
@@ -606,10 +642,13 @@ def lay_out(
         if pinouts in ('fit', 'after'):
             placed = {block.near for block, _, _ in labels}
             labels += _label_beside({ref: block for ref, block in blocks.items() if ref not in placed}, back, boxes)
-        # The title, bottom left on the back, as KiCad prints the back mirrored
+        # The title, bottom left on the back, as KiCad prints the back mirrored, and beside it the square where
+        # JLCPCB prints its barcode, with the boards' version and commit
         half_width = len(circuit.title) * TEXT_SIZE * 0.5
-        title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), (board.max_x, board.min_y), text=True)
-        return Layout(board, cuts, screws, leds, circuit, spots, boxes, plate, rails, labels, title, mounts)
+        corner = (board.max_x, board.min_y)
+        title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), corner, text=True)
+        version = _place_barcode(circuit, back, spots, boxes, footprints, title or corner)
+        return Layout(board, cuts, screws, leds, circuit, spots, boxes, plate, rails, labels, title, mounts, version)
 
     def grow(bottom: float, top: float, pinouts: str) -> tuple[Layout, float, float]:
         """The layout on the smallest board from `bottom` to `top` that fits, grown GROWTH at a time toward the

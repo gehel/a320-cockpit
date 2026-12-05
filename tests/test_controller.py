@@ -20,12 +20,14 @@ from panel.commons.controller import (
     ports,
 )
 from panel.commons.controller.cables import STANDOFF, XH_LEADS, bom_csv, runs
-from panel.commons.electronics import PART_NUMBERS, POTS, POWER, PWM_LINES
+from panel.commons.electronics import BARCODE, FOOTPRINTS, PART_NUMBERS, POTS, POWER, PWM_LINES
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import write_schematic
 from panel.commons.kicad.symbols import Libraries
+from panel.commons.kicad.version import VERSION_TEXT
+from panel.commons.layout import version_beside
 from panel.commons.panel import all_panels
 
 MEGA_PWM = {f'D{n}' for n in (*range(2, 14), 44, 45, 46)}
@@ -179,10 +181,26 @@ def test_pin_map_and_io_maps_are_printed_on_the_back_clear_of_pads() -> None:
     areas = []
     for text in texts:
         width, height = text_extent(text.text.split('\n'), text.size)
-        areas.append(Box(text.x - width, text.y, text.x, text.y + height))
+        # A block grows from its anchor to the left of the board's front, and down; the title and version are centered
+        if text.block:
+            areas.append(Box(text.x - width, text.y, text.x, text.y + height))
+        else:
+            areas.append(Box.around(text.x, text.y, width / 2, height / 2))
     for i, area in enumerate(areas):
         assert Box(left, top, right, bottom).contains(area)
         assert not [other for other in areas[i + 1 :] + pads if other.overlaps(area)], texts[i].text.split('\n')[0]
+
+
+def test_the_back_prints_the_title_and_the_version_beside_the_barcode() -> None:
+    controller = circuit()
+    layout = board(controller)
+    (barcode,) = [part.ref for part in controller.parts if part.lib_id == BARCODE]
+    square = layout.placements[barcode]
+    texts = {text.text: text for text in layout.texts if text.back}
+    assert square.back and controller.title in texts
+    version = texts[VERSION_TEXT]
+    beside = version_beside(Footprints()[FOOTPRINTS['barcode']].keepout).center
+    assert (version.x, version.y) == pytest.approx((square.x + beside[0], square.y))
 
 
 def test_bill_of_materials_takes_every_board() -> None:
@@ -207,6 +225,7 @@ UNORDERED = {
     ARDUINO,
     'Mechanical:MountingHole',
     'power:PWR_FLAG',
+    BARCODE,
 }
 
 

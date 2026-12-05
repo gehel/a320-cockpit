@@ -49,6 +49,9 @@ PART_STLS := $(patsubst %,build/parts/korry-%.stl,$(KORRY_PARTS)) $(patsubst %,b
 # KiBot with KiCad 10, from a pinned Docker image (the one CI uses)
 KIBOT_IMAGE ?= ghcr.io/inti-cmnb/kicad10_auto_full:1.9.1-2_k10.0.5_d13.2_b4.2.4LTS
 KIBOT ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/work" -w /work $(KIBOT_IMAGE) kibot
+# The commit the boards are built from, which KiBot prints on their back (kibot.yaml): its short hash, -dirty
+# with uncommitted changes, never a tag
+COMMIT ?= $(shell git describe --always --dirty --exclude='*' 2>/dev/null || echo unknown)
 
 # PCB projects: panel/<area>/<panel>/pcb/<name>.kicad_pro
 PCB_PROJECTS := $(shell find panel -path '*/pcb/*.kicad_pro')
@@ -144,7 +147,8 @@ pcbs:  ## Check (ERC, DRC) and build every PCB with KiBot into build/pcb/
 	@status=0; for project in $(PCB_PROJECTS); do \
 		base=$${project%.kicad_pro}; panel=$${project#panel/}; panel=$${panel%/pcb/*}; \
 		echo "== $$panel"; \
-		$(KIBOT) -D -F -c kibot.yaml -e $$base.kicad_sch -b $$base.kicad_pcb -d build/pcb/$$panel || status=1; \
+		$(KIBOT) -D -F -c kibot.yaml -E COMMIT=$(COMMIT) -e $$base.kicad_sch -b $$base.kicad_pcb \
+			-d build/pcb/$$panel || status=1; \
 	done; exit $$status
 
 bom:  ## Bill of materials of every board together (HTML and CSV), with KiBot, into build/pcb/bom/

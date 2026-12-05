@@ -6,6 +6,7 @@
   - size the inserts' hole (`insert_dia`, `insert_length`) from the inserts' datasheet: it assumes short M3 inserts, 3 mm long, in a 4 mm hole, with M3 × 6 countersunk screws. Longer inserts raise the hinge, and take longer screws;
   - measure a mounted toggle: its lever's tip above the faceplate (`lever_height`, 25 mm estimated from the photos) and across (`lever_tip`), and the bushing with its nut (`bushing_height`);
   - the FIRE pushbuttons take a Korry's guard: make them a larger one, with its FIRE PUSH legend, if their Korrys grow
+* [ ] a release process: tag the commit the boards are ordered from with their version (`v1`), then bump `VERSION` (`panel/commons/kicad/version.py`)
 * [ ] check the doubts the controls' research left:
   - the FIRE panel's AGENT pushbuttons (ENG 1 and ENG 2's AGENT 1 and AGENT 2, either side of their FIRE pushbutton, and the APU's AGENT, under its own) show SQUIB over DISCH, DISCH boxed in `msfs-overhead-lights.png`, maybe filled (dark letters on amber) rather than outlined, as `legends.svg` draws it: too blurry to tell;
   - the momentary Korrys take an 8 × 8 mm momentary switch on the footprint tested with self-locking ones: check one fits

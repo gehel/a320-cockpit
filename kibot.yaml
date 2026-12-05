@@ -4,7 +4,18 @@
 kibot:
   version: 1
 
+global:
+  # set_text_variables writes the project file: put it back as it was after the run, and leave the board alone (it
+  # caches no text variable)
+  restore_project: true
+  invalidate_pcb_text_cache: 'no'
+
 preflight:
+  # The commit the board is built from, which its back prints beside the barcode with the boards' version: the
+  # Makefile passes it (kibot -E COMMIT=...), else it is unknown, as the project has it (the definitions below)
+  set_text_variables:
+    - name: COMMIT
+      text: '@COMMIT@'
   erc: true
   drc:
     # Build the outputs even when DRC finds errors; `kibot -F` (see the
@@ -89,3 +100,7 @@ outputs:
     comment: HTML page linking every output
     type: navigate_results
     dir: .
+
+...
+definitions:
+  COMMIT: unknown

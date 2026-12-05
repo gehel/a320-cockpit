@@ -3,6 +3,10 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(paper "A3")
+	(title_block
+		(title "A320 overhead FIRE, HYD and FUEL panel")
+		(rev "1")
+	)
 	(general
 		(thickness 1.6)
 		(legacy_teardrops no)
@@ -48308,6 +48312,104 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "a320:JLCPCB_Barcode_5x5mm"
+		(layer "B.Cu")
+		(uuid "dedc657d-fe06-5594-a194-e4337bd99a0f")
+		(at 320.51 209.98)
+		(descr "Where JLCPCB prints its 2D barcode, 5 x 5 mm (Mark on PCB: 2D barcode, Specify position): a solid square on the silkscreen. https://jlcpcb.com/help/article/How-to-mark-on-PCB")
+		(tags "JLCPCB 2D barcode QR data matrix serial number marking")
+		(property "Reference" "QR1"
+			(at 0 4 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9c6bc227-e855-5762-bfef-628fb070d40e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "JLCPCB_Barcode"
+			(at 0 -4 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "67439c61-25c9-57cb-9659-ecc9d4e3d3be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/help/article/How-to-mark-on-PCB"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4a4bf59f-f400-5c82-a491-aa8ba684b130")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Where JLCPCB prints its 2D barcode: a solid square on the silkscreen"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "09a926f0-3438-5f5b-adc6-965c47028364")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/b445455c-9e79-5e27-8e86-c6f1017686af")
+		(sheetname "/")
+		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.5 2.5)
+			(end 2.5 -2.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "a0c8c907-57cb-574f-86dc-196c13e0a0c3")
+		)
+		(fp_rect
+			(start -3 3)
+			(end 3 -3)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "49a4fc16-8d38-59a4-a143-f5d80d39c5e8")
+		)
+		(fp_rect
+			(start -2.5 2.5)
+			(end 2.5 -2.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "25c4e3b9-445b-5d20-b38d-effa72e7c365")
+		)
+		(embedded_fonts no)
+	)
 	(gr_line
 		(start 61 56.6)
 		(end 345 56.6)
@@ -48432,6 +48534,18 @@
 		(at 317.97 218.87 0)
 		(layer "B.SilkS")
 		(uuid "70bc262d-19a0-5ddb-a31f-a434f33968ca")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "v1 ${COMMIT}"
+		(at 303.76 209.98 0)
+		(layer "B.SilkS")
+		(uuid "9755cd03-9801-5ab0-9239-0af6f6718624")
 		(effects
 			(font
 				(size 1.5 1.5)

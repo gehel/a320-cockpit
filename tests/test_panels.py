@@ -9,12 +9,13 @@ import pytest
 from schematic_nets import read_nets
 
 from panel.commons import PANELS_SCAD, Label, PositionedComponent, scad
-from panel.commons.electronics import DIGIT, cable_blocks, io_map
+from panel.commons.electronics import DIGIT, FOOTPRINTS, cable_blocks, io_map
 from panel.commons.geometry import Box, Point, segment_distance
 from panel.commons.kicad.board import write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import write_schematic
 from panel.commons.kicad.sexpr import Node, child, children, number, parse, text
+from panel.commons.kicad.version import VERSION_TEXT
 from panel.commons.layout import (
     LABEL_REACH,
     ORIGIN,
@@ -26,6 +27,7 @@ from panel.commons.layout import (
     board_area,
     board_point,
     silk_keepouts,
+    version_beside,
 )
 from panel.commons.panel import Panel, all_panels
 
@@ -123,6 +125,20 @@ def _crosses(line: tuple[Point, Point], box: Box) -> bool:
     (x0, y0), (x1, y1) = line
     steps = max(1, math.ceil(math.dist(line[0], line[1]) / 0.1))
     return any(box.distance(x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps) == 0 for i in range(steps + 1))
+
+
+def test_the_back_prints_the_title_and_the_version_beside_the_barcode(panel: Panel) -> None:
+    """The board's back prints its title, and the square where JLCPCB prints its barcode, with the boards' version
+    and commit right after it as read on the back: on its left as seen from the front."""
+    layout = panel.layout()
+    (barcode,) = [part.ref for part in layout.circuit.parts if part.footprint == FOOTPRINTS['barcode']]
+    square = layout.placements()[barcode]
+    texts = {text.text: text for text in layout.texts() if text.back}
+    assert square.back and layout.circuit.title in texts
+    version = texts[VERSION_TEXT]
+    beside = version_beside(Footprints()[FOOTPRINTS['barcode']].keepout).center
+    assert (version.x, version.y) == pytest.approx((square.x + beside[0], square.y))
+    assert beside[0] < 0
 
 
 def test_each_faceplate_piece_is_screwed_to_the_board(panel: Panel) -> None:

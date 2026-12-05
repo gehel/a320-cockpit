@@ -367,7 +367,9 @@
       "a320-overhead-cargo-smoke"
     ]
   ],
-  "text_variables": {},
+  "text_variables": {
+    "COMMIT": "unknown"
+  },
   "tuning_profiles": {
     "meta": {
       "version": 0

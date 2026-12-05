@@ -367,7 +367,9 @@
       "a320-overhead-fire-hyd-fuel"
     ]
   ],
-  "text_variables": {},
+  "text_variables": {
+    "COMMIT": "unknown"
+  },
   "tuning_profiles": {
     "meta": {
       "version": 0

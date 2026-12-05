@@ -3,6 +3,10 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(paper "A3")
+	(title_block
+		(title "A320 cockpit controller")
+		(rev "1")
+	)
 	(general
 		(thickness 1.6)
 		(legacy_teardrops no)
@@ -10694,6 +10698,104 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "a320:JLCPCB_Barcode_5x5mm"
+		(layer "B.Cu")
+		(uuid "333065cd-58ae-5fa0-a97e-efb39a650cdd")
+		(at 146.52 131.44)
+		(descr "Where JLCPCB prints its 2D barcode, 5 x 5 mm (Mark on PCB: 2D barcode, Specify position): a solid square on the silkscreen. https://jlcpcb.com/help/article/How-to-mark-on-PCB")
+		(tags "JLCPCB 2D barcode QR data matrix serial number marking")
+		(property "Reference" "QR1"
+			(at 0 4 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e8019716-c7be-54f4-912f-3bb738a90717")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "JLCPCB_Barcode"
+			(at 0 -4 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1ef103e4-604d-5fb3-9f5b-f92412116a2e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/help/article/How-to-mark-on-PCB"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "18b5f403-14f7-5051-96fc-2c0ee27fdf42")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Where JLCPCB prints its 2D barcode: a solid square on the silkscreen"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f1574676-6556-5a54-84c9-1bbe5fc7e038")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/48278b81-2102-5573-bb2e-f37210e3b35a")
+		(sheetname "/")
+		(sheetfile "a320-controller.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.5 2.5)
+			(end 2.5 -2.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "831408c0-7209-53a4-95cb-724dccc9b0ab")
+		)
+		(fp_rect
+			(start -3 3)
+			(end 3 -3)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "ffa35e5c-3e71-5f90-807b-d00eee759293")
+		)
+		(fp_rect
+			(start -2.5 2.5)
+			(end 2.5 -2.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "b1f6333d-83d6-5cdd-906e-1ab5fe58417a")
+		)
+		(embedded_fonts no)
+	)
 	(gr_line
 		(start 53 40)
 		(end 272 40)
@@ -11144,6 +11246,30 @@
 				(thickness 0.15)
 			)
 			(justify left top mirror)
+		)
+	)
+	(gr_text "A320 cockpit controller"
+		(at 183.35 132.71 0)
+		(layer "B.SilkS")
+		(uuid "2506fc42-818d-536a-a0d3-e718ce396d58")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "v1 ${COMMIT}"
+		(at 129.77 131.44 0)
+		(layer "B.SilkS")
+		(uuid "4d91455d-a4b0-5776-8495-26fb1050fb39")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+			)
+			(justify mirror)
 		)
 	)
 	(segment

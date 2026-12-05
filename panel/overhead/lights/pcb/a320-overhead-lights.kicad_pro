@@ -744,7 +744,9 @@
       "a320-overhead-lights"
     ]
   ],
-  "text_variables": {},
+  "text_variables": {
+    "COMMIT": "unknown"
+  },
   "tuning_profiles": {
     "meta": {
       "version": 0

@@ -721,7 +721,9 @@
       "a320-controller"
     ]
   ],
-  "text_variables": {},
+  "text_variables": {
+    "COMMIT": "unknown"
+  },
   "tuning_profiles": {
     "meta": {
       "version": 0

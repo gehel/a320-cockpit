@@ -199,7 +199,9 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '',
         '## Building a panel',
         '',
-        '1. **Order the board**: upload its `pcb/…-fabrication.zip` to a PCB maker: two layers, 1.6 mm thick.',
+        '1. **Order the board**: upload its `pcb/…-fabrication.zip` to a PCB maker: two layers, 1.6 mm thick. Its'
+        ' back prints its version and the commit it is built from. At JLCPCB, ask for a 2D barcode where the solid'
+        ' square on its back marks it: Mark on PCB, 2D barcode, Specify position, 5 mm square.',
         '2. **Order the parts**: upload `bom/a320-cockpit-digikey.csv` to DigiKey. The Korrys, toggles, rotary'
         ' selectors, pots and the Arduino come from elsewhere: `bom/a320-cockpit-bom.html` lists them. You also'
         ' need:',

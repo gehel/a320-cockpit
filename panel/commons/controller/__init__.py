@@ -33,6 +33,7 @@ from functools import cache
 from pathlib import Path
 
 from panel.commons.electronics import (
+    BARCODE,
     DATASHEETS,
     FOOTPRINTS,
     POTS,
@@ -42,12 +43,13 @@ from panel.commons.electronics import (
     add_part_numbers,
     map_blocks,
 )
-from panel.commons.geometry import Box
+from panel.commons.geometry import Box, Point
 from panel.commons.kicad.board import Board, Placement, Text, text_extent
 from panel.commons.kicad.footprints import Footprints, Pad
 from panel.commons.kicad.schematic import Circuit, Part
 from panel.commons.kicad.symbols import Libraries
-from panel.commons.layout import IO_TEXT_SIZE, IO_TEXT_THICKNESS, ORIGIN, BackSide
+from panel.commons.kicad.version import VERSION_TEXT
+from panel.commons.layout import IO_TEXT_SIZE, IO_TEXT_THICKNESS, ORIGIN, TEXT_SIZE, BackSide, version_beside
 
 PROJECT = 'a320-controller'
 PCB_DIR = Path(__file__).resolve().parent / 'pcb'
@@ -229,6 +231,7 @@ def circuit() -> Circuit:
             Part(f'H{n}', 'Mechanical:MountingHole', 'MountingHole', FOOTPRINTS['screw'], {}, 'Mounting')
             for n in range(1, 5)
         ],
+        Part('QR1', BARCODE, 'JLCPCB_Barcode', FOOTPRINTS['barcode'], {}, 'Marking'),
     ]
     for part in parts:
         if part.datasheet is None and part.footprint in DATASHEETS:
@@ -301,11 +304,16 @@ def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
     put(jack, CORNER, height - (keepout(jack).max_y - keepout(jack).min_y))
     through = [box.shift(*places[ref]).grow(0.5) for ref in places for box in footprints[parts[ref].footprint].through]
 
-    def texts_on(width: float) -> list[tuple[list[str], float, float]] | None:
+    barcode = next(ref for ref, part in parts.items() if part.footprint == FOOTPRINTS['barcode'])
+
+    def texts_on(width: float) -> tuple[list[tuple[list[str], float, float]], Point, Point, Point] | None:
         """The pin map and the I/O maps on the back of a board `width` wide, each port's by its connectors, clear
-        of the pads that come through and of the holes' screws: None if they don't fit."""
+        of the pads that come through and of the holes' screws, then the title, bottom left as read on the back,
+        and beside it the square where JLCPCB prints its barcode, clear of the parts, with the boards' version and
+        commit: None if they don't fit."""
         holes = [Box.around(x, y, 3.45) for x, y in _holes(width, height)]
-        back = BackSide(Box(0, 0, width, height), [], through + holes)
+        parts_boxes = [keepout(ref).shift(*places[ref]) for ref in places]
+        back = BackSide(Box(0, 0, width, height), parts_boxes + holes, through + holes)
         placed = []
         for port, target in centers:
             for lines in [_pin_block(port), *(list(block) for block in port.io_map)]:
@@ -317,18 +325,26 @@ def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
                     return None
                 placed.append((lines, *anchor))
                 target = (anchor[0] - text_width - text_width / 2, anchor[1] + text_height / 2)
-        return placed
+        half_width = len(circuit.title) * TEXT_SIZE * 0.5
+        title = back.find(Box.around(0, 0, half_width, TEXT_SIZE * 0.8), (width, height), text=True)
+        version = version_beside(keepout(barcode))
+        square = back.find(keepout(barcode), title, label=version) if title else None
+        return (placed, title, square, version.shift(*square).center) if title and square else None
 
     if max(keepout(ref).shift(*places[ref]).max_x for ref in places) + CORNER > width:
         raise ValueError(f'the parts are wider than the board, {width} mm')
     if (texts := texts_on(width)) is None:
-        raise ValueError(f'the pin map and I/O maps are too long for the back of the board, {width} mm wide')
+        raise ValueError(
+            f'the pin map, the I/O maps, the title and the barcode are too much for the back of the board, {width} mm'
+            ' wide'
+        )
+    blocks, title, places[barcode], version = texts
     for n, hole in enumerate(_holes(width, height), 1):
         places[f'H{n}'] = hole
 
     ox, oy = ORIGIN
     return Board(
-        {ref: Placement(round(ox + px, 4), round(oy + py, 4)) for ref, (px, py) in places.items()},
+        {ref: Placement(round(ox + px, 4), round(oy + py, 4), ref == barcode) for ref, (px, py) in places.items()},
         (ox, oy, round(ox + width, 4), round(oy + height, 4)),
         [Text(label, round(ox + lx, 4), round(oy + ly, 4)) for label, lx, ly in labels]
         + [
@@ -341,7 +357,11 @@ def board(circuit: Circuit, footprints: Footprints | None = None) -> Board:
                 thickness=IO_TEXT_THICKNESS,
                 block=True,
             )
-            for lines, bx, by in texts
+            for lines, bx, by in blocks
+        ]
+        + [
+            Text(text, round(ox + x, 4), round(oy + y, 4), back=True)
+            for text, (x, y) in ((circuit.title, title), (VERSION_TEXT, version))
         ],
     )
 

@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from schematic_nets import read_nets
 
+from panel.commons.electronics import BARCODE, FOOTPRINTS
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import CORNER_RADIUS, Board, Placement, Text, board_net, text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
@@ -16,6 +17,7 @@ from panel.commons.kicad.schematic import Circuit, Part, symbol_uuid, write_sche
 from panel.commons.kicad.sexpr import Node, QStr, child, children, dumps, head, number, parse
 from panel.commons.kicad.symbols import KICAD_LIB, Libraries
 from panel.commons.kicad.vendor import vendor_footprints, vendor_symbols
+from panel.commons.kicad.version import COMMIT, UNKNOWN_COMMIT, VERSION
 
 
 @pytest.fixture(scope='module')
@@ -93,6 +95,8 @@ def test_written_schematic_has_the_circuit_connectivity(tmp_path: Path, librarie
     nets, flagged = read_nets(path)
     assert nets == {net: set(pins) for net, pins in circuit.nets().items()}
     assert flagged == {('U1', '7'), *{('J1', str(pin)) for pin in range(6, 11)}}
+    title_block = child(parse(path.read_text()), 'title_block')
+    assert title_block and child(title_block, 'rev') == ['rev', str(VERSION)]
 
 
 def test_writing_is_deterministic(tmp_path: Path, libraries: Libraries) -> None:
@@ -209,6 +213,7 @@ def test_new_project_gets_kicad_settings_and_shared_libraries(tmp_path: Path) ->
     assert settings['sheets'] == [['abc', 'demo']]
     assert settings['schematic']['top_level_sheets'] == [{'filename': 'demo.kicad_sch', 'name': 'demo', 'uuid': 'abc'}]
     assert 'pcbnew' in settings  # KiBot reads the page layout from there
+    assert settings['text_variables'] == {COMMIT: UNKNOWN_COMMIT}  # KiBot sets it to the commit
     assert (pcb / 'demo.kicad_pcb').read_text() == EMPTY_BOARD.read_text()
     table = (pcb / 'fp-lib-table').read_text()
     for name in ('a320', 'arduino-library'):
@@ -217,11 +222,14 @@ def test_new_project_gets_kicad_settings_and_shared_libraries(tmp_path: Path) ->
 
 
 def test_existing_project_keeps_its_settings(tmp_path: Path) -> None:
-    (tmp_path / 'demo.kicad_pro').write_text(json.dumps({'meta': {'filename': 'old'}, 'board': {'x': 1}}))
+    variables = {'OTHER': 'x', COMMIT: '0123456'}  # as a KiBot run that stopped short would leave it
+    project = {'meta': {'filename': 'old'}, 'board': {'x': 1}, 'text_variables': variables}
+    (tmp_path / 'demo.kicad_pro').write_text(json.dumps(project))
     (tmp_path / 'demo.kicad_pcb').write_text('my layout')
     write_project(tmp_path, 'demo', 'abc')
     settings = json.loads((tmp_path / 'demo.kicad_pro').read_text())
     assert settings['board'] == {'x': 1}
+    assert settings['text_variables'] == {'OTHER': 'x', COMMIT: UNKNOWN_COMMIT}
     assert settings['schematic']['top_level_sheets'][0]['uuid'] == 'abc'
     assert (tmp_path / 'demo.kicad_pcb').read_text() == 'my layout'
 
@@ -417,6 +425,37 @@ def test_footprint_zones_are_placed_with_their_footprint(tmp_path: Path, librari
         assert {py for _, py in points} == {24, 36}
 
 
+def test_the_barcodes_square_is_solid_on_the_back_silkscreen(tmp_path: Path, libraries: Libraries) -> None:
+    """On the back, the square JLCPCB prints its barcode in is solid on the back silkscreen, 5 mm wide, and only
+    silkscreen: tracks may run under it. The board's title block has the boards' version."""
+    barcode = Part('QR1', BARCODE, 'JLCPCB_Barcode', FOOTPRINTS['barcode'])
+    circuit = Circuit('test', 'Test', [barcode], generator='test')
+    path = tmp_path / 'test.kicad_pcb'
+    write_board(circuit, Board({'QR1': Placement(50, 30, back=True)}, (0, 0, 120, 60)), path, libraries=libraries)
+    tree = parse(path.read_text())
+    title_block = child(tree, 'title_block')
+    assert title_block and child(title_block, 'rev') == ['rev', str(VERSION)]
+    _, footprints = _board_nets(path)
+    footprint = footprints['QR1']
+    assert child(footprint, 'layer') == ['layer', 'B.Cu']
+    (square,) = [rect for rect in children(footprint, 'fp_rect') if child(rect, 'layer') == ['layer', 'B.SilkS']]
+    assert child(square, 'fill') == ['fill', 'yes']
+    start, end = child(square, 'start'), child(square, 'end')
+    assert start and end and abs(number(end[1]) - number(start[1])) == abs(number(end[2]) - number(start[2])) == 5
+    assert not children(footprint, 'zone') and not children(footprint, 'pad')
+
+
+def test_kibot_prints_the_commit_the_makefile_passes() -> None:
+    """`make pcbs` passes the commit to KiBot, which sets the COMMIT text variable for the run, then puts the
+    project back; without it, COMMIT is unknown, as the project has it."""
+    root = Path(__file__).resolve().parent.parent
+    config = (root / 'kibot.yaml').read_text()
+    assert f"- name: {COMMIT}\n      text: '@{COMMIT}@'" in config
+    assert f'definitions:\n  {COMMIT}: {UNKNOWN_COMMIT}\n' in config
+    assert 'restore_project: true' in config
+    assert f'-E {COMMIT}=$({COMMIT})' in (root / 'Makefile').read_text()
+
+
 def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Libraries) -> None:
     board = Board({'U1': Placement(20, 20), 'R1': Placement(40, 20), 'J1': Placement(60, 20)}, (0, 0, 80, 40))
     path = tmp_path / 'test.kicad_pcb'
@@ -452,7 +491,7 @@ def test_rewriting_a_kicad_9_board_names_its_nets(tmp_path: Path, libraries: Lib
 
 
 # Footprints left without a 3D model: a hole
-NO_MODEL = {'MountingHole:MountingHole_3.2mm_M3'}
+NO_MODEL = {'MountingHole:MountingHole_3.2mm_M3', FOOTPRINTS['barcode']}  # the barcode's is silkscreen
 
 
 def _kicad_models() -> Path | None:

@@ -24,6 +24,7 @@ from panel.commons.kicad.project import EMPTY_BOARD
 from panel.commons.kicad.schematic import _UUID_NAMESPACE, POWER_NETS, Circuit, Part, _fmt, symbol_uuid
 from panel.commons.kicad.sexpr import Node, QStr, child, dumps, head, number, parse, text
 from panel.commons.kicad.symbols import Libraries, Pin
+from panel.commons.kicad.version import VERSION
 
 _COORDINATES = ('at', 'start', 'end', 'center', 'mid', 'xy')
 # The board's corners are rounded: the screws, 5 mm from both edges, stay as far from them
@@ -338,6 +339,7 @@ class _Writer:
         template = parse(EMPTY_BOARD.read_text())
         doc: list[Node] = [item for item in template if head(item) not in ('net', 'embedded_fonts', 'paper')]
         doc.insert(4, ['paper', QStr(self.board.paper)])
+        doc.insert(5, ['title_block', ['title', QStr(self.circuit.title)], ['rev', QStr(str(VERSION))]])
         setup: Node | None = None
         routing: list[Node] = []
         if self.routing and self.routing.exists():

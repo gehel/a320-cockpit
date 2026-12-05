@@ -10,6 +10,7 @@ from typing import Any
 
 from panel.commons.kicad.schematic import POWER_NETS
 from panel.commons.kicad.symbols import KICAD_LIB
+from panel.commons.kicad.version import COMMIT, UNKNOWN_COMMIT
 
 # The libraries every board can use, besides KiCad's own
 PROJECT_LIBRARIES = ('a320', 'arduino-library')
@@ -44,7 +45,8 @@ def _net_settings(settings: dict[str, Any], power: Sequence[str]) -> None:
 
 
 def write_project(directory: Path, project: str, root_uuid: str, power: Sequence[str] = POWER_NETS) -> None:
-    """Point the project at the generated root sheet and the shared libraries, and class the `power` nets.
+    """Point the project at the generated root sheet and the shared libraries, class the `power` nets, and stand in
+    for the commit the board is built from, which KiBot sets.
 
     An existing project file keeps its other settings; a new project also gets an
     empty board to lay out.
@@ -59,6 +61,7 @@ def write_project(directory: Path, project: str, root_uuid: str, power: Sequence
         {'filename': f'{project}.kicad_sch', 'name': project, 'uuid': root_uuid}
     ]
     _net_settings(settings, power)
+    settings['text_variables'] = {**(settings.get('text_variables') or {}), COMMIT: UNKNOWN_COMMIT}
     pro.write_text(json.dumps(settings, indent=2, sort_keys=True) + '\n')
 
     (directory / 'sym-lib-table').write_text(_table('sym_lib_table', '.kicad_sym', directory))
