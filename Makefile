@@ -29,9 +29,12 @@ OPENSCAD_IMAGE ?= openscad/openscad:dev.2026-11-23
 OPENSCAD ?= docker run --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/src" -w /src \
 	--entrypoint openscad $(OPENSCAD_IMAGE)
 
-# Faceplates to print: the pieces in each panel's print/, each one fitting the printer's bed
+# Faceplates to print: the pieces in each panel's print/, each one fitting the printer's bed, and the faceplates cut in
+# pieces whole too (<project>.scad, beside print/), for a bed that takes them
 FACEPLATES := $(shell find panel -path '*/print/*.scad')
-STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES))
+PANEL_DIRS := $(sort $(dir $(patsubst %/,%,$(dir $(FACEPLATES)))))
+WHOLE_FACEPLATES := $(foreach d,$(PANEL_DIRS),$(if $(word 2,$(wildcard $(d)print/*.scad)),$(wildcard $(d)*.scad)))
+STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES) $(WHOLE_FACEPLATES))
 # Each printed model comes as binary STL (ASCII is 5 times larger) and as 3MF, which keeps its colours (a faceplate's
 # grey plate and white markings). OpenSCAD's --export-format, which binary STL needs, applies to every output of a
 # run, so each takes its own render. $(1): more options, as the part to render
@@ -115,7 +118,7 @@ test: $(VENV_STAMP)  ## Run the tests with coverage
 generate: $(VENV_STAMP)  ## Run every generator: faceplates, boards, schematics, MobiFlight maps
 	@for module in $(PANEL_MODULES); do echo "$$module"; $(RUN) python -m $$module || exit 1; done
 
-faceplates: $(STLS) $(STLS:.stl=.3mf)  ## Render every faceplate piece to build/faceplates/ (STL and 3MF)
+faceplates: $(STLS) $(STLS:.stl=.3mf)  ## Render every faceplate piece, and those cut in pieces whole, to build/faceplates/ (STL and 3MF)
 
 build/faceplates/%.stl build/faceplates/%.3mf: panel/%.scad panel/commons/panels.scad
 	@mkdir -p $(@D)

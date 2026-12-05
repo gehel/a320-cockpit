@@ -31,7 +31,7 @@ The Arduino runs from the PC's USB and powers the panels' logic and pots: the Ar
 Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/`:
 
 - `__init__.py`: the panel described as positioned components (toggle switches, Korry pushbuttons, potentiometers, rotary selectors, displays, labels, lines) and its backlight.
-- `<name>.scad`: the faceplate, in OpenSCAD, and `print/`, what gets printed: the center lane's panels are wider than the Prusa MK3S bed, so each is printed in two pieces, held together by the board they are screwed to; the side lanes' print whole. They print in clear PLA or PETG, painted grey, their raised lines and text (0.8 mm wide and tall, the text bold) then sanded back to the clear plastic, for the backlight to shine through.
+- `<name>.scad`: the faceplate, in OpenSCAD, and `print/`, what gets printed: the center lane's panels are wider than the Prusa MK3S bed, so each is printed in two pieces, held together by the board they are screwed to, or whole on a bed that takes 330 mm; the side lanes' print whole. They print in clear PLA or PETG, painted grey, their raised lines and text (0.8 mm wide and tall, the text bold) then sanded back to the clear plastic, for the backlight to shine through.
 - `pcb/`: the KiCad project for the board mounted behind the faceplate: the schematic, the board with its parts placed (switches behind the faceplate's holes, backlight LEDs spread over the board, chips on the back, mounting holes), and `io-map.md`, the panel's MobiFlight input and output numbers and its cables' pinouts. The numbers are also printed on the controller board's back, and each pinout on this board's back, beside its connector. Every board's back also prints its title, the boards' version and the commit they are built from, beside a square where JLCPCB prints a 2D barcode when asked to.
 
 `panel/commons/` holds what the panels share: the generator code, the OpenSCAD module library (with [BOSL2](https://github.com/BelfrySCAD/BOSL2) as a submodule), the KiCad libraries (`kicad-lib/README.md` lists their sources and licenses), and the controller board (`controller/`, with `pcb/pin-map.md` listing the Arduino pin behind each cable line).
@@ -61,7 +61,7 @@ cd a320-cockpit
 make install     # Python toolchain and dependencies, and the BOSL2 submodule
 make check       # ruff, mypy and pytest
 make generate    # generate the faceplates, schematics, boards and the overhead's overview
-make faceplates  # render the faceplate pieces to build/faceplates/ (STL and 3MF)
+make faceplates  # render the faceplates to build/faceplates/, in pieces and whole (STL and 3MF)
 make parts       # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/ (STL and 3MF)
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 make bom         # every board's parts together, to build/pcb/bom/
@@ -69,7 +69,7 @@ make kit         # all of the above, then what it takes to build the panels, to 
 make route       # route the boards with Freerouting, then regenerate them
 ```
 
-`make kit` gathers, into `build/kit/`, only what it takes to build the panels: a folder for each board, with its faceplate's pieces (STL, and 3MF with their colours), its fabrication zip for a PCB maker, its assembly guide, BoM and schematic and its MobiFlight map; the printed parts every panel shares; every board's parts together; and a README with the build steps. CI builds it on every push to `main`: download the `a320-cockpit-kit` artifact from the Kit workflow's run.
+`make kit` gathers, into `build/kit/`, only what it takes to build the panels: a folder for each board, with its faceplate's pieces (STL, and 3MF with their colours) and, for a larger bed, the whole faceplate, its fabrication zip for a PCB maker, its assembly guide, BoM and schematic and its MobiFlight map; the printed parts every panel shares; every board's parts together; and a README with the build steps. CI builds it on every push to `main`: download the `a320-cockpit-kit` artifact from the Kit workflow's run.
 
 `make route` needs KiCad 10, with the Freerouting plugin from its Plugin and Content Manager, and Java.
 

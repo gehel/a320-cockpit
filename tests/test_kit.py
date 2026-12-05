@@ -5,13 +5,14 @@ from pathlib import Path
 import pytest
 
 from panel import kit
-from panel.overhead import lights
+from panel.overhead import adirs, lights
 from panel.overhead.lanes import OVERHEAD
 
 
 def _sources(board: kit.Board) -> list[Path]:
     """The build outputs and repository files a board's kit folder is copied from."""
-    pieces = [piece.with_suffix(f'.{extension}') for piece in board.pieces for extension in kit.FORMATS]
+    whole = (board.whole,) if board.whole else ()
+    pieces = [piece.with_suffix(f'.{extension}') for piece in (*board.pieces, *whole) for extension in kit.FORMATS]
     outputs = [board.outputs / name.format(project=board.project) for name in kit.BOARD_FILES]
     return [*pieces, *outputs]
 
@@ -30,6 +31,8 @@ def test_a_panels_files_go_in_its_folder(tmp_path: Path, monkeypatch: pytest.Mon
         'overhead/lights/faceplate/a320-overhead-lights-left.stl',
         'overhead/lights/faceplate/a320-overhead-lights-right.3mf',
         'overhead/lights/faceplate/a320-overhead-lights-right.stl',
+        'overhead/lights/faceplate/whole/a320-overhead-lights.3mf',
+        'overhead/lights/faceplate/whole/a320-overhead-lights.stl',
         'overhead/lights/io-map.md',
         f'{project}-assembly.pdf',
         f'{project}-bom.csv',
@@ -39,6 +42,12 @@ def test_a_panels_files_go_in_its_folder(tmp_path: Path, monkeypatch: pytest.Mon
         f'{project}-schematic.pdf',
         f'{project}-top.png',
     ]
+
+
+def test_a_faceplate_printed_whole_has_no_whole_copy() -> None:
+    """A side lane's faceplate fits the bed in one piece: that piece is the whole faceplate already."""
+    board = kit.panel_board(adirs.PANEL)
+    assert len(board.pieces) == 1 and board.whole is None
 
 
 def test_a_missing_output_says_how_to_build_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -51,9 +60,14 @@ def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
     panels = kit.built_panels(OVERHEAD.stacks)
     readme = kit.readme(panels, 'commit `abc1234`')
     assert 'from commit `abc1234` of the repository' in readme
-    assert '| Center lane | A320 overhead lights panel | `overhead/lights/` | 2 | P4 |' in readme
+    # Each faceplate's size, for a bed that takes it whole
     assert (
-        '| Left lane | A320 overhead COCKPIT DOOR VIDEO and ADIRS panel | `overhead/adirs/` | 1 | not yet |' in readme
+        '| Center lane | A320 overhead lights panel | `overhead/lights/` | 330 \N{MULTIPLICATION SIGN} 130 mm | 2'
+        ' | P4 |' in readme
+    )
+    assert (
+        '| Left lane | A320 overhead COCKPIT DOOR VIDEO and ADIRS panel | `overhead/adirs/`'
+        ' | 170 \N{MULTIPLICATION SIGN} 187 mm | 1 | not yet |' in readme
     )
     for item in kit.hardware():
         assert f'   {item}' in readme

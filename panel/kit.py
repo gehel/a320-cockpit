@@ -26,6 +26,7 @@ REPO = Path(__file__).resolve().parent.parent
 BUILD = REPO / 'build'
 KIT = BUILD / 'kit'
 FORMATS = ('stl', '3mf')
+WHOLE = 'whole'  # a faceplate cut in pieces, in one piece: the board folder's faceplate/whole/
 
 # What each board's KiBot outputs (build/pcb/<path>/) give its kit folder's pcb/, and what each is for
 BOARD_FILES = {
@@ -78,6 +79,7 @@ class Board:
     outputs: Path  # its KiBot outputs, in build/pcb/
     files: tuple[Path, ...]  # copied as they are: its MobiFlight maps, its cables
     pieces: tuple[Path, ...] = ()  # its faceplate's pieces, as rendered, without their extension
+    whole: Path | None = None  # its faceplate in one piece, when it is cut in several, for a bed that takes it
 
 
 def panel_board(panel: Panel) -> Board:
@@ -86,7 +88,8 @@ def panel_board(panel: Panel) -> Board:
     folder = '/'.join([*path.parts[:-1], path.name.replace('_', '-')])
     rendered = BUILD / 'faceplates' / path / 'print'
     pieces = tuple(rendered / scad.stem for scad in sorted((panel.directory / 'print').glob('*.scad')))
-    return Board(folder, panel.title, panel.project, BUILD / 'pcb' / path, (panel.io_map,), pieces)
+    whole = BUILD / 'faceplates' / path / panel.faceplate.stem if len(pieces) > 1 else None
+    return Board(folder, panel.title, panel.project, BUILD / 'pcb' / path, (panel.io_map,), pieces, whole)
 
 
 def controller_board() -> Board:
@@ -116,9 +119,12 @@ def _copy(source: Path, target: Path) -> None:
 
 def copy_board(board: Board, kit: Path) -> None:
     folder = kit / board.folder
-    for piece in board.pieces:
+    models = [(piece, folder / 'faceplate') for piece in board.pieces]
+    if board.whole:
+        models.append((board.whole, folder / 'faceplate' / WHOLE))
+    for model, target in models:
         for extension in FORMATS:
-            _copy(piece.with_suffix(f'.{extension}'), folder / 'faceplate' / f'{piece.name}.{extension}')
+            _copy(model.with_suffix(f'.{extension}'), target / f'{model.name}.{extension}')
     for pattern in BOARD_FILES:
         name = pattern.format(project=board.project)
         _copy(board.outputs / name, folder / 'pcb' / Path(name).name)
@@ -157,7 +163,9 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
     for stack, panel in panels:
         board = panel_board(panel)
         port = f'P{PORTS.index(panel.module) + 1}' if panel.module in PORTS else 'not yet'
-        rows.append(f'| {stack.title} | {panel.title} | `{board.folder}/` | {len(board.pieces)} | {port} |')
+        face = panel.plate
+        size = f'{face.max_x - face.min_x:g} \N{MULTIPLICATION SIGN} {face.max_y - face.min_y:g} mm'
+        rows.append(f'| {stack.title} | {panel.title} | `{board.folder}/` | {size} | {len(board.pieces)} | {port} |')
     board_files = [f'  - `{Path(name).name.format(project="…")}`: {what};' for name, what in BOARD_FILES.items()]
     parts = [
         f'  - `{name}`: {count}, {PRINTED_PARTS[name][0]};' for name, count in counts(p for _, p in panels).items()
@@ -184,7 +192,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         "A board's folder holds:",
         '',
         '- `faceplate/`: its faceplate, in pieces that fit a Prusa MK3S bed, as STL and as 3MF (the 3MF keeps'
-        ' their colours);',
+        f' their colours), and, when it takes several, in one piece in `{WHOLE}/`, for a bed that takes it (its size'
+        ' is in the table below);',
         '- `pcb/`, its board:',
         *board_files,
         "- `io-map.md`: its MobiFlight inputs and outputs, and its cables' pinouts.",
@@ -193,8 +202,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '',
         'Each lane top to bottom. The controller has a port for the center lane only so far.',
         '',
-        '| Lane | Panel | Folder | Faceplate pieces | Controller port |',
-        '| --- | --- | --- | --- | --- |',
+        '| Lane | Panel | Folder | Faceplate | Pieces | Controller port |',
+        '| --- | --- | --- | --- | --- | --- |',
         *rows,
         '',
         '## Building a panel',
@@ -206,8 +215,9 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' selectors, pots and the Arduino come from elsewhere: `bom/a320-cockpit-bom.html` lists them. You also'
         ' need:',
         *[f'   {item}' for item in hardware()],
-        '3. **Print** its faceplate pieces face up in clear PLA or PETG. Paint their faces grey, then sand the paint'
-        f' off the markings, raised {markings:g} mm on the {plate:g} mm plate: the backlight shines through them.'
+        f"3. **Print** its faceplate's pieces, or `faceplate/{WHOLE}/` if your bed takes it whole, face up in clear"
+        ' PLA or PETG. Paint their faces grey, then sand the paint off the markings, raised'
+        f' {markings:g} mm on the {plate:g} mm plate: the backlight shines through them.'
         ' Print the parts in `printed-parts/`, as many as all the panels take:',
         *[f' {item}' for item in parts],
         '',
@@ -216,10 +226,11 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '4. **Assemble the board** with its `pcb/…-ibom.html`. The silkscreen marks each Korry LED with its'
         " colour (RED, AMB, GRN, BLU, WHT). Glue each Korry's legend in its button's face, the upper legend"
         " toward the top of the panel: the legend sheet's notes say which switch takes which.",
-        '5. **Fit the guards** to the faceplate pieces, as `parts/guard/guard.scad` says: an insert in each'
+        '5. **Fit the guards** to the faceplate, as `parts/guard/guard.scad` says: an insert in each'
         " block's bottom, a magnet in each block and each cover's cheek, the blocks screwed on from the faceplate's"
         ' back, then the pin through the blocks and the cover.',
-        "6. **Mount** the faceplate pieces on the board, on the standoffs, then the faceplate on its lane's rails.",
+        '6. **Mount** the faceplate, or its pieces, on the board, on the standoffs, then the faceplate on its'
+        " lane's rails.",
         '7. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
         ' after its `io-map.md`.',
     ]

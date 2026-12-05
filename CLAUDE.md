@@ -15,7 +15,7 @@ make install      # BOSL2 submodule, Python (pyenv), Poetry and the dependencies
 make check        # ruff check + format --check, mypy, pytest with coverage
 make format       # ruff format + safe fixes
 make generate     # every __main__.py: the panels, the overhead's overview, the controller
-make faceplates   # render every print/*.scad to build/faceplates/, STL and 3MF (OpenSCAD in Docker)
+make faceplates   # render every print/*.scad, and the faceplates cut in pieces whole, to build/faceplates/, STL and 3MF (OpenSCAD in Docker)
 make parts        # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/, STL and 3MF
 make route        # Freerouting: route the boards (BOARDS=… for some), then make generate
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
@@ -44,12 +44,12 @@ make kit          # all of the above, then what it takes to build the panels int
 The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 
 - `__init__.py`: the description, a `Panel` named `PANEL`; `__main__.py` calls `PANEL.generate()`.
-- `<project>.scad`: the whole faceplate, to preview; `print/`: its pieces, what gets printed.
+- `<project>.scad`: the whole faceplate, to preview, and for a bed that takes it whole; `print/`: its pieces, what gets printed.
 - `pcb/`: the KiCad project. The schematic, the board and `io-map.md` (the MobiFlight numbers and the cables' pinouts) are generated.
 
 `panel/overhead/side.py` holds the side lanes' width and grid, `center.py` the center lane's names down the sides. `panel/overhead/lanes.py` holds each lane's stack of panels, built and planned; `python -m panel.overhead` draws them to `overview.svg`, each faceplate with its holes and markings (`panel/commons/drawing.py`), and lists their controls in `controls.md` (`panel/commons/controls.py`): each one's kind, positions, guard and lights, and how many of each. It also lays their Korrys' legends out on `legends.svg` (`panel/commons/legends.py`), one A4 sheet to print on transparency film: a square for each Korry, cut to its button's recess (`korry.scad`'s `legend_rim` and `legend_fit`), black but for its legends over the button's windows, a pushbutton's lower one in a box as the A320's (`KorrySwitch.boxed`: OFF, ON, ALTN…; a `KorryLight`'s aren't), the same legends side by side, in a block with cut marks on every line, and notes that say which switches take each. Its text takes Arial's metrics (`text_width`), which Liberation Sans shares, to fit the legends and wrap the notes; it raises if the sheet overflows.
 
-`panel/kit.py` gathers the build kit from `build/` into `build/kit/`: a folder for each board (`overhead/<panel>/`, `controller/`) with its faceplate's pieces (STL and 3MF), its fabrication zip, assembly guide, BoM, schematic and renders (`BOARD_FILES`) and its MobiFlight map, then `bom/`, `printed-parts/` (with the legend sheet) and a README it writes, the build steps (the hardware list comes from README.md's). It needs only Python's standard library (`KIT_PYTHON`, `python3`): CI runs it without the project's environment.
+`panel/kit.py` gathers the build kit from `build/` into `build/kit/`: a folder for each board (`overhead/<panel>/`, `controller/`) with its faceplate's pieces (STL and 3MF) and, when it takes several, the whole faceplate (`faceplate/whole/`, for a larger bed; the README gives each faceplate's size), its fabrication zip, assembly guide, BoM, schematic and renders (`BOARD_FILES`) and its MobiFlight map, then `bom/`, `printed-parts/` (with the legend sheet) and a README it writes, the build steps (the hardware list comes from README.md's). It needs only Python's standard library (`KIT_PYTHON`, `python3`): CI runs it without the project's environment.
 
 `panel/commons/`:
 
