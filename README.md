@@ -36,7 +36,7 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 
 `panel/commons/` holds what the panels share: the generator code, the OpenSCAD module library (with [BOSL2](https://github.com/BelfrySCAD/BOSL2) as a submodule), the KiCad libraries (`kicad-lib/README.md` lists their sources and licenses), and the controller board (`controller/`, with `pcb/pin-map.md` listing the Arduino pin behind each cable line).
 
-`parts/` holds the printed parts that don't belong to a single panel: the Korry pushbutton (`korry-switch/korry.scad`, our own design: a button, a housing and a spacer around an 8 × 8 mm switch, self-locking or momentary as the A320's pushbutton, and two 3 mm LEDs), the round pushbutton without lights, as the A320's TEST and CALLS buttons (`pushbutton/pushbutton.scad`: a cap on a 6 × 6 mm tactile switch's 13 mm actuator), and the MCDU and throttle support (FreeCAD).
+`parts/` holds the printed parts that don't belong to a single panel: the Korry pushbutton (`korry-switch/korry.scad`, our own design: a button, a housing and a spacer around an 8 × 8 mm switch, self-locking or momentary as the A320's pushbutton, and two 3 mm LEDs), the round pushbutton without lights, as the A320's TEST and CALLS buttons (`pushbutton/pushbutton.scad`: a cap on a 6 × 6 mm tactile switch's 13 mm actuator), the guards over the guarded controls (`guard/guard.scad`: a flip-up cover over a Korry or a toggle, hinged on two blocks screwed to the faceplate's front, and held closed by magnets), and the MCDU and throttle support (FreeCAD).
 
 ## Hardware
 
@@ -45,6 +45,7 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 - for each lane, two 1515 aluminium profiles, with M3 T-nuts and countersunk screws for the faceplates' rail holes;
 - for each board, 12 mm M3 standoffs: a countersunk screw through the faceplate, a screw through the board;
 - for each round pushbutton, its printed cap;
+- for each guard (`panel/overhead/controls.md` lists the guarded controls, with their colours), its printed cover and pair of blocks, two M3 × 6 mm countersunk screws (ISO 10642), two short M3 heat-set inserts (3 mm long, in a 4 mm hole), four 3 × 2 mm neodymium magnets and a piece of 1.75 mm filament for its pin;
 - for each Korry, its three printed parts, and its legend printed on transparency film, glued in the button's face: `panel/overhead/legends.svg` has every Korry's on one A4 sheet, with cut marks, and says which switch takes each (the switch and its 3 mm LEDs are on the board's BoM as one part, with the LEDs' colours as the A320's lights: the board marks each beside its LED);
 - for the controller, four 30 mm M3 standoffs and eight M3 screws, to fix it behind the AIR COND board, and a 12 V supply with a barrel plug.
 
@@ -61,7 +62,7 @@ make install     # Python toolchain and dependencies, and the BOSL2 submodule
 make check       # ruff, mypy and pytest
 make generate    # generate the faceplates, schematics, boards and the overhead's overview
 make faceplates  # render the faceplate pieces to build/faceplates/ (STL and 3MF)
-make parts       # render the printed parts (the Korry's, the round pushbutton's) to build/parts/ (STL and 3MF)
+make parts       # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/ (STL and 3MF)
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 make bom         # every board's parts together, to build/pcb/bom/
 make kit         # all of the above, then what it takes to build the panels, to build/kit/

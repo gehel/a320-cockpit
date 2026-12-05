@@ -60,6 +60,15 @@ def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
     assert f'Print `printed-parts/{kit.LEGEND_SHEET}` at its actual size' in readme
     korrys = kit.counts(panel for _, panel in panels)['korry-button']
     assert f'  - `korry-button`: {korrys}, opaque, face up;' in readme
+    assert '  - `guard-blocks`: ' in readme
+
+
+def test_each_guard_takes_a_cover_and_a_pair_of_blocks() -> None:
+    panels = [panel for _, panel in kit.built_panels(OVERHEAD.stacks)]
+    counts = kit.counts(panels)
+    guarded = [c for panel in panels for c in panel.components if getattr(c, 'guard', None)]
+    assert counts['guard-blocks'] == len(guarded) == counts['guard-korry'] + counts['guard-switch']
+    assert counts['guard-switch'] == 2  # the cargo compartments' DISCH toggles
 
 
 def test_the_hardware_comes_from_the_readme() -> None:

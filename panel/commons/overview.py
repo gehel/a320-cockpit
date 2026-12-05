@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
-from panel.commons import PANELS_SCAD
+from panel.commons import GUARD_SCAD, PANELS_SCAD
 from panel.commons.drawing import faceplate
 from panel.commons.kicad.models import scad_settings
 from panel.commons.layout import RAIL, RAIL_STRIP
@@ -139,7 +139,7 @@ class Overview:
         return [panel for stack in self.stacks for panel in stack.panels]
 
     def svg(self) -> str:
-        settings = scad_settings(PANELS_SCAD)
+        settings = scad_settings(PANELS_SCAD, GUARD_SCAD)
         datum = MARGIN + HEADER + STACK_HEADER + max(stack.lead for stack in self.stacks)
         x = MARGIN + LABEL
         placed: list[tuple[Stack, float, float]] = []  # each stack, its left and its top

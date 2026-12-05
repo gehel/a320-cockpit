@@ -10,6 +10,7 @@ from panel.commons.geometry import Box, Point
 
 COMMONS_DIR = Path(__file__).resolve().parent
 PANELS_SCAD = COMMONS_DIR / 'panels.scad'
+GUARD_SCAD = COMMONS_DIR.parent.parent / 'parts' / 'guard' / 'guard.scad'
 
 # The faceplate's text, as panels.scad writes it, in Liberation Sans Bold: its em is the size / 0.72 (EM for a size of
 # 1), and vertical text puts its letters TTB_PITCH sizes apart. A control's labels are TEXT_SIZE high, their
@@ -26,6 +27,18 @@ OUTLINE_DISTANCE = 3
 # The round pushbutton's rings (pushbutton_ring, pushbutton_ring_small): its cap's hole is narrower
 PUSHBUTTON_RING = 18
 PUSHBUTTON_RING_SMALL = 11
+# A toggle's ring, outside (switch_dia_big + outline_distance)
+SWITCH_RING = 23
+# A guard's blocks, either side of its hinge, as panels.scad places them: guard_block_width across and
+# guard_block_length along the control, their inner sides guard_block_x from its center, reaching guard_block_back
+# behind the hinge's axis, which runs guard_hinge_korry or guard_hinge_switch above the control's center. Its
+# cover takes a Korry's outline and its tab ahead of it (guard.scad's `tab`), or a toggle's ring.
+GUARD_BLOCK = (7, 7.4)
+GUARD_BLOCK_X = 9.5
+GUARD_BLOCK_BACK = 2.1
+GUARD_HINGE_KORRY = 8.3
+GUARD_HINGE_SWITCH = 14.6
+GUARD_TAB = 2
 
 # The colours of the lights, as Airbus codes them: red for a warning, amber a caution, green a system working, blue a
 # system working that is only used for a while, white a pushbutton in an abnormal position, a test or maintenance
@@ -190,8 +203,19 @@ class Arc(Component):
         return list(pairwise(points))
 
 
+def _guard_blocks(hinge: float) -> list[Box]:
+    """A guard's blocks, right and left of a control, its hinge's axis `hinge` above the control's center."""
+    width, length = GUARD_BLOCK
+    front = hinge + GUARD_BLOCK_BACK - length
+    return [
+        Box(GUARD_BLOCK_X, front, GUARD_BLOCK_X + width, front + length),
+        Box(-GUARD_BLOCK_X - width, front, -GUARD_BLOCK_X, front + length),
+    ]
+
+
 class PositionedComponent(Component, ABC):
-    # The colour of the guard over the control, if it has one: not modelled yet (TODO.md), but listed in controls.md
+    # The colour of the guard over the control, if it has one (GUARDS): a printed cover, hinged on two blocks
+    # screwed to the faceplate (parts/guard/guard.scad)
     guard: str | None = None
 
     def __init__(self, id: str, x: float, y: float) -> None:
@@ -228,8 +252,17 @@ class PositionedComponent(Component, ABC):
         """Keepouts relative to the component's position."""
         return []
 
+    def _guard(self) -> list[Box]:
+        """What its guard takes, relative to the component's position: its blocks, then its cover."""
+        return []
+
     def keepouts(self) -> list[Box]:
-        return [box.shift(self.x, self.y) for box in self._keepouts()]
+        """The faceplate areas taken by the component's hole, markings and guard, approximately."""
+        return [box.shift(self.x, self.y) for box in [*self._keepouts(), *self._guard()]]
+
+    def guard_boxes(self) -> list[Box]:
+        """What the component's guard takes on the faceplate, if it has one: its blocks, then its cover."""
+        return [box.shift(self.x, self.y) for box in self._guard()]
 
 
 def _light(id: str, legend: Legend) -> tuple[str, str]:
@@ -248,7 +281,7 @@ def _light(id: str, legend: Legend) -> tuple[str, str]:
 GUARDS = ('red', 'black', 'clear')
 
 
-def _guard(id: str, guard: str | None) -> str | None:
+def _guard_colour(id: str, guard: str | None) -> str | None:
     if guard is not None and guard not in GUARDS:
         raise ValueError(f'{id}: a guard is {", ".join(GUARDS[:-1])} or {GUARDS[-1]}, not {guard}')
     return guard
@@ -268,7 +301,7 @@ class KorrySwitch(PositionedComponent):
         guard: str | None = None,
     ) -> None:
         super().__init__(id, x, y)
-        self.guard = _guard(id, guard)
+        self.guard = _guard_colour(id, guard)
         self.text = text
         self.text_right = text_right
         self.text_right_direction = text_right_direction
@@ -294,23 +327,32 @@ class KorrySwitch(PositionedComponent):
             args.append(f'text_right="{self.text_right}"')
         if self.text_right_direction:
             args.append(f'text_right_direction="{self.text_right_direction}"')
+        if self.guard:
+            args.append('guard=true')
 
         return f'korry_outline({", ".join(args)})'
 
     def _hole(self) -> str:
-        return 'korry_hole()'
+        return 'korry_hole(guard=true)' if self.guard else 'korry_hole()'
 
     def _keepouts(self) -> list[Box]:
-        # As korry_outline() draws them: the outline, its label above and the one on its right
+        # As korry_outline() draws them: the outline, its label above and the one on its right, past the guard's block
         outline = (KORRY_SIZE + OUTLINE_DISTANCE) / 2
         above = KORRY_SIZE / 2 + OUTLINE_DISTANCE
-        right_x = above + 1
+        right_x = (GUARD_BLOCK_X + GUARD_BLOCK[0] if self.guard else above) + 1
         right = (
             _vertical_text(right_x, 0, self.text_right)
             if self.text_right_direction == 'ttb'
             else _text(right_x, 0, self.text_right, halign='left', valign='center')
         )
         return [Box.around(0, 0, outline), *_text(0, above, self.text), *right]
+
+    def _guard(self) -> list[Box]:
+        if not self.guard:
+            return []
+        outline = (KORRY_SIZE + OUTLINE_DISTANCE) / 2
+        cover = Box(-outline, -outline - GUARD_TAB, outline, GUARD_HINGE_KORRY + GUARD_BLOCK_BACK)
+        return [*_guard_blocks(GUARD_HINGE_KORRY), cover]
 
 
 class KorryLight(KorrySwitch):
@@ -378,7 +420,7 @@ class FlipSwitch(PositionedComponent):
         guard: str | None = None,
     ) -> None:
         super().__init__(id, x, y)
-        self.guard = _guard(id, guard)
+        self.guard = _guard_colour(id, guard)
         if positions not in (2, 3):
             raise ValueError(f'{id}: a toggle switch has 2 or 3 positions, not {positions}')
         self.text_top_1 = text_top_1
@@ -412,7 +454,14 @@ class FlipSwitch(PositionedComponent):
         return f'switch_outline({", ".join(args)})'
 
     def _hole(self) -> str:
-        return 'switch_hole()'
+        return 'switch_hole(guard=true)' if self.guard else 'switch_hole()'
+
+    def _guard(self) -> list[Box]:
+        if not self.guard:
+            return []
+        ring = SWITCH_RING / 2
+        cover = Box(-ring, -ring, ring, GUARD_HINGE_SWITCH + GUARD_BLOCK_BACK)
+        return [*_guard_blocks(GUARD_HINGE_SWITCH), cover]
 
     def _keepouts(self) -> list[Box]:
         vertical = self.text_right_direction == 'ttb'
@@ -426,7 +475,7 @@ class FlipSwitch(PositionedComponent):
             *_text(13, -7.5, self.text_right_down, halign='left', valign='center'),
         ]
         return [
-            Box.around(0, 0, 11.5),
+            Box.around(0, 0, SWITCH_RING / 2),
             *_text(0, 13 + TEXT_PITCH, self.text_top_1),
             *_text(0, 13, self.text_top_2),
             *right,

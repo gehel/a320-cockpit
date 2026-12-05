@@ -9,11 +9,11 @@ MobiFlight maps), with a README to start from. It needs only Python's standard l
 import re
 import shutil
 import subprocess
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from panel.commons import PANELS_SCAD, KorrySwitch, PushButton
+from panel.commons import PANELS_SCAD, Component, FlipSwitch, KorrySwitch, PositionedComponent, PushButton
 from panel.commons.controller import PANELS as PORTS
 from panel.commons.controller import PCB_DIR as CONTROLLER_PCB
 from panel.commons.controller import PROJECT as CONTROLLER
@@ -38,12 +38,27 @@ BOARD_FILES = {
     'docs/{project}-bottom.png': 'a render of its back',
 }
 BOM_FILES = ('a320-cockpit-bom.html', 'a320-cockpit-bom.csv', 'a320-cockpit-digikey.csv')
-# The printed parts that belong to no single panel (build/parts/), how to print each, and what takes one
-PRINTED_PARTS = {
-    'korry-button': ('opaque, face up', KorrySwitch),
-    'korry-housing': ('black, top down', KorrySwitch),
-    'korry-spacer': ('as it stands on the board', KorrySwitch),
-    'pushbutton-cap': ('on its face', PushButton),
+
+
+def _guarded(component: Component) -> bool:
+    return isinstance(component, PositionedComponent) and component.guard is not None
+
+
+# The printed parts that belong to no single panel (build/parts/), how to print each, and which components take one
+PRINTED_PARTS: dict[str, tuple[str, Callable[[Component], bool]]] = {
+    'korry-button': ('opaque, face up', lambda component: isinstance(component, KorrySwitch)),
+    'korry-housing': ('black, top down', lambda component: isinstance(component, KorrySwitch)),
+    'korry-spacer': ('as it stands on the board', lambda component: isinstance(component, KorrySwitch)),
+    'pushbutton-cap': ('on its face', lambda component: isinstance(component, PushButton)),
+    'guard-korry': (
+        'face up, in the colour `overhead/controls.md` gives its guard',
+        lambda component: isinstance(component, KorrySwitch) and _guarded(component),
+    ),
+    'guard-switch': (
+        'face up, in its colour',
+        lambda component: isinstance(component, FlipSwitch) and _guarded(component),
+    ),
+    'guard-blocks': ('on their bottoms, a pair for each guard', _guarded),
 }
 # The Korrys' legends, every panel's on one sheet
 LEGEND_SHEET = 'korry-legends.svg'
@@ -132,9 +147,7 @@ def hardware() -> list[str]:
 def counts(panels: Iterable[Panel]) -> dict[str, int]:
     """How many of each printed part the panels take."""
     components = [component for panel in panels for component in panel.components]
-    return {
-        name: sum(isinstance(component, kind) for component in components) for name, (_, kind) in PRINTED_PARTS.items()
-    }
+    return {name: sum(takes(component) for component in components) for name, (_, takes) in PRINTED_PARTS.items()}
 
 
 def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
@@ -160,8 +173,9 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         "- `bom/`: every board's parts together: `a320-cockpit-bom.html` (and `.csv`) lists them, with their LED"
         ' colours and switch types, and `a320-cockpit-digikey.csv` orders those DigiKey sells, through its BOM'
         ' Manager.',
-        '- `printed-parts/`: the parts each Korry and each round pushbutton takes, whatever its panel, and'
-        f" `{LEGEND_SHEET}`, every Korry's legend on one A4 sheet, with which switch takes each.",
+        '- `printed-parts/`: the parts each Korry and each round pushbutton takes, whatever its panel, the guards'
+        f" over the guarded controls, and `{LEGEND_SHEET}`, every Korry's legend on one A4 sheet, with which switch"
+        ' takes each.',
         '- `overhead/`: a folder for each panel, `controls.md`, how each control works, and `overview.svg`, the'
         ' lanes to scale, every faceplate with its markings.',
         '- `controller/`: the controller board, with `pin-map.md`, its cables to the panels, and `cables.csv`,'
@@ -200,8 +214,11 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '4. **Assemble the board** with its `pcb/…-ibom.html`. The silkscreen marks each Korry LED with its'
         " colour (RED, AMB, GRN, BLU, WHT). Glue each Korry's legend in its button's face, the upper legend"
         " toward the top of the panel: the legend sheet's notes say which switch takes which.",
-        "5. **Mount** the faceplate pieces on the board, on the standoffs, then the faceplate on its lane's rails.",
-        '6. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
+        '5. **Fit the guards** to the faceplate pieces, as `parts/guard/guard.scad` says: an insert in each'
+        " block's bottom, a magnet in each block and each cover's cheek, the blocks screwed on from the faceplate's"
+        ' back, then the pin through the blocks and the cover.',
+        "6. **Mount** the faceplate pieces on the board, on the standoffs, then the faceplate on its lane's rails.",
+        '7. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
         ' after its `io-map.md`.',
     ]
     return '\n'.join(lines) + '\n'

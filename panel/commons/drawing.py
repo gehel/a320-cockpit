@@ -2,7 +2,8 @@
 
 Each component is drawn as its module pair in panels.scad draws it (`korry_hole` and `korry_outline`…), with the
 dimensions panels.scad sets: a new component, or a new label slot, needs its drawing here too. The holes are seen
-from the front, with their counterbores and countersinks; the raised markings are white.
+from the front, with their counterbores and countersinks; the raised markings are white. A guarded control's guard
+goes over them, closed, as parts/guard/guard.scad makes it: its blocks, and its cover, see-through.
 
 OpenSCAD writes text in Liberation Sans Bold, `size` about its capitals' height: the font's em is size / 0.72. Its
 vertical text (`direction="ttb"`) stacks the letters on one axis, centered on the text's place, or right of it
@@ -45,6 +46,10 @@ ANCHORS = {'left': 'start', 'center': 'middle', 'right': 'end'}
 MARKING = 'white'
 HOLE = '#e8eaed'
 RECESS = '#45494e'  # a counterbore's or countersink's floor, below the plate's face
+# The guards: their blocks, and their covers in their colours, see-through as a whole, edged darker
+BLOCK = '#2b2d30'
+COVERS = {'red': ('#d93025', '#8c1d18'), 'black': ('#202124', '#000000'), 'clear': ('#d2e3fc', '#5f7f9c')}
+COVER_OPACITY = 0.6
 
 # BOSL2's arrow2 endcap, in line widths: as wide as long, its barbs further back
 ARROW_HEAD = 4  # panels.scad's arrow(): its `head`
@@ -234,7 +239,9 @@ def marking(pen: _Pen, component: Component) -> list[str]:
         return []
     if isinstance(component, KorrySwitch):
         width, height = s['korry_width'], s['korry_heigth']
-        right = (x + width / 2 + distance + 1, y, component.text_right, None, 'left', 'center')
+        # The label on the right, past the guard's block if it has one
+        right_x = s['guard_block_x'] + s['guard_block_width'] if component.guard else width / 2 + distance
+        right = (x + right_x + 1, y, component.text_right, None, 'left', 'center')
         return [
             pen.frame(x, y, width + distance, height + distance),
             *pen.text(x, y + width / 2 + distance, component.text),
@@ -290,9 +297,51 @@ def marking(pen: _Pen, component: Component) -> list[str]:
     raise TypeError(f'{component.id}: how is a {type(component).__name__} drawn?')
 
 
+def guard(pen: _Pen, component: Component) -> list[str]:
+    """The control's guard, closed, if it has one, as parts/guard/guard.scad makes it: its blocks either side of the
+    hinge, and its cover, see-through: over a Korry, its outline, its tab and its barrel; over a toggle, its cup on
+    the ring and the arm out to its barrel."""
+    if not isinstance(component, PositionedComponent) or not component.guard:
+        return []
+    s = pen.s
+    x, y = component.x, component.y
+    korry = isinstance(component, KorrySwitch)
+    hinge = y + s['guard_hinge_korry' if korry else 'guard_hinge_switch']
+    width, length, inner = s['guard_block_width'], s['guard_block_length'], s['guard_block_x']
+    block_y = hinge + s['guard_block_back'] - length / 2
+    blocks = [pen.rounded(x + side * (inner + width / 2), block_y, width, length, 1, BLOCK) for side in (-1, 1)]
+    barrel = s['pin_dia'] / 2 + s['pin_clearance'] / 2 + s['barrel_wall']
+    end = inner - s['gap']
+    if korry:
+        outline = s['korry_width'] + s['outline_distance']
+        tab_y = y - outline / 2 - s['tab'] / 2
+        cover = [
+            pen.rounded(x, y, outline, outline, 1, 'inherit'),
+            pen.rounded(x, tab_y, s['tab_width'], s['tab'], 0, 'inherit'),
+            pen.rounded(x, hinge, 2 * end, 2 * barrel, barrel, 'inherit'),
+        ]
+    else:
+        ring = (s['switch_dia_big'] + s['outline_distance']) / 2
+        arm = (hinge - y - ring + 3) / 2  # half its length, from inside the cup's wall to the axis
+        cover = [
+            pen.circle(x, y, 2 * ring, 'inherit'),
+            pen.rounded(x, (hinge + y + ring - 3) / 2, 2 * end, 2 * arm, 0, 'inherit'),
+            pen.rounded(x, hinge, 2 * end, 2 * barrel, barrel, 'inherit'),
+        ]
+    fill, edge = COVERS[component.guard]
+    return [
+        *blocks,
+        f'<g fill="{fill}" opacity="{COVER_OPACITY}" stroke="{edge}" stroke-width="0.3">',
+        *cover,
+        '</g>',
+    ]
+
+
 def faceplate(components: Sequence[Component], at: Transform, settings: dict[str, float], rails: str) -> list[str]:
-    """The components' holes, then their markings, as SVG elements: `rails` fills the holes for the rails' screws."""
+    """The components' holes, then their markings, then the guards over them, as SVG elements: `rails` fills the
+    holes for the rails' screws. `settings` are panels.scad's and guard.scad's."""
     pen = _Pen(at, settings, rails)
     holes = [element for component in components for element in hole(pen, component)]
     markings = [element for component in components for element in marking(pen, component)]
-    return [*holes, f'<g fill="{MARKING}" font-family="{FONT}" font-weight="bold">', *markings, '</g>']
+    guards = [element for component in components for element in guard(pen, component)]
+    return [*holes, f'<g fill="{MARKING}" font-family="{FONT}" font-weight="bold">', *markings, '</g>', *guards]

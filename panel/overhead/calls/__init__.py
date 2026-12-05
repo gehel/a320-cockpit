@@ -3,7 +3,7 @@
 As in the MSFS overhead (msfs-overhead.png), top to bottom, the captain's
 RAIN RPLNT and WIPER side by side, on the side lanes' grid (see
 panel.overhead.side), with more room between the sections for the cables'
-pinouts on the board's back. The guarded pushbuttons are plain Korrys, the round
+pinouts on the board's back. The guarded pushbuttons are Korrys under guards, the round
 ones (CVR ERASE and TEST, CALLS, RAIN RPLNT) PushButtons, and the PASSENGER
 light a KorryLight.
 """

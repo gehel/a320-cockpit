@@ -2,7 +2,7 @@
 
 As in the MSFS overhead (msfs-overhead.png), top to bottom, on the side lanes'
 grid (see panel.overhead.side), with more room between the sections for the
-cables' pinouts on the board's back. The guarded pushbuttons are plain Korrys, and the
+cables' pinouts on the board's back. The guarded pushbuttons are Korrys under guards, and the
 round one (HORN SHUT OFF) a PushButton.
 """
 

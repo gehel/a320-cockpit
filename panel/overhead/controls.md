@@ -8,7 +8,8 @@ green normal, blue on for a while, white abnormal position or test). Each panel'
 MobiFlight numbers.
 
 Stand-ins: the FIRE pushbuttons are Korrys, and CARGO SMOKE's guarded discharge controls momentary
-three-position toggles. The guards are still to make (`TODO.md`).
+three-position toggles. Each guard is a cover printed in its colour, hinged on two blocks screwed to the faceplate
+(`parts/guard/guard.scad`).
 
 ## Summary
 

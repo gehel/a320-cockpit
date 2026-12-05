@@ -46,6 +46,20 @@ selector_pin_distance=9.5;
 selector_pin_angle=0;
 selector_span=90;
 
+// Guards: a flip-up cover over a guarded control (parts/guard/guard.scad), its hinge's pin through two blocks
+// beside it, on the faceplate's front. Each block is held by an M3 countersunk screw from the faceplate's back,
+// into a heat-set insert in the middle of its bottom. The blocks are guard_block_width across and
+// guard_block_length along the control, their inner sides guard_block_x from its center, and reach
+// guard_block_back behind the hinge's axis. The axis runs guard_hinge_korry above a Korry's center, inside its
+// outline, so that the hinge stays under its label, or guard_hinge_switch above a toggle's, past its ring.
+// A Korry's label on its right moves out past the block.
+guard_block_width=7;
+guard_block_length=7.4;
+guard_block_x=9.5;
+guard_block_back=2.1;
+guard_hinge_korry=8.3;
+guard_hinge_switch=14.6;
+
 tolerance=.1;
 
 module rounded_square(x, y, r, center=true) {
@@ -80,24 +94,26 @@ module rounded_square_perimeter(x, y, r, w) {
 }
 
 
-module korry_outline(text="", text_right="", text_right_direction="ltr") {
+module korry_outline(text="", text_right="", text_right_direction="ltr", guard=false) {
     color("white")
     up(backplate_thickness)
     linear_extrude(outline_height)
     union() {
         translate([0, korry_width/2+outline_distance])
             text(text, size=text_size, font=font, halign="center");
-        translate([korry_width/2+outline_distance+1, 0])
+        translate([(guard ? guard_block_x+guard_block_width : korry_width/2+outline_distance)+1, 0])
             text(text_right, size=text_size, font=font, halign="left", valign="center", direction=text_right_direction);
         rounded_square_perimeter(x=korry_width+outline_distance, y=korry_heigth+outline_distance, r=1, w=outline_width);
     }
 }
 
-module korry_hole() {
+module korry_hole(guard=false) {
     color("grey")
     down(1)
     linear_extrude(backplate_thickness+2)
     rounded_square(x=korry_width+tolerance, y=korry_heigth+tolerance, r=1);
+    if (guard)
+        guard_holes(guard_hinge_korry);
 }
 
 module switch_outline(text_top_1="", text_top_2="", text_right_up="", text_right="", text_right_down="", text_bottom="", text_right_direction="ltr") {
@@ -126,13 +142,15 @@ module switch_outline(text_top_1="", text_top_2="", text_right_up="", text_right
     }
 }
 
-module switch_hole() {
+module switch_hole(guard=false) {
     color("grey") union() {
         down(1)
             cylinder(h=backplate_thickness+2, d=switch_dia+tolerance);
         up(1)
             cylinder(h=backplate_thickness, d=switch_dia_big);
     }
+    if (guard)
+        guard_holes(guard_hinge_switch);
 }
 
 module pushbutton_outline(text="", ring=pushbutton_ring) {
@@ -247,6 +265,19 @@ module screw_hole() {
         translate([0, 0, backplate_thickness-(screw_head_dia-screw_dia)/2])
             cylinder(h=(screw_head_dia-screw_dia)/2+0.01, d1=screw_dia, d2=screw_head_dia);
     }
+}
+
+// The holes of a guard's two blocks, its hinge's axis `hinge` above the control's center: countersunk from the
+// faceplate's back, the screws' heads flush with it
+module guard_holes(hinge) {
+    for (side=[-1, 1])
+        translate([side*(guard_block_x+guard_block_width/2), hinge+guard_block_back-guard_block_length/2])
+            color("grey") union() {
+                down(1)
+                    cylinder(h=backplate_thickness+2, d=screw_dia);
+                down(0.01)
+                    cylinder(h=(screw_head_dia-screw_dia)/2+0.01, d1=screw_head_dia, d2=screw_dia);
+            }
 }
 
 // The same hole down a side of the faceplate, for a screw into a T-nut in the slot of the rail

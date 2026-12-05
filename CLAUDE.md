@@ -16,7 +16,7 @@ make check        # ruff check + format --check, mypy, pytest with coverage
 make format       # ruff format + safe fixes
 make generate     # every __main__.py: the panels, the overhead's overview, the controller
 make faceplates   # render every print/*.scad to build/faceplates/, STL and 3MF (OpenSCAD in Docker)
-make parts        # render the printed parts (the Korry's, the round pushbutton's) to build/parts/, STL and 3MF
+make parts        # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/, STL and 3MF
 make route        # Freerouting: route the boards (BOARDS=… for some), then make generate
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
 make bom          # KiBot: every board's parts together, into build/pcb/bom/ (HTML, CSV)
@@ -33,6 +33,7 @@ make kit          # all of the above, then what it takes to build the panels int
 - Imports are absolute (`from panel.commons import …`): run everything from the repo root.
 - pytest turns warnings into errors. Ruff's formatter removes blank lines inside a bracketed list, so panel descriptions group their components with `# …` comments.
 - `parts/korry-switch/previous/` is a bought model whose license forbids redistribution: it is gitignored, never commit it.
+- `parts/guard/photos/` holds the user's photos of a toggle switch, gitignored: their EXIF data holds a GPS position, never commit them.
 - `Lights v2.stl`, in the repo root, is a lights panel the user bought: a reference for the markings' sizes, gitignored (`*.stl`), never commit or publish it.
 - Keep new panels in the style of the lights faceplate: it was first written by hand, and the user is happy with it.
 - The Korry footprint is tested on hardware, with 8 × 8 mm self-locking switches (the LEDs stand on the switch's body): don't move its pads.
@@ -70,6 +71,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 
 - `korry-switch/korry.scad`: the Korry pushbutton, our own design; its header explains it;
 - `pushbutton/pushbutton.scad`: the round pushbutton's cap, on a tactile switch's 13 mm actuator, in the same style;
+- `guard/guard.scad`: the guards, in the same style: a flip-up cover over a Korry (on its outline) or a toggle (a cup on its ring), its barrel on a 1.75 mm filament pin through two blocks beside it. Each block takes a short M3 heat-set insert, for an M3 × 6 countersunk screw from the faceplate's back, and a 3 × 2 mm magnet that faces one in the cover's cheek, a little lower, to hold it down closed. The overhead faces down, so gravity opens the covers;
 - `support-mcdu-throttle.FCStd`: FreeCAD;
 - `korry-switch/korry/`: a drawsvg experiment, with its own `requirements.txt` outside the Poetry env.
 
@@ -120,7 +122,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - no parts overlap;
   - resistors sit within `SUPPORT_GAP` of the part they support;
   - each pinout sits beside its connector. Those that don't fit are listed in `MISSING_PINOUTS`;
-- the markings: each text stays off the other components' holes, markings and screws, and their lines `TEXT_CLEARANCE` (0.7 mm) off it, but a box's lines around its label;
+- the markings: each text stays off the other components' holes, markings and screws, and their lines `TEXT_CLEARANCE` (0.7 mm) off it, but a box's lines around its label; guards stay off everything but their own control's outline;
 - that the faceplate lines up with the board, read back from the committed `.scad` and `.kicad_pcb`:
   - each hole has its footprint centered behind it (the center comes from the largest silkscreen or fab outline, else the pads);
   - each display window has its digits behind it;
@@ -139,6 +141,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - The round pushbutton's hole is `pushbutton_dia` (7 mm), for its printed cap, in a ring as wide as a Korry's outline (`pushbutton_ring`, 18 mm) or, `small`, 11 mm (the FIRE TESTs). `PUSHBUTTON_RING` and `PUSHBUTTON_RING_SMALL` repeat them.
   - The rotary selector has a hole for the Lorlin CK's M10 bushing, and one for its anti-rotation pin, 9.5 mm right of center, between positions 1 and 12. Its position labels spread over `selector_span` (90°); past 160° they would reach the pin's hole.
   - A display's window is `digits` × 10.5 mm + 2 mm wide, for SC39-11 digits.
+  - A guarded control's guard stands on the faceplate (`guard_block_*`, `guard_hinge_*`): `korry_hole(guard=true)` and `switch_hole(guard=true)` also cut its blocks' screw holes, countersunk from the back, and `korry_outline(guard=true)` moves the label on the right past the block. `GUARD_*` repeat them in Python (a test checks); `guard_boxes()` gives the blocks and the cover, which the keepouts include, and a test keeps every other marking off them.
   - The markings are as wide, tall and bold as on a bought lights panel that came out readable once painted and sanded (`Lights v2.stl`, see Rules): lines `outline_width` (0.8 mm) wide and `outline_height` (0.8 mm) tall, text in Liberation Sans Bold. A control's labels are `text_size` (2.9, capitals 2.8 mm, strokes 0.55 mm), two stacked ones `text_pitch` apart; titles 4.3, the center lane's side names and FIRE's ENG 1, APU and ENG 2 5.8. `TEXT_SIZE` and `TEXT_PITCH` repeat them (a test checks).
   - `tolerance` is added to through-holes only.
 - **Coordinates:** mm, origin at the bottom-left of the panel as drawn, y up. The faceplate adds a `RAIL_STRIP` (10 mm) down each side: a 310 mm panel has a 330 mm faceplate, from x = -10 to 320. KiCad is y down: `Layout.placements()` flips, putting the panel's top-left at `ORIGIN`.
@@ -245,12 +248,12 @@ Packages under `panel.overhead`; their sizes are in `overview.svg`.
 
   Each panel stacks the A320's small panels as sections: a name, a row of controls on `side.GRID` (or `side.columns`), a line under it. The sections are as tall as the boards need to print their cables' pinouts.
 - **Stand-ins:**
-  - guarded controls are plain Korrys and toggles, their `guard` (red, black or clear, as the screenshot shows it) only listed in `controls.md` so far;
+  - guarded controls are Korrys and toggles under printed guards (`parts/guard/guard.scad`), their `guard` red, black or clear, as the screenshot shows it;
   - CARGO SMOKE's guarded discharge controls (AGENT1, AGENT2) are momentary three-position toggles;
   - round pushbuttons (FIRE and CARGO SMOKE TEST, HORN SHUT OFF, CVR ERASE and TEST, CALLS, RAIN RPLNT) are `PushButton`s: tall tactile switches under printed caps;
   - lights without a switch (ON BAT, …) are `KorryLight`s: Korrys whose push contact is unused.
 
-  Not modeled: the guards and the large FIRE pushbuttons.
+  Not modeled: the large FIRE pushbuttons, whose guards are a Korry's for now.
 - **Planned** in `lanes.py`, each estimated from its rows by `planned(title, rows, controls, width)`:
   - CKPT DOOR BK UP, at the top of the center lane, above FIRE;
   - the 3rd audio control and radio management panels, at the top of the right lane (the screenshot's blank plate under them is left out: a planned panel has controls);

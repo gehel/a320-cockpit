@@ -2,11 +2,19 @@ import re
 from pathlib import Path
 
 from panel.commons import (
+    GUARD_BLOCK,
+    GUARD_BLOCK_BACK,
+    GUARD_BLOCK_X,
+    GUARD_HINGE_KORRY,
+    GUARD_HINGE_SWITCH,
+    GUARD_SCAD,
+    GUARD_TAB,
     KORRY_SIZE,
     OUTLINE_DISTANCE,
     PANELS_SCAD,
     PUSHBUTTON_RING,
     PUSHBUTTON_RING_SMALL,
+    SWITCH_RING,
     TEXT_PITCH,
     TEXT_SIZE,
     Arc,
@@ -41,6 +49,7 @@ def test_korry_dimensions_match_panels_scad() -> None:
     assert float(settings['outline_distance']) == OUTLINE_DISTANCE
     assert float(settings['pushbutton_ring']) == PUSHBUTTON_RING
     assert float(settings['pushbutton_ring_small']) == PUSHBUTTON_RING_SMALL
+    assert float(settings['switch_dia_big']) + float(settings['outline_distance']) == SWITCH_RING
 
 
 def test_text_dimensions_match_panels_scad() -> None:
@@ -50,6 +59,45 @@ def test_text_dimensions_match_panels_scad() -> None:
     assert float(settings['text_size']) == TEXT_SIZE
     assert float(settings['text_pitch']) == TEXT_PITCH
     assert 'font="Liberation Sans:style=Bold";' in text
+
+
+def test_guard_dimensions_match_the_scad_files() -> None:
+    """The guards' keepouts are computed from where panels.scad cuts their blocks' holes, and guard.scad's tab."""
+    settings = dict(re.findall(r'^(\w+)\s*=\s*(-?[\d.]+);', PANELS_SCAD.read_text(), re.MULTILINE))
+    assert (float(settings['guard_block_width']), float(settings['guard_block_length'])) == GUARD_BLOCK
+    assert float(settings['guard_block_x']) == GUARD_BLOCK_X
+    assert float(settings['guard_block_back']) == GUARD_BLOCK_BACK
+    assert float(settings['guard_hinge_korry']) == GUARD_HINGE_KORRY
+    assert float(settings['guard_hinge_switch']) == GUARD_HINGE_SWITCH
+    (tab,) = re.findall(r'^tab\s*=\s*(-?[\d.]+);', GUARD_SCAD.read_text(), re.MULTILINE)
+    assert float(tab) == GUARD_TAB
+
+
+def test_a_guarded_korry_takes_its_blocks_holes_and_moves_its_right_label_past_them() -> None:
+    korry = KorrySwitch('K', 50, 50, text='MAN ON', text_right='AUTO', guard='red')
+    assert korry.hole() == 'translate([50, 50]) korry_hole(guard=true);'
+    assert 'guard=true' in korry.outline()
+    right, left, cover = korry.guard_boxes()
+    assert (right.min_x, right.max_x) == (50 + GUARD_BLOCK_X, 50 + GUARD_BLOCK_X + GUARD_BLOCK[0])
+    assert (left.min_x, left.max_x) == (50 - GUARD_BLOCK_X - GUARD_BLOCK[0], 50 - GUARD_BLOCK_X)
+    assert right.max_y == 50 + GUARD_HINGE_KORRY + GUARD_BLOCK_BACK
+    assert cover.min_y == 50 - (KORRY_SIZE + OUTLINE_DISTANCE) / 2 - GUARD_TAB
+    label = korry.keepouts()[2]
+    assert label.min_x == right.max_x + 1
+    assert [box for box in korry.guard_boxes() if box in korry.keepouts()] == korry.guard_boxes()
+
+
+def test_a_guarded_toggle_takes_its_blocks_holes() -> None:
+    toggle = FlipSwitch('T', 0, 0, positions=3, momentary=True, guard='red')
+    assert toggle.hole() == 'translate([0, 0]) switch_hole(guard=true);'
+    *blocks, cover = toggle.guard_boxes()
+    assert [block.min_y for block in blocks] == [GUARD_HINGE_SWITCH + GUARD_BLOCK_BACK - GUARD_BLOCK[1]] * 2
+    assert cover.min_y == -SWITCH_RING / 2
+
+
+def test_an_unguarded_control_has_no_guard() -> None:
+    assert KorrySwitch('K', 0, 0).guard_boxes() == FlipSwitch('T', 0, 0).guard_boxes() == []
+    assert KorrySwitch('K', 0, 0).hole() == 'translate([0, 0]) korry_hole();'
 
 
 def test_line_has_an_outline_but_no_hole() -> None:

@@ -164,10 +164,10 @@
 <text x="139" y="517.5" font-size="4.03" text-anchor="middle">RAT &amp; EMER GEN</text>
 <rect x="164.4" y="519.4" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
 <text x="173" y="517.5" font-size="4.03" text-anchor="middle">MAN ON</text>
-<text x="185.9" y="523.71" font-size="4.03" text-anchor="middle">A</text>
-<text x="185.9" y="527.49" font-size="4.03" text-anchor="middle">U</text>
-<text x="185.9" y="531.28" font-size="4.03" text-anchor="middle">T</text>
-<text x="185.9" y="535.06" font-size="4.03" text-anchor="middle">O</text>
+<text x="191.9" y="523.71" font-size="4.03" text-anchor="middle">A</text>
+<text x="191.9" y="527.49" font-size="4.03" text-anchor="middle">U</text>
+<text x="191.9" y="531.28" font-size="4.03" text-anchor="middle">T</text>
+<text x="191.9" y="535.06" font-size="4.03" text-anchor="middle">O</text>
 <path d="M52,547 L192,547" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="122" y="554.05" font-size="5.97" text-anchor="middle">GPWS</text>
 <rect x="61.4" y="561.4" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
@@ -181,6 +181,27 @@
 <text x="148" y="559.5" font-size="4.03" text-anchor="middle">FLAP MODE</text>
 <rect x="165.4" y="561.4" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
 <text x="174" y="559.5" font-size="4.03" text-anchor="middle">LDG FLAP 3</text>
+</g>
+<rect x="88.5" y="471.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="114.5" y="471.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d2e3fc" opacity="0.6" stroke="#5f7f9c" stroke-width="0.3">
+<rect x="96" y="473" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="101" y="491" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="95.8" y="471.68" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="54.5" y="517.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="80.5" y="517.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#202124" opacity="0.6" stroke="#000000" stroke-width="0.3">
+<rect x="62" y="519" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="67" y="537" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="61.8" y="517.67" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="156.5" y="517.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="182.5" y="517.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<rect x="164" y="519" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="169" y="537" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="163.8" y="517.67" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
 </g>
 <rect x="27" y="417" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="31.5" y="422.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">2</text>
@@ -237,10 +258,10 @@
 <text x="71" y="635.09" font-size="4.03" text-anchor="middle">HIGH ALT</text>
 <rect x="96.4" y="641.4" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
 <text x="105" y="639.5" font-size="4.03" text-anchor="middle">MASK MAN ON</text>
-<text x="117.9" y="645.71" font-size="4.03" text-anchor="middle">A</text>
-<text x="117.9" y="649.49" font-size="4.03" text-anchor="middle">U</text>
-<text x="117.9" y="653.28" font-size="4.03" text-anchor="middle">T</text>
-<text x="117.9" y="657.06" font-size="4.03" text-anchor="middle">O</text>
+<text x="123.9" y="645.71" font-size="4.03" text-anchor="middle">A</text>
+<text x="123.9" y="649.49" font-size="4.03" text-anchor="middle">U</text>
+<text x="123.9" y="653.28" font-size="4.03" text-anchor="middle">T</text>
+<text x="123.9" y="657.06" font-size="4.03" text-anchor="middle">O</text>
 <rect x="130.4" y="641.4" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
 <text x="139" y="639.5" font-size="4.03" text-anchor="middle">PASSENGER</text>
 <path d="M156,658 L156,640" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -268,6 +289,27 @@
 <text x="152" y="720.39" font-size="4.03" text-anchor="middle">SLOW</text>
 <path d="M159.07,726.93 L160.49,725.51" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="162.61" y="724.78" font-size="4.03" text-anchor="middle">FAST</text>
+</g>
+<rect x="54.5" y="639.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="80.5" y="639.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<rect x="62" y="641" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="67" y="659" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="61.8" y="639.67" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="88.5" y="639.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="114.5" y="639.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<rect x="96" y="641" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="101" y="659" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="95.8" y="639.67" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="157.5" y="679.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="183.5" y="679.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d2e3fc" opacity="0.6" stroke="#5f7f9c" stroke-width="0.3">
+<rect x="165" y="681" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="170" y="699" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="164.8" y="679.67" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
 </g>
 <rect x="27" y="589" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="31.5" y="594.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">3</text>
@@ -432,10 +474,10 @@
 <rect x="405.2" y="383.2" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
 <text x="413.8" y="375.09" font-size="4.03" text-anchor="middle">ELEC PUMP</text>
 <path d="M400.6,373.7 L400.6,371.5 L427.1,371.5 L427.1,373.7" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="427.5" y="385.71" font-size="4.03" text-anchor="middle">A</text>
-<text x="427.5" y="389.49" font-size="4.03" text-anchor="middle">U</text>
-<text x="427.5" y="393.28" font-size="4.03" text-anchor="middle">T</text>
-<text x="427.5" y="397.06" font-size="4.03" text-anchor="middle">O</text>
+<text x="432.3" y="385.71" font-size="4.03" text-anchor="middle">A</text>
+<text x="432.3" y="389.49" font-size="4.03" text-anchor="middle">U</text>
+<text x="432.3" y="393.28" font-size="4.03" text-anchor="middle">T</text>
+<text x="432.3" y="397.06" font-size="4.03" text-anchor="middle">O</text>
 <path d="M412.7,371.5 L412.7,358.1" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon points="412.7,354.9 411.1,358.55 412.7,358.1 414.3,358.55" fill="white"/>
 <path d="M412.7,354.9 L412.7,353.4" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -528,6 +570,41 @@
 <text x="488.7" y="445.89" font-size="4.03" text-anchor="middle">1</text>
 <rect x="508.4" y="450.5" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
 <text x="517" y="445.89" font-size="4.03" text-anchor="middle">2</text>
+</g>
+<rect x="305.8" y="303.9" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="331.8" y="303.9" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<rect x="313.3" y="305.3" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="318.3" y="323.3" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="313.1" y="303.98" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="396.2" y="289.2" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="422.2" y="289.2" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<rect x="403.7" y="290.6" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="408.7" y="308.6" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="403.5" y="289.27" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="485.2" y="303.9" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="511.2" y="303.9" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<rect x="492.7" y="305.3" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="497.7" y="323.3" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="492.5" y="303.98" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="348.6" y="385.1" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="374.6" y="385.1" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<rect x="356.1" y="386.5" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="361.1" y="404.5" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="355.9" y="385.18" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="397.3" y="381.4" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="423.3" y="381.4" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d2e3fc" opacity="0.6" stroke="#5f7f9c" stroke-width="0.3">
+<rect x="404.8" y="382.8" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="409.8" y="400.8" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="404.6" y="381.48" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
 </g>
 <line x1="468.5" y1="272" x2="468.5" y2="475" stroke="#d93025" stroke-width="0.6" stroke-dasharray="1.5 2"/>
 <rect x="237" y="273" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
@@ -659,6 +736,20 @@
 <path d="M510.7,553.3 L524.4,553.3" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="524.8" y="545.5" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
 <text x="533.4" y="541.39" font-size="4.03" text-anchor="middle">IDG 2</text>
+</g>
+<rect x="273.7" y="543.7" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="299.7" y="543.7" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<rect x="281.2" y="545.1" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="286.2" y="563.1" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="281" y="543.77" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="516.9" y="543.7" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="542.9" y="543.7" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<rect x="524.4" y="545.1" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="529.4" y="563.1" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="524.2" y="543.77" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
 </g>
 <line x1="339" y1="475" x2="339" y2="574" stroke="#d93025" stroke-width="0.6" stroke-dasharray="1.5 2"/>
 <rect x="237" y="476" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
@@ -819,6 +910,13 @@
 <path d="M468.96,660.97 L470.78,660.13" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="473.49" y="660.25" font-size="4.03" text-anchor="middle">OPEN</text>
 <rect x="493.2" y="656.6" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
+</g>
+<rect x="354.8" y="654.8" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="380.8" y="654.8" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d2e3fc" opacity="0.6" stroke="#5f7f9c" stroke-width="0.3">
+<rect x="362.3" y="656.2" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="367.3" y="674.2" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="362.1" y="654.88" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
 </g>
 <line x1="427.5" y1="574" x2="427.5" y2="686" stroke="#d93025" stroke-width="0.6" stroke-dasharray="1.5 2"/>
 <rect x="237" y="575" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
@@ -1034,6 +1132,13 @@
 <text x="550" y="799.39" font-size="4.03" text-anchor="start">ARM</text>
 <text x="550" y="806.89" font-size="4.03" text-anchor="start">OFF</text>
 </g>
+<rect x="525.5" y="705.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="551.5" y="705.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d2e3fc" opacity="0.6" stroke="#5f7f9c" stroke-width="0.3">
+<rect x="533" y="707" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="538" y="725" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="532.8" y="705.67" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
 <line x1="352.5" y1="686" x2="352.5" y2="816" stroke="#d93025" stroke-width="0.6" stroke-dasharray="1.5 2"/>
 <rect x="237" y="687" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="241.5" y="692.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">10</text>
@@ -1077,10 +1182,10 @@
 <circle cx="657" cy="671" r="6.05" fill="#e8eaed"/>
 <circle cx="747" cy="671" r="10" fill="#45494e"/>
 <circle cx="747" cy="671" r="6.05" fill="#e8eaed"/>
-<circle cx="643" cy="655" r="3.3" fill="#45494e"/>
-<circle cx="643" cy="655" r="1.7" fill="#e8eaed"/>
-<circle cx="761" cy="655" r="3.3" fill="#45494e"/>
-<circle cx="761" cy="655" r="1.7" fill="#e8eaed"/>
+<circle cx="643" cy="650" r="3.3" fill="#45494e"/>
+<circle cx="643" cy="650" r="1.7" fill="#e8eaed"/>
+<circle cx="761" cy="650" r="3.3" fill="#45494e"/>
+<circle cx="761" cy="650" r="1.7" fill="#e8eaed"/>
 <circle cx="643" cy="591" r="3.3" fill="#45494e"/>
 <circle cx="643" cy="591" r="1.7" fill="#e8eaed"/>
 <circle cx="761" cy="591" r="3.3" fill="#45494e"/>
@@ -1142,6 +1247,20 @@
 <text x="725.8" y="664.89" font-size="4.03" text-anchor="middle">AGENT1</text>
 <text x="725.8" y="679.89" font-size="4.03" text-anchor="middle">AGENT2</text>
 </g>
+<rect x="640.5" y="654.3" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="666.5" y="654.3" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<circle cx="657" cy="671" r="11.5" fill="inherit"/>
+<rect x="647.8" y="656.4" width="18.4" height="6.1" rx="0" fill="inherit"/>
+<rect x="647.8" y="654.38" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="730.5" y="654.3" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="756.5" y="654.3" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d93025" opacity="0.6" stroke="#8c1d18" stroke-width="0.3">
+<circle cx="747" cy="671" r="11.5" fill="inherit"/>
+<rect x="737.8" y="656.4" width="18.4" height="6.1" rx="0" fill="inherit"/>
+<rect x="737.8" y="654.38" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
 <rect x="607" y="490" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="611.5" y="495.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">13</text>
 <rect x="617" y="685" width="170" height="120" rx="3" fill="#5f6368" stroke="white" stroke-width="0.6"/>
@@ -1181,8 +1300,8 @@
 <rect x="744.4" y="698.4" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
 <text x="753" y="696.5" font-size="4.03" text-anchor="middle">CAB FANS</text>
 <path d="M632,723 L772,723" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="702" y="730.05" font-size="5.97" text-anchor="middle">ENG</text>
-<path d="M702,732 L702,756" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="703" y="730.05" font-size="5.97" text-anchor="middle">ENG</text>
+<path d="M703,732 L703,756" fill="none" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="642.4" y="736.4" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
 <text x="651" y="734.5" font-size="4.03" text-anchor="middle">1</text>
 <rect x="676.4" y="736.4" width="17.2" height="17.2" rx="0.6" fill="none" stroke="white" stroke-width="0.8"/>
@@ -1200,6 +1319,20 @@
 <text x="682.61" y="777.78" font-size="4.03" text-anchor="middle">FAST</text>
 <text x="719" y="768.05" font-size="5.97" text-anchor="middle">RAIN RPLNT</text>
 <circle cx="719" cy="787" r="8.6" fill="none" stroke="white" stroke-width="0.8"/>
+</g>
+<rect x="634.5" y="734.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="660.5" y="734.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d2e3fc" opacity="0.6" stroke="#5f7f9c" stroke-width="0.3">
+<rect x="642" y="736" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="647" y="754" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="641.8" y="734.67" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
+</g>
+<rect x="668.5" y="734.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<rect x="694.5" y="734.6" width="7" height="7.4" rx="1" fill="#2b2d30"/>
+<g fill="#d2e3fc" opacity="0.6" stroke="#5f7f9c" stroke-width="0.3">
+<rect x="676" y="736" width="18" height="18" rx="1" fill="inherit"/>
+<rect x="681" y="754" width="8" height="2" rx="0" fill="inherit"/>
+<rect x="675.8" y="734.67" width="18.4" height="4.05" rx="2.02" fill="inherit"/>
 </g>
 <rect x="607" y="686" width="9" height="8" rx="2" fill="white" stroke="#5f6368" stroke-width="0.5"/>
 <text x="611.5" y="691.8" font-size="5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" fill="#5f6368">14</text>

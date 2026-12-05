@@ -4,7 +4,7 @@ As in the MSFS overhead (msfs-overhead.png), top to bottom: VENTILATION; ENG,
 its MAN START pushbuttons on its left half and the right half empty past a
 line; and the first officer's WIPER and RAIN RPLNT side by side. On the side
 lanes' grid (see panel.overhead.side), with a little more room between the
-sections for the board's I/O map. The guarded pushbuttons are plain Korrys,
+sections for the board's I/O map. The guarded pushbuttons are Korrys under guards,
 and the round RAIN RPLNT pushbutton a PushButton.
 """
 
@@ -25,6 +25,7 @@ WIPER_ROW = WIPER_TOP - 26  # the selector's position labels take more room than
 
 eng = GRID[:2]
 MAN_START = (eng[0] + eng[1]) / 2, ENG_TOP - 7.3  # over the engines' numbers, between the ends of a bracket
+ENG_SEPARATOR = WIDTH / 2 + 1  # clear of ENG 2's guard
 WIPER = 45
 RAIN_RPLNT = GRID[2]
 
@@ -37,8 +38,8 @@ components: list[Component] = [
     KorrySwitch('CAB FANS', GRID[3], VENTILATION_TOP - KORRY, text='CAB FANS', legends=(None, 'OFF')),
     separator('VENTILATION LINE', ENG_TOP),
     # ENG MAN START: its name over the line between the pushbuttons and the empty right half
-    title('ENG TITLE', 'ENG', ENG_TOP),
-    Line('ENG SEPARATOR', (WIDTH / 2, ENG_TOP - 9), (WIDTH / 2, ENG_TOP - 33)),
+    title('ENG TITLE', 'ENG', ENG_TOP, x=ENG_SEPARATOR),
+    Line('ENG SEPARATOR', (ENG_SEPARATOR, ENG_TOP - 9), (ENG_SEPARATOR, ENG_TOP - 33)),
     *[
         KorrySwitch(f'ENG {n} MAN START', x, ENG_TOP - KORRY, text=str(n), legends=(None, 'ON'), guard='clear')
         for n, x in zip((1, 2), eng, strict=True)

@@ -30,6 +30,7 @@ from panel.commons.layout import (
 from panel.commons.panel import Panel, all_panels
 
 PANELS = all_panels()
+GUARD_CLEARANCE = 0.5  # mm, between a guard and a line: half the line's width, and some play
 TEXT_CLEARANCE = 0.7  # mm, between text and a line: half the line's width, and a gap the paint fills
 
 
@@ -79,6 +80,25 @@ def test_faceplate_cuts_miss_holes_and_labels(panel: Panel) -> None:
         assert not [box for box in keepouts if box.min_x < cut < box.max_x]
 
 
+def test_guards_stand_clear_of_the_other_markings(panel: Panel) -> None:
+    """Each guard's blocks and cover keep off the faceplate's other holes, markings and screws, and off its own
+    control's labels: its cover only sits on the control's outline. A line may start at the cover's edge, as from a
+    Korry's outline, but not pass under it, nor touch a block."""
+    components = panel.faceplate_components()
+    for component in components:
+        boxes = component.guard_boxes() if isinstance(component, PositionedComponent) else []
+        if not boxes:
+            continue
+        own = [box for box in component.keepouts() if box not in boxes][1:]  # but the outline
+        others = [box for other in components if other is not component for box in other.keepouts()]
+        lines = [line for other in components for line in other.segments()]
+        *blocks, cover = boxes
+        for box in boxes:
+            assert not [other for other in [*own, *others] if other.overlaps(box)], component.id
+        for box in [*(block.grow(GUARD_CLEARANCE) for block in blocks), cover.grow(-GUARD_CLEARANCE)]:
+            assert not [line for line in lines if _crosses(line, box)], component.id
+
+
 def test_text_stands_clear_of_the_other_markings(panel: Panel) -> None:
     """Each component's text keeps off the other components' holes, markings, text and screws, and their lines keep
     TEXT_CLEARANCE off it: painted over and sanded back, the markings only read with some plate between them. A label
@@ -87,7 +107,8 @@ def test_text_stands_clear_of_the_other_markings(panel: Panel) -> None:
     for component in components:
         if not isinstance(component, PositionedComponent):
             continue
-        texts = component.keepouts()
+        guard = component.guard_boxes()
+        texts = [box for box in component.keepouts() if box not in guard]
         texts = texts if isinstance(component, Label) else texts[1:]  # but its hole and outline
         others = [other for other in components if other is not component]
         boxes = [box for other in others if isinstance(other, PositionedComponent) for box in other.keepouts()]

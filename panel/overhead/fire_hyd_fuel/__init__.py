@@ -125,7 +125,7 @@ components: list[Component] = [
     Line('RAT MAN ON LINE', hyd(382, 66), hyd(422, 66)),
     *korry(hyd, 'BLUE ELEC PUMP', 425, 135, FAULT_OFF, 'ELEC PUMP', 86, guard='clear'),
     bracket(hyd, 'BLUE ELEC PUMP BRACKET', 389, 461, 80),
-    Label('BLUE ELEC PUMP AUTO', *hyd(462, 130), text='AUTO', direction='ttb'),
+    Label('BLUE ELEC PUMP AUTO', *hyd(475, 130), text='AUTO', direction='ttb'),  # past its guard's block
     *feed(hyd, 'BLUE', 422, 80, 31),
     *korry(hyd, 'PTU', 545, 100, FAULT_OFF, None, 0),
     Label('PTU AUTO', *hyd(584, 100), text='AUTO', direction='ttb'),

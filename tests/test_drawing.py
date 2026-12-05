@@ -7,6 +7,7 @@ from itertools import pairwise
 import pytest
 
 from panel.commons import (
+    GUARD_SCAD,
     PANELS_SCAD,
     Arc,
     Component,
@@ -17,11 +18,11 @@ from panel.commons import (
     RotarySelector,
     SevenSegmentDisplay,
 )
-from panel.commons.drawing import CAP, EM, TTB_PITCH, faceplate
+from panel.commons.drawing import BLOCK, CAP, COVERS, EM, TTB_PITCH, faceplate
 from panel.commons.kicad.models import scad_settings
 from panel.commons.panel import all_panels
 
-SETTINGS = scad_settings(PANELS_SCAD)
+SETTINGS = scad_settings(PANELS_SCAD, GUARD_SCAD)
 SVG = '{http://www.w3.org/2000/svg}'
 
 
@@ -74,6 +75,25 @@ def test_a_korry_is_drawn_to_panels_scads_sizes() -> None:
     assert text.text == 'WING'
     assert float(text.get('y', 0)) == pytest.approx(-(s['korry_width'] / 2 + s['outline_distance']))
     assert float(text.get('font-size', 0)) == pytest.approx(s['text_size'] * EM, abs=0.01)
+
+
+def test_a_guard_goes_over_its_control_and_its_korrys_right_label_past_its_block() -> None:
+    s = SETTINGS
+    svg = _draw([KorrySwitch('K', 0, 0, text_right='AUTO', guard='red')])
+    *_, cover = svg.iter(f'{SVG}g')
+    assert cover.get('fill') == COVERS['red'][0]
+    rects = list(svg.iter(f'{SVG}rect'))
+    blocks = [rect for rect in rects if rect.get('fill') == BLOCK]
+    assert sorted(float(block.get('x', 0)) for block in blocks) == pytest.approx(
+        [-s['guard_block_x'] - s['guard_block_width'], s['guard_block_x']]
+    )
+    assert len(list(cover)) == 3  # the lid on the outline, its tab and its barrel
+    (label,) = _texts(svg)
+    assert float(label.get('x', 0)) == pytest.approx(s['guard_block_x'] + s['guard_block_width'] + 1)
+    toggle = _draw([FlipSwitch('T', 0, 0, positions=3, guard='clear')])
+    *_, cover = toggle.iter(f'{SVG}g')
+    assert cover.get('fill') == COVERS['clear'][0]
+    assert [element.tag for element in cover] == [f'{SVG}circle', f'{SVG}rect', f'{SVG}rect']
 
 
 def test_text_is_aligned_as_openscad_aligns_it() -> None:
