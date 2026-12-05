@@ -8,7 +8,8 @@ edge. CABLE_SLACK is added for the plugs, which leave their headers straight, an
 
 Each ribbon is cut from 10-conductor ribbon, split to its header's width, with an IDC socket pressed on each end,
 pin 1 on the same side: each port mirrors its panel's pinout. Each power cable is two JST XH housings and three
-pre-crimped leads. `bom_rows` lists their parts for the BoM, one row each, as KiBot aggregates them.
+pre-crimped leads, or, longer than the longest lead, three 22 AWG wires cut to length like a ribbon, with a crimped
+contact on each end. `bom_rows` lists their parts for the BoM, one row each, as KiBot aggregates them.
 """
 
 from __future__ import annotations
@@ -44,6 +45,8 @@ XH_LEADS = {
     length: ('JST', f'ASXHSXH22K{length}', f'JST XH pre-crimped lead, 22 AWG, {length} mm')
     for length in (51, 102, 152, 203, 254, 305)
 }
+# A longer power cable's contacts, crimped onto 22 AWG wire
+XH_CONTACT = ('JST', 'SXH-001T-P0.6', 'JST XH crimp contact, 22 to 28 AWG')
 
 
 @dataclass(frozen=True)
@@ -53,13 +56,16 @@ class Run:
     port: int
     panel: str  # the panel's title
     cable: Cable
-    length: float  # mm: the ribbon's cut, or the power leads'
+    length: float  # mm: the ribbon's cut, the power leads', or a longer power cable's wires'
 
     @property
     def parts(self) -> list[tuple[str, str, str]]:
-        """What it is made of: the sockets, or the housings and leads (the ribbon is counted for all runs)."""
+        """What it is made of: the sockets, or the housings and leads, or their contacts for wires cut to length (the
+        ribbon is counted for all runs, the wire left out)."""
         if self.cable == POWER:
-            return [XH_HOUSING] * 2 + [XH_LEADS[int(self.length)]] * len(self.cable.pinout)
+            wires = len(self.cable.pinout)
+            lead = XH_LEADS.get(int(self.length))
+            return [XH_HOUSING] * 2 + ([lead] * wires if lead else [XH_CONTACT] * 2 * wires)
         return [IDC_SOCKETS[len(self.cable.pinout)]] * 2
 
 
@@ -87,12 +93,10 @@ def _carrier() -> Panel:
 
 
 def _length(path: float, cable: Cable) -> float:
-    """A cable's length for a `path` mm long: the ribbon cut to RIBBON_STEP, the power leads as sold."""
+    """A cable's length for a `path` mm long: the power leads as sold, else cut to RIBBON_STEP."""
     needed = path + CABLE_SLACK
-    if cable == POWER:
-        fitting = [length for length in XH_LEADS if length >= needed]
-        if not fitting:
-            raise ValueError(f'{needed:.0f} mm of power cable: longer than the longest lead, {max(XH_LEADS)} mm')
+    fitting = [length for length in XH_LEADS if length >= needed]
+    if cable == POWER and fitting:
         return float(min(fitting))
     return math.ceil(needed / RIBBON_STEP) * RIBBON_STEP
 
@@ -168,6 +172,8 @@ def bom_rows() -> list[dict[str, str]]:
                 row('XS', f'2x{positions // 2}', 'IDC_Socket', item)
             elif item == XH_HOUSING:
                 row('XH', '1x3', 'XH_Housing', item)
+            elif item == XH_CONTACT:
+                row('XC', 'crimp', 'XH_Contact', item)
             else:
                 row('WL', f'{int(run.length)} mm', 'XH_Lead', item)
     for _ in range(ribbon_feet()):
@@ -196,7 +202,8 @@ def cable_table() -> list[str]:
         'jack is at the top. The lengths are estimated from where the connectors sit, with '
         f'{CABLE_SLACK:g} mm to spare. Each ribbon is cut from 10-conductor ribbon and split to its header, an IDC '
         'socket pressed on each end, pin 1 on the same side; each power cable is two JST XH housings and three '
-        'pre-crimped leads.',
+        f'pre-crimped leads, or, longer than the longest lead ({max(XH_LEADS)} mm), three 22 AWG wires with a '
+        'contact crimped on each end.',
         '',
         '| Port | Panel | Cable | Header | Length |',
         '| ---: | --- | --- | --- | ---: |',

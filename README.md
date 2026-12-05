@@ -48,7 +48,7 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 - for each Korry, its three printed parts, and its legend printed on transparency film, glued in the button's face: `panel/overhead/legends.svg` has every Korry's on one A4 sheet, with cut marks, and says which switch takes each (the switch and its 3 mm LEDs are on the board's BoM as one part, with the LEDs' colours as the A320's lights: the board marks each beside its LED);
 - for the controller, four 30 mm M3 standoffs and eight M3 screws, to fix it behind the AIR COND board, and a 12 V supply with a barrel plug.
 
-The cables from the controller to the panels are in the BoM: ribbons to press, and power cables to assemble from pre-crimped leads. The controller's `pcb/pin-map.md` lists each, with its length.
+The cables from the controller to the panels are in the BoM: ribbons to press, and power cables to assemble from pre-crimped leads, or to crimp from wire where they are longer than the longest lead. The controller's `pcb/pin-map.md` lists each, with its length.
 
 ## Building
 

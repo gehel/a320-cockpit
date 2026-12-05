@@ -243,12 +243,13 @@ def test_a_panel_carries_the_controller_on_holes_matching_its_own() -> None:
 
 
 def test_every_cable_reaches_from_its_panel_to_its_port() -> None:
-    """Each port's cables, long enough to pass the standoffs: the ribbons cut to 10 mm, the power leads as sold."""
+    """Each port's cables, long enough to pass the standoffs: the ribbons cut to 10 mm, the power leads as sold, or
+    their wires cut to 10 mm past the longest."""
     ports_cables = {(port.number, cable) for port in ports() for cable in port.cables}
     assert {(run.port, run.cable) for run in runs()} == ports_cables
     for run in runs():
         assert run.length > STANDOFF
-        if run.cable == POWER:
+        if run.cable == POWER and run.length <= max(XH_LEADS):
             assert run.length in XH_LEADS
         else:
             assert run.length % 10 == 0

@@ -55,7 +55,7 @@ Free pins, for inputs MobiFlight reads directly (encoders): D13, D17, D18, D19, 
 
 ## Cables
 
-The controller sits behind the AIR COND panel's board, on four 30 mm M3 standoffs into its holes: its parts to the rear, flipped top to bottom, so that its 12 V jack is at the top. The lengths are estimated from where the connectors sit, with 50 mm to spare. Each ribbon is cut from 10-conductor ribbon and split to its header, an IDC socket pressed on each end, pin 1 on the same side; each power cable is two JST XH housings and three pre-crimped leads.
+The controller sits behind the AIR COND panel's board, on four 30 mm M3 standoffs into its holes: its parts to the rear, flipped top to bottom, so that its 12 V jack is at the top. The lengths are estimated from where the connectors sit, with 50 mm to spare. Each ribbon is cut from 10-conductor ribbon and split to its header, an IDC socket pressed on each end, pin 1 on the same side; each power cable is two JST XH housings and three pre-crimped leads, or, longer than the longest lead (305 mm), three 22 AWG wires with a contact crimped on each end.
 
 | Port | Panel | Cable | Header | Length |
 | ---: | --- | --- | --- | ---: |
