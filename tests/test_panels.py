@@ -8,9 +8,9 @@ from pathlib import Path
 import pytest
 from schematic_nets import read_nets
 
-from panel.commons import PANELS_SCAD, scad
+from panel.commons import PANELS_SCAD, Label, PositionedComponent, scad
 from panel.commons.electronics import DIGIT, cable_blocks, io_map
-from panel.commons.geometry import Box, segment_distance
+from panel.commons.geometry import Box, Point, segment_distance
 from panel.commons.kicad.board import write_board
 from panel.commons.kicad.footprints import Footprints
 from panel.commons.kicad.schematic import write_schematic
@@ -30,6 +30,7 @@ from panel.commons.layout import (
 from panel.commons.panel import Panel, all_panels
 
 PANELS = all_panels()
+TEXT_CLEARANCE = 0.7  # mm, between text and a line: half the line's width, and a gap the paint fills
 
 
 @pytest.fixture(params=PANELS, ids=[p.module for p in PANELS])
@@ -76,6 +77,31 @@ def test_faceplate_cuts_miss_holes_and_labels(panel: Panel) -> None:
     keepouts = [box for component in panel.components for box in component.keepouts()]
     for cut in panel.layout().cuts:
         assert not [box for box in keepouts if box.min_x < cut < box.max_x]
+
+
+def test_text_stands_clear_of_the_other_markings(panel: Panel) -> None:
+    """Each component's text keeps off the other components' holes, markings, text and screws, and their lines keep
+    TEXT_CLEARANCE off it: painted over and sanded back, the markings only read with some plate between them. A label
+    may sit inside a box: only the box's lines count."""
+    components = panel.faceplate_components()
+    for component in components:
+        if not isinstance(component, PositionedComponent):
+            continue
+        texts = component.keepouts()
+        texts = texts if isinstance(component, Label) else texts[1:]  # but its hole and outline
+        others = [other for other in components if other is not component]
+        boxes = [box for other in others if isinstance(other, PositionedComponent) for box in other.keepouts()]
+        lines = [line for other in others for line in other.segments()]
+        for words in texts:
+            assert not [box for box in boxes if box.overlaps(words)], component.id
+            assert not [line for line in lines if _crosses(line, words.grow(TEXT_CLEARANCE))], component.id
+
+
+def _crosses(line: tuple[Point, Point], box: Box) -> bool:
+    """Whether a line passes through a box: some of the points along it are inside."""
+    (x0, y0), (x1, y1) = line
+    steps = max(1, math.ceil(math.dist(line[0], line[1]) / 0.1))
+    return any(box.distance(x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps) == 0 for i in range(steps + 1))
 
 
 def test_each_faceplate_piece_is_screwed_to_the_board(panel: Panel) -> None:

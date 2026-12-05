@@ -58,20 +58,20 @@ def korry(
     """A Korry switch, and its label at `ly` in the picture."""
     parts: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends, momentary=momentary, guard=guard)]
     if label:
-        parts.append(Label(f'{id} LABEL', *at(px, ly), text=label, size=2.5))
+        parts.append(Label(f'{id} LABEL', *at(px, ly), text=label))
     return parts
 
 
 def test(id: str, px: float, py: float, ly: float) -> list[Component]:
     """A FIRE TEST pushbutton, small and round, and its label at `ly` in the picture."""
-    return [PushButton(id, *fire(px, py), small=True), Label(f'{id} LABEL', *fire(px, ly), text='TEST', size=2.5)]
+    return [PushButton(id, *fire(px, py), small=True), Label(f'{id} LABEL', *fire(px, ly), text='TEST')]
 
 
 def box(at: Callable[[float, float], Point], id: str, px: float, py: float, width: float, height: float = 20):
     left, right, top, bottom = px - width / 2, px + width / 2, py - height / 2, py + height / 2
     return [
         Polyline(f'{id} BOX', [at(left, bottom), at(right, bottom), at(right, top), at(left, top)], closed=True),
-        Label(f'{id} BOX LABEL', *at(px, py), text=id, size=2.5),
+        Label(f'{id} BOX LABEL', *at(px, py), text=id),
     ]
 
 
@@ -96,40 +96,40 @@ components: list[Component] = [
     *side_names('FIRE', fire(20, 95), fire(815, 95)),
     Line('ENG 1 SEPARATOR', fire(334, 15), fire(334, 170)),
     Line('ENG 2 SEPARATOR', fire(507, 15), fire(507, 170)),
-    Label('ENG 1', *fire(177, 42), text='ENG 1', size=4),
+    Label('ENG 1', *fire(177, 42), text='ENG 1', size=5.8),
     *korry(fire, 'ENG 1 AGENT 1', 62, 78, AGENT, 'AGENT 1', 37, momentary=True),
     *korry(fire, 'ENG 1 FIRE', 177, 115, ('FIRE', None), None, 0, guard='red'),
     *korry(fire, 'ENG 1 AGENT 2', 293, 78, AGENT, 'AGENT 2', 37, momentary=True),
     *test('ENG 1 TEST', 62, 143, 112),
-    Label('APU', *fire(422, 18), text='APU', size=4),
+    Label('APU', *fire(422, 18), text='APU', size=5.8),
     *korry(fire, 'APU FIRE', 422, 75, ('FIRE', None), None, 0, guard='red'),
     *korry(fire, 'APU AGENT', 370, 154, AGENT, None, 0, momentary=True),
-    Label('APU AGENT LABEL', *fire(428, 168), text='AGENT', size=2.5),
+    Label('APU AGENT LABEL', *fire(428, 168), text='AGENT'),
     *test('APU TEST', 483, 154, 123),
-    Label('ENG 2', *fire(663, 42), text='ENG 2', size=4),
+    Label('ENG 2', *fire(663, 42), text='ENG 2', size=5.8),
     *korry(fire, 'ENG 2 AGENT 1', 542, 78, AGENT, 'AGENT 1', 37, momentary=True),
     *korry(fire, 'ENG 2 FIRE', 663, 115, ('FIRE', None), None, 0, guard='red'),
     *korry(fire, 'ENG 2 AGENT 2', 775, 78, AGENT, 'AGENT 2', 37, momentary=True),
     *test('ENG 2 TEST', 775, 143, 112),
     # HYD
     *side_names('HYD', hyd(22, 115), hyd(814, 115)),
-    *box(hyd, 'GREEN', 173, 21, 50, 19),
-    *box(hyd, 'BLUE', 422, 21, 50, 19),
-    *box(hyd, 'YELLOW', 665, 21, 50, 19),
+    *box(hyd, 'GREEN', 173, 21, 58, 19),
+    *box(hyd, 'BLUE', 422, 21, 58, 19),
+    *box(hyd, 'YELLOW', 665, 21, 58, 19),
     *korry(hyd, 'ENG 1 PUMP', 172, 135, FAULT_OFF, 'ENG 1 PUMP', 97),
-    bracket(hyd, 'ENG 1 PUMP BRACKET', 138, 208, 90),
+    bracket(hyd, 'ENG 1 PUMP BRACKET', 133, 211, 90),
     *feed(hyd, 'GREEN', 173, 90, 31),
     *korry(hyd, 'RAT MAN ON', 293, 145, PLAIN, 'RAT MAN ON', 67, momentary=True, guard='red'),
     Polyline('RAT MAN ON BRACKET', [hyd(338, 57), hyd(343, 57), hyd(343, 75), hyd(338, 75)]),
     Arrow('RAT MAN ON ARROW', hyd(343, 66), hyd(382, 66)),
     Line('RAT MAN ON LINE', hyd(382, 66), hyd(422, 66)),
     *korry(hyd, 'BLUE ELEC PUMP', 425, 135, FAULT_OFF, 'ELEC PUMP', 86, guard='clear'),
-    bracket(hyd, 'BLUE ELEC PUMP BRACKET', 388, 455, 80),
-    Label('BLUE ELEC PUMP AUTO', *hyd(462, 130), text='AUTO', size=2, direction='ttb'),
+    bracket(hyd, 'BLUE ELEC PUMP BRACKET', 389, 461, 80),
+    Label('BLUE ELEC PUMP AUTO', *hyd(462, 130), text='AUTO', direction='ttb'),
     *feed(hyd, 'BLUE', 422, 80, 31),
     *korry(hyd, 'PTU', 545, 100, FAULT_OFF, None, 0),
-    Label('PTU AUTO', *hyd(584, 100), text='AUTO', size=2, direction='ttb'),
-    Label('PTU LABEL', *hyd(542, 49), text='PTU', size=2.5),
+    Label('PTU AUTO', *hyd(584, 100), text='AUTO', direction='ttb'),
+    Label('PTU LABEL', *hyd(542, 49), text='PTU'),
     Polyline('PTU BRACKET LEFT', [hyd(531, 40), hyd(527, 40), hyd(527, 58), hyd(531, 58)]),
     Polyline('PTU BRACKET RIGHT', [hyd(553, 40), hyd(557, 40), hyd(557, 58), hyd(553, 58)]),
     Arrow('PTU TO BLUE', hyd(527, 49), hyd(480, 49)),
@@ -140,11 +140,11 @@ components: list[Component] = [
     Arrow('PTU TO YELLOW', hyd(557, 49), hyd(612, 49)),
     Line('PTU TO YELLOW LINE', hyd(612, 49), hyd(665, 49)),
     *korry(hyd, 'ENG 2 PUMP', 667, 140, FAULT_OFF, 'ENG 2 PUMP', 97),
-    bracket(hyd, 'ENG 2 PUMP BRACKET', 633, 700, 90),
+    bracket(hyd, 'ENG 2 PUMP BRACKET', 628, 706, 90),
     *feed(hyd, 'YELLOW', 665, 90, 31),
     # Its ON light is white in msfs-overhead-lights.png
     *korry(hyd, 'YELLOW ELEC PUMP', 755, 120, ('FAULT', ('ON', WHITE)), 'ELEC PUMP', 88),
-    bracket(hyd, 'YELLOW ELEC PUMP BRACKET', 718, 785, 81),
+    bracket(hyd, 'YELLOW ELEC PUMP BRACKET', 719, 791, 81),
     Line('YELLOW ELEC PUMP LINE', hyd(750, 81), hyd(750, 59)),
     Arrow('YELLOW ELEC PUMP ARROW', hyd(750, 59), hyd(703, 59)),
     Line('YELLOW ELEC PUMP END', hyd(703, 59), hyd(665, 59)),
@@ -160,14 +160,14 @@ components: list[Component] = [
     *feed(fuel, 'APU', 350, 52, 33),
     *feed(fuel, 'ENG 2', 694, 82, 33),
     bracket(fuel, 'L TK PUMPS BRACKET', 102, 252, 82, 25),
-    Label('L TK PUMPS', *fuel(176, 91), text='L TK PUMPS', size=2.5),
+    Label('L TK PUMPS', *fuel(176, 91), text='L TK PUMPS'),
     *korry(fuel, 'L TK PUMP 1', 136, 145, FAULT_OFF, '1', 104),
     *korry(fuel, 'L TK PUMP 2', 216, 145, FAULT_OFF, '2', 104),
     Polyline('CTR TK BRACKET LEFT', [fuel(303, 117), fuel(303, 87), fuel(332, 87)]),
     Line('CTR TK BRACKET', fuel(383, 87), fuel(500, 87)),
     Polyline('CTR TK BRACKET RIGHT', [fuel(563, 87), fuel(572, 87), fuel(572, 117)]),
-    Label('CTR TK L', *fuel(357, 87), text='CTR TK', size=2.5),
-    Label('CTR TK R', *fuel(531, 87), text='CTR TK', size=2.5),
+    Label('CTR TK L', *fuel(357, 87), text='CTR TK'),
+    Label('CTR TK R', *fuel(531, 87), text='CTR TK'),
     Arrow('CTR TK TO L TK', fuel(303, 99), fuel(270, 99)),
     Line('CTR TK TO L TK LINE', fuel(270, 99), fuel(252, 99)),
     Arrow('CTR TK TO R TK', fuel(572, 99), fuel(600, 99)),
@@ -176,7 +176,7 @@ components: list[Component] = [
     *korry(fuel, 'MODE SEL', 441, 145, ('FAULT', 'MAN'), 'MODE SEL', 104),
     *korry(fuel, 'CTR TK R XFR', 526, 145, FAULT_OFF, 'R XFR', 104),
     bracket(fuel, 'R TK PUMPS BRACKET', 618, 768, 82, 25),
-    Label('R TK PUMPS', *fuel(696, 91), text='R TK PUMPS', size=2.5),
+    Label('R TK PUMPS', *fuel(696, 91), text='R TK PUMPS'),
     *korry(fuel, 'R TK PUMP 1', 654, 145, FAULT_OFF, '1', 104),
     *korry(fuel, 'R TK PUMP 2', 734, 145, FAULT_OFF, '2', 104),
 ]

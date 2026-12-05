@@ -5,9 +5,17 @@ backplate_thickness=3;
 // From the board's front to the faceplate's back, the standoffs' length: set by the toggle
 // switches (MobiFlight's 12 mm panel-mount toggle). Every part on the board's front fits under it.
 board_gap=12;
-outline_height=.4;
-outline_width=.4;
+// The markings, raised on the plate's face. The faceplate is printed in clear PLA or PETG, painted grey, and its
+// markings sanded back to the clear plastic, for the backlight to shine through: as wide, tall and bold as on a
+// bought lights panel that came out readable that way. Lines are outline_width wide, outline_height tall. A control's
+// labels are text_size high (capitals 2.8 mm, strokes about 0.55 mm), their baselines text_pitch apart when two are
+// stacked; larger labels and names take their own size.
+outline_height=.8;
+outline_width=.8;
 outline_distance=3;
+font="Liberation Sans:style=Bold";
+text_size=2.9;
+text_pitch=4.4;
 
 korry_heigth=15;
 korry_width=15;
@@ -78,9 +86,9 @@ module korry_outline(text="", text_right="", text_right_direction="ltr") {
     linear_extrude(outline_height)
     union() {
         translate([0, korry_width/2+outline_distance])
-            text(text, size=2, halign="center");
+            text(text, size=text_size, font=font, halign="center");
         translate([korry_width/2+outline_distance+1, 0])
-            text(text_right, size=2, halign="left", valign="center", direction=text_right_direction);
+            text(text_right, size=text_size, font=font, halign="left", valign="center", direction=text_right_direction);
         rounded_square_perimeter(x=korry_width+outline_distance, y=korry_heigth+outline_distance, r=1, w=outline_width);
     }
 }
@@ -101,20 +109,20 @@ module switch_outline(text_top_1="", text_top_2="", text_right_up="", text_right
             circle(d=switch_dia_big+outline_distance);
             circle(d=switch_dia_big+outline_distance-2*outline_width);
         }
-        translate([0, switch_dia_big/2+outline_distance+3])
-            text(text_top_1, size=2, halign="center");
+        translate([0, switch_dia_big/2+outline_distance+text_pitch])
+            text(text_top_1, size=text_size, font=font, halign="center");
         translate([0, switch_dia_big/2+outline_distance])
-            text(text_top_2, size=2, halign="center");
+            text(text_top_2, size=text_size, font=font, halign="center");
         
-        translate([switch_dia_big/2+outline_distance, switch_dia_big/2+outline_distance-5])
-            text(text_right_up, size=2, halign="left", valign="center", direction=text_right_direction);
+        translate([switch_dia_big/2+outline_distance, switch_dia_big/2+outline_distance-5.5])
+            text(text_right_up, size=text_size, font=font, halign="left", valign="center", direction=text_right_direction);
         translate([switch_dia_big/2+outline_distance, 0])
-            text(text_right, size=2, halign="left", valign="center", direction=text_right_direction);
-        translate([switch_dia_big/2+outline_distance, -(switch_dia_big/2+outline_distance-5)])
-            text(text_right_down, size=2, halign="left", valign="center", direction=text_right_direction);
+            text(text_right, size=text_size, font=font, halign="left", valign="center", direction=text_right_direction);
+        translate([switch_dia_big/2+outline_distance, -(switch_dia_big/2+outline_distance-5.5)])
+            text(text_right_down, size=text_size, font=font, halign="left", valign="center", direction=text_right_direction);
         
         translate([0, -switch_dia_big/2-outline_distance])
-            text(text_bottom, size=2, halign="center", valign="top");
+            text(text_bottom, size=text_size, font=font, halign="center", valign="top");
     }
 }
 
@@ -133,7 +141,7 @@ module pushbutton_outline(text="", ring=pushbutton_ring) {
     linear_extrude(outline_height)
     union() {
         translate([0, ring/2+2])
-            text(text, size=2, halign="center");
+            text(text, size=text_size, font=font, halign="center");
         difference() {
             circle(d=ring);
             circle(d=ring-2*outline_width);
@@ -152,15 +160,15 @@ module pot_outline(text_top_1="", text_top_2="", text_bottom_left="", text_botto
     up(backplate_thickness)
     linear_extrude(outline_height)
     union() {
-        translate([0, pot_dia_big/2+outline_distance+3])
-            text(text_top_1, size=2, halign="center");
+        translate([0, pot_dia_big/2+outline_distance+text_pitch])
+            text(text_top_1, size=text_size, font=font, halign="center");
         translate([0, pot_dia_big/2+outline_distance])
-            text(text_top_2, size=2, halign="center");
+            text(text_top_2, size=text_size, font=font, halign="center");
 
         translate([-pot_dia_big/2-outline_distance, -pot_dia_big/2-outline_distance])
-            text(text_bottom_left, size=2, halign="center");
+            text(text_bottom_left, size=text_size, font=font, halign="center");
         translate([pot_dia_big/2+outline_distance, -pot_dia_big/2-outline_distance])
-            text(text_bottom_right, size=2, halign="center");
+            text(text_bottom_right, size=text_size, font=font, halign="center");
         
         path = arc(r=pot_dia_big/2+outline_distance, angle=240, start=-30);
 stroke(path, width=outline_width, endcap1="arrow2", endcap2="butt");
@@ -185,13 +193,13 @@ module selector_outline(text_top_1="", positions=[], span=selector_span) {
     linear_extrude(outline_height)
     union() {
         translate([0, r+8])
-            text(text_top_1, size=2, halign="center");
+            text(text_top_1, size=text_size, font=font, halign="center");
         if (n > 0) for (i = [0:n-1]) {
             a = n == 1 ? 90 : 90 + span/2 - i*span/(n-1);
             rotate(a) translate([r-1, -outline_width/2])
                 square([2, outline_width]);
             translate([(r+4)*cos(a), (r+4)*sin(a)])
-                text(positions[i], size=2, halign="center", valign="center");
+                text(positions[i], size=text_size, font=font, halign="center", valign="center");
         }
     }
 }
@@ -215,9 +223,9 @@ module display_outline(digits=3, text="", unit="") {
     union() {
         rounded_square_perimeter(x=w+outline_distance, y=display_height+outline_distance, r=1, w=outline_width);
         translate([0, display_height/2+outline_distance])
-            text(text, size=2, halign="center");
+            text(text, size=text_size, font=font, halign="center");
         translate([w/2+outline_distance/2+1, display_height/2-2])
-            text(unit, size=2, halign="left");
+            text(unit, size=text_size, font=font, halign="left");
     }
 }
 
@@ -263,7 +271,7 @@ module polyline(points, closed=false) {
 }
 
 // A line with an arrowhead at `to`, `head` times the line width wide and long
-module arrow(from, to, head=8) {
+module arrow(from, to, head=4) {
     up(backplate_thickness)
     color("white")
     linear_extrude(outline_height)
@@ -278,9 +286,9 @@ module arc_line(center, r, start=0, angle=360) {
     stroke(arc(r=r, cp=center, start=start, angle=angle), width=outline_width, closed=angle == 360);
 }
 
-module label(text, size=2, halign="center", valign="center", direction="ltr") {
+module label(text, size=text_size, halign="center", valign="center", direction="ltr") {
         color("white")
         up(backplate_thickness)
         linear_extrude(outline_height)
-        text(text, size=size, halign=halign, valign=valign, direction=direction);
+        text(text, size=size, font=font, halign=halign, valign=valign, direction=direction);
 }

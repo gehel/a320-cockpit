@@ -61,15 +61,15 @@ The controller sits behind the AIR COND panel's board, on four 30 mm M3 standoff
 | ---: | --- | --- | --- | ---: |
 | 1 | A320 overhead FIRE, HYD and FUEL panel | Inputs | 2x3 IDC | 340 mm |
 | 1 | A320 overhead FIRE, HYD and FUEL panel | Outputs | 2x4 IDC | 360 mm |
-| 1 | A320 overhead FIRE, HYD and FUEL panel | Power | 1x3 JST XH | 305 mm |
+| 1 | A320 overhead FIRE, HYD and FUEL panel | Power | 1x3 JST XH | 350 mm |
 | 2 | A320 overhead ELEC panel | Inputs | 2x4 IDC | 270 mm |
 | 2 | A320 overhead ELEC panel | Outputs | 2x4 IDC | 300 mm |
 | 2 | A320 overhead ELEC panel | Power | 1x3 JST XH | 254 mm |
 | 3 | A320 overhead AIR COND panel | Inputs | 2x3 IDC | 150 mm |
 | 3 | A320 overhead AIR COND panel | Outputs | 2x5 IDC | 170 mm |
 | 3 | A320 overhead AIR COND panel | Power | 1x3 JST XH | 203 mm |
-| 4 | A320 overhead lights panel | Inputs | 2x4 IDC | 200 mm |
-| 4 | A320 overhead lights panel | Outputs | 2x5 IDC | 280 mm |
-| 4 | A320 overhead lights panel | Power | 1x3 JST XH | 203 mm |
+| 4 | A320 overhead lights panel | Inputs | 2x4 IDC | 160 mm |
+| 4 | A320 overhead lights panel | Outputs | 2x5 IDC | 180 mm |
+| 4 | A320 overhead lights panel | Power | 1x3 JST XH | 254 mm |
 
 Ribbon: 7 ft of 10-conductor ribbon, for all of them.

@@ -28,10 +28,13 @@ panel_y = 112
 
 FAULT_OFF = ('FAULT', 'OFF')
 
-# Synoptic levels: the mixer line under the temperature knobs, the bleed duct, the brackets over the bottom labels
+# Synoptic levels: the mixer line under the temperature knobs, the bleed duct, the brackets over the bottom labels,
+# their ends turned down BRACKET_END, and the labels' centers, under the brackets' ends
 MIXER = 61.7
 DUCT = 46.9
 BRACKET = 38.1
+BRACKET_END = 1.5
+LABELS = 33.6
 # Columns
 PACK_1 = 64.9
 RAM_AIR = 114.3
@@ -46,7 +49,7 @@ def zone(id: str, x: float) -> list[Component]:
     return [
         Potentiometer(id, x, 81.3, text_bottom_left='COLD', text_bottom_right='HOT'),
         box(f'{id} BOX', x, 104.1, 26, 7.6),
-        Label(f'{id} TITLE', x, 104.1, text=id, size=2.5),
+        Label(f'{id} TITLE', x, 104.1, text=id),
         Line(f'{id} INDEX', (x, 100.3), (x, 93)),
         Line(f'{id} OUTLET', (x, 72), (x, MIXER)),
     ]
@@ -60,14 +63,16 @@ def box(id: str, x: float, y: float, width: float, height: float) -> Polyline:
 
 def bracket(id: str, left: float, right: float) -> Polyline:
     """The bracket over a bottom row label, its ends turned down."""
-    return Polyline(id, [(left, BRACKET - 1.9), (left, BRACKET), (right, BRACKET), (right, BRACKET - 1.9)])
+    return Polyline(
+        id, [(left, BRACKET - BRACKET_END), (left, BRACKET), (right, BRACKET), (right, BRACKET - BRACKET_END)]
+    )
 
 
 def bleed(id: str, x: float, left: float, right: float, label: str) -> list[Component]:
     """A bleed source under the duct: its labeled bracket and an arrow up into the duct."""
     return [
         bracket(f'{id} BRACKET', left, right),
-        Label(f'{id} LABEL', x, 35.3, text=label, size=2.5),
+        Label(f'{id} LABEL', x, LABELS, text=label),
         Arrow(f'{id} ARROW', (x, BRACKET), (x, 42.8)),
         Line(f'{id} INLET', (x, 42.8), (x, DUCT)),
     ]
@@ -77,7 +82,7 @@ def start(id: str, x: float) -> list[Component]:
     """Air to an engine start: an arrow down from the duct."""
     return [
         Arrow(f'{id} ARROW', (x, DUCT), (x, 41.6)),
-        Label(f'{id} LABEL', x, 36.9, text='START', size=2.5),
+        Label(f'{id} LABEL', x, 36.9, text='START'),
     ]
 
 
@@ -88,21 +93,21 @@ components: list[Component] = [
     *zone('COCKPIT', 108.6),
     *zone('FWD CABIN', 155.9),
     *zone('AFT CABIN', X_BLEED),
-    Label('HOT AIR LABEL', 270.3, 98.3, text='HOT AIR', size=2.5),
+    Label('HOT AIR LABEL', 270.3, 98.3, text='HOT AIR'),
     KorrySwitch('HOT AIR', 270.3, 79.4, legends=FAULT_OFF),
     # Packs
-    Label('PACK 1 LABEL', 32.1, 63.1, text='PACK 1', size=2.5),
+    Label('PACK 1 LABEL', 32.1, 63.1, text='PACK 1'),
     KorrySwitch('PACK 1', 32.1, 50.3, legends=FAULT_OFF),
-    Label('PACK 2 LABEL', 280.5, 63.1, text='PACK 2', size=2.5),
+    Label('PACK 2 LABEL', 280.5, 63.1, text='PACK 2'),
     KorrySwitch('PACK 2', 280.5, 51, legends=FAULT_OFF),
     # Synoptic: mixer line, packs, bleed duct
     Line('MIXER', (PACK_1, MIXER), (PACK_2, MIXER)),
     box('PACK 1 BOX', PACK_1, 53.3, 23.3, 7.6),
-    Label('PACK 1 TITLE', PACK_1, 53.3, text='PACK 1', size=2.5),
+    Label('PACK 1 TITLE', PACK_1, 53.3, text='PACK 1'),
     Line('PACK 1 OUTLET', (PACK_1, MIXER), (PACK_1, 57.1)),
     Line('PACK 1 INLET', (PACK_1, 49.5), (PACK_1, DUCT)),
     box('PACK 2 BOX', PACK_2, 53.3, 23.3, 7.6),
-    Label('PACK 2 TITLE', PACK_2, 53.3, text='PACK 2', size=2.5),
+    Label('PACK 2 TITLE', PACK_2, 53.3, text='PACK 2'),
     Line('PACK 2 OUTLET', (PACK_2, MIXER), (PACK_2, 57.1)),
     Line('PACK 2 INLET', (PACK_2, 49.5), (PACK_2, DUCT)),
     Line('DUCT LEFT', (PACK_1, DUCT), (RAM_AIR - 5.3, DUCT)),
@@ -110,10 +115,10 @@ components: list[Component] = [
     Line('DUCT CENTER', (RAM_AIR + 5.3, DUCT), (X_BLEED - 4.8, DUCT)),
     Arc('X BLEED VALVE', (X_BLEED, DUCT), 4.8),
     Line('DUCT RIGHT', (X_BLEED + 4.8, DUCT), (PACK_2, DUCT)),
-    Label('X BLEED TITLE', X_BLEED, 54.8, text='X BLEED', size=2.5),
+    Label('X BLEED TITLE', X_BLEED, 54.8, text='X BLEED'),
     # Ram air, under the duct and into the mixer line
     bracket('RAM AIR BRACKET', 102.3, 126.3),
-    Label('RAM AIR LABEL', RAM_AIR, 35.3, text='RAM AIR', size=2.5),
+    Label('RAM AIR LABEL', RAM_AIR, LABELS, text='RAM AIR'),
     Arrow('RAM AIR ARROW', (RAM_AIR, BRACKET + 4.1), (RAM_AIR, 56.7)),
     Line('RAM AIR OUTLET', (RAM_AIR, 56.7), (RAM_AIR, MIXER)),
     Line('RAM AIR INLET', (RAM_AIR, BRACKET), (RAM_AIR, BRACKET + 4.1)),

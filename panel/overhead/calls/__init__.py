@@ -11,7 +11,7 @@ light a KorryLight.
 from panel.commons import WHITE, Component, KorryLight, KorrySwitch, Label, Line, PushButton, RotarySelector
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
-from panel.overhead.side import GRID, KORRY, ROW, WIDTH, columns, separator, title
+from panel.overhead.side import GRID, KORRY, ROW, UPPER_LABEL, WIDTH, columns, separator, title
 
 panel_x = WIDTH
 panel_y = 164
@@ -39,7 +39,7 @@ components: list[Component] = [
     # OXYGEN, its name over PASSENGER
     title('OXYGEN TITLE', 'OXYGEN', OXYGEN_TOP, x=GRID[2]),
     KorrySwitch('HIGH ALT LANDING', GRID[0], OXYGEN_TOP - KORRY, text='LANDING', legends=(None, 'ON'), guard='red'),
-    Label('HIGH ALT LANDING LABEL', GRID[0], OXYGEN_TOP - KORRY + 14.5, text='HIGH ALT'),
+    Label('HIGH ALT LANDING LABEL', GRID[0], OXYGEN_TOP - KORRY + UPPER_LABEL, text='HIGH ALT'),
     KorrySwitch(
         'MASK MAN ON',
         GRID[1],

@@ -24,7 +24,7 @@ WIPER_TOP = ENG_TOP - SECTION
 WIPER_ROW = WIPER_TOP - 26  # the selector's position labels take more room than a Korry's
 
 eng = GRID[:2]
-MAN_START = (eng[0] + eng[1]) / 2, ENG_TOP - 8  # over the engines' numbers, between the ends of a bracket
+MAN_START = (eng[0] + eng[1]) / 2, ENG_TOP - 7.3  # over the engines' numbers, between the ends of a bracket
 WIPER = 45
 RAIN_RPLNT = GRID[2]
 
@@ -46,11 +46,11 @@ components: list[Component] = [
     Label('MAN START', *MAN_START, text='MAN START'),
     Polyline(
         'MAN START 1',
-        [(eng[0] - 10, MAN_START[1] - 2.5), (eng[0] - 10, MAN_START[1]), (MAN_START[0] - 10, MAN_START[1])],
+        [(eng[0] - 9, MAN_START[1] - 2.5), (eng[0] - 9, MAN_START[1]), (MAN_START[0] - 13, MAN_START[1])],
     ),
     Polyline(
         'MAN START 2',
-        [(MAN_START[0] + 10, MAN_START[1]), (eng[1] + 10, MAN_START[1]), (eng[1] + 10, MAN_START[1] - 2.5)],
+        [(MAN_START[0] + 13, MAN_START[1]), (eng[1] + 9, MAN_START[1]), (eng[1] + 9, MAN_START[1] - 2.5)],
     ),
     separator('ENG LINE', WIPER_TOP),
     # The first officer's WIPER and RAIN RPLNT

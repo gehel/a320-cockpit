@@ -190,8 +190,9 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' selectors, pots and the Arduino come from elsewhere: `bom/a320-cockpit-bom.html` lists them. You also'
         ' need:',
         *[f'   {item}' for item in hardware()],
-        f'3. **Print** its faceplate pieces face up in grey, and change to white filament at {plate:g} mm for the'
-        f' {markings:g} mm markings on top. Print the parts in `printed-parts/`, as many as all the panels take:',
+        '3. **Print** its faceplate pieces face up in clear PLA or PETG. Paint their faces grey, then sand the paint'
+        f' off the markings, raised {markings:g} mm on the {plate:g} mm plate: the backlight shines through them.'
+        ' Print the parts in `printed-parts/`, as many as all the panels take:',
         *[f' {item}' for item in parts],
         '',
         f'   Print `printed-parts/{LEGEND_SHEET}` at its actual size on transparency film, and cut the legends'

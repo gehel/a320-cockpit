@@ -44,6 +44,6 @@ def test_rail_screws_move_along_the_side_round_labels_and_lines() -> None:
     label = Box(-3, 0, 2, 12)  # over the bottom-left screw's spot
     line = ((-10.0, 90.0), (0.0, 90.0))  # across the top-left one's
     screws = rail_screws(plate, [label], [line])
-    assert screws[:2] == [(-2.5, 16.5), (-2.5, 86.0)]  # 4.3 mm past the label, 4 mm past the line
+    assert screws[:2] == [(-2.5, 16.5), (-2.5, 85.5)]  # 4.5 mm past the label and the line, in half-mm steps
     with pytest.raises(NoRoom, match=r'near y = 7\.5'):
         rail_screws(plate, [Box(-10, 0, 0, 100)], [])

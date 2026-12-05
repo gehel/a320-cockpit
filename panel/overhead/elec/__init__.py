@@ -46,7 +46,7 @@ def korry(
     """A Korry switch, and its label where the picture prints it, 38 px above."""
     switch: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends, momentary=momentary, guard=guard)]
     if label:
-        switch.append(Label(f'{id} LABEL', *at(px, py - 38), text=label, size=2.5))
+        switch.append(Label(f'{id} LABEL', *at(px, py - 38), text=label))
     return switch
 
 
@@ -57,7 +57,7 @@ def bus(id: str, px: float, py: float, width: float = 67) -> list[Component]:
         Polyline(
             f'{id} BOX', [at(left, py + 10), at(right, py + 10), at(right, py - 10), at(left, py - 10)], closed=True
         ),
-        Label(id, *at(px, py), text=id, size=2.5),
+        Label(id, *at(px, py), text=id),
     ]
 
 
@@ -78,15 +78,15 @@ components: list[Component] = [
     # Left column
     *korry('COMMERCIAL', 90, 52, (None, 'OFF'), 'COMMERCIAL'),
     *korry('GALY & CAB', 90, 132, FAULT_OFF, 'GALY & CAB'),
-    Label('GALY & CAB AUTO', *at(128, 130), text='AUTO', size=2, direction='ttb'),
+    Label('GALY & CAB AUTO', *at(128, 130), text='AUTO', direction='ttb'),
     *korry('IDG 1', 90, 215, ('FAULT', None), 'IDG 1', momentary=True, guard='red'),
     # Batteries
     SevenSegmentDisplay('BAT 1 VOLTAGE', *at(275, 55), digits=3, text='BAT 1', unit='V'),
     *korry('BAT 1', 362, 55, FAULT_OFF, '1'),
-    Label('BAT', *at(392, 17), text='BAT', size=2.5),
+    Label('BAT', *at(392, 17), text='BAT'),
     *korry('BAT 2', 422, 55, FAULT_OFF, '2'),
     SevenSegmentDisplay('BAT 2 VOLTAGE', *at(505, 55), digits=3, text='BAT 2', unit='V'),
-    *korry('AC ESS FEED', 590, 90, ('FAULT', 'ALTN'), 'AC ESS FEED'),
+    *korry('AC ESS FEED', 594, 90, ('FAULT', 'ALTN'), 'AC ESS FEED'),  # its label clear of BAT 2's display
     # Buses
     *dc_bus('1', 170),
     *dc_bus('2', 663),
@@ -94,13 +94,13 @@ components: list[Component] = [
     *bus('AC BUS 2', 663, 101),
     *bus('AC ESS BUS', 426, 101, width=78),
     Arrow('AC BUS 1 TO AC ESS BUS', at(203, 101), at(387, 101)),
-    Line('AC BUS 2 TO AC ESS FEED', at(629, 101), at(590 + KORRY, 101)),
-    Arrow('AC ESS FEED TO AC ESS BUS', at(590 - KORRY, 101), at(465, 101)),
+    Line('AC BUS 2 TO AC ESS FEED', at(629, 101), at(594 + KORRY, 101)),
+    Arrow('AC ESS FEED TO AC ESS BUS', at(594 - KORRY, 101), at(465, 101)),
     # Generators and the bus tie
     Line('BUS TIE LEFT', at(170, 155), at(420 - KORRY, 155)),
     Line('BUS TIE RIGHT', at(420 + KORRY, 155), at(663, 155)),
     *korry('BUS TIE', 420, 172, (None, 'OFF'), 'BUS TIE'),
-    Label('BUS TIE AUTO', *at(459, 167), text='AUTO', size=2, direction='ttb'),
+    Label('BUS TIE AUTO', *at(459, 177), text='AUTO', direction='ttb'),  # under the bus tie line
     *korry('GEN 1', 168, 212, FAULT_OFF, 'GEN 1'),
     Line('IDG 1 TO GEN 1', at(90 + KORRY, 213), at(168 - KORRY, 213)),
     *korry('APU GEN', 317, 212, FAULT_OFF, 'APU GEN'),

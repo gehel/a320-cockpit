@@ -73,7 +73,7 @@ def test_a_korry_is_drawn_to_panels_scads_sizes() -> None:
     (text,) = _texts(svg)
     assert text.text == 'WING'
     assert float(text.get('y', 0)) == pytest.approx(-(s['korry_width'] / 2 + s['outline_distance']))
-    assert float(text.get('font-size', 0)) == pytest.approx(2 * EM, abs=0.01)
+    assert float(text.get('font-size', 0)) == pytest.approx(s['text_size'] * EM, abs=0.01)
 
 
 def test_text_is_aligned_as_openscad_aligns_it() -> None:

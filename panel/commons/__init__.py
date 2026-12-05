@@ -5,14 +5,19 @@ from collections.abc import Sequence
 from itertools import pairwise
 from pathlib import Path
 
+from panel.commons.font import text_width
 from panel.commons.geometry import Box, Point
 
 COMMONS_DIR = Path(__file__).resolve().parent
 PANELS_SCAD = COMMONS_DIR / 'panels.scad'
 
-# Approximate size of a faceplate font character, as fractions of the text size
-CHAR_WIDTH = 0.72
-LINE_HEIGHT = 1.4
+# The faceplate's text, as panels.scad writes it, in Liberation Sans Bold: its em is the size / 0.72 (EM for a size of
+# 1), and vertical text puts its letters TTB_PITCH sizes apart. A control's labels are TEXT_SIZE high, their
+# baselines TEXT_PITCH apart when two are stacked (text_size, text_pitch).
+EM = 1 / 0.72
+TTB_PITCH = 1.304
+TEXT_SIZE = 2.9
+TEXT_PITCH = 4.4
 
 # Dimensions set in panels.scad: the Korry's square hole (korry_width, korry_heigth), and the
 # distance its outline adds around it (outline_distance)
@@ -59,21 +64,28 @@ $fn=100;
 """
 
 
-def _text(x: float, y: float, text: str | None, size: float = 2, halign: str = 'center', valign: str = 'baseline'):
-    """The area a line of faceplate text covers, approximately."""
+def _text(
+    x: float, y: float, text: str | None, size: float = TEXT_SIZE, halign: str = 'center', valign: str = 'baseline'
+):
+    """The area a line of faceplate text covers, approximately: its letters' advances, as high as its size."""
     if not text:
         return []
-    width = len(text) * size * CHAR_WIDTH
+    width = text_width(text, size * EM, bold=True)
     left = {'left': x, 'center': x - width / 2, 'right': x - width}[halign]
     bottom = {'baseline': y, 'center': y - size / 2, 'top': y - size}[valign]
     return [Box(left, bottom, left + width, bottom + size)]
 
 
-def _vertical_text(x: float, y: float, text: str | None, size: float = 2, halign: str = 'left'):
+def vertical_length(text: str, size: float) -> float:
+    """How long text written top to bottom is: its letters TTB_PITCH sizes apart, each about a size high."""
+    return ((len(text) - 1) * TTB_PITCH + 1) * size
+
+
+def _vertical_text(x: float, y: float, text: str | None, size: float = TEXT_SIZE, halign: str = 'left'):
     """The area of text written top to bottom, centered on y, approximately."""
     if not text:
         return []
-    height = len(text) * size * LINE_HEIGHT
+    height = vertical_length(text, size)
     left = x if halign == 'left' else x - size / 2
     return [Box(left, y - height / 2, left + size, y + height / 2)]
 
@@ -408,14 +420,14 @@ class FlipSwitch(PositionedComponent):
             *(
                 _vertical_text(13, 0, self.text_right)
                 if vertical
-                else _text(13, 0, self.text_right, 2, 'left', 'center')
+                else _text(13, 0, self.text_right, halign='left', valign='center')
             ),
-            *_text(13, 8, self.text_right_up, 2, 'left', 'center'),
-            *_text(13, -8, self.text_right_down, 2, 'left', 'center'),
+            *_text(13, 7.5, self.text_right_up, halign='left', valign='center'),
+            *_text(13, -7.5, self.text_right_down, halign='left', valign='center'),
         ]
         return [
             Box.around(0, 0, 11.5),
-            *_text(0, 16, self.text_top_1),
+            *_text(0, 13 + TEXT_PITCH, self.text_top_1),
             *_text(0, 13, self.text_top_2),
             *right,
             *_text(0, -13, self.text_bottom, valign='top'),
@@ -457,7 +469,7 @@ class Potentiometer(PositionedComponent):
     def _keepouts(self) -> list[Box]:
         return [
             Box.around(0, 0, 10),
-            *_text(0, 12, self.text_top_1),
+            *_text(0, 9 + TEXT_PITCH, self.text_top_1),
             *_text(0, 9, self.text_top_2),
             *_text(-9, -9, self.text_bottom_left),
             *_text(9, -9, self.text_bottom_right),
@@ -578,7 +590,7 @@ class Label(PositionedComponent):
         return ''
 
     def _keepouts(self) -> list[Box]:
-        size = self.size or 2
+        size = self.size or TEXT_SIZE
         if self.direction == 'ttb':
             return _vertical_text(0, 0, self.text, size, halign='center')
         return _text(0, 0, self.text, size, valign='center')

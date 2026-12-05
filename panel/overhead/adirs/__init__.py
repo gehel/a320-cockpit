@@ -10,7 +10,7 @@ lanes' grid (see panel.overhead.side).
 from panel.commons import Component, KorryLight, KorrySwitch, Label, Line, RotarySelector
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
-from panel.overhead.side import KORRY, ROW, WIDTH, columns, separator, title
+from panel.overhead.side import KORRY, ROW, UPPER_LABEL, WIDTH, columns, separator, title
 
 panel_x = WIDTH
 panel_y = 187
@@ -26,8 +26,8 @@ DOOR_VIDEO = IRS[-1][1]  # over IR 2
 components: list[Component] = [
     # COCKPIT DOOR VIDEO: its name on two lines, a line on its left
     KorrySwitch('COCKPIT DOOR VIDEO', DOOR_VIDEO, DOOR_VIDEO_TOP - KORRY, text='DOOR VIDEO', legends=(None, 'OFF')),
-    Label('COCKPIT DOOR VIDEO LABEL', DOOR_VIDEO, DOOR_VIDEO_TOP - KORRY + 14.5, text='COCKPIT'),
-    Line('COCKPIT DOOR VIDEO BAR', (DOOR_VIDEO - 13, DOOR_VIDEO_TOP - 4), (DOOR_VIDEO - 13, DOOR_VIDEO_TOP - 31)),
+    Label('COCKPIT DOOR VIDEO LABEL', DOOR_VIDEO, DOOR_VIDEO_TOP - KORRY + UPPER_LABEL, text='COCKPIT'),
+    Line('COCKPIT DOOR VIDEO BAR', (DOOR_VIDEO - 15, DOOR_VIDEO_TOP - 4), (DOOR_VIDEO - 15, DOOR_VIDEO_TOP - 31)),
     separator('DOOR VIDEO LINE', ADIRS_TOP),
     # ADIRS
     title('ADIRS TITLE', 'ADIRS', ADIRS_TOP),

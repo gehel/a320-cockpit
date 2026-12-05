@@ -33,6 +33,7 @@ make kit          # all of the above, then what it takes to build the panels int
 - Imports are absolute (`from panel.commons import …`): run everything from the repo root.
 - pytest turns warnings into errors. Ruff's formatter removes blank lines inside a bracketed list, so panel descriptions group their components with `# …` comments.
 - `parts/korry-switch/previous/` is a bought model whose license forbids redistribution: it is gitignored, never commit it.
+- `Lights v2.stl`, in the repo root, is a lights panel the user bought: a reference for the markings' sizes, gitignored (`*.stl`), never commit or publish it.
 - Keep new panels in the style of the lights faceplate: it was first written by hand, and the user is happy with it.
 - The Korry footprint is tested on hardware, with 8 × 8 mm self-locking switches (the LEDs stand on the switch's body): don't move its pads.
 
@@ -55,6 +56,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - `electronics.py`: a panel's circuit;
 - `layout.py`: its board layout and faceplate cuts;
 - `geometry.py`: `Box`;
+- `font.py`: Arial's advance widths, which Liberation Sans shares (`text_width`), to measure the faceplates' and the legend sheet's text;
 - `overview.py`: the lanes as SVG;
 - `drawing.py`: a faceplate's holes and markings as SVG, as `panels.scad` makes them, for the overview;
 - `controls.py`: their controls, as markdown;
@@ -118,6 +120,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - no parts overlap;
   - resistors sit within `SUPPORT_GAP` of the part they support;
   - each pinout sits beside its connector. Those that don't fit are listed in `MISSING_PINOUTS`;
+- the markings: each text stays off the other components' holes, markings and screws, and their lines `TEXT_CLEARANCE` (0.7 mm) off it, but a box's lines around its label;
 - that the faceplate lines up with the board, read back from the committed `.scad` and `.kicad_pcb`:
   - each hole has its footprint centered behind it (the center comes from the largest silkscreen or fab outline, else the pads);
   - each display window has its digits behind it;
@@ -128,7 +131,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 ## Faceplates (`panel/commons/__init__.py`, `panels.scad`)
 
 - **Components:** `PositionedComponent(id, x, y)` → `KorrySwitch` (`KorryLight`), `PushButton`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `SevenSegmentDisplay`, `Label` (`direction='ttb'` for vertical text). `Line`, `Polyline` (brackets; boxes when closed), `Arrow` and `Arc` (hops over crossing lines; full circles for valves) take points: separators and synoptics are raised lines.
-- **Holes and markings:** each component emits `hole()`, cut from the plate, and `outline()`, raised 0.4 mm white markings on the 3 mm grey plate. Both call a module pair in `panels.scad` (`korry_hole`/`korry_outline`, …) whose parameters are its keyword arguments: a new component or label slot needs both sides, and its drawing in `drawing.py` for the overview (a test checks every component is drawn with all its text). `keepouts()` and `segments()` give the room its hole, text (estimated with `CHAR_WIDTH`, `LINE_HEIGHT`) and lines take: cuts stay out of keepouts, screws out of both.
+- **Holes and markings:** each component emits `hole()`, cut from the plate, and `outline()`, its markings raised on the 3 mm plate. The faceplate prints in clear filament, painted grey, its markings sanded back for the backlight to shine through. Both call a module pair in `panels.scad` (`korry_hole`/`korry_outline`, …) whose parameters are its keyword arguments: a new component or label slot needs both sides, and its drawing in `drawing.py` for the overview (a test checks every component is drawn with all its text). `keepouts()` and `segments()` give the room its hole, text (measured with Arial Bold's widths, `panel/commons/font.py`, and vertical text's `TTB_PITCH`) and lines take: cuts stay out of keepouts, screws out of both.
 - **Dimensions** live at the top of `panels.scad`:
   - `board_gap` = 12 mm, from the board's front to the faceplate's back. MobiFlight's 12 mm panel-mount toggles set it: it is the standoffs' length, and every front part must fit under it (the Lorlin CK doesn't: see `TODO.md`).
   - Toggle and pot holes are counterbored to leave 1 mm of plate for the nut.
@@ -136,6 +139,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - The round pushbutton's hole is `pushbutton_dia` (7 mm), for its printed cap, in a ring as wide as a Korry's outline (`pushbutton_ring`, 18 mm) or, `small`, 11 mm (the FIRE TESTs). `PUSHBUTTON_RING` and `PUSHBUTTON_RING_SMALL` repeat them.
   - The rotary selector has a hole for the Lorlin CK's M10 bushing, and one for its anti-rotation pin, 9.5 mm right of center, between positions 1 and 12. Its position labels spread over `selector_span` (90°); past 160° they would reach the pin's hole.
   - A display's window is `digits` × 10.5 mm + 2 mm wide, for SC39-11 digits.
+  - The markings are as wide, tall and bold as on a bought lights panel that came out readable once painted and sanded (`Lights v2.stl`, see Rules): lines `outline_width` (0.8 mm) wide and `outline_height` (0.8 mm) tall, text in Liberation Sans Bold. A control's labels are `text_size` (2.9, capitals 2.8 mm, strokes 0.55 mm), two stacked ones `text_pitch` apart; titles 4.3, the center lane's side names and FIRE's ENG 1, APU and ENG 2 5.8. `TEXT_SIZE` and `TEXT_PITCH` repeat them (a test checks).
   - `tolerance` is added to through-holes only.
 - **Coordinates:** mm, origin at the bottom-left of the panel as drawn, y up. The faceplate adds a `RAIL_STRIP` (10 mm) down each side: a 310 mm panel has a 330 mm faceplate, from x = -10 to 320. KiCad is y down: `Layout.placements()` flips, putting the panel's top-left at `ORIGIN`.
 - **Rails:** two 1515 aluminium profiles per lane, flush with the faceplates' sides. Countersunk M3 screws go into T-nuts in their front slots, 7.5 mm in from the side, at most `RAIL_PITCH` (120 mm) apart, moved to miss holes and markings. A lane's panels share its rails, so they are drawn as wide; boards stay `RAIL_CLEARANCE` (2 mm) clear of them.

@@ -18,6 +18,8 @@ PITCH = 26  # between the controls of a row
 ROW = 36  # a section with a row of Korrys: its name, their labels, the Korrys
 KORRY = 22  # from a section's top down to its Korrys' centers
 TITLE = 5  # from a section's top down to its name's center
+# A Korry's label on two lines: its upper line's center, a text pitch above the label, from the Korry's center
+UPPER_LABEL = 16.3
 
 
 def columns(count: int, pitch: float = PITCH) -> list[float]:
@@ -31,7 +33,7 @@ FLT_CTL = columns(4, 30)  # ELAC 2, SEC 2, SEC 3 and FAC 2; ELAC 1, SEC 1 and FA
 
 def title(id: str, text: str, top: float, x: float = WIDTH / 2) -> Label:
     """A small panel's name, at the top of its section."""
-    return Label(id, x, top - TITLE, text=text, size=3)
+    return Label(id, x, top - TITLE, text=text, size=4.3)
 
 
 def separator(id: str, y: float) -> Line:

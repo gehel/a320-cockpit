@@ -4,7 +4,7 @@ Each component is drawn as its module pair in panels.scad draws it (`korry_hole`
 dimensions panels.scad sets: a new component, or a new label slot, needs its drawing here too. The holes are seen
 from the front, with their counterbores and countersinks; the raised markings are white.
 
-OpenSCAD writes text in Liberation Sans, `size` about its capitals' height: the font's em is size / 0.72. Its
+OpenSCAD writes text in Liberation Sans Bold, `size` about its capitals' height: the font's em is size / 0.72. Its
 vertical text (`direction="ttb"`) stacks the letters on one axis, centered on the text's place, or right of it
 (`halign="left"`). Where its alignments put the text is as measured on the output of the OpenSCAD the faceplates
 are rendered with (the Makefile's OPENSCAD_IMAGE): 2021.01 lays vertical text out otherwise.
@@ -17,6 +17,8 @@ from collections.abc import Callable, Sequence
 from html import escape
 
 from panel.commons import (
+    EM,
+    TTB_PITCH,
     Arc,
     Arrow,
     Component,
@@ -35,11 +37,9 @@ from panel.commons import (
 )
 from panel.commons.geometry import Point
 
-FONT = 'Liberation Sans, Arial, sans-serif'
-EM = 1 / 0.72  # the font's size for an OpenSCAD text size of 1
+FONT = 'Liberation Sans, Arial, sans-serif'  # in bold
 CAP = 1409 / 2048 * EM  # Liberation Sans' capitals' height, for a size of 1
-TTB_PITCH = 1.304  # between the letters of vertical text, for a size of 1
-TTB_LEFT = 0.475  # halign="left" puts the axis half the widest letter right of x: a capital A or O, for a size of 1
+TTB_LEFT = 0.483  # halign="left" puts the axis half the widest letter right of x: a bold capital O, for a size of 1
 ANCHORS = {'left': 'start', 'center': 'middle', 'right': 'end'}
 
 MARKING = 'white'
@@ -47,7 +47,7 @@ HOLE = '#e8eaed'
 RECESS = '#45494e'  # a counterbore's or countersink's floor, below the plate's face
 
 # BOSL2's arrow2 endcap, in line widths: as wide as long, its barbs further back
-ARROW_HEAD = 8  # panels.scad's arrow(): its `head`
+ARROW_HEAD = 4  # panels.scad's arrow(): its `head`
 POT_ARROW = 3.5  # BOSL2's default
 ARROW_BARBS = 0.14
 
@@ -139,14 +139,16 @@ class _Pen:
         x: float,
         y: float,
         text: str | None,
-        size: float = 2,
+        size: float | None = None,
         halign: str = 'center',
         valign: str = 'baseline',
         direction: str | None = None,
     ) -> list[str]:
-        """OpenSCAD's text(), its `valign` center or top for capitals; vertical text is always centered on y."""
+        """OpenSCAD's text(), its `valign` center or top for capitals; vertical text is always centered on y. A
+        control's labels by default: text_size."""
         if not text:
             return []
+        size = size or self.s['text_size']
         if direction == 'ttb':
             axis = x + TTB_LEFT * size if halign == 'left' else x
             middle = (len(text) - 1) / 2
@@ -232,7 +234,7 @@ def marking(pen: _Pen, component: Component) -> list[str]:
         return []
     if isinstance(component, KorrySwitch):
         width, height = s['korry_width'], s['korry_heigth']
-        right = (x + width / 2 + distance + 1, y, component.text_right, 2, 'left', 'center')
+        right = (x + width / 2 + distance + 1, y, component.text_right, None, 'left', 'center')
         return [
             pen.frame(x, y, width + distance, height + distance),
             *pen.text(x, y + width / 2 + distance, component.text),
@@ -243,11 +245,11 @@ def marking(pen: _Pen, component: Component) -> list[str]:
         vertical = component.text_right_direction
         return [
             pen.ring(x, y, s['switch_dia_big'] + distance),
-            *pen.text(x, y + big + 3, component.text_top_1),
+            *pen.text(x, y + big + s['text_pitch'], component.text_top_1),
             *pen.text(x, y + big, component.text_top_2),
-            *pen.text(x + big, y + big - 5, component.text_right_up, 2, 'left', 'center', vertical),
-            *pen.text(x + big, y, component.text_right, 2, 'left', 'center', vertical),
-            *pen.text(x + big, y - (big - 5), component.text_right_down, 2, 'left', 'center', vertical),
+            *pen.text(x + big, y + big - 5.5, component.text_right_up, None, 'left', 'center', vertical),
+            *pen.text(x + big, y, component.text_right, None, 'left', 'center', vertical),
+            *pen.text(x + big, y - (big - 5.5), component.text_right_down, None, 'left', 'center', vertical),
             *pen.text(x, y - big, component.text_bottom, valign='top'),
         ]
     if isinstance(component, Potentiometer):
@@ -259,7 +261,7 @@ def marking(pen: _Pen, component: Component) -> list[str]:
         return [
             pen.arc((x, y), big, start, 210 - start, cap='butt'),
             pen.arrowhead(_polar((x, y), big, -30), clockwise, POT_ARROW),
-            *pen.text(x, y + big + 3, component.text_top_1),
+            *pen.text(x, y + big + s['text_pitch'], component.text_top_1),
             *pen.text(x, y + big, component.text_top_2),
             *pen.text(x - big, y - big, component.text_bottom_left),
             *pen.text(x + big, y - big, component.text_bottom_right),
@@ -274,17 +276,17 @@ def marking(pen: _Pen, component: Component) -> list[str]:
         for i, position in enumerate(component.positions):
             angle = 90 + span / 2 - i * span / (count - 1)
             out.append(pen.path([_polar((x, y), radius - 1, angle), _polar((x, y), radius + 1, angle)], cap='butt'))
-            out += pen.text(*_polar((x, y), radius + 4, angle), position, 2, 'center', 'center')
+            out += pen.text(*_polar((x, y), radius + 4, angle), position, None, 'center', 'center')
         return out
     if isinstance(component, SevenSegmentDisplay):
         width, height = component.digits * s['display_digit_pitch'] + 2, s['display_height']
         return [
             pen.frame(x, y, width + distance, height + distance),
             *pen.text(x, y + height / 2 + distance, component.text),
-            *pen.text(x + width / 2 + distance / 2 + 1, y + height / 2 - 2, component.unit, 2, 'left'),
+            *pen.text(x + width / 2 + distance / 2 + 1, y + height / 2 - 2, component.unit, None, 'left'),
         ]
     if isinstance(component, Label):
-        return pen.text(x, y, component.text, component.size or 2, 'center', 'center', component.direction)
+        return pen.text(x, y, component.text, component.size, 'center', 'center', component.direction)
     raise TypeError(f'{component.id}: how is a {type(component).__name__} drawn?')
 
 
@@ -293,4 +295,4 @@ def faceplate(components: Sequence[Component], at: Transform, settings: dict[str
     pen = _Pen(at, settings, rails)
     holes = [element for component in components for element in hole(pen, component)]
     markings = [element for component in components for element in marking(pen, component)]
-    return [*holes, f'<g fill="{MARKING}" font-family="{FONT}">', *markings, '</g>']
+    return [*holes, f'<g fill="{MARKING}" font-family="{FONT}" font-weight="bold">', *markings, '</g>']

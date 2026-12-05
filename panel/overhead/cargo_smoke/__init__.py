@@ -48,7 +48,10 @@ AFT_BOX = CARGO_HEAT_TOP - 40
 # CARGO SMOKE: FWD, the middle and AFT; three rows down the middle
 SMOKE = (30, WIDTH / 2, 120)
 SMOKE_ROWS = (CARGO_SMOKE_TOP - KORRY, CARGO_SMOKE_TOP - 47, CARGO_SMOKE_TOP - 72)
-AGENTS = (('AGENT1', 8), ('AGENT2', -8))  # beside each discharge control, up and down: as its labels on the right
+# Beside each discharge control, up and down: on the forward one's right, as its labels, and mirrored on the aft
+# one's left, ending AGENT_X from its center
+AGENTS = (('AGENT1', 7.5), ('AGENT2', -7.5))
+AGENT_X = 21.2
 
 components: list[Component] = [
     # FLT CTL, the first officer's side
@@ -68,7 +71,7 @@ components: list[Component] = [
         [(AFT - 6, AFT_BOX - 3), (AFT + 6, AFT_BOX - 3), (AFT + 6, AFT_BOX + 3), (AFT - 6, AFT_BOX + 3)],
         closed=True,
     ),
-    Label('AFT BOX LABEL', AFT, AFT_BOX, text='AFT', size=2.5),
+    Label('AFT BOX LABEL', AFT, AFT_BOX, text='AFT'),
     Line('AFT INDEX', (AFT, AFT_BOX - 3), (AFT, AFT_KNOB + 9)),
     Potentiometer('CARGO HEAT AFT', AFT, AFT_KNOB, text_bottom_left='COLD', text_bottom_right='HOT'),
     separator('CARGO HEAT LINE', CARGO_SMOKE_TOP),
@@ -90,7 +93,7 @@ components: list[Component] = [
         guard='red',
     ),
     FlipSwitch('CARGO AFT DISCH', SMOKE[2], SMOKE_ROWS[2], positions=3, momentary=True, guard='red'),
-    *[Label(f'CARGO AFT DISCH {agent}', SMOKE[2] - 17.5, SMOKE_ROWS[2] + dy, text=agent) for agent, dy in AGENTS],
+    *[Label(f'CARGO AFT DISCH {agent}', SMOKE[2] - AGENT_X, SMOKE_ROWS[2] + dy, text=agent) for agent, dy in AGENTS],
 ]
 
 PANEL = Panel(

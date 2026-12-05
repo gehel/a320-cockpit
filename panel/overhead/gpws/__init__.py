@@ -18,9 +18,10 @@ FAULT_OFF = ('FAULT', 'OFF')
 PLAIN = (None, None)
 SECTION = ROW + 5
 FLT_CTL_TOP = panel_y
-EVAC_TOP = FLT_CTL_TOP - SECTION
-EMER_ELEC_TOP = EVAC_TOP - SECTION - 8  # the toggle switch's labels take more room than a Korry's
+EVAC_TOP = FLT_CTL_TOP - SECTION - 1  # room for the board's screw between FAC 1 and the line under it
+EMER_ELEC_TOP = EVAC_TOP - SECTION - 7  # the toggle switch's labels take more room than a Korry's
 GPWS_TOP = EMER_ELEC_TOP - SECTION
+GPWS_ROW = GPWS_TOP - KORRY - 1  # room for the board's screws between the labels and the line over them
 
 evac = GRID[1:]
 gpws = columns(5)
@@ -50,7 +51,7 @@ components: list[Component] = [
         momentary=True,
         guard='black',
     ),
-    Line('EMER ELEC SEPARATOR', (41, EMER_ELEC_TOP - 30), (41, EMER_ELEC_TOP - 12)),
+    Line('EMER ELEC SEPARATOR', (43, EMER_ELEC_TOP - 30), (43, EMER_ELEC_TOP - 12)),  # past EMER GEN TEST
     KorrySwitch('GEN 1 LINE', GRID[1], EMER_ELEC_TOP - KORRY, text='GEN 1 LINE', legends=('SMOKE', 'OFF')),
     KorryLight('RAT & EMER GEN', GRID[2], EMER_ELEC_TOP - KORRY, text='RAT & EMER GEN', legends=(('FAULT', RED), None)),
     KorrySwitch(
@@ -67,12 +68,12 @@ components: list[Component] = [
     separator('EMER ELEC LINE', GPWS_TOP),
     # GPWS
     title('GPWS TITLE', 'GPWS', GPWS_TOP),
-    KorrySwitch('GPWS TERR', gpws[0], GPWS_TOP - KORRY, text='TERR', legends=FAULT_OFF),
-    Line('GPWS SEPARATOR', (36, GPWS_TOP - 30), (36, GPWS_TOP - 12)),
-    KorrySwitch('GPWS SYS', gpws[1], GPWS_TOP - KORRY, text='SYS', legends=FAULT_OFF),
-    KorrySwitch('G/S MODE', gpws[2], GPWS_TOP - KORRY, text='G/S MODE', legends=(None, 'OFF')),
-    KorrySwitch('FLAP MODE', gpws[3], GPWS_TOP - KORRY, text='FLAP MODE', legends=(None, 'OFF')),
-    KorrySwitch('LDG FLAP 3', gpws[4], GPWS_TOP - KORRY, text='LDG FLAP 3', legends=(None, ('ON', WHITE))),
+    KorrySwitch('GPWS TERR', gpws[0], GPWS_ROW, text='TERR', legends=FAULT_OFF),
+    Line('GPWS SEPARATOR', (36, GPWS_ROW - 8), (36, GPWS_ROW + 10)),
+    KorrySwitch('GPWS SYS', gpws[1], GPWS_ROW, text='SYS', legends=FAULT_OFF),
+    KorrySwitch('G/S MODE', gpws[2], GPWS_ROW, text='G/S MODE', legends=(None, 'OFF')),
+    KorrySwitch('FLAP MODE', gpws[3], GPWS_ROW, text='FLAP MODE', legends=(None, 'OFF')),
+    KorrySwitch('LDG FLAP 3', gpws[4], GPWS_ROW, text='LDG FLAP 3', legends=(None, ('ON', WHITE))),
 ]
 
 PANEL = Panel(

@@ -7,6 +7,8 @@ from panel.commons import (
     PANELS_SCAD,
     PUSHBUTTON_RING,
     PUSHBUTTON_RING_SMALL,
+    TEXT_PITCH,
+    TEXT_SIZE,
     Arc,
     Arrow,
     FlipSwitch,
@@ -39,6 +41,15 @@ def test_korry_dimensions_match_panels_scad() -> None:
     assert float(settings['outline_distance']) == OUTLINE_DISTANCE
     assert float(settings['pushbutton_ring']) == PUSHBUTTON_RING
     assert float(settings['pushbutton_ring_small']) == PUSHBUTTON_RING_SMALL
+
+
+def test_text_dimensions_match_panels_scad() -> None:
+    """The text's keepouts are measured in bold, at the size and pitch panels.scad writes a control's labels with."""
+    text = PANELS_SCAD.read_text()
+    settings = dict(re.findall(r'^(\w+)\s*=\s*(-?[\d.]+);', text, re.MULTILINE))
+    assert float(settings['text_size']) == TEXT_SIZE
+    assert float(settings['text_pitch']) == TEXT_PITCH
+    assert 'font="Liberation Sans:style=Bold";' in text
 
 
 def test_line_has_an_outline_but_no_hole() -> None:
