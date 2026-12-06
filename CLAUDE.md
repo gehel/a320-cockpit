@@ -279,7 +279,7 @@ A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the 
 - **Power:**
   - The Arduino runs from USB, and its 5V pins feed the ribbons' `+5V`. The center lane draws about 270 mA, 350 mA at worst, within a USB 2 port's 500 mA.
   - The 12 V jack goes through a resettable fuse, then a Schottky diode against a reversed plug, to `+12V`, with a TVS diode across it.
-  - An OKI-78SR-5/1.5 regulator makes `+5VL`: the 87 Korry LEDs draw about 1 A, all lit.
+  - An OKI-78SR-5/1.5 regulator makes `+5VL`: the 84 Korry LEDs draw about 1 A, all lit (the FIRE pushbuttons' are on `+12V`).
   - The two 5 V supplies share only their ground. The port lines have no series resistors.
 - **Board:** the Arduino in the middle, each port's connectors by its pins, the power parts on the left. On the back, each port's pin map and its panel's MobiFlight I/O map (`map_blocks`), then the title, the barcode's square and the version, as on the panels' boards. The vendored Arduino footprint has two mirrored-text DRC warnings of its own.
   - Its size is fixed (`SIZE`, 225 × 96 mm), with a hole in each corner (`HOLE_SPAN` apart), so that the AIR COND board can carry it. The generator raises if its parts or the text on its back no longer fit: then grow `SIZE`.
