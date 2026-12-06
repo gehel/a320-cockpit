@@ -20,6 +20,11 @@ text_pitch=4.4;
 korry_heigth=15;
 korry_width=15;
 
+// The A320's FIRE pushbutton (ENG 1, APU, ENG 2): a wide button on two Korry switches side by side
+// (parts/korry-switch/korry.scad, control="fire")
+fire_width=40;
+fire_height=20;
+
 switch_dia=12;
 switch_dia_big=20;
 
@@ -53,13 +58,16 @@ selector_span=90;
 // guard_block_back behind the hinge's axis. The axis runs guard_hinge_korry above a Korry's center (or a guarded
 // round pushbutton's, in a Korry's outline), inside its outline, so that the hinge stays under its label, or
 // guard_hinge_switch beside a toggle's, past its ring, on its left or right: its flat cover hinges at its side.
-// A Korry's label on its right moves out past the block.
+// A FIRE pushbutton's blocks stand guard_block_x_fire either side, its axis guard_hinge_fire above it, as a Korry's
+// stand around its outline. A Korry's label on its right moves out past the block.
 guard_block_width=7;
 guard_block_length=7.4;
 guard_block_x=9.5;
 guard_block_back=2.1;
 guard_hinge_korry=8.3;
 guard_hinge_switch=14.6;
+guard_block_x_fire=22;
+guard_hinge_fire=10.8;
 
 tolerance=.1;
 
@@ -115,6 +123,23 @@ module korry_hole(guard=false) {
     rounded_square(x=korry_width+tolerance, y=korry_heigth+tolerance, r=1);
     if (guard)
         guard_holes(guard_hinge_korry);
+}
+
+// The FIRE pushbutton: a Korry's outline and hole, as wide as the button, under its guard
+module fire_outline() {
+    color("white")
+    up(backplate_thickness)
+    linear_extrude(outline_height)
+    rounded_square_perimeter(x=fire_width+outline_distance, y=fire_height+outline_distance, r=1, w=outline_width);
+}
+
+module fire_hole(guard=false) {
+    color("grey")
+    down(1)
+    linear_extrude(backplate_thickness+2)
+    rounded_square(x=fire_width+tolerance, y=fire_height+tolerance, r=1);
+    if (guard)
+        guard_holes(guard_hinge_fire, guard_block_x_fire);
 }
 
 module switch_outline(text_top_1="", text_top_2="", text_right_up="", text_right="", text_right_down="", text_bottom="", text_right_direction="ltr") {
@@ -277,11 +302,11 @@ module screw_hole() {
     }
 }
 
-// The holes of a guard's two blocks, its hinge's axis `hinge` above the control's center: countersunk from the
-// faceplate's back, the screws' heads flush with it
-module guard_holes(hinge) {
+// The holes of a guard's two blocks, their inner sides `inner` either side of the control's center, its hinge's
+// axis `hinge` above it: countersunk from the faceplate's back, the screws' heads flush with it
+module guard_holes(hinge, inner=guard_block_x) {
     for (side=[-1, 1])
-        translate([side*(guard_block_x+guard_block_width/2), hinge+guard_block_back-guard_block_length/2])
+        translate([side*(inner+guard_block_width/2), hinge+guard_block_back-guard_block_length/2])
             color("grey") union() {
                 down(1)
                     cylinder(h=backplate_thickness+2, d=screw_dia);

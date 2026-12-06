@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 from panel.commons import (
     Component,
+    FirePushButton,
     FlipSwitch,
     KorryLight,
     KorrySwitch,
@@ -30,9 +31,9 @@ Each control as the A320 has it, which the Fenix A320 models: how it moves, its 
 green normal, blue on for a while, white abnormal position or test). Each panel's `pcb/io-map.md` gives its
 MobiFlight numbers.
 
-Stand-ins: the FIRE pushbuttons are Korrys, and CARGO SMOKE's guarded discharge controls momentary
-three-position toggles. Each guard is a cover printed in its colour, hinged on two blocks screwed to the faceplate
-(`parts/guard/guard.scad`).
+Stand-ins: the FIRE pushbuttons are wide Korrys, two Korry switches under one button, and CARGO SMOKE's guarded
+discharge controls momentary three-position toggles. Each guard is a cover printed in its colour, hinged on two
+blocks screwed to the faceplate (`parts/guard/guard.scad`).
 """
 
 
@@ -62,6 +63,9 @@ def control(component: Component) -> Control | None:
         action = 'momentary' if component.momentary else 'latching'
         positions = 'springs back' if component.momentary else 'in, out'
         return Control(component.id, kind, positions, guard, _lights(component), f'{kind}, {action}')
+    if isinstance(component, FirePushButton):
+        # Lit, it glows red all over, its legends dark
+        return Control(component.id, 'FIRE pushbutton', 'in, out', guard, 'FIRE / PUSH red', 'FIRE pushbutton')
     if isinstance(component, PushButton):
         return Control(component.id, 'round pushbutton', 'springs back', guard, '', 'round pushbutton')
     if isinstance(component, FlipSwitch):

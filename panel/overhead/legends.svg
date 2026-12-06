@@ -5,509 +5,527 @@
 <line x1="148" y1="12.5" x2="148" y2="14.5" stroke="black" stroke-width="0.3"/>
 <line x1="198" y1="12.5" x2="198" y2="14.5" stroke="black" stroke-width="0.3"/>
 <text x="173" y="17" font-size="2.2" text-anchor="middle">50 mm</text>
-<text x="12" y="23" font-size="2.5">88 squares of film, one for each Korry&#x27;s button: print the sheet at its actual size (100 %, not fit to the page), on transparency film for your printer, as black as it prints.</text>
-<text x="12" y="26.25" font-size="2.5">The bar above is 50 mm long. If light shows through the black, print it twice, and stack the two squares.</text>
+<text x="12" y="23" font-size="2.5">85 squares of film, one for each Korry&#x27;s button, and 3 wider pieces, one for each FIRE pushbutton: print the sheet at its actual size (100 %, not fit to the page), on</text>
+<text x="12" y="26.25" font-size="2.5">transparency film for your printer, as black as it prints. The bar above is 50 mm long. If light shows through the black, print it twice, and stack the two squares.</text>
 <text x="12" y="30.5" font-size="2.5">Cut along the marks, each cut across the whole block, a steel rule on the marks either side: a square is 13.8 by 13.8 mm, 0.1 mm smaller than its button&#x27;s recess. The</text>
 <text x="12" y="33.75" font-size="2.5">thin clear lines in the black fall on the squares&#x27; edges, over the button&#x27;s rim.</text>
 <text x="12" y="38" font-size="2.5">Glue each square in its button&#x27;s recess, its upper legend toward the top of the panel. The letters and the boxes stay clear: the LED behind each lights it in its colour. The</text>
-<text x="12" y="41.25" font-size="2.5">squares with the same legends, boxed the same, are the same.</text>
-<rect x="22.2" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="29.1" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="29.1" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="23.85" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="36" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="42.9" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="42.9" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="37.65" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="49.8" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="56.7" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="56.7" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="51.45" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="63.6" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="70.5" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="70.5" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="65.25" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="77.4" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="84.3" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="84.3" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="79.05" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="91.2" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="98.1" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="98.1" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="92.85" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="105" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="111.9" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="111.9" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="106.65" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="118.8" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="125.7" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="125.7" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="120.45" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="132.6" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="139.5" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="139.5" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="134.25" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="146.4" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="153.3" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="153.3" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="148.05" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="160.2" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="167.1" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="167.1" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="161.85" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="174" y="49.5" width="13.8" height="13.8" fill="black"/>
-<text x="180.9" y="54.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="180.9" y="61.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="175.65" y="57.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="22.2" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="29.1" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="29.1" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="23.85" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="36" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="42.9" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="42.9" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="37.65" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="49.8" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="56.7" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="56.7" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="51.45" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="63.6" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="70.5" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="70.5" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="65.25" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="77.4" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="84.3" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="84.3" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="79.05" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="91.2" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="98.1" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="98.1" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="92.85" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="105" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="111.9" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="111.9" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="106.65" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="118.8" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="125.7" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="125.7" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="120.45" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="132.6" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="139.5" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="139.5" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="134.25" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="146.4" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="153.3" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="153.3" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="148.05" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="160.2" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="167.1" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="167.1" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="161.85" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="174" y="63.3" width="13.8" height="13.8" fill="black"/>
-<text x="180.9" y="67.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="180.9" y="74.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="175.65" y="71.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="22.2" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="29.1" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="29.1" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="23.85" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="36" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="42.9" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="42.9" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="37.65" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="49.8" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="56.7" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="56.7" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="51.45" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="63.6" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="70.5" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="70.5" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="65.25" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="77.4" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="84.3" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="84.3" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="79.05" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="91.2" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="98.1" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="98.1" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="92.85" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="105" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="111.9" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="111.9" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="106.65" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="118.8" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="125.7" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="125.7" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="120.45" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="132.6" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="139.5" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="139.5" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="134.25" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="146.4" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="153.3" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="153.3" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="148.05" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="160.2" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="167.1" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="167.1" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="161.85" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="174" y="77.1" width="13.8" height="13.8" fill="black"/>
-<text x="180.9" y="81.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="180.9" y="88.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="175.65" y="85.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="22.2" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="29.1" y="95.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="29.1" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="23.85" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="36" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="42.9" y="95.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="42.9" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="37.65" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="49.8" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="56.7" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="51.45" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="63.6" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="70.5" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="65.25" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="77.4" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="84.3" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="79.05" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="91.2" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="98.1" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="92.85" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="105" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="111.9" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="106.65" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="118.8" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="125.7" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="120.45" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="132.6" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="139.5" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="134.25" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="146.4" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="153.3" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="148.05" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="160.2" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="167.1" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="161.85" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="174" y="90.9" width="13.8" height="13.8" fill="black"/>
-<text x="180.9" y="102.421" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="175.65" y="99.275" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="22.2" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="29.1" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="23.85" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="36" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="42.9" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="37.65" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="49.8" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="56.7" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="51.45" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="63.6" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="70.5" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="65.25" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="77.4" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="84.3" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="79.05" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="91.2" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="98.1" y="109.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="98.1" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="92.85" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="105" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="111.9" y="109.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="111.9" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="106.65" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="118.8" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="125.7" y="109.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="125.7" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="120.45" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="132.6" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="139.5" y="109.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="139.5" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="134.25" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="146.4" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="153.3" y="109.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="153.3" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="148.05" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="160.2" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="167.1" y="109.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="167.1" y="116.221" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="161.85" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="174" y="104.7" width="13.8" height="13.8" fill="black"/>
-<text x="180.9" y="109.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
-<text x="180.9" y="116.099" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
-<rect x="175.65" y="113.075" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="22.2" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="29.1" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
-<text x="29.1" y="129.899" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
-<rect x="23.85" y="126.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="36" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="42.9" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
-<text x="42.9" y="129.899" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
-<rect x="37.65" y="126.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="49.8" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="56.7" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
-<text x="56.7" y="129.899" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
-<rect x="51.45" y="126.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="63.6" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="70.5" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
-<text x="70.5" y="129.899" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
-<rect x="65.25" y="126.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="77.4" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="84.3" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<rect x="91.2" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="98.1" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<rect x="105" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="111.9" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<rect x="118.8" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="125.7" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FIRE</text>
-<rect x="132.6" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="139.5" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FIRE</text>
-<rect x="146.4" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="153.3" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FIRE</text>
-<rect x="160.2" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="167.1" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="167.1" y="130.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">MAN</text>
-<rect x="161.85" y="126.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="174" y="118.5" width="13.8" height="13.8" fill="black"/>
-<text x="180.9" y="123.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="180.9" y="130.021" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">MAN</text>
-<rect x="175.65" y="126.875" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="22.2" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="29.1" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">AVAIL</text>
-<text x="29.1" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="23.85" y="140.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="36" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="42.9" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">AVAIL</text>
-<text x="42.9" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="37.65" y="140.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="49.8" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="56.7" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SMOKE</text>
-<rect x="63.6" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="70.5" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SMOKE</text>
-<rect x="77.4" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="84.3" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="84.3" y="143.778" font-size="3.081" font-weight="bold" text-anchor="middle" fill="white">OVRD</text>
-<rect x="79.05" y="140.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="91.2" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="98.1" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="98.1" y="143.778" font-size="3.081" font-weight="bold" text-anchor="middle" fill="white">OVRD</text>
-<rect x="92.85" y="140.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="105" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="111.9" y="136.836" font-size="3.105" font-weight="bold" text-anchor="middle" fill="white">ON BAT</text>
-<rect x="118.8" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="125.7" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">EVAC</text>
-<text x="125.7" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="120.45" y="140.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="132.6" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="139.5" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SMOKE</text>
-<text x="139.5" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="134.25" y="140.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="146.4" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="153.3" y="136.852" font-size="3.149" font-weight="bold" text-anchor="middle" fill="white">SYS ON</text>
-<rect x="160.2" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="167.1" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">CALL</text>
-<text x="167.1" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="161.85" y="140.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="174" y="132.3" width="13.8" height="13.8" fill="black"/>
-<text x="180.9" y="136.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OPEN</text>
-<text x="180.9" y="143.821" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
-<rect x="175.65" y="140.675" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="22.2" y="146.1" width="13.8" height="13.8" fill="black"/>
-<text x="29.1" y="150.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
-<text x="29.1" y="157.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ALTN</text>
-<rect x="23.85" y="154.475" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
-<rect x="36" y="146.1" width="13.8" height="13.8" fill="black"/>
-<text x="42.9" y="157.621" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
-<rect x="49.8" y="146.1" width="13.8" height="13.8" fill="black"/>
-<text x="56.7" y="150.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
-<text x="56.7" y="157.458" font-size="2.746" font-weight="bold" text-anchor="middle" fill="white">AGENT 2</text>
-<rect x="63.6" y="146.1" width="13.8" height="13.8" fill="black"/>
-<text x="70.5" y="150.605" font-size="3.016" font-weight="bold" text-anchor="middle" fill="white">DISCH 1</text>
-<text x="70.5" y="157.555" font-size="3.016" font-weight="bold" text-anchor="middle" fill="white">DISCH 2</text>
-<line x1="36" y1="49.5" x2="36" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="49.8" y1="49.5" x2="49.8" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="63.6" y1="49.5" x2="63.6" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="77.4" y1="49.5" x2="77.4" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="91.2" y1="49.5" x2="91.2" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="105" y1="49.5" x2="105" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="118.8" y1="49.5" x2="118.8" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="132.6" y1="49.5" x2="132.6" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="146.4" y1="49.5" x2="146.4" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="160.2" y1="49.5" x2="160.2" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="174" y1="49.5" x2="174" y2="159.9" stroke="white" stroke-width="0.15"/>
-<line x1="22.2" y1="63.3" x2="187.8" y2="63.3" stroke="white" stroke-width="0.15"/>
-<line x1="22.2" y1="77.1" x2="187.8" y2="77.1" stroke="white" stroke-width="0.15"/>
-<line x1="22.2" y1="90.9" x2="187.8" y2="90.9" stroke="white" stroke-width="0.15"/>
-<line x1="22.2" y1="104.7" x2="187.8" y2="104.7" stroke="white" stroke-width="0.15"/>
-<line x1="22.2" y1="118.5" x2="187.8" y2="118.5" stroke="white" stroke-width="0.15"/>
-<line x1="22.2" y1="132.3" x2="187.8" y2="132.3" stroke="white" stroke-width="0.15"/>
-<line x1="22.2" y1="146.1" x2="187.8" y2="146.1" stroke="white" stroke-width="0.15"/>
-<line x1="22.2" y1="43" x2="22.2" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="22.2" y1="161.4" x2="22.2" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="36" y1="43" x2="36" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="36" y1="161.4" x2="36" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="49.8" y1="43" x2="49.8" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="49.8" y1="161.4" x2="49.8" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="63.6" y1="43" x2="63.6" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="63.6" y1="161.4" x2="63.6" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="77.4" y1="43" x2="77.4" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="77.4" y1="161.4" x2="77.4" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="91.2" y1="43" x2="91.2" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="91.2" y1="161.4" x2="91.2" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="105" y1="43" x2="105" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="105" y1="161.4" x2="105" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="118.8" y1="43" x2="118.8" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="118.8" y1="161.4" x2="118.8" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="132.6" y1="43" x2="132.6" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="132.6" y1="161.4" x2="132.6" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="146.4" y1="43" x2="146.4" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="146.4" y1="161.4" x2="146.4" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="160.2" y1="43" x2="160.2" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="160.2" y1="161.4" x2="160.2" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="174" y1="43" x2="174" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="174" y1="161.4" x2="174" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="187.8" y1="43" x2="187.8" y2="48" stroke="black" stroke-width="0.2"/>
-<line x1="187.8" y1="161.4" x2="187.8" y2="166.4" stroke="black" stroke-width="0.2"/>
-<line x1="15.7" y1="49.5" x2="20.7" y2="49.5" stroke="black" stroke-width="0.2"/>
-<line x1="189.3" y1="49.5" x2="194.3" y2="49.5" stroke="black" stroke-width="0.2"/>
-<line x1="15.7" y1="63.3" x2="20.7" y2="63.3" stroke="black" stroke-width="0.2"/>
-<line x1="189.3" y1="63.3" x2="194.3" y2="63.3" stroke="black" stroke-width="0.2"/>
-<line x1="15.7" y1="77.1" x2="20.7" y2="77.1" stroke="black" stroke-width="0.2"/>
-<line x1="189.3" y1="77.1" x2="194.3" y2="77.1" stroke="black" stroke-width="0.2"/>
-<line x1="15.7" y1="90.9" x2="20.7" y2="90.9" stroke="black" stroke-width="0.2"/>
-<line x1="189.3" y1="90.9" x2="194.3" y2="90.9" stroke="black" stroke-width="0.2"/>
-<line x1="15.7" y1="104.7" x2="20.7" y2="104.7" stroke="black" stroke-width="0.2"/>
-<line x1="189.3" y1="104.7" x2="194.3" y2="104.7" stroke="black" stroke-width="0.2"/>
-<line x1="15.7" y1="118.5" x2="20.7" y2="118.5" stroke="black" stroke-width="0.2"/>
-<line x1="189.3" y1="118.5" x2="194.3" y2="118.5" stroke="black" stroke-width="0.2"/>
-<line x1="15.7" y1="132.3" x2="20.7" y2="132.3" stroke="black" stroke-width="0.2"/>
-<line x1="189.3" y1="132.3" x2="194.3" y2="132.3" stroke="black" stroke-width="0.2"/>
-<line x1="15.7" y1="146.1" x2="20.7" y2="146.1" stroke="black" stroke-width="0.2"/>
-<line x1="189.3" y1="146.1" x2="194.3" y2="146.1" stroke="black" stroke-width="0.2"/>
-<line x1="15.7" y1="159.9" x2="20.7" y2="159.9" stroke="black" stroke-width="0.2"/>
-<line x1="189.3" y1="159.9" x2="194.3" y2="159.9" stroke="black" stroke-width="0.2"/>
-<text x="12" y="172.4" font-size="3" font-weight="bold">Which switches take each square: 21 kinds</text>
-<text x="21.291" y="176.9" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="176.9" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
-<rect x="22.514" y="174.975" width="5.1" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="25.064" y="176.9" font-size="2.2" font-weight="bold" text-anchor="middle">OFF</text>
-<text x="36.495" y="176.9" font-size="2.2" text-anchor="end">38</text>
-<text x="38.495" y="176.9" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> IR 1, IR 3, IR 2, ADR 1, ADR 3, ADR 2;<tspan font-weight="bold"> gpws:</tspan> ELAC 1, SEC 1, FAC 1, GPWS TERR, GPWS SYS;<tspan font-weight="bold"> fire-hyd-fuel:</tspan> ENG 1 PUMP, BLUE ELEC PUMP, PTU,</text>
-<text x="38.495" y="179.76" font-size="2.2">ENG 2 PUMP, L TK PUMP 1, L TK PUMP 2, CTR TK L XFR, CTR TK R XFR, R TK PUMP 1, R TK PUMP 2;<tspan font-weight="bold"> elec:</tspan> GALY &amp; CAB, BAT 1, BAT 2, GEN 1,</text>
-<text x="38.495" y="182.62" font-size="2.2">APU GEN, GEN 2;<tspan font-weight="bold"> air-cond:</tspan> HOT AIR, PACK 1, PACK 2, ENG 1 BLEED, ENG 2 BLEED;<tspan font-weight="bold"> cargo-smoke:</tspan> ELAC 2, SEC 2, SEC 3, FAC 2, CARGO HOT AIR,</text>
-<text x="38.495" y="185.48" font-size="2.2">AFT ISOL VALVE</text>
-<text x="21.291" y="188.94" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="188.94" font-size="2.2" font-weight="bold" text-anchor="end">—</text>
-<rect x="22.514" y="187.015" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="24.514" y="188.94" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
-<text x="36.495" y="188.94" font-size="2.2" text-anchor="end">8</text>
-<text x="38.495" y="188.94" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> LDG FLAP 3;<tspan font-weight="bold"> calls:</tspan> GND CTL, HIGH ALT LANDING;<tspan font-weight="bold"> air-cond:</tspan> RAM AIR;<tspan font-weight="bold"> lights:</tspan> PROBE/WINDOW HEAT, DITCHING;<tspan font-weight="bold"> ventilation:</tspan> ENG 1 MAN START,</text>
-<text x="38.495" y="191.8" font-size="2.2">ENG 2 MAN START</text>
-<text x="21.291" y="195.26" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="195.26" font-size="2.2" font-weight="bold" text-anchor="end">—</text>
-<rect x="22.514" y="193.335" width="5.1" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="25.064" y="195.26" font-size="2.2" font-weight="bold" text-anchor="middle">OFF</text>
-<text x="36.495" y="195.26" font-size="2.2" text-anchor="end">7</text>
-<text x="38.495" y="195.26" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> COCKPIT DOOR VIDEO;<tspan font-weight="bold"> gpws:</tspan> G/S MODE, FLAP MODE;<tspan font-weight="bold"> calls:</tspan> CREW SUPPLY;<tspan font-weight="bold"> elec:</tspan> COMMERCIAL, BUS TIE;<tspan font-weight="bold"> ventilation:</tspan> CAB FANS</text>
-<text x="21.291" y="198.72" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="198.72" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
-<rect x="22.514" y="196.795" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="24.514" y="198.72" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
-<text x="36.495" y="198.72" font-size="2.2" text-anchor="end">6</text>
-<text x="38.495" y="198.72" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> YELLOW ELEC PUMP;<tspan font-weight="bold"> air-cond:</tspan> APU BLEED;<tspan font-weight="bold"> lights:</tspan> WING ANTI ICE, ENG 1 ANTI ICE, ENG 2 ANTI ICE, APU MASTER SW</text>
-<text x="21.291" y="202.18" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="202.18" font-size="2.2" font-weight="bold" text-anchor="end">SQUIB</text>
-<rect x="22.514" y="200.255" width="7.544" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="26.286" y="202.18" font-size="2.2" font-weight="bold" text-anchor="middle">DISCH</text>
-<text x="36.495" y="202.18" font-size="2.2" text-anchor="end">5</text>
-<text x="38.495" y="202.18" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> ENG 1 AGENT 1, ENG 1 AGENT 2, APU AGENT, ENG 2 AGENT 1, ENG 2 AGENT 2</text>
-<text x="21.291" y="205.64" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="205.64" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
-<text x="22.514" y="205.64" font-size="2.2" font-weight="bold">—</text>
-<text x="36.495" y="205.64" font-size="2.2" text-anchor="end">3</text>
-<text x="38.495" y="205.64" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> RAT &amp; EMER GEN;<tspan font-weight="bold"> elec:</tspan> IDG 1, IDG 2</text>
-<text x="21.291" y="209.1" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="209.1" font-size="2.2" font-weight="bold" text-anchor="end">FIRE</text>
-<text x="22.514" y="209.1" font-size="2.2" font-weight="bold">—</text>
-<text x="36.495" y="209.1" font-size="2.2" text-anchor="end">3</text>
-<text x="38.495" y="209.1" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> ENG 1 FIRE, APU FIRE, ENG 2 FIRE</text>
-<text x="21.291" y="212.56" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="212.56" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
-<rect x="22.514" y="210.635" width="5.709" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="25.369" y="212.56" font-size="2.2" font-weight="bold" text-anchor="middle">MAN</text>
-<text x="36.495" y="212.56" font-size="2.2" text-anchor="end">2</text>
-<text x="38.495" y="212.56" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> MODE SEL;<tspan font-weight="bold"> lights:</tspan> MODE SEL</text>
-<text x="21.291" y="216.02" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="216.02" font-size="2.2" font-weight="bold" text-anchor="end">AVAIL</text>
-<rect x="22.514" y="214.095" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="24.514" y="216.02" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
-<text x="36.495" y="216.02" font-size="2.2" text-anchor="end">2</text>
-<text x="38.495" y="216.02" font-size="2.2"><tspan font-weight="bold">elec:</tspan> EXT PWR;<tspan font-weight="bold"> lights:</tspan> APU START</text>
-<text x="21.291" y="219.48" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="219.48" font-size="2.2" font-weight="bold" text-anchor="end">SMOKE</text>
-<text x="22.514" y="219.48" font-size="2.2" font-weight="bold">—</text>
-<text x="36.495" y="219.48" font-size="2.2" text-anchor="end">2</text>
-<text x="38.495" y="219.48" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO SMOKE FWD, CARGO SMOKE AFT</text>
-<text x="21.291" y="222.94" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="222.94" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
-<rect x="22.514" y="221.015" width="7.056" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="26.042" y="222.94" font-size="2.2" font-weight="bold" text-anchor="middle">OVRD</text>
-<text x="36.495" y="222.94" font-size="2.2" text-anchor="end">2</text>
-<text x="38.495" y="222.94" font-size="2.2"><tspan font-weight="bold">ventilation:</tspan> BLOWER, EXTRACT</text>
-<text x="21.291" y="226.4" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="226.4" font-size="2.2" font-weight="bold" text-anchor="end">ON BAT</text>
-<text x="22.514" y="226.4" font-size="2.2" font-weight="bold">—</text>
-<text x="36.495" y="226.4" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="226.4" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> ON BAT</text>
-<text x="21.291" y="229.86" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="229.86" font-size="2.2" font-weight="bold" text-anchor="end">EVAC</text>
-<rect x="22.514" y="227.935" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="24.514" y="229.86" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
-<text x="36.495" y="229.86" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="229.86" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> EVAC COMMAND</text>
-<text x="21.291" y="233.32" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="233.32" font-size="2.2" font-weight="bold" text-anchor="end">SMOKE</text>
-<rect x="22.514" y="231.395" width="5.1" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="25.064" y="233.32" font-size="2.2" font-weight="bold" text-anchor="middle">OFF</text>
-<text x="36.495" y="233.32" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="233.32" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> GEN 1 LINE</text>
-<text x="21.291" y="236.78" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="236.78" font-size="2.2" font-weight="bold" text-anchor="end">SYS ON</text>
-<text x="22.514" y="236.78" font-size="2.2" font-weight="bold">—</text>
-<text x="36.495" y="236.78" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="236.78" font-size="2.2"><tspan font-weight="bold">calls:</tspan> PASSENGER</text>
-<text x="21.291" y="240.24" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="240.24" font-size="2.2" font-weight="bold" text-anchor="end">CALL</text>
-<rect x="22.514" y="238.315" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="24.514" y="240.24" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
-<text x="36.495" y="240.24" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="240.24" font-size="2.2"><tspan font-weight="bold">calls:</tspan> CALLS EMER</text>
-<text x="21.291" y="243.7" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="243.7" font-size="2.2" font-weight="bold" text-anchor="end">OPEN</text>
-<rect x="22.514" y="241.775" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="24.514" y="243.7" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
-<text x="36.495" y="243.7" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="243.7" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> X FEED</text>
-<text x="21.291" y="247.16" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="247.16" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
-<rect x="22.514" y="245.235" width="6.565" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
-<text x="25.796" y="247.16" font-size="2.2" font-weight="bold" text-anchor="middle">ALTN</text>
-<text x="36.495" y="247.16" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="247.16" font-size="2.2"><tspan font-weight="bold">elec:</tspan> AC ESS FEED</text>
-<text x="21.291" y="250.62" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="250.62" font-size="2.2" font-weight="bold" text-anchor="end">—</text>
-<text x="22.514" y="250.62" font-size="2.2" font-weight="bold">OFF</text>
-<text x="36.495" y="250.62" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="250.62" font-size="2.2"><tspan font-weight="bold">lights:</tspan> EMER EXIT LT LIGHT</text>
-<text x="21.291" y="254.08" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="254.08" font-size="2.2" font-weight="bold" text-anchor="end">DISCH</text>
-<text x="22.514" y="254.08" font-size="2.2" font-weight="bold">AGENT 2</text>
-<text x="36.495" y="254.08" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="254.08" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO DISCH AGENT 2</text>
-<text x="21.291" y="257.54" font-size="2.2" font-weight="bold">/</text>
-<text x="20.679" y="257.54" font-size="2.2" font-weight="bold" text-anchor="end">DISCH 1</text>
-<text x="22.514" y="257.54" font-size="2.2" font-weight="bold">DISCH 2</text>
-<text x="36.495" y="257.54" font-size="2.2" text-anchor="end">1</text>
-<text x="38.495" y="257.54" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO DISCH</text>
+<text x="12" y="41.25" font-size="2.5">squares with the same legends, boxed the same, are the same. The FIRE pushbuttons&#x27; pieces, beside the notes, are clear, their letters black: their translucent red</text>
+<text x="12" y="44.5" font-size="2.5">buttons glow behind them, as the A320&#x27;s.</text>
+<rect x="22.2" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="29.1" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="29.1" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="23.85" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="36" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="42.9" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="42.9" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="37.65" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="49.8" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="56.7" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="56.7" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="51.45" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="63.6" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="70.5" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="70.5" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="65.25" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="77.4" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="84.3" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="84.3" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="79.05" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="91.2" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="98.1" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="98.1" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="92.85" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="105" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="111.9" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="111.9" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="106.65" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="118.8" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="125.7" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="125.7" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="120.45" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="132.6" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="139.5" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="139.5" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="134.25" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="146.4" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="153.3" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="153.3" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="148.05" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="160.2" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="167.1" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="167.1" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="161.85" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="174" y="52.75" width="13.8" height="13.8" fill="black"/>
+<text x="180.9" y="57.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="180.9" y="64.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="175.65" y="61.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="22.2" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="29.1" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="29.1" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="23.85" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="36" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="42.9" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="42.9" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="37.65" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="49.8" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="56.7" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="56.7" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="51.45" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="63.6" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="70.5" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="70.5" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="65.25" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="77.4" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="84.3" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="84.3" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="79.05" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="91.2" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="98.1" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="98.1" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="92.85" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="105" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="111.9" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="111.9" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="106.65" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="118.8" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="125.7" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="125.7" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="120.45" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="132.6" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="139.5" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="139.5" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="134.25" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="146.4" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="153.3" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="153.3" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="148.05" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="160.2" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="167.1" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="167.1" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="161.85" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="174" y="66.55" width="13.8" height="13.8" fill="black"/>
+<text x="180.9" y="71.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="180.9" y="78.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="175.65" y="74.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="22.2" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="29.1" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="29.1" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="23.85" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="36" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="42.9" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="42.9" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="37.65" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="49.8" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="56.7" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="56.7" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="51.45" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="63.6" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="70.5" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="70.5" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="65.25" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="77.4" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="84.3" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="84.3" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="79.05" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="91.2" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="98.1" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="98.1" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="92.85" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="105" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="111.9" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="111.9" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="106.65" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="118.8" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="125.7" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="125.7" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="120.45" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="132.6" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="139.5" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="139.5" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="134.25" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="146.4" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="153.3" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="153.3" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="148.05" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="160.2" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="167.1" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="167.1" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="161.85" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="174" y="80.35" width="13.8" height="13.8" fill="black"/>
+<text x="180.9" y="84.921" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="180.9" y="91.871" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="175.65" y="88.725" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="22.2" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="29.1" y="98.721" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="29.1" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="23.85" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="36" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="42.9" y="98.721" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="42.9" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="37.65" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="49.8" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="56.7" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="51.45" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="63.6" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="70.5" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="65.25" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="77.4" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="84.3" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="79.05" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="91.2" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="98.1" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="92.85" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="105" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="111.9" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="106.65" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="118.8" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="125.7" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="120.45" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="132.6" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="139.5" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="134.25" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="146.4" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="153.3" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="148.05" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="160.2" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="167.1" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="161.85" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="174" y="94.15" width="13.8" height="13.8" fill="black"/>
+<text x="180.9" y="105.671" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="175.65" y="102.525" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="22.2" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="29.1" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="23.85" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="36" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="42.9" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="37.65" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="49.8" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="56.7" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="51.45" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="63.6" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="70.5" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="65.25" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="77.4" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="84.3" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="79.05" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="91.2" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="98.1" y="112.521" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="98.1" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="92.85" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="105" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="111.9" y="112.521" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="111.9" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="106.65" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="118.8" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="125.7" y="112.521" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="125.7" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="120.45" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="132.6" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="139.5" y="112.521" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="139.5" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="134.25" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="146.4" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="153.3" y="112.521" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="153.3" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="148.05" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="160.2" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="167.1" y="112.521" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="167.1" y="119.471" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="161.85" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="174" y="107.95" width="13.8" height="13.8" fill="black"/>
+<text x="180.9" y="112.521" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
+<text x="180.9" y="119.349" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
+<rect x="175.65" y="116.325" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="22.2" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="29.1" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
+<text x="29.1" y="133.149" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
+<rect x="23.85" y="130.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="36" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="42.9" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
+<text x="42.9" y="133.149" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
+<rect x="37.65" y="130.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="49.8" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="56.7" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
+<text x="56.7" y="133.149" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
+<rect x="51.45" y="130.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="63.6" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="70.5" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SQUIB</text>
+<text x="70.5" y="133.149" font-size="2.861" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
+<rect x="65.25" y="130.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="77.4" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="84.3" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<rect x="91.2" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="98.1" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<rect x="105" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="111.9" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<rect x="118.8" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="125.7" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="125.7" y="133.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">MAN</text>
+<rect x="120.45" y="130.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="132.6" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="139.5" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="139.5" y="133.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">MAN</text>
+<rect x="134.25" y="130.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="146.4" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="153.3" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">AVAIL</text>
+<text x="153.3" y="133.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="148.05" y="130.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="160.2" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="167.1" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">AVAIL</text>
+<text x="167.1" y="133.271" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="161.85" y="130.125" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="174" y="121.75" width="13.8" height="13.8" fill="black"/>
+<text x="180.9" y="126.321" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SMOKE</text>
+<rect x="22.2" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="29.1" y="140.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SMOKE</text>
+<rect x="36" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="42.9" y="140.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="42.9" y="147.028" font-size="3.081" font-weight="bold" text-anchor="middle" fill="white">OVRD</text>
+<rect x="37.65" y="143.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="49.8" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="56.7" y="140.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="56.7" y="147.028" font-size="3.081" font-weight="bold" text-anchor="middle" fill="white">OVRD</text>
+<rect x="51.45" y="143.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="63.6" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="70.5" y="140.086" font-size="3.105" font-weight="bold" text-anchor="middle" fill="white">ON BAT</text>
+<rect x="77.4" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="84.3" y="140.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">EVAC</text>
+<text x="84.3" y="147.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="79.05" y="143.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="91.2" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="98.1" y="140.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">SMOKE</text>
+<text x="98.1" y="147.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="92.85" y="143.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="105" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="111.9" y="140.102" font-size="3.149" font-weight="bold" text-anchor="middle" fill="white">SYS ON</text>
+<rect x="118.8" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="125.7" y="140.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">CALL</text>
+<text x="125.7" y="147.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="120.45" y="143.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="132.6" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="139.5" y="140.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OPEN</text>
+<text x="139.5" y="147.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ON</text>
+<rect x="134.25" y="143.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="146.4" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="153.3" y="140.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">FAULT</text>
+<text x="153.3" y="147.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">ALTN</text>
+<rect x="148.05" y="143.925" width="10.5" height="4" fill="none" stroke="white" stroke-width="0.4"/>
+<rect x="160.2" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="167.1" y="147.071" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">OFF</text>
+<rect x="174" y="135.55" width="13.8" height="13.8" fill="black"/>
+<text x="180.9" y="140.121" font-size="3.2" font-weight="bold" text-anchor="middle" fill="white">DISCH</text>
+<text x="180.9" y="146.908" font-size="2.746" font-weight="bold" text-anchor="middle" fill="white">AGENT 2</text>
+<rect x="22.2" y="149.35" width="13.8" height="13.8" fill="black"/>
+<text x="29.1" y="153.855" font-size="3.016" font-weight="bold" text-anchor="middle" fill="white">DISCH 1</text>
+<text x="29.1" y="160.805" font-size="3.016" font-weight="bold" text-anchor="middle" fill="white">DISCH 2</text>
+<line x1="36" y1="52.75" x2="36" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="49.8" y1="52.75" x2="49.8" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="63.6" y1="52.75" x2="63.6" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="77.4" y1="52.75" x2="77.4" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="91.2" y1="52.75" x2="91.2" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="105" y1="52.75" x2="105" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="118.8" y1="52.75" x2="118.8" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="132.6" y1="52.75" x2="132.6" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="146.4" y1="52.75" x2="146.4" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="160.2" y1="52.75" x2="160.2" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="174" y1="52.75" x2="174" y2="163.15" stroke="white" stroke-width="0.15"/>
+<line x1="22.2" y1="66.55" x2="187.8" y2="66.55" stroke="white" stroke-width="0.15"/>
+<line x1="22.2" y1="80.35" x2="187.8" y2="80.35" stroke="white" stroke-width="0.15"/>
+<line x1="22.2" y1="94.15" x2="187.8" y2="94.15" stroke="white" stroke-width="0.15"/>
+<line x1="22.2" y1="107.95" x2="187.8" y2="107.95" stroke="white" stroke-width="0.15"/>
+<line x1="22.2" y1="121.75" x2="187.8" y2="121.75" stroke="white" stroke-width="0.15"/>
+<line x1="22.2" y1="135.55" x2="187.8" y2="135.55" stroke="white" stroke-width="0.15"/>
+<line x1="22.2" y1="149.35" x2="187.8" y2="149.35" stroke="white" stroke-width="0.15"/>
+<line x1="22.2" y1="46.25" x2="22.2" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="22.2" y1="164.65" x2="22.2" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="36" y1="46.25" x2="36" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="36" y1="164.65" x2="36" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="49.8" y1="46.25" x2="49.8" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="49.8" y1="164.65" x2="49.8" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="63.6" y1="46.25" x2="63.6" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="63.6" y1="164.65" x2="63.6" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="77.4" y1="46.25" x2="77.4" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="77.4" y1="164.65" x2="77.4" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="91.2" y1="46.25" x2="91.2" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="91.2" y1="164.65" x2="91.2" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="105" y1="46.25" x2="105" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="105" y1="164.65" x2="105" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="118.8" y1="46.25" x2="118.8" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="118.8" y1="164.65" x2="118.8" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="132.6" y1="46.25" x2="132.6" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="132.6" y1="164.65" x2="132.6" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="146.4" y1="46.25" x2="146.4" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="146.4" y1="164.65" x2="146.4" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="160.2" y1="46.25" x2="160.2" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="160.2" y1="164.65" x2="160.2" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="174" y1="46.25" x2="174" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="174" y1="164.65" x2="174" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="187.8" y1="46.25" x2="187.8" y2="51.25" stroke="black" stroke-width="0.2"/>
+<line x1="187.8" y1="164.65" x2="187.8" y2="169.65" stroke="black" stroke-width="0.2"/>
+<line x1="15.7" y1="52.75" x2="20.7" y2="52.75" stroke="black" stroke-width="0.2"/>
+<line x1="189.3" y1="52.75" x2="194.3" y2="52.75" stroke="black" stroke-width="0.2"/>
+<line x1="15.7" y1="66.55" x2="20.7" y2="66.55" stroke="black" stroke-width="0.2"/>
+<line x1="189.3" y1="66.55" x2="194.3" y2="66.55" stroke="black" stroke-width="0.2"/>
+<line x1="15.7" y1="80.35" x2="20.7" y2="80.35" stroke="black" stroke-width="0.2"/>
+<line x1="189.3" y1="80.35" x2="194.3" y2="80.35" stroke="black" stroke-width="0.2"/>
+<line x1="15.7" y1="94.15" x2="20.7" y2="94.15" stroke="black" stroke-width="0.2"/>
+<line x1="189.3" y1="94.15" x2="194.3" y2="94.15" stroke="black" stroke-width="0.2"/>
+<line x1="15.7" y1="107.95" x2="20.7" y2="107.95" stroke="black" stroke-width="0.2"/>
+<line x1="189.3" y1="107.95" x2="194.3" y2="107.95" stroke="black" stroke-width="0.2"/>
+<line x1="15.7" y1="121.75" x2="20.7" y2="121.75" stroke="black" stroke-width="0.2"/>
+<line x1="189.3" y1="121.75" x2="194.3" y2="121.75" stroke="black" stroke-width="0.2"/>
+<line x1="15.7" y1="135.55" x2="20.7" y2="135.55" stroke="black" stroke-width="0.2"/>
+<line x1="189.3" y1="135.55" x2="194.3" y2="135.55" stroke="black" stroke-width="0.2"/>
+<line x1="15.7" y1="149.35" x2="20.7" y2="149.35" stroke="black" stroke-width="0.2"/>
+<line x1="189.3" y1="149.35" x2="194.3" y2="149.35" stroke="black" stroke-width="0.2"/>
+<line x1="15.7" y1="163.15" x2="20.7" y2="163.15" stroke="black" stroke-width="0.2"/>
+<line x1="189.3" y1="163.15" x2="194.3" y2="163.15" stroke="black" stroke-width="0.2"/>
+<text x="12" y="175.65" font-size="3" font-weight="bold">Which switches take each square: 21 kinds</text>
+<text x="172.1" y="188.952" font-size="8.24" font-weight="bold" text-anchor="middle" fill="black">FIRE</text>
+<text x="172.1" y="195.252" font-size="3.492" font-weight="bold" text-anchor="middle" fill="black">PUSH</text>
+<text x="172.1" y="207.752" font-size="8.24" font-weight="bold" text-anchor="middle" fill="black">FIRE</text>
+<text x="172.1" y="214.052" font-size="3.492" font-weight="bold" text-anchor="middle" fill="black">PUSH</text>
+<text x="172.1" y="226.552" font-size="8.24" font-weight="bold" text-anchor="middle" fill="black">FIRE</text>
+<text x="172.1" y="232.852" font-size="3.492" font-weight="bold" text-anchor="middle" fill="black">PUSH</text>
+<line x1="152.7" y1="198.802" x2="191.5" y2="198.802" stroke="black" stroke-width="0.15"/>
+<line x1="152.7" y1="217.602" x2="191.5" y2="217.602" stroke="black" stroke-width="0.15"/>
+<line x1="152.7" y1="173.502" x2="152.7" y2="178.502" stroke="black" stroke-width="0.2"/>
+<line x1="152.7" y1="237.902" x2="152.7" y2="242.902" stroke="black" stroke-width="0.2"/>
+<line x1="191.5" y1="173.502" x2="191.5" y2="178.502" stroke="black" stroke-width="0.2"/>
+<line x1="191.5" y1="237.902" x2="191.5" y2="242.902" stroke="black" stroke-width="0.2"/>
+<line x1="146.2" y1="180.002" x2="151.2" y2="180.002" stroke="black" stroke-width="0.2"/>
+<line x1="193" y1="180.002" x2="198" y2="180.002" stroke="black" stroke-width="0.2"/>
+<line x1="146.2" y1="198.802" x2="151.2" y2="198.802" stroke="black" stroke-width="0.2"/>
+<line x1="193" y1="198.802" x2="198" y2="198.802" stroke="black" stroke-width="0.2"/>
+<line x1="146.2" y1="217.602" x2="151.2" y2="217.602" stroke="black" stroke-width="0.2"/>
+<line x1="193" y1="217.602" x2="198" y2="217.602" stroke="black" stroke-width="0.2"/>
+<line x1="146.2" y1="236.402" x2="151.2" y2="236.402" stroke="black" stroke-width="0.2"/>
+<line x1="193" y1="236.402" x2="198" y2="236.402" stroke="black" stroke-width="0.2"/>
+<text x="21.291" y="180.15" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="180.15" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
+<rect x="22.514" y="178.225" width="5.1" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="25.064" y="180.15" font-size="2.2" font-weight="bold" text-anchor="middle">OFF</text>
+<text x="36.495" y="180.15" font-size="2.2" text-anchor="end">38</text>
+<text x="38.495" y="180.15" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> IR 1, IR 3, IR 2, ADR 1, ADR 3, ADR 2;<tspan font-weight="bold"> gpws:</tspan> ELAC 1, SEC 1, FAC 1, GPWS TERR, GPWS SYS;</text>
+<text x="38.495" y="183.01" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> ENG 1 PUMP, BLUE ELEC PUMP, PTU, ENG 2 PUMP, L TK PUMP 1, L TK PUMP 2,</text>
+<text x="38.495" y="185.87" font-size="2.2">CTR TK L XFR, CTR TK R XFR, R TK PUMP 1, R TK PUMP 2;<tspan font-weight="bold"> elec:</tspan> GALY &amp; CAB, BAT 1, BAT 2, GEN 1,</text>
+<text x="38.495" y="188.73" font-size="2.2">APU GEN, GEN 2;<tspan font-weight="bold"> air-cond:</tspan> HOT AIR, PACK 1, PACK 2, ENG 1 BLEED, ENG 2 BLEED;</text>
+<text x="38.495" y="191.59" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> ELAC 2, SEC 2, SEC 3, FAC 2, CARGO HOT AIR, AFT ISOL VALVE</text>
+<text x="21.291" y="195.05" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="195.05" font-size="2.2" font-weight="bold" text-anchor="end">—</text>
+<rect x="22.514" y="193.125" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="24.514" y="195.05" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
+<text x="36.495" y="195.05" font-size="2.2" text-anchor="end">8</text>
+<text x="38.495" y="195.05" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> LDG FLAP 3;<tspan font-weight="bold"> calls:</tspan> GND CTL, HIGH ALT LANDING;<tspan font-weight="bold"> air-cond:</tspan> RAM AIR;</text>
+<text x="38.495" y="197.91" font-size="2.2"><tspan font-weight="bold">lights:</tspan> PROBE/WINDOW HEAT, DITCHING;<tspan font-weight="bold"> ventilation:</tspan> ENG 1 MAN START, ENG 2 MAN START</text>
+<text x="21.291" y="201.37" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="201.37" font-size="2.2" font-weight="bold" text-anchor="end">—</text>
+<rect x="22.514" y="199.445" width="5.1" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="25.064" y="201.37" font-size="2.2" font-weight="bold" text-anchor="middle">OFF</text>
+<text x="36.495" y="201.37" font-size="2.2" text-anchor="end">7</text>
+<text x="38.495" y="201.37" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> COCKPIT DOOR VIDEO;<tspan font-weight="bold"> gpws:</tspan> G/S MODE, FLAP MODE;<tspan font-weight="bold"> calls:</tspan> CREW SUPPLY;</text>
+<text x="38.495" y="204.23" font-size="2.2"><tspan font-weight="bold">elec:</tspan> COMMERCIAL, BUS TIE;<tspan font-weight="bold"> ventilation:</tspan> CAB FANS</text>
+<text x="21.291" y="207.69" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="207.69" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
+<rect x="22.514" y="205.765" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="24.514" y="207.69" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
+<text x="36.495" y="207.69" font-size="2.2" text-anchor="end">6</text>
+<text x="38.495" y="207.69" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> YELLOW ELEC PUMP;<tspan font-weight="bold"> air-cond:</tspan> APU BLEED;<tspan font-weight="bold"> lights:</tspan> WING ANTI ICE, ENG 1 ANTI ICE,</text>
+<text x="38.495" y="210.55" font-size="2.2">ENG 2 ANTI ICE, APU MASTER SW</text>
+<text x="21.291" y="214.01" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="214.01" font-size="2.2" font-weight="bold" text-anchor="end">SQUIB</text>
+<rect x="22.514" y="212.085" width="7.544" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="26.286" y="214.01" font-size="2.2" font-weight="bold" text-anchor="middle">DISCH</text>
+<text x="36.495" y="214.01" font-size="2.2" text-anchor="end">5</text>
+<text x="38.495" y="214.01" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> ENG 1 AGENT 1, ENG 1 AGENT 2, APU AGENT, ENG 2 AGENT 1, ENG 2 AGENT 2</text>
+<text x="21.291" y="217.47" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="217.47" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
+<text x="22.514" y="217.47" font-size="2.2" font-weight="bold">—</text>
+<text x="36.495" y="217.47" font-size="2.2" text-anchor="end">3</text>
+<text x="38.495" y="217.47" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> RAT &amp; EMER GEN;<tspan font-weight="bold"> elec:</tspan> IDG 1, IDG 2</text>
+<text x="21.291" y="220.93" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="220.93" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
+<rect x="22.514" y="219.005" width="5.709" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="25.369" y="220.93" font-size="2.2" font-weight="bold" text-anchor="middle">MAN</text>
+<text x="36.495" y="220.93" font-size="2.2" text-anchor="end">2</text>
+<text x="38.495" y="220.93" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> MODE SEL;<tspan font-weight="bold"> lights:</tspan> MODE SEL</text>
+<text x="21.291" y="224.39" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="224.39" font-size="2.2" font-weight="bold" text-anchor="end">AVAIL</text>
+<rect x="22.514" y="222.465" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="24.514" y="224.39" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
+<text x="36.495" y="224.39" font-size="2.2" text-anchor="end">2</text>
+<text x="38.495" y="224.39" font-size="2.2"><tspan font-weight="bold">elec:</tspan> EXT PWR;<tspan font-weight="bold"> lights:</tspan> APU START</text>
+<text x="21.291" y="227.85" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="227.85" font-size="2.2" font-weight="bold" text-anchor="end">SMOKE</text>
+<text x="22.514" y="227.85" font-size="2.2" font-weight="bold">—</text>
+<text x="36.495" y="227.85" font-size="2.2" text-anchor="end">2</text>
+<text x="38.495" y="227.85" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO SMOKE FWD, CARGO SMOKE AFT</text>
+<text x="21.291" y="231.31" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="231.31" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
+<rect x="22.514" y="229.385" width="7.056" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="26.042" y="231.31" font-size="2.2" font-weight="bold" text-anchor="middle">OVRD</text>
+<text x="36.495" y="231.31" font-size="2.2" text-anchor="end">2</text>
+<text x="38.495" y="231.31" font-size="2.2"><tspan font-weight="bold">ventilation:</tspan> BLOWER, EXTRACT</text>
+<text x="21.291" y="234.77" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="234.77" font-size="2.2" font-weight="bold" text-anchor="end">ON BAT</text>
+<text x="22.514" y="234.77" font-size="2.2" font-weight="bold">—</text>
+<text x="36.495" y="234.77" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="234.77" font-size="2.2"><tspan font-weight="bold">adirs:</tspan> ON BAT</text>
+<text x="21.291" y="238.23" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="238.23" font-size="2.2" font-weight="bold" text-anchor="end">EVAC</text>
+<rect x="22.514" y="236.305" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="24.514" y="238.23" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
+<text x="36.495" y="238.23" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="238.23" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> EVAC COMMAND</text>
+<text x="21.291" y="241.69" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="241.69" font-size="2.2" font-weight="bold" text-anchor="end">SMOKE</text>
+<rect x="22.514" y="239.765" width="5.1" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="25.064" y="241.69" font-size="2.2" font-weight="bold" text-anchor="middle">OFF</text>
+<text x="36.495" y="241.69" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="241.69" font-size="2.2"><tspan font-weight="bold">gpws:</tspan> GEN 1 LINE</text>
+<text x="21.291" y="245.15" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="245.15" font-size="2.2" font-weight="bold" text-anchor="end">SYS ON</text>
+<text x="22.514" y="245.15" font-size="2.2" font-weight="bold">—</text>
+<text x="36.495" y="245.15" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="245.15" font-size="2.2"><tspan font-weight="bold">calls:</tspan> PASSENGER</text>
+<text x="21.291" y="248.61" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="248.61" font-size="2.2" font-weight="bold" text-anchor="end">CALL</text>
+<rect x="22.514" y="246.685" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="24.514" y="248.61" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
+<text x="36.495" y="248.61" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="248.61" font-size="2.2"><tspan font-weight="bold">calls:</tspan> CALLS EMER</text>
+<text x="21.291" y="252.07" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="252.07" font-size="2.2" font-weight="bold" text-anchor="end">OPEN</text>
+<rect x="22.514" y="250.145" width="4" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="24.514" y="252.07" font-size="2.2" font-weight="bold" text-anchor="middle">ON</text>
+<text x="36.495" y="252.07" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="252.07" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> X FEED</text>
+<text x="21.291" y="255.53" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="255.53" font-size="2.2" font-weight="bold" text-anchor="end">FAULT</text>
+<rect x="22.514" y="253.605" width="6.565" height="2.275" fill="none" stroke="black" stroke-width="0.15"/>
+<text x="25.796" y="255.53" font-size="2.2" font-weight="bold" text-anchor="middle">ALTN</text>
+<text x="36.495" y="255.53" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="255.53" font-size="2.2"><tspan font-weight="bold">elec:</tspan> AC ESS FEED</text>
+<text x="21.291" y="258.99" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="258.99" font-size="2.2" font-weight="bold" text-anchor="end">—</text>
+<text x="22.514" y="258.99" font-size="2.2" font-weight="bold">OFF</text>
+<text x="36.495" y="258.99" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="258.99" font-size="2.2"><tspan font-weight="bold">lights:</tspan> EMER EXIT LT LIGHT</text>
+<text x="21.291" y="262.45" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="262.45" font-size="2.2" font-weight="bold" text-anchor="end">DISCH</text>
+<text x="22.514" y="262.45" font-size="2.2" font-weight="bold">AGENT 2</text>
+<text x="36.495" y="262.45" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="262.45" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO DISCH AGENT 2</text>
+<text x="21.291" y="265.91" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="265.91" font-size="2.2" font-weight="bold" text-anchor="end">DISCH 1</text>
+<text x="22.514" y="265.91" font-size="2.2" font-weight="bold">DISCH 2</text>
+<text x="36.495" y="265.91" font-size="2.2" text-anchor="end">1</text>
+<text x="38.495" y="265.91" font-size="2.2"><tspan font-weight="bold">cargo-smoke:</tspan> CARGO DISCH</text>
+<text x="21.291" y="269.37" font-size="2.2" font-weight="bold">/</text>
+<text x="20.679" y="269.37" font-size="2.2" font-weight="bold" text-anchor="end">FIRE</text>
+<text x="22.514" y="269.37" font-size="2.2" font-weight="bold">PUSH</text>
+<text x="36.495" y="269.37" font-size="2.2" text-anchor="end">3</text>
+<text x="38.495" y="269.37" font-size="2.2"><tspan font-weight="bold">fire-hyd-fuel:</tspan> ENG 1 FIRE, APU FIRE, ENG 2 FIRE</text>
 <text x="12" y="291" font-size="1.8" fill="#666">Generated by python -m panel.overhead from the panels' descriptions: don't edit it.</text>
 </svg>

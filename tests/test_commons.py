@@ -4,9 +4,12 @@ from pathlib import Path
 import pytest
 
 from panel.commons import (
+    FIRE_SIZE,
     GUARD_BLOCK,
     GUARD_BLOCK_BACK,
     GUARD_BLOCK_X,
+    GUARD_BLOCK_X_FIRE,
+    GUARD_HINGE_FIRE,
     GUARD_HINGE_KORRY,
     GUARD_HINGE_SWITCH,
     GUARD_PLATE_FRONT,
@@ -22,6 +25,7 @@ from panel.commons import (
     TEXT_SIZE,
     Arc,
     Arrow,
+    FirePushButton,
     FlipSwitch,
     KorrySwitch,
     Label,
@@ -54,6 +58,7 @@ def test_korry_dimensions_match_panels_scad() -> None:
     assert float(settings['pushbutton_ring']) == PUSHBUTTON_RING
     assert float(settings['pushbutton_ring_small']) == PUSHBUTTON_RING_SMALL
     assert float(settings['switch_dia_big']) + float(settings['outline_distance']) == SWITCH_RING
+    assert (float(settings['fire_width']), float(settings['fire_height'])) == FIRE_SIZE
 
 
 def test_text_dimensions_match_panels_scad() -> None:
@@ -73,6 +78,8 @@ def test_guard_dimensions_match_the_scad_files() -> None:
     assert float(settings['guard_block_back']) == GUARD_BLOCK_BACK
     assert float(settings['guard_hinge_korry']) == GUARD_HINGE_KORRY
     assert float(settings['guard_hinge_switch']) == GUARD_HINGE_SWITCH
+    assert float(settings['guard_block_x_fire']) == GUARD_BLOCK_X_FIRE
+    assert float(settings['guard_hinge_fire']) == GUARD_HINGE_FIRE
     guard = scad_settings(GUARD_SCAD)
     assert guard['tab'] == GUARD_TAB
     assert guard['plate_front'] == GUARD_PLATE_FRONT
@@ -90,6 +97,23 @@ def test_a_guarded_korry_takes_its_blocks_holes_and_moves_its_right_label_past_t
     label = korry.keepouts()[2]
     assert label.min_x == right.max_x + 1
     assert [box for box in korry.guard_boxes() if box in korry.keepouts()] == korry.guard_boxes()
+
+
+def test_a_fire_pushbutton_is_a_wide_korry_under_a_wide_korrys_guard() -> None:
+    """Its outline is a Korry's, around its wider hole; its guard's cover a Korry's on it, its blocks further out."""
+    fire = FirePushButton('F', 50, 50)
+    assert fire.guard == 'red'
+    assert fire.hole() == 'translate([50, 50]) fire_hole(guard=true);'
+    assert fire.outline() == 'translate([50, 50]) fire_outline();'
+    width, height = ((size + OUTLINE_DISTANCE) / 2 for size in FIRE_SIZE)
+    (outline, right, left, cover) = fire.keepouts()
+    assert outline == Box(50 - width, 50 - height, 50 + width, 50 + height)
+    assert (right.min_x, left.max_x) == (50 + GUARD_BLOCK_X_FIRE, 50 - GUARD_BLOCK_X_FIRE)
+    assert right.min_x > outline.max_x  # the blocks stand outside the outline, as a Korry's
+    assert right.max_y == 50 + GUARD_HINGE_FIRE + GUARD_BLOCK_BACK
+    assert cover == Box(outline.min_x, outline.min_y - GUARD_TAB, outline.max_x, right.max_y)
+    assert fire.guard_boxes() == [right, left, cover]
+    assert FirePushButton('F', 0, 0, guard=None).hole() == 'translate([0, 0]) fire_hole();'
 
 
 def test_a_guarded_pushbutton_stands_in_a_korrys_outline_under_a_korrys_guard() -> None:

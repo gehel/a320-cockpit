@@ -4,13 +4,25 @@ Each section is laid out like its reference picture on aviationhunt.com
 (a320-fire-control-panel, a320-hydraulic-control-panel, a320-fuel-control-panel),
 scaled to the panel's width: positions are picture pixels, converted by the
 section's `at` function. The green synoptics are drawn with raised lines. The
-FIRE TESTs are small round PushButtons, and RAT MAN ON a guarded one, in a
-square housing (msfs-fire-elec-covers-up.png).
+FIRE pushbuttons are FirePushButtons, wide Korrys under red guards, the FIRE
+TESTs small round PushButtons, and RAT MAN ON a guarded one, in a square
+housing (msfs-fire-elec-covers-up.png).
 """
 
 from collections.abc import Callable
 
-from panel.commons import WHITE, Arc, Arrow, Component, KorrySwitch, Label, Line, Polyline, PushButton
+from panel.commons import (
+    WHITE,
+    Arc,
+    Arrow,
+    Component,
+    FirePushButton,
+    KorrySwitch,
+    Label,
+    Line,
+    Polyline,
+    PushButton,
+)
 from panel.commons.electronics import Backlight
 from panel.commons.panel import Panel
 from panel.overhead.center import side_names
@@ -98,17 +110,17 @@ components: list[Component] = [
     Line('ENG 2 SEPARATOR', fire(507, 15), fire(507, 170)),
     Label('ENG 1', *fire(177, 42), text='ENG 1', size=5.8),
     *korry(fire, 'ENG 1 AGENT 1', 62, 78, AGENT, 'AGENT 1', 37, momentary=True),
-    *korry(fire, 'ENG 1 FIRE', 177, 115, ('FIRE', None), None, 0, guard='red'),
+    FirePushButton('ENG 1 FIRE', *fire(177, 115)),
     *korry(fire, 'ENG 1 AGENT 2', 293, 78, AGENT, 'AGENT 2', 37, momentary=True),
     *test('ENG 1 TEST', 62, 143, 112),
     Label('APU', *fire(422, 18), text='APU', size=5.8),
-    *korry(fire, 'APU FIRE', 422, 75, ('FIRE', None), None, 0, guard='red'),
+    FirePushButton('APU FIRE', *fire(422, 75)),
     *korry(fire, 'APU AGENT', 370, 154, AGENT, None, 0, momentary=True),
     Label('APU AGENT LABEL', *fire(428, 168), text='AGENT'),
     *test('APU TEST', 483, 154, 123),
     Label('ENG 2', *fire(663, 42), text='ENG 2', size=5.8),
     *korry(fire, 'ENG 2 AGENT 1', 542, 78, AGENT, 'AGENT 1', 37, momentary=True),
-    *korry(fire, 'ENG 2 FIRE', 663, 115, ('FIRE', None), None, 0, guard='red'),
+    FirePushButton('ENG 2 FIRE', *fire(663, 115)),
     *korry(fire, 'ENG 2 AGENT 2', 775, 78, AGENT, 'AGENT 2', 37, momentary=True),
     *test('ENG 2 TEST', 775, 143, 112),
     # HYD

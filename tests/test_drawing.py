@@ -11,6 +11,7 @@ from panel.commons import (
     PANELS_SCAD,
     Arc,
     Component,
+    FirePushButton,
     FlipSwitch,
     KorrySwitch,
     Label,
@@ -114,6 +115,26 @@ def test_a_guard_goes_over_its_control_and_its_korrys_right_label_past_its_block
     assert [float(block.get('x', 0)) for block in blocks] == pytest.approx(
         [-s['guard_hinge_switch'] - s['guard_block_back']] * 2
     )
+
+
+def test_a_fire_pushbutton_is_a_wide_korry_under_a_wide_korrys_guard() -> None:
+    s = SETTINGS
+    svg = _draw([FirePushButton('F', 0, 0)])
+    hole, frame, *_ = svg.iter(f'{SVG}rect')
+    assert float(hole.get('width', 0)) == pytest.approx(s['fire_width'] + s['tolerance'])
+    assert float(hole.get('height', 0)) == pytest.approx(s['fire_height'] + s['tolerance'])
+    outer = float(frame.get('width', 0)) + float(frame.get('stroke-width', 0))
+    assert outer == pytest.approx(s['fire_width'] + s['outline_distance'])
+    blocks = [rect for rect in svg.iter(f'{SVG}rect') if rect.get('fill') == BLOCK]
+    assert sorted(float(block.get('x', 0)) for block in blocks) == pytest.approx(
+        [-s['guard_block_x_fire'] - s['guard_block_width'], s['guard_block_x_fire']]
+    )
+    *_, cover = svg.iter(f'{SVG}g')
+    assert cover.get('fill') == COVERS['red'][0]
+    lid, _, barrel = cover
+    assert float(lid.get('width', 0)) == pytest.approx(s['fire_width'] + s['outline_distance'])
+    assert float(barrel.get('width', 0)) == pytest.approx(2 * (s['guard_block_x_fire'] - s['gap']))
+    assert not _texts(svg)
 
 
 def test_text_is_aligned_as_openscad_aligns_it() -> None:

@@ -13,7 +13,15 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from panel.commons import PANELS_SCAD, Component, FlipSwitch, KorrySwitch, PositionedComponent, PushButton
+from panel.commons import (
+    PANELS_SCAD,
+    Component,
+    FirePushButton,
+    FlipSwitch,
+    KorrySwitch,
+    PositionedComponent,
+    PushButton,
+)
 from panel.commons.controller import PANELS as PORTS
 from panel.commons.controller import PCB_DIR as CONTROLLER_PCB
 from panel.commons.controller import PROJECT as CONTROLLER
@@ -50,11 +58,18 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Component], bool]]] = {
     'korry-button': ('opaque, face up', lambda component: isinstance(component, KorrySwitch)),
     'korry-housing': ('black, top down', lambda component: isinstance(component, KorrySwitch)),
     'korry-spacer': ('as it stands on the board', lambda component: isinstance(component, KorrySwitch)),
+    'fire-button': ('translucent red, face up', lambda component: isinstance(component, FirePushButton)),
+    'fire-housing': ('black, top down', lambda component: isinstance(component, FirePushButton)),
+    'fire-spacer': ('as it stands on the board', lambda component: isinstance(component, FirePushButton)),
     'pushbutton-cap': ('on its face', lambda component: isinstance(component, PushButton)),
     # Over a Korry, or a round pushbutton in its square housing
     'guard-korry': (
         'face up, in the colour `overhead/controls.md` gives its guard',
         lambda component: isinstance(component, (KorrySwitch, PushButton)) and _guarded(component),
+    ),
+    'guard-fire': (
+        'face up, in its colour',
+        lambda component: isinstance(component, FirePushButton) and _guarded(component),
     ),
     'guard-switch': (
         "on its plate's top, in its colour",
@@ -182,9 +197,9 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         "- `bom/`: every board's parts together: `a320-cockpit-bom.html` (and `.csv`) lists them, with their LED"
         ' colours and switch types, and `a320-cockpit-digikey.csv` orders those DigiKey sells, through its BOM'
         ' Manager.',
-        '- `printed-parts/`: the parts each Korry and each round pushbutton takes, whatever its panel, the guards'
-        f" over the guarded controls, and `{LEGEND_SHEET}`, every Korry's legend on one A4 sheet, with which switch"
-        ' takes each.',
+        '- `printed-parts/`: the parts each Korry, FIRE pushbutton and round pushbutton takes, whatever its panel,'
+        f" the guards over the guarded controls, and `{LEGEND_SHEET}`, every Korry's and FIRE pushbutton's legend on"
+        ' one A4 sheet, with which switch takes each.',
         '- `overhead/`: a folder for each panel, `controls.md`, how each control works, and `overview.svg`, the'
         ' lanes to scale, every faceplate with its markings.',
         '- `controller/`: the controller board, with `pin-map.md`, its cables to the panels, and `cables.csv`,'
@@ -226,7 +241,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' out: the sheet says how.',
         '4. **Assemble the board** with its `pcb/…-ibom.html`. The silkscreen marks each Korry LED with its'
         " colour (RED, AMB, GRN, BLU, WHT). Glue each Korry's legend in its button's face, the upper legend"
-        " toward the top of the panel: the legend sheet's notes say which switch takes which.",
+        " toward the top of the panel: the legend sheet's notes say which switch takes which. A FIRE pushbutton"
+        ' takes two Korry switches, latching, and four red LEDs.',
         '5. **Fit the guards** to the faceplate, as `parts/guard/guard.scad` says: an insert in each'
         " block's bottom, a magnet in each block and each cover's cheek, the blocks screwed on from the faceplate's"
         ' back, then the pin through the blocks and the cover.',

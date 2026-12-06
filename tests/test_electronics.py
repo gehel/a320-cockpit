@@ -6,6 +6,7 @@ import pytest
 from panel.commons import (
     RED,
     WHITE,
+    FirePushButton,
     FlipSwitch,
     KorryLight,
     KorrySwitch,
@@ -280,6 +281,32 @@ def test_round_pushbuttons_are_tactile_switches() -> None:
     assert (button.footprint, button.position) == (FOOTPRINTS['pushbutton'], (10, 20))
     assert button.fields['MPN'] == 'TS02-66-130-BK-260-LCR-D'
     assert [(a.component, a.detail) for a in board.assignments] == [('CALLS MECH', 'momentary')]
+
+
+def test_a_fire_pushbutton_lights_four_red_leds_in_series_on_one_output() -> None:
+    """Its left switch is read; its four red LEDs, in series from +12V, take one output, as a Korry's legend."""
+    board = panel_circuit('t', 'T', [FirePushButton('ENG 1 FIRE', 10, 20)])
+    (fire,) = _parts(board, 'a320:Fire_Switch')
+    assert (fire.footprint, fire.position, fire.fields['Type']) == (FOOTPRINTS['fire'], (10, 20), 'latching')
+    assert fire.nets == {
+        '4': 'ENG_1_FIRE_PUSH',
+        '3': 'GND',
+        '2': '+12V',
+        '1': 'ENG_1_FIRE_LED_1',
+        '10': 'ENG_1_FIRE_LED_1',
+        '9': 'ENG_1_FIRE_LED_2',
+        '20': 'ENG_1_FIRE_LED_2',
+        '19': 'ENG_1_FIRE_LED_3',
+        '12': 'ENG_1_FIRE_LED_3',
+        '11': 'ENG_1_FIRE_FIRE',
+    }
+    assert [mark[0] for mark in fire.marks] == ['RED'] * 4
+    assert [(a.device, a.component, a.signal, a.detail) for a in board.assignments] == [
+        ('IN_A', 'ENG 1 FIRE', 'PUSH', 'latching'),
+        ('LED', 'ENG 1 FIRE', 'FIRE', 'red'),
+    ]
+    # Its LEDs take the power cable's +12V, even without a backlight
+    assert 'Power' in [cable.name for cable in board.cables]
 
 
 def test_a_light_needs_a_known_colour() -> None:

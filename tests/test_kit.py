@@ -81,8 +81,10 @@ def test_each_guard_takes_a_cover_and_a_pair_of_blocks() -> None:
     panels = [panel for _, panel in kit.built_panels(OVERHEAD.stacks)]
     counts = kit.counts(panels)
     guarded = [c for panel in panels for c in panel.components if getattr(c, 'guard', None)]
-    assert counts['guard-blocks'] == len(guarded) == counts['guard-korry'] + counts['guard-switch']
+    covers = counts['guard-korry'] + counts['guard-fire'] + counts['guard-switch']
+    assert counts['guard-blocks'] == len(guarded) == covers
     assert counts['guard-switch'] == 2  # the cargo compartments' DISCH toggles
+    assert counts['guard-fire'] == counts['fire-button'] == 3  # ENG 1, APU and ENG 2
 
 
 def test_the_hardware_comes_from_the_readme() -> None:

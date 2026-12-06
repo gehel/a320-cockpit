@@ -20,18 +20,29 @@
 // spacer, their legs through its slots and the board; solder the LEDs and the switch. Put the housing on, its
 // tabs in the slots, and the button in it, on the stem; glue the legend on, and fit the faceplate.
 //
+// The A320's FIRE pushbutton (control="fire", on the `a320:Fire Switch` footprint) is the same,
+// as wide as two Korrys: its button, housing and spacer go over two of the switches side by side,
+// and their four LEDs. Lit, the whole button glows red, FIRE and PUSH dark on it
+// (panel/overhead/msfs-overhead-lights.png): the LEDs' holes widen into one window, under a thin
+// skin of the button's face, which diffuses their light. Print its button in translucent red, and
+// glue on it a clear legend with the letters black (legends.svg). Both switches latch together;
+// only the left one is read.
+//
 // Open this file to see the Korry assembled on its board, behind a piece of faceplate. Pick a
 // part to print in the Customizer, or on the command line (`make parts` renders them all):
 //   openscad --hardwarnings --backend=manifold -D 'part="button"' -o korry-button.stl korry.scad
+//   openscad --hardwarnings --backend=manifold -D 'part="button"' -D 'control="fire"' -o fire-button.stl korry.scad
 //
 // Coordinates in mm: origin at the footprint's center on the board's front, z up, and y up as on
 // the faceplate (the upper legend at +y), so the footprint's y is flipped. The faceplate's
-// dimensions (board_gap, korry_width, korry_heigth, tolerance, backplate_thickness) come from
-// panels.scad.
+// dimensions (board_gap, korry_width, korry_heigth, fire_width, fire_height, tolerance,
+// backplate_thickness) come from panels.scad.
 
 /* [Show] */
 // The assembly, or a part as printed
 part = "assembly";  // [assembly, button, housing, spacer]
+// A Korry, or a FIRE pushbutton
+control = "korry";  // [korry, fire]
 // The assembly's button, this far down its stroke (up to push_travel - button_preload)
 pushed = 0;  // [0:0.1:2.1]
 // Cut the assembly in half, to see inside
@@ -49,6 +60,10 @@ korry_slot_x = 9.5;  // the two slots, each side, which the housing's tabs go in
 korry_slot_width = 1;
 korry_slot_length = 10;  // between the centers of their rounded ends
 korry_outline = [22, 20];  // the outline on its silkscreen, which the housing stays in
+// The FIRE pushbutton's (`a320:Fire Switch`): a Korry's switch and LEDs either side of its center, and its slots
+fire_switch_x = 10;
+fire_slot_x = 22;
+fire_outline = [48, 26];
 
 /* [Push switch] */
 // 8 x 8 mm, self-locking, DPDT, as measured
@@ -79,6 +94,7 @@ lead_in = 0.4;  // the chamfer around the holes in the button's bottom
 legend_rim = 0.4;  // the face's rim around the legend's recess
 legend_depth = 0.3;  // the recess: the transparent sheet and its glue
 legend_fit = 0.1;  // the sheet's play in its recess, across: legends.svg cuts it this much smaller
+fire_skin = 0.6;  // the FIRE button's face under its legend, over its window: it diffuses the LEDs' light
 
 /* [Housing] */
 housing_wall = 1.45;
@@ -98,8 +114,17 @@ include <../../panel/commons/panels.scad>
 $fa = 6;
 $fs = 0.2;
 
+assert(control == "korry" || control == "fire", str("no such control: ", control));
+fire = control == "fire";
+
+// The control's switches, their LEDs, its housing's slots and its footprint's outline
+switches_x = fire ? [-fire_switch_x, fire_switch_x] : [0];
+leds = [for (x = switches_x, y = korry_led_y) [x, y]];
+slot_x = fire ? fire_slot_x : korry_slot_x;
+outline = fire ? fire_outline : korry_outline;
+
 // The button: its size, through the faceplate's hole, and its heights from the board's front at rest
-hole_size = [korry_width + tolerance, korry_heigth + tolerance];
+hole_size = fire ? [fire_width + tolerance, fire_height + tolerance] : [korry_width + tolerance, korry_heigth + tolerance];
 button_size = hole_size - [2, 2] * button_clearance;
 button_radius = 1 - button_clearance;  // the hole's corners are 1 mm in radius
 shoulder_size = hole_size + [2, 2] * button_shoulder;
@@ -124,7 +149,12 @@ led_hole = led_dia + 2 * led_hole_clearance;
 led_counterbore = led_flange_dia + 2 * led_hole_clearance;
 led_counterbore_top = led_base + led_flange_height + korry_gap - pressed_bottom;
 led_hole_top = led_base + led_height - led_dia / 2 + korry_gap - pressed_bottom;
-window = [button_size.x - 2 * button_wall, button_size.y / 2 - button_wall - button_divider / 2];
+// A Korry's: a window under each half of the legend, either side of the divider; a FIRE button's, one under all of
+// it, below the skin
+window = fire
+    ? [button_size.x - 2 * button_wall, button_size.y - 2 * button_wall]
+    : [button_size.x - 2 * button_wall, button_size.y / 2 - button_wall - button_divider / 2];
+window_top = fire ? legend_bottom - fire_skin : legend_bottom;
 
 // The housing, and its tabs in the slots: from the inner edge, as wide as the slot leaves them
 housing_height = board_gap - housing_clearance;
@@ -132,19 +162,20 @@ housing_bore = shoulder_size + [2, 2] * button_clearance;
 housing_size = housing_bore + [2, 2] * housing_wall;
 tab_width = korry_slot_width - 2 * tab_clearance;
 
-// The spacer: around the switch's body, and under the LEDs' flanges
+// The spacer: around the switches' bodies, and under the LEDs' flanges
 switch_hole = push_body + 2 * switch_clearance;
 spacer_height = led_base;
 spacer_size = [
-    switch_hole + 2 * spacer_wall,
+    2 * max(switches_x) + switch_hole + 2 * spacer_wall,
     2 * (max([for (y = korry_led_y) abs(y)]) + led_flange_dia / 2 + spacer_wall),
 ];
 
 assert(push_travel > button_preload, "the preload takes the whole stroke");
 assert(shoulder_height >= 1, "the button's shoulder is too thin: the switch is too tall for board_gap");
 assert(socket_top >= 1.5, "the button barely reaches the switch's stem");
-assert(led_hole_top <= legend_bottom - 1, "the LEDs' holes reach the legend: no room to widen into its windows");
-assert(max([for (y = korry_led_y) abs(y)]) + led_hole / 2 <= button_size.y / 2 - 0.5,
+assert(led_hole_top <= window_top - 1, "the LEDs' holes reach the legend: no room to widen into its windows");
+assert(max([for (y = korry_led_y) abs(y)]) + led_hole / 2 <= button_size.y / 2 - 0.5
+    && max(switches_x) + led_hole / 2 <= button_size.x / 2 - 0.5,
     "the LEDs' holes break through the button's sides");
 assert(min([for (y = korry_led_y) abs(y)]) - led_counterbore / 2 - lead_in >= socket_size.y / 2 + lead_in + 0.8,
     "the LEDs' counterbores break into the stem's socket");
@@ -156,10 +187,10 @@ assert(min([for (y = korry_led_y) abs(y)]) - led_leg_hole / 2 >= push_body / 2, 
 assert(led_flange_dia / 2 - led_leg_hole / 2 >= 0.5, "the spacer doesn't hold the LEDs' flanges");
 assert(spacer_size.x <= housing_bore.x - 2 * spacer_clearance && spacer_size.y <= housing_bore.y - 2 * spacer_clearance,
     "the spacer doesn't fit in the housing");
-assert(korry_slot_x - tab_width / 2 >= housing_bore.x / 2 && korry_slot_x + tab_width / 2 <= housing_size.x / 2,
+assert(slot_x - tab_width / 2 >= housing_bore.x / 2 && slot_x + tab_width / 2 <= housing_size.x / 2,
     "the tabs aren't under the housing's walls");
 assert(tab_depth < pcb_thickness, "the tabs stick out of the board's back");
-assert(housing_size.x <= korry_outline.x && housing_size.y <= korry_outline.y, "the housing is larger than the footprint's outline");
+assert(housing_size.x <= outline.x && housing_size.y <= outline.y, "the housing is larger than the footprint's outline");
 
 module korry_button_profile() {
     rounded_square(x=button_size.x, y=button_size.y, r=button_radius);
@@ -181,19 +212,23 @@ module korry_button() {
             linear_extrude(shoulder_height) rounded_square(x=shoulder_size.x, y=shoulder_size.y, r=1);
             linear_extrude(button_height) korry_button_profile();
         }
-        korry_lead_in(socket_size, socket_top);
-        for (y = korry_led_y) translate([0, y]) {
+        for (x = switches_x) translate([x, 0]) korry_lead_in(socket_size, socket_top);
+        for (led = leds) translate(led) {
+            y = led.y;
             // The counterbore for the LED's flange, with a lead-in, and its hole above, past a 45° step
             translate([0, 0, -0.01]) cylinder(h=lead_in + 0.01, d1=led_counterbore + 2 * lead_in + 0.02, d2=led_counterbore);
             translate([0, 0, -0.01]) cylinder(h=led_counterbore_top + 0.01, d=led_counterbore);
             translate([0, 0, led_counterbore_top - 0.01])
                 cylinder(h=(led_counterbore - led_hole) / 2 + 0.01, d1=led_counterbore + 0.02, d2=led_hole);
             translate([0, 0, -0.01]) cylinder(h=led_hole_top + 0.02, d=led_hole);
-            // Its window, under its half of the legend
+            // Its window, under its half of the legend, or a FIRE button's whole legend
             hull() {
                 translate([0, 0, led_hole_top]) cylinder(h=0.01, d=led_hole);
-                translate([-window.x / 2, (y > 0 ? button_divider / 2 : -button_divider / 2 - window.y) - y, legend_bottom])
-                    cube([window.x, window.y, 0.01]);
+                if (fire)
+                    translate([-window.x / 2 - led.x, -window.y / 2 - led.y, window_top]) cube([window.x, window.y, 0.01]);
+                else
+                    translate([-window.x / 2, (y > 0 ? button_divider / 2 : -button_divider / 2 - window.y) - y, window_top])
+                        cube([window.x, window.y, 0.01]);
             }
         }
         // The legend's recess
@@ -215,7 +250,7 @@ module korry_housing() {
             rounded_square(x=housing_bore.x, y=housing_bore.y, r=1 + button_clearance);
         }
         // A tab in each slot
-        for (x = [korry_slot_x, -korry_slot_x])
+        for (x = [slot_x, -slot_x])
             translate([0, 0, -tab_depth]) linear_extrude(tab_depth + 0.01)
                 hull() for (y = [korry_slot_length / 2, -korry_slot_length / 2]) translate([x, y]) circle(d=tab_width);
     }
@@ -231,19 +266,19 @@ module korry_housing_print() {
 module korry_spacer() {
     color("#222") linear_extrude(spacer_height) difference() {
         rounded_square(x=spacer_size.x, y=spacer_size.y, r=1);
-        square(switch_hole, center=true);
-        // The slot each LED's legs go through, open into the switch's hole
-        for (y = korry_led_y)
-            hull() for (x = [-korry_led_pad_x, korry_led_pad_x], end = [0, y]) translate([x, end]) circle(d=led_leg_hole);
+        for (x = switches_x) translate([x, 0]) square(switch_hole, center=true);
+        // The slot each LED's legs go through, open into its switch's hole
+        for (led = leds) translate([led.x, 0])
+            hull() for (x = [-korry_led_pad_x, korry_led_pad_x], end = [0, led.y]) translate([x, end]) circle(d=led_leg_hole);
     }
 }
 
 // --- The rest of the assembly, to check the fit
 
-module korry_board(size=30) {
+module korry_board(size=outline + [8, 10]) {
     color("green") translate([0, 0, -pcb_thickness]) linear_extrude(pcb_thickness) difference() {
         square(size, center=true);
-        for (x = [korry_slot_x, -korry_slot_x])
+        for (x = [slot_x, -slot_x])
             hull() for (y = [korry_slot_length / 2, -korry_slot_length / 2])
                 translate([x, y]) circle(d=korry_slot_width);
     }
@@ -270,23 +305,23 @@ module korry_led() {
         translate([x, 0, -(led_base + pcb_thickness + 1) / 2]) cube([0.5, 0.5, led_base + pcb_thickness + 1], center=true);
 }
 
-module korry_faceplate(size=30) {
+module korry_faceplate(size=outline + [8, 10]) {
     translate([0, 0, board_gap]) {
         color("grey", 0.6) difference() {
-            translate([-size / 2, -size / 2, 0]) cube([size, size, backplate_thickness]);
-            korry_hole();
+            translate([-size.x / 2, -size.y / 2, 0]) cube([size.x, size.y, backplate_thickness]);
+            if (fire) fire_hole(); else korry_hole();
         }
-        korry_outline();
+        if (fire) fire_outline(); else korry_outline();
     }
 }
 
-// Everything at rest, the button `pushed` mm further in; `section` cuts it in half along y
+// Everything at rest, the button `pushed` mm further in; `section` cuts it in half along y, through the right switch
 module korry_assembly(pushed=0, section=false) {
     intersection() {
         union() {
             korry_board();
-            korry_push_switch(button_preload + pushed);
-            for (y = korry_led_y) translate([0, y, led_base]) korry_led();
+            for (x = switches_x) translate([x, 0]) korry_push_switch(button_preload + pushed);
+            for (led = leds) translate([led.x, led.y, led_base]) korry_led();
             korry_spacer();
             korry_housing();
             translate([0, 0, button_bottom - pushed]) {
@@ -295,7 +330,7 @@ module korry_assembly(pushed=0, section=false) {
             }
             korry_faceplate();
         }
-        if (section) translate([0, -50, -50]) cube(100);
+        if (section) translate([max(switches_x), -50, -50]) cube(100);
     }
 }
 

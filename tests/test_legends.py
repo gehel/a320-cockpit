@@ -2,12 +2,14 @@
 
 import pytest
 
-from panel.commons import KorrySwitch
+from panel.commons import FirePushButton, KorrySwitch
 from panel.commons.legends import (
     BOX,
     BOX_LINE,
     BOX_MARGIN,
     CAP_HEIGHT,
+    FIRE_LEGENDS,
+    FIRE_PIECE,
     LEGEND_SIZE,
     PIECE,
     RECESS,
@@ -38,12 +40,27 @@ def test_each_korry_takes_one_square_and_the_same_legends_the_same() -> None:
         for component in panel.components
         if isinstance(component, KorrySwitch)
     ]
-    found = legends(OVERHEAD.stacks)
+    found = [legend for legend in legends(OVERHEAD.stacks) if not legend.fire]
     assert sorted(switch for legend in found for switch in legend.switches) == sorted(korrys)
     assert len({(legend.texts, legend.boxed) for legend in found}) == len(found)
     # The most taken first. No Korry is blank: the unlit guarded pushbuttons are round ones
     assert found[0].name == 'FAULT / OFF'
     assert (None, None) not in {legend.texts for legend in found}
+
+
+def test_each_fire_pushbutton_takes_a_clear_piece_its_legends_black() -> None:
+    """As the A320's, which glows red all over: FIRE large above the middle, PUSH small below, in the button's
+    recess, under the Korrys' squares."""
+    *_, fire = legends(OVERHEAD.stacks)
+    assert fire.fire and fire.name == 'FIRE / PUSH' == ' / '.join(FirePushButton.legends)
+    assert [switch for _, switch in fire.switches] == ['ENG 1 FIRE', 'APU FIRE', 'ENG 2 FIRE']
+    assert pytest.approx((38.8, 18.8)) == FIRE_PIECE
+    for text, cap, height in FIRE_LEGENDS:
+        assert text_width(text, cap / CAP_HEIGHT, bold=True) <= FIRE_PIECE[0] - 2, text
+        assert abs(height) + cap / 2 <= FIRE_PIECE[1] / 2 - 1, text
+    alone = sheet([fire])
+    assert alone.count('fill="black">FIRE</text>') == alone.count('fill="black">PUSH</text>') == 3
+    assert '<rect' not in alone.split('</text>', 3)[-1].split('Which switches')[0]  # clear: no black square
 
 
 def test_a_blank_square_is_named_so() -> None:

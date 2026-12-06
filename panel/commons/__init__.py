@@ -29,16 +29,21 @@ PUSHBUTTON_RING = 18
 PUSHBUTTON_RING_SMALL = 11
 # A toggle's ring, outside (switch_dia_big + outline_distance)
 SWITCH_RING = 23
+# The FIRE pushbutton's hole (fire_width, fire_height)
+FIRE_SIZE = (40, 20)
 # A guard's blocks, either side of its hinge, as panels.scad places them: guard_block_width across and
 # guard_block_length along the control, their inner sides guard_block_x from its center, reaching guard_block_back
 # behind the hinge's axis, which runs guard_hinge_korry above a Korry's center or guard_hinge_switch beside a
 # toggle's. Its cover takes a Korry's outline and its tab ahead of it (guard.scad's `tab`), or over a toggle, a plate
-# from the hinge out past the lever (`plate_front`).
+# from the hinge out past the lever (`plate_front`). A FIRE pushbutton's blocks stand guard_block_x_fire either side
+# of it, its axis guard_hinge_fire above it, its cover on its outline as a Korry's.
 GUARD_BLOCK = (7, 7.4)
 GUARD_BLOCK_X = 9.5
 GUARD_BLOCK_BACK = 2.1
 GUARD_HINGE_KORRY = 8.3
 GUARD_HINGE_SWITCH = 14.6
+GUARD_BLOCK_X_FIRE = 22
+GUARD_HINGE_FIRE = 10.8
 GUARD_TAB = 2
 GUARD_PLATE_FRONT = 8
 # The sides a toggle's guard hinges on, and how its blocks and cover, drawn with the hinge above the toggle, turn
@@ -214,13 +219,14 @@ def _turned(box: Box, hinge: str) -> Box:
     return Box(box.min_y, -box.max_x, box.max_y, -box.min_x)
 
 
-def _guard_blocks(hinge: float) -> list[Box]:
-    """A guard's blocks, right and left of a control, its hinge's axis `hinge` above the control's center."""
+def _guard_blocks(hinge: float, inner: float = GUARD_BLOCK_X) -> list[Box]:
+    """A guard's blocks, right and left of a control, their inner sides `inner` from its center, its hinge's axis
+    `hinge` above it."""
     width, length = GUARD_BLOCK
     front = hinge + GUARD_BLOCK_BACK - length
     return [
-        Box(GUARD_BLOCK_X, front, GUARD_BLOCK_X + width, front + length),
-        Box(-GUARD_BLOCK_X - width, front, -GUARD_BLOCK_X, front + length),
+        Box(inner, front, inner + width, front + length),
+        Box(-inner - width, front, -inner, front + length),
     ]
 
 
@@ -453,6 +459,39 @@ class PushButton(PositionedComponent):
 
     def _guard(self) -> list[Box]:
         return _korry_guard() if self.guard else []
+
+
+class FirePushButton(PositionedComponent):
+    """The A320's FIRE pushbutton (ENG 1, APU, ENG 2), under its red guard: it latches, and lit, it glows red all
+    over, FIRE and PUSH dark on it (msfs-overhead-lights.png).
+
+    A Korry as wide as two (parts/korry-switch/korry.scad's `fire`): one button on two of its self-locking switches,
+    side by side, which latch together (the left one is read), and four red LEDs, lit together. Its outline is a
+    Korry's, around its wider hole; its guard's cover a Korry's on it, its blocks further out.
+    """
+
+    legends = ('FIRE', 'PUSH')
+
+    def __init__(self, id: str, x: float, y: float, guard: str | None = 'red') -> None:
+        super().__init__(id, x, y)
+        self.guard = _guard_colour(id, guard)
+
+    def _outline(self) -> str:
+        return 'fire_outline()'
+
+    def _hole(self) -> str:
+        return 'fire_hole(guard=true)' if self.guard else 'fire_hole()'
+
+    def _keepouts(self) -> list[Box]:
+        width, height = ((size + OUTLINE_DISTANCE) / 2 for size in FIRE_SIZE)
+        return [Box(-width, -height, width, height)]
+
+    def _guard(self) -> list[Box]:
+        if not self.guard:
+            return []
+        width, height = ((size + OUTLINE_DISTANCE) / 2 for size in FIRE_SIZE)
+        cover = Box(-width, -height - GUARD_TAB, width, GUARD_HINGE_FIRE + GUARD_BLOCK_BACK)
+        return [*_guard_blocks(GUARD_HINGE_FIRE, GUARD_BLOCK_X_FIRE), cover]
 
 
 class FlipSwitch(PositionedComponent):

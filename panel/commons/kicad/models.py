@@ -28,6 +28,8 @@ CREAM: Color = (0.85, 0.8, 0.65)
 METAL: Color = (0.75, 0.75, 0.78)
 BLUE: Color = (0.1, 0.15, 0.35)
 PIN: Color = (0.85, 0.8, 0.5)
+RED: Color = (0.6, 0.08, 0.08)
+PINK: Color = (0.9, 0.45, 0.45)
 
 Point3 = tuple[float, float, float]
 
@@ -127,16 +129,19 @@ def scad_settings(*paths: Path) -> dict[str, float]:
     return {name: float(value) for path in paths for name, value in pattern.findall(path.read_text())}
 
 
-def korry(pads: list[tuple[float, float]], scad: dict[str, float]) -> list[Mesh]:
-    """Our Korry pushbutton at rest, as parts/korry-switch/korry.scad draws it with `scad`, its settings.
+def korry(pads: list[tuple[float, float]], scad: dict[str, float], fire: bool = False) -> list[Mesh]:
+    """Our Korry pushbutton at rest, as parts/korry-switch/korry.scad draws it with `scad`, its settings, or
+    `fire`, the FIRE pushbutton.
 
     The housing's walls and its tabs in the slots, the button's shoulder and
-    body, the rim around its face and the legend on it, split by the divider.
-    What the housing hides (the spacer, the switch, the LEDs) is left out, and
-    the rounded corners are square.
+    body, the rim around its face and the legend on it, split by the divider;
+    the FIRE pushbutton's red, its legend in one piece. What the housing hides
+    (the spacer, the switch, the LEDs) is left out, and the rounded corners are
+    square.
     """
-    hole_x = (scad['korry_width'] + scad['tolerance']) / 2  # half sizes: the faceplate's hole
-    hole_y = (scad['korry_heigth'] + scad['tolerance']) / 2
+    face = ('fire_width', 'fire_height') if fire else ('korry_width', 'korry_heigth')
+    hole_x = (scad[face[0]] + scad['tolerance']) / 2  # half sizes: the faceplate's hole
+    hole_y = (scad[face[1]] + scad['tolerance']) / 2
     button_x, button_y = hole_x - scad['button_clearance'], hole_y - scad['button_clearance']
     shoulder_x, shoulder_y = hole_x + scad['button_shoulder'], hole_y + scad['button_shoulder']
     gap = scad['board_gap']
@@ -144,7 +149,9 @@ def korry(pads: list[tuple[float, float]], scad: dict[str, float]) -> list[Mesh]
     top = gap + scad['backplate_thickness'] + scad['button_protrusion']
     legend = top - scad['legend_depth']
     legend_x, legend_y = button_x - scad['legend_rim'], button_y - scad['legend_rim']
-    divider = scad['button_divider'] / 2
+    divider = 0.0 if fire else scad['button_divider'] / 2
+    slot_x = scad['fire_slot_x' if fire else 'korry_slot_x']
+    button, legend_colour = (RED, PINK) if fire else (GREY, WHITE)
 
     housing_top = gap - scad['housing_clearance']
     bore_x, bore_y = shoulder_x + scad['button_clearance'], shoulder_y + scad['button_clearance']
@@ -158,26 +165,26 @@ def korry(pads: list[tuple[float, float]], scad: dict[str, float]) -> list[Mesh]
         return box(x0, y0, zs[0], x1, y1, zs[1], color)
 
     meshes = [
-        block((-shoulder_x, shoulder_x), (-shoulder_y, shoulder_y), (bottom, gap), GREY),
-        block((-button_x, button_x), (-button_y, button_y), (gap, legend), GREY),
-        # The divider, between the legend's halves
-        block((-legend_x, legend_x), (-divider, divider), (legend, legend + 0.2), GREY),
+        block((-shoulder_x, shoulder_x), (-shoulder_y, shoulder_y), (bottom, gap), button),
+        block((-button_x, button_x), (-button_y, button_y), (gap, legend), button),
     ]
+    if divider:  # between the legend's halves
+        meshes.append(block((-legend_x, legend_x), (-divider, divider), (legend, legend + 0.2), button))
     for side in (1, -1):
         meshes += [
             # The housing's sides, its upper and lower walls, and a tab
             block((side * bore_x, side * housing_x), (-housing_y, housing_y), (0, housing_top), BLACK),
             block((-bore_x, bore_x), (side * bore_y, side * housing_y), (0, housing_top), BLACK),
             block(
-                (side * (scad['korry_slot_x'] - tab), side * (scad['korry_slot_x'] + tab)),
+                (side * (slot_x - tab), side * (slot_x + tab)),
                 (-tab_y, tab_y),
                 (-scad['tab_depth'], 0),
                 BLACK,
             ),
             # The rim around the legend's recess, and a half of the legend
-            block((side * legend_x, side * button_x), (-button_y, button_y), (legend, top), GREY),
-            block((-legend_x, legend_x), (side * legend_y, side * button_y), (legend, top), GREY),
-            block((-legend_x, legend_x), (side * divider, side * legend_y), (legend, legend + 0.2), WHITE),
+            block((side * legend_x, side * button_x), (-button_y, button_y), (legend, top), button),
+            block((-legend_x, legend_x), (side * legend_y, side * button_y), (legend, top), button),
+            block((-legend_x, legend_x), (side * divider, side * legend_y), (legend, legend + 0.2), legend_colour),
         ]
     return meshes + pins(pads)
 
@@ -213,6 +220,10 @@ def models() -> dict[Path, str]:
         KICAD_LIB / 'a320.3dshapes' / 'Korry_Switch.wrl': vrml(
             korry(pads('a320:Korry Switch'), scad_settings(PANELS_SCAD, KORRY_SCAD)),
             'Korry pushbutton, as parts/korry-switch/korry.scad draws it',
+        ),
+        KICAD_LIB / 'a320.3dshapes' / 'Fire_Switch.wrl': vrml(
+            korry(pads('a320:Fire Switch'), scad_settings(PANELS_SCAD, KORRY_SCAD), fire=True),
+            'FIRE pushbutton, as parts/korry-switch/korry.scad draws it',
         ),
         KICAD_LIB / 'arduino-library.3dshapes' / 'Clone_Mega2560_Pro_Socket.wrl': vrml(
             mega2560_pro_socket(pads('arduino-library:Clone_Mega2560_Pro_Socket')),

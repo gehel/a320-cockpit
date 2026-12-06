@@ -9,6 +9,10 @@ on every line between them, so that each cut runs across the whole block. The Ko
 boxed the same, take the same square, side by side in the block: the notes under it say which switches take
 each.
 
+The FIRE pushbuttons' pieces, as wide as their buttons, are the other way round: clear, FIRE and PUSH black on
+them, as the A320's, which glows red all over, its legends dark (msfs-overhead-lights.png). They take a column of
+their own, beside the notes.
+
 SVG in mm, at the paper's size. The text takes Arial's metrics, which Liberation Sans and Helvetica share, to fit
 the legends in their windows and wrap the notes.
 """
@@ -20,7 +24,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from html import escape
 
-from panel.commons import PANELS_SCAD, KorrySwitch
+from panel.commons import PANELS_SCAD, FirePushButton, KorrySwitch
 from panel.commons.font import text_width
 from panel.commons.kicad.models import KORRY_SCAD, scad_settings
 from panel.commons.overview import Stack
@@ -43,6 +47,17 @@ RECESS = (BUTTON[0] - 2 * _SCAD['legend_rim'], BUTTON[1] - 2 * _SCAD['legend_rim
 PIECE = (RECESS[0] - _SCAD['legend_fit'], RECESS[1] - _SCAD['legend_fit'])
 WINDOW = (BUTTON[0] - 2 * _SCAD['button_wall'], BUTTON[1] / 2 - _SCAD['button_wall'] - _SCAD['button_divider'] / 2)
 WINDOW_OFFSET = _SCAD['button_divider'] / 2 + WINDOW[1] / 2  # each window's center, above and below the square's
+# The FIRE pushbutton's button and the piece in its recess, as korry.scad makes them with control="fire"; its legends,
+# as the A320's: FIRE large above the middle, PUSH small below, their capitals' heights and their centers' heights
+FIRE_BUTTON = (
+    _SCAD['fire_width'] + _SCAD['tolerance'] - 2 * _SCAD['button_clearance'],
+    _SCAD['fire_height'] + _SCAD['tolerance'] - 2 * _SCAD['button_clearance'],
+)
+FIRE_PIECE = (
+    FIRE_BUTTON[0] - 2 * _SCAD['legend_rim'] - _SCAD['legend_fit'],
+    FIRE_BUTTON[1] - 2 * _SCAD['legend_rim'] - _SCAD['legend_fit'],
+)
+FIRE_LEGENDS = (('FIRE', 5.9, 3.4), ('PUSH', 2.5, -4.6))
 
 LEGEND_SIZE = 3.2  # a legend's font size, unless it is too long for its window
 LEGEND_MARGIN = 0.6  # each side of a legend, in its window
@@ -63,11 +78,12 @@ LINE = 1.3  # line height, in font sizes
 @dataclass(frozen=True)
 class Legend:
     """A square of film: its upper and lower legends (None leaves a half black), the switches that take it, and
-    which legends are boxed."""
+    which legends are boxed; or a FIRE pushbutton's piece."""
 
     texts: tuple[str | None, str | None]
     switches: tuple[tuple[str, str], ...]  # (panel, switch), the panel as its folder in the kit
     boxed: tuple[bool, bool] = (False, False)
+    fire: bool = False
 
     @property
     def name(self) -> str:
@@ -75,8 +91,10 @@ class Legend:
 
 
 def legends(stacks: Iterable[Stack]) -> list[Legend]:
-    """Each square the built panels' Korrys take, the most taken first, the blank ones last."""
+    """Each square the built panels' Korrys take, the most taken first, the blank ones last, then the FIRE
+    pushbuttons' pieces."""
     switches: dict[tuple[tuple[str | None, str | None], tuple[bool, bool]], list[tuple[str, str]]] = {}
+    fires: list[tuple[str, str]] = []
     for stack in stacks:
         for section in stack.sections:
             for panel in section.panels:
@@ -87,8 +105,11 @@ def legends(stacks: Iterable[Stack]) -> list[Legend]:
                     if isinstance(component, KorrySwitch):
                         key = (component.legends, component.boxed)
                         switches.setdefault(key, []).append((name, component.id))
+                    elif isinstance(component, FirePushButton):
+                        fires.append((name, component.id))
     found = [Legend(texts, tuple(taken), boxed) for (texts, boxed), taken in switches.items()]
-    return sorted(found, key=lambda legend: (legend.texts == (None, None), -len(legend.switches)))
+    found.sort(key=lambda legend: (legend.texts == (None, None), -len(legend.switches)))
+    return found + ([Legend(FirePushButton.legends, tuple(fires), fire=True)] if fires else [])
 
 
 def legend_size(text: str, boxed: bool = False) -> float:
@@ -181,25 +202,49 @@ def _piece(legend: Legend, x: float, y: float) -> list[str]:
     return out
 
 
-def _block(legends: list[Legend], top: float) -> tuple[list[str], float]:
-    """Every square, the legends' side by side, in a block centered across the page, its cut marks around it.
+def _fire_piece(legend: Legend, x: float, y: float) -> list[str]:
+    """A FIRE pushbutton's piece, its top-left corner at (x, y): clear, FIRE and PUSH black on it."""
+    middle = (x + FIRE_PIECE[0] / 2, y + FIRE_PIECE[1] / 2)
+    return [
+        _text(
+            middle[0],
+            middle[1] - height + cap / 2,
+            escape(text),
+            cap / CAP_HEIGHT,
+            ' font-weight="bold" text-anchor="middle" fill="black"',
+        )
+        for text, cap, height in FIRE_LEGENDS
+    ]
+
+
+def _block(legends: list[Legend], top: float, fire: bool = False) -> tuple[list[str], float]:
+    """Every square, the legends' side by side, in a block centered across the page, its cut marks around it; or
+    every FIRE pushbutton's piece, in a column at the page's right margin.
 
     Between the squares, a thin clear line: on its square's edge, over the button's rim, where nothing shows
-    through. Returns the elements, and the bottom of the cut marks below the block.
+    through; between the FIRE pushbuttons' pieces, clear, a black one. `top` is the top of the cut marks. Returns
+    the elements, and the bottom of the cut marks below the block.
     """
-    pieces = [legend for legend in legends for _ in legend.switches]
+    size, draw, line = (FIRE_PIECE, _fire_piece, 'black') if fire else (PIECE, _piece, 'white')
+    pieces = [legend for legend in legends if legend.fire == fire for _ in legend.switches]
+    if not pieces:
+        return [], top
     reach = MARK_GAP + MARK
-    columns = int((PAGE[0] - 2 * MARGIN - 2 * reach) // PIECE[0])
+    if fire:
+        columns, left = 1, PAGE[0] - MARGIN - reach - size[0]
+    else:
+        columns = min(int((PAGE[0] - 2 * MARGIN - 2 * reach) // size[0]), len(pieces))
+        left = (PAGE[0] - columns * size[0]) / 2
     rows = math.ceil(len(pieces) / columns)
-    left, top = (PAGE[0] - columns * PIECE[0]) / 2, top + reach
-    right, bottom = left + columns * PIECE[0], top + rows * PIECE[1]
+    top += reach
+    right, bottom = left + columns * size[0], top + rows * size[1]
     out: list[str] = []
     for index, legend in enumerate(pieces):
-        out += _piece(legend, left + index % columns * PIECE[0], top + index // columns * PIECE[1])
-    xs = [left + column * PIECE[0] for column in range(columns + 1)]
-    ys = [top + row * PIECE[1] for row in range(rows + 1)]
-    out += [_line(x, top, x, bottom, 0.15, 'white') for x in xs[1:-1]]
-    out += [_line(left, y, right, y, 0.15, 'white') for y in ys[1:-1]]
+        out += draw(legend, left + index % columns * size[0], top + index // columns * size[1])
+    xs = [left + column * size[0] for column in range(columns + 1)]
+    ys = [top + row * size[1] for row in range(rows + 1)]
+    out += [_line(x, top, x, bottom, 0.15, line) for x in xs[1:-1]]
+    out += [_line(left, y, right, y, 0.15, line) for y in ys[1:-1]]
     for x in xs:
         out += [_line(x, top - reach, x, top - MARK_GAP), _line(x, bottom + MARK_GAP, x, bottom + reach)]
     for y in ys:
@@ -236,9 +281,9 @@ def _name(legend: Legend, x: float, y: float, upper: float) -> tuple[list[str], 
     return out, edges[1][0] + _slot(legend.texts[1], legend.boxed[1]) - x
 
 
-def _notes(legends: list[Legend], y: float) -> tuple[list[str], float]:
-    """Each square, how many, and the switches that take it by panel: the elements, and the next baseline."""
-    width = PAGE[0] - 2 * MARGIN
+def _notes(legends: list[Legend], y: float, width: float) -> tuple[list[str], float]:
+    """Each square, how many, and the switches that take it by panel, `width` wide: the elements, and the next
+    baseline."""
     upper = max(_slot(legend.texts[0], legend.boxed[0]) for legend in legends)
     name = max(_name(legend, 0, 0, upper)[1] for legend in legends) + 2
     count = text_width('00', NOTE) + 2
@@ -268,7 +313,8 @@ def _notes(legends: list[Legend], y: float) -> tuple[list[str], float]:
 def sheet(legends: list[Legend]) -> str:
     """The sheet: what to do with it, the block of squares, and which switches take each square."""
     width = PAGE[0] - 2 * MARGIN
-    korrys = sum(len(legend.switches) for legend in legends)
+    korrys = sum(len(legend.switches) for legend in legends if not legend.fire)
+    fires = sum(len(legend.switches) for legend in legends if legend.fire)
     out = [_text(MARGIN, MARGIN + 4, escape(TITLE), 5, ' font-weight="bold"')]
     # The scale bar, top right
     bar = (PAGE[0] - MARGIN - SCALE_BAR, MARGIN + 1.5)
@@ -281,15 +327,17 @@ def sheet(legends: list[Legend]) -> str:
     y = MARGIN + 11
     fit = _SCAD['legend_fit']
     for paragraph in (
-        f"{korrys} squares of film, one for each Korry's button: print the sheet at its actual size (100 %, not"
-        ' fit to the page), on transparency film for your printer, as black as it prints. The bar above is'
-        f' {SCALE_BAR:g} mm long. If light shows through the black, print it twice, and stack the two squares.',
+        f"{korrys} squares of film, one for each Korry's button, and {fires} wider pieces, one for each FIRE"
+        ' pushbutton: print the sheet at its actual size (100 %, not fit to the page), on transparency film for your'
+        f' printer, as black as it prints. The bar above is {SCALE_BAR:g} mm long. If light shows through the black,'
+        ' print it twice, and stack the two squares.',
         'Cut along the marks, each cut across the whole block, a steel rule on the marks either side: a square is'
         f" {PIECE[0]:g} by {PIECE[1]:g} mm, {fit:g} mm smaller than its button's recess. The thin clear lines in"
         " the black fall on the squares' edges, over the button's rim.",
         "Glue each square in its button's recess, its upper legend toward the top of the panel. The letters and"
         ' the boxes stay clear: the LED behind each lights it in its colour. The squares with the same legends,'
-        ' boxed the same, are the same.',
+        " boxed the same, are the same. The FIRE pushbuttons' pieces, beside the notes, are clear, their letters"
+        " black: their translucent red buttons glow behind them, as the A320's.",
     ):
         elements, y = _paragraph(paragraph, MARGIN, y, TEXT, width)
         out += elements
@@ -298,8 +346,13 @@ def sheet(legends: list[Legend]) -> str:
     out += elements
     y += 6
     out.append(_text(MARGIN, y, f'Which switches take each square: {len(legends)} kinds', 3, ' font-weight="bold"'))
-    elements, y = _notes(legends, y + 4.5)
+    # The FIRE pushbuttons' pieces in a column beside the notes, its top level with the heading's capitals
+    elements, bottom = _block(legends, y - 3 * CAP_HEIGHT, fire=True)
     out += elements
+    beside = FIRE_PIECE[0] + 2 * (MARK_GAP + MARK) + 3 if fires else 0
+    elements, y = _notes(legends, y + 4.5, width - beside)
+    out += elements
+    y = max(y, bottom + NOTE * LINE)
     if y - NOTE * LINE > PAGE[1] - MARGIN:
         raise ValueError(f'the legends take {y - NOTE * LINE:.0f} mm, more than an A4 sheet')
     out.append(

@@ -218,6 +218,7 @@ def test_bill_of_materials_takes_every_board() -> None:
 # Parts with no part number: bought elsewhere than DigiKey, or not settled yet (see PART_NUMBERS)
 UNORDERED = {
     'a320:Korry_Switch',
+    'a320:Fire_Switch',
     'Switch:SW_SPDT',
     'a320:SW_Rotary_4x3',
     'Switch:SW_Rotary_1x12',

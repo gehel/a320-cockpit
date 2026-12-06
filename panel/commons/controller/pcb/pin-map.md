@@ -60,7 +60,7 @@ The controller sits behind the AIR COND panel's board, on four 30 mm M3 standoff
 | Port | Panel | Cable | Header | Length |
 | ---: | --- | --- | --- | ---: |
 | 1 | A320 overhead FIRE, HYD and FUEL panel | Inputs | 2x3 IDC | 340 mm |
-| 1 | A320 overhead FIRE, HYD and FUEL panel | Outputs | 2x4 IDC | 360 mm |
+| 1 | A320 overhead FIRE, HYD and FUEL panel | Outputs | 2x4 IDC | 380 mm |
 | 1 | A320 overhead FIRE, HYD and FUEL panel | Power | 1x3 JST XH | 350 mm |
 | 2 | A320 overhead ELEC panel | Inputs | 2x4 IDC | 270 mm |
 | 2 | A320 overhead ELEC panel | Outputs | 2x4 IDC | 300 mm |

@@ -4,6 +4,7 @@ import pytest
 
 from panel.commons import (
     Component,
+    FirePushButton,
     FlipSwitch,
     KorryLight,
     KorrySwitch,
@@ -39,6 +40,10 @@ def test_control_list_is_up_to_date() -> None:
         (
             KorryLight('ON BAT', 0, 0, legends=('ON BAT', None)),
             Control('ON BAT', 'Korry light', '', '', 'ON BAT amber / —', 'Korry light'),
+        ),
+        (
+            FirePushButton('ENG 1 FIRE', 0, 0),
+            Control('ENG 1 FIRE', 'FIRE pushbutton', 'in, out', 'red', 'FIRE / PUSH red', 'FIRE pushbutton'),
         ),
         (
             PushButton('CALLS MECH', 0, 0),

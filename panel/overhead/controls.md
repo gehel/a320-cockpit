@@ -7,9 +7,9 @@ Each control as the A320 has it, which the Fenix A320 models: how it moves, its 
 green normal, blue on for a while, white abnormal position or test). Each panel's `pcb/io-map.md` gives its
 MobiFlight numbers.
 
-Stand-ins: the FIRE pushbuttons are Korrys, and CARGO SMOKE's guarded discharge controls momentary
-three-position toggles. Each guard is a cover printed in its colour, hinged on two blocks screwed to the faceplate
-(`parts/guard/guard.scad`).
+Stand-ins: the FIRE pushbuttons are wide Korrys, two Korry switches under one button, and CARGO SMOKE's guarded
+discharge controls momentary three-position toggles. Each guard is a cover printed in its colour, hinged on two
+blocks screwed to the faceplate (`parts/guard/guard.scad`).
 
 ## Summary
 
@@ -18,9 +18,10 @@ On the built panels:
 | Control | Count |
 | --- | --- |
 | display | 2 |
+| FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 70 |
+| Korry pushbutton, latching | 67 |
 | Korry pushbutton, momentary | 10 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
@@ -108,14 +109,14 @@ On the built panels:
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
 | ENG 1 AGENT 1 | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
-| ENG 1 FIRE | Korry pushbutton | in, out | red | FIRE red / — |
+| ENG 1 FIRE | FIRE pushbutton | in, out | red | FIRE / PUSH red |
 | ENG 1 AGENT 2 | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
 | ENG 1 TEST | round pushbutton | springs back |  |  |
-| APU FIRE | Korry pushbutton | in, out | red | FIRE red / — |
+| APU FIRE | FIRE pushbutton | in, out | red | FIRE / PUSH red |
 | APU AGENT | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
 | APU TEST | round pushbutton | springs back |  |  |
 | ENG 2 AGENT 1 | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
-| ENG 2 FIRE | Korry pushbutton | in, out | red | FIRE red / — |
+| ENG 2 FIRE | FIRE pushbutton | in, out | red | FIRE / PUSH red |
 | ENG 2 AGENT 2 | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
 | ENG 2 TEST | round pushbutton | springs back |  |  |
 | ENG 1 PUMP | Korry pushbutton | in, out |  | FAULT amber / OFF white |

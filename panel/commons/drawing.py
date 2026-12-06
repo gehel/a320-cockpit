@@ -23,6 +23,7 @@ from panel.commons import (
     Arc,
     Arrow,
     Component,
+    FirePushButton,
     FlipSwitch,
     KorrySwitch,
     Label,
@@ -193,6 +194,8 @@ def hole(pen: _Pen, component: Component) -> list[str]:
     x, y = component.x, component.y
     if isinstance(component, KorrySwitch):
         return [pen.rounded(x, y, s['korry_width'] + tolerance, s['korry_heigth'] + tolerance, 1, HOLE)]
+    if isinstance(component, FirePushButton):
+        return [pen.rounded(x, y, s['fire_width'] + tolerance, s['fire_height'] + tolerance, 1, HOLE)]
     if isinstance(component, FlipSwitch):
         return [pen.circle(x, y, s['switch_dia_big'], RECESS), pen.circle(x, y, s['switch_dia'] + tolerance, HOLE)]
     if isinstance(component, Potentiometer):
@@ -247,6 +250,8 @@ def marking(pen: _Pen, component: Component) -> list[str]:
             *pen.text(x, y + width / 2 + distance, component.text),
             *pen.text(*right, component.text_right_direction),
         ]
+    if isinstance(component, FirePushButton):
+        return [pen.frame(x, y, s['fire_width'] + distance, s['fire_height'] + distance)]
     if isinstance(component, FlipSwitch):
         big = s['switch_dia_big'] / 2 + distance
         vertical = component.text_right_direction
@@ -317,24 +322,26 @@ def _notched_plate(s: dict[str, float], hinge: float, end: float, back: float) -
 
 def guard(pen: _Pen, component: Component) -> list[str]:
     """The control's guard, closed, if it has one, as parts/guard/guard.scad makes it: its blocks either side of the
-    hinge, and its cover, see-through: over a Korry or a round pushbutton, its outline, its tab and its barrel; over a
-    toggle, its plate, notched around the lever, hinged at the toggle's side."""
+    hinge, and its cover, see-through: over a Korry, a round pushbutton or a FIRE pushbutton, its outline, its tab and
+    its barrel; over a toggle, its plate, notched around the lever, hinged at the toggle's side."""
     if not isinstance(component, PositionedComponent) or not component.guard:
         return []
     s = pen.s
     x, y = component.x, component.y
-    korry = isinstance(component, (KorrySwitch, PushButton))
-    width, length, inner = s['guard_block_width'], s['guard_block_length'], s['guard_block_x']
+    fire = isinstance(component, FirePushButton)
+    width, length = s['guard_block_width'], s['guard_block_length']
+    inner = s['guard_block_x_fire' if fire else 'guard_block_x']
     barrel = s['pin_dia'] / 2 + s['pin_clearance'] / 2 + s['barrel_wall']
     end = inner - s['gap']
-    if korry:
-        hinge = y + s['guard_hinge_korry']
+    if isinstance(component, (KorrySwitch, PushButton, FirePushButton)):
+        hinge = y + s['guard_hinge_fire' if fire else 'guard_hinge_korry']
         block_y = hinge + s['guard_block_back'] - length / 2
         blocks = [pen.rounded(x + side * (inner + width / 2), block_y, width, length, 1, BLOCK) for side in (-1, 1)]
-        outline = s['korry_width'] + s['outline_distance']
-        tab_y = y - outline / 2 - s['tab'] / 2
+        face = (s['fire_width'], s['fire_height']) if fire else (s['korry_width'], s['korry_heigth'])
+        outline = (face[0] + s['outline_distance'], face[1] + s['outline_distance'])
+        tab_y = y - outline[1] / 2 - s['tab'] / 2
         cover = [
-            pen.rounded(x, y, outline, outline, 1, 'inherit'),
+            pen.rounded(x, y, *outline, 1, 'inherit'),
             pen.rounded(x, tab_y, s['tab_width'], s['tab'], 0, 'inherit'),
             pen.rounded(x, hinge, 2 * end, 2 * barrel, barrel, 'inherit'),
         ]

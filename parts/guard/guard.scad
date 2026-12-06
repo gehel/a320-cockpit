@@ -1,13 +1,14 @@
 // A guard for the panels' guarded controls (panel/overhead/controls.md lists them, with their colours): a printed
-// flip-up cover over a Korry or a toggle, hinged on two blocks screwed to the faceplate's front. A guarded round
-// pushbutton stands in a Korry's outline, under a Korry's cover.
+// flip-up cover over a Korry, a FIRE pushbutton or a toggle, hinged on two blocks screwed to the faceplate's front. A
+// guarded round pushbutton stands in a Korry's outline, under a Korry's cover.
 //
 // - The blocks stand on the faceplate either side of the cover's hinge. An M3 countersunk screw comes through the
 //   faceplate from behind, its head flush with the faceplate's back, into a heat-set insert in the block's bottom:
 //   nothing shows on the front, and nothing reaches toward the board. A pin, a piece of 1.75 mm filament, goes
 //   through both blocks and the cover's barrel. Print a pair of blocks per guard, on their bottom: they need no
 //   supports.
-// - The Korry's cover sits on the Korry's outline, over its button; its tab, at the front, lifts it.
+// - The Korry's cover sits on the Korry's outline, over its button; its tab, at the front, lifts it. The FIRE
+//   pushbutton's is the same, as wide as its outline, its blocks further out.
 // - The toggle's is a flat plate over the toggle, hinged at its side, as the A320's CARGO SMOKE discharge
 //   switches' (panel/overhead/msfs-cargo-smoke-guards.png): a notch in its free edge closes around the lever, its V
 //   guiding the lever to the middle, and its sides keep the lever from moving, up or down. A wall carries the plate
@@ -17,8 +18,8 @@
 // - A cheek at each end of the cover's barrel faces a block. A 3 x 2 mm magnet in the cheek and one in the block
 //   hold the cover closed: the block's sits a little lower, so it pulls the cover down onto the outline. The
 //   overhead faces down, so gravity opens the cover, and holds it open; on a bench, it lies back on the faceplate.
-// - Print the Korry's covers face up, and the toggle's on its plate's top, in the colour controls.md gives them
-//   (red, black or clear PETG): they need no supports.
+// - Print the Korry's and the FIRE pushbutton's covers face up, and the toggle's on its plate's top, in the colour
+//   controls.md gives them (red, black or clear PETG): they need no supports.
 //
 // Assemble: press an insert into each block's bottom with a soldering iron, and glue a magnet into each block's
 // and each cheek's pocket, a cheek's facing its block's (mind their poles). Screw the blocks on, put the cover
@@ -34,9 +35,9 @@
 
 /* [Show] */
 // The assembly, or a part as printed
-part = "assembly";  // [assembly, korry, switch, blocks]
+part = "assembly";  // [assembly, korry, fire, switch, blocks]
 // The assembly's control: a toggle's guard is hinged on its left
-control = "korry";  // [korry, switch]
+control = "korry";  // [korry, fire, switch]
 // The assembly's cover, opened this far
 open = 0;  // [0:5:180]
 // Cut the assembly in half, to see inside
@@ -55,7 +56,8 @@ magnet_height = 2;
 magnet_fit = 0.15;  // added to each pocket's diameter and depth: the magnets are glued in
 
 /* [Controls] */
-// The Korry's button, as korry.scad makes it: its face above the faceplate, at rest, and its size
+// The Korry's button, as korry.scad makes it: its face above the faceplate, at rest, and its size. The FIRE
+// pushbutton's stands as far out, as much smaller than its hole.
 korry_button_protrusion = 2.5;
 korry_button = 14.7;
 // The toggle's lever, at rest: its tip's height above the faceplate (an estimate, from photos: measure a mounted one),
@@ -96,9 +98,16 @@ include <../../panel/commons/panels.scad>
 $fa = 6;
 $fs = 0.2;
 
+assert(part == "assembly" || part == "korry" || part == "fire" || part == "switch" || part == "blocks",
+    str("no such part: ", part));
+assert(control == "korry" || control == "fire" || control == "switch", str("no such control: ", control));
+// The guard drawn: the cover's, or the assembly's control's; its blocks' inner sides, either side of the control
+kind = part == "assembly" || part == "blocks" ? control : part;
+inner = kind == "fire" ? guard_block_x_fire : guard_block_x;
+
 // The hinge: its axis's height, over the Korry's button and the inserts' holes, and the barrel around the pin
 barrel_r = (pin_dia + pin_clearance) / 2 + barrel_wall;
-barrel_end = guard_block_x - gap;  // each end's x
+barrel_end = inner - gap;  // each end's x
 block_pin = pin_dia + pin_fit;
 screw_reach = screw_length - backplate_thickness;  // past the faceplate's front, into the block
 insert_top = max(insert_length, screw_reach) + 0.3;  // the insert's hole, and the screw's tip past it
@@ -114,12 +123,15 @@ block_height = block_magnet_z + pocket / 2 + block_wall;
 
 // The blocks, from the axis; the insert in each one's middle, as panels.scad's guard_holes() puts the screw
 block_front = guard_block_length - guard_block_back;
-insert_x = guard_block_x + guard_block_width / 2;
+insert_x = inner + guard_block_width / 2;
 insert_y = guard_block_back - guard_block_length / 2;
 
-// The Korry's cover: standing on the outline, over the button and its clearance
-outline = korry_width + outline_distance;  // the outline's outer size
-cover_inside = korry_button + 2 * clearance;
+// The Korry's or the FIRE pushbutton's cover, a lid: standing on the outline, over the button and its clearance
+lid_face = kind == "fire" ? [fire_width, fire_height] : [korry_width, korry_heigth];  // the faceplate's hole
+lid_axis = kind == "fire" ? guard_hinge_fire : guard_hinge_korry;
+lid_outline = lid_face + [1, 1] * outline_distance;  // the outline's outer size
+lid_button = lid_face - [1, 1] * (korry_width - korry_button);
+lid_inside = lid_button + [2, 2] * clearance;
 cover_height = korry_button_protrusion + clearance + cover_top;
 
 // The toggle's cover: its plate over the bushing, and the lever there; its wall, from the plate down to the lip, as
@@ -135,7 +147,7 @@ assert(pocket_depth + 0.4 <= cheek, "the cheeks are too thin for the magnets");
 assert(cover_magnet_z - pocket / 2 - block_wall >= korry_button_protrusion + clearance,
     "the Korry cover's cheeks come down onto its button");
 assert(axis_z - barrel_r >= korry_button_protrusion + clearance, "the barrel is too low over the Korry's button");
-assert(guard_hinge_korry + barrel_r <= korry_width / 2 + outline_distance - 0.1, "the barrel reaches the Korry's label");
+assert(lid_axis + barrel_r <= lid_face.y / 2 + outline_distance - 0.1, "the barrel reaches the Korry's label");
 assert(guard_block_back >= block_pin / 2 + 1, "the pin is too close to the block's back");
 assert(block_front >= -magnet_y + pocket / 2 + block_wall, "the magnet is too close to the block's front");
 assert(block_magnet_z - pocket / 2 >= insert_top + 0.4, "the magnet's pocket reaches the insert's hole");
@@ -199,8 +211,8 @@ module block(axis) {
             translate([0, 0, -0.01]) cylinder(h=0.4, d1=insert_dia + 0.8, d2=insert_dia);
         }
         // The pin's hole, and the magnet's pocket in the inner face
-        translate([0, axis, axis_z]) along_x(guard_block_x - 1, guard_block_x + guard_block_width + 1) circle(d=block_pin);
-        translate([guard_block_x - 0.01, axis + magnet_y, block_magnet_z])
+        translate([0, axis, axis_z]) along_x(inner - 1, inner + guard_block_width + 1) circle(d=block_pin);
+        translate([inner - 0.01, axis + magnet_y, block_magnet_z])
             rotate([0, 90, 0]) cylinder(h=pocket_depth + 0.01, d=pocket);
     }
 }
@@ -218,15 +230,15 @@ module opened(axis, angle) {
 
 // --- The covers, closed
 
-// The Korry's: a lid on the outline, its tab at the front, its barrel over the outline's top
-module korry_cover() {
-    axis = guard_hinge_korry;
+// The Korry's or the FIRE pushbutton's: a lid on the outline, its tab at the front, its barrel over the outline's top
+module lid_cover() {
+    axis = lid_axis;
     color("#c62828", 0.8) difference() {
         union() {
             translate([0, 0, outline_height])
-                linear_extrude(cover_height - outline_height) rounded_square(x=outline, y=outline, r=1);
+                linear_extrude(cover_height - outline_height) rounded_square(x=lid_outline.x, y=lid_outline.y, r=1);
             // The tab, chamfered underneath
-            translate([0, -outline / 2, 0]) hull() {
+            translate([0, -lid_outline.y / 2, 0]) hull() {
                 translate([-tab_width / 2, -tab, cover_height - cover_top]) cube([tab_width, tab, cover_top]);
                 translate([-tab_width / 2, 0, cover_height - cover_top - tab]) cube([tab_width, 0.01, tab + cover_top]);
             }
@@ -234,9 +246,9 @@ module korry_cover() {
         }
         // Inside, over the button
         translate([0, 0, -0.01])
-            linear_extrude(cover_height - cover_top + 0.01) rounded_square(x=cover_inside, y=cover_inside, r=1);
+            linear_extrude(cover_height - cover_top + 0.01) rounded_square(x=lid_inside.x, y=lid_inside.y, r=1);
         // The back's lower edge, behind the axis, which dips as the cover opens
-        translate([0, outline / 2, outline_height]) rotate([45, 0, 0]) cube([outline + 1, 1, 1], center=true);
+        translate([0, lid_outline.y / 2, outline_height]) rotate([45, 0, 0]) cube([lid_outline.x + 1, 1, 1], center=true);
         barrel_holes(axis);
     }
 }
@@ -277,20 +289,23 @@ module switch_cover() {
 
 // --- The assembly, to check the fit
 
-module faceplate_piece(size=44) {
+module faceplate_piece(size=kind == "fire" ? [70, 44] : [44, 44]) {
     translate([0, 0, -backplate_thickness]) {
         color("grey", 0.6) difference() {
-            translate([-size / 2, control == "korry" ? -size / 4 : -size / 2, 0]) cube([size, size, backplate_thickness]);
-            if (control == "korry") korry_hole(guard=true); else switch_hole(guard=true);
+            translate([-size.x / 2, kind == "switch" ? -size.y / 2 : -size.y / 4, 0]) cube([size.x, size.y, backplate_thickness]);
+            if (kind == "korry") korry_hole(guard=true);
+            else if (kind == "fire") fire_hole(guard=true);
+            else switch_hole(guard=true);
         }
-        if (control == "korry") korry_outline(text="MAN ON", text_right="AUTO", text_right_direction="ttb", guard=true);
+        if (kind == "korry") korry_outline(text="MAN ON", text_right="AUTO", text_right_direction="ttb", guard=true);
+        else if (kind == "fire") fire_outline();
         else switch_outline(text_right_up="AGENT1", text_right_down="AGENT2");
     }
 }
 
 module control_stand_in() {
-    if (control == "korry")
-        color("#444") linear_extrude(korry_button_protrusion) rounded_square(x=korry_button, y=korry_button, r=0.8);
+    if (kind != "switch")
+        color("#444") linear_extrude(korry_button_protrusion) rounded_square(x=lid_button.x, y=lid_button.y, r=0.8);
     else color("silver") {
         translate([0, 0, -2]) cylinder(h=bushing_height + 2, d=12);
         translate([0, 0, -2]) cylinder(h=2, d=18, $fn=6);
@@ -306,25 +321,25 @@ module hardware(axis) {
             cylinder(h=screw_length, d=3);
         }
         color("goldenrod") translate([side * insert_x, axis + insert_y, 0]) cylinder(h=insert_length, d=insert_dia);
-        color("#888") translate([side * (guard_block_x + magnet_height / 2), axis + magnet_y, block_magnet_z])
+        color("#888") translate([side * (inner + magnet_height / 2), axis + magnet_y, block_magnet_z])
             rotate([0, 90, 0]) cylinder(h=magnet_height, d=magnet_dia, center=true);
     }
     color("white") translate([0, axis, axis_z])
-        along_x(-guard_block_x - guard_block_width, guard_block_x + guard_block_width) circle(d=pin_dia);
+        along_x(-inner - guard_block_width, inner + guard_block_width) circle(d=pin_dia);
 }
 
 // The guard, its hinge above the control, or for a toggle on its left, as the faceplate turns its blocks
 module assembly() {
-    axis = control == "korry" ? guard_hinge_korry : guard_hinge_switch;
+    axis = kind == "switch" ? guard_hinge_switch : lid_axis;
     intersection() {
         union() {
             faceplate_piece();
             control_stand_in();
-            rotate(control == "korry" ? 0 : 90) {
+            rotate(kind == "switch" ? 90 : 0) {
                 blocks(axis);
                 hardware(axis);
                 opened(axis, open) {
-                    if (control == "korry") korry_cover(); else switch_cover();
+                    if (kind == "switch") switch_cover(); else lid_cover();
                     for (side = [-1, 1]) color("#888")
                         translate([side * (barrel_end - magnet_height / 2), axis + magnet_y, cover_magnet_z])
                             rotate([0, 90, 0]) cylinder(h=magnet_height, d=magnet_dia, center=true);
@@ -335,18 +350,17 @@ module assembly() {
     }
 }
 
-// --- As printed: the Korry's cover face up, standing on its rim; the toggle's on its plate's top; the blocks on
-// their bottoms, side by side
+// --- As printed: the Korry's and the FIRE pushbutton's covers face up, standing on their rims; the toggle's on its
+// plate's top; the blocks on their bottoms, side by side
 
-assert(part == "assembly" || part == "korry" || part == "switch" || part == "blocks", str("no such part: ", part));
-if (part == "korry")
-    translate([0, 0, -outline_height]) korry_cover();
+if (part == "korry" || part == "fire")
+    translate([0, 0, -outline_height]) lid_cover();
 else if (part == "switch")
     translate([0, 0, plate_top]) rotate([180, 0, 0]) switch_cover();
 else if (part == "blocks")
     translate([0, -guard_hinge_korry, 0]) {
-        translate([-guard_block_x + 1, 0, 0]) block(guard_hinge_korry);
-        translate([guard_block_x - 1, 0, 0]) mirror([1, 0, 0]) block(guard_hinge_korry);
+        translate([-inner + 1, 0, 0]) block(guard_hinge_korry);
+        translate([inner - 1, 0, 0]) mirror([1, 0, 0]) block(guard_hinge_korry);
     }
 else
     assembly();

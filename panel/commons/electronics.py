@@ -32,6 +32,7 @@ from dataclasses import dataclass, field
 
 from panel.commons import (
     Component,
+    FirePushButton,
     FlipSwitch,
     KorryLight,
     KorrySwitch,
@@ -92,6 +93,7 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
 FOOTPRINTS = {
     'toggle': 'a320:ToggleSwitch_MTS-102_SPDT',
     'korry': 'a320:Korry Switch',
+    'fire': 'a320:Fire Switch',
     'pushbutton': 'Button_Switch_THT:SW_PUSH_6mm_H13mm',
     'pot': 'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical',
     'rotary': 'a320:rotary_switch_Lorlin_CK',
@@ -125,6 +127,11 @@ KORRY_ANODES = ('2', '10')
 # Where the board says which colour of LED goes in, beside each LED (footprint coordinates, y down), and how
 KORRY_COLOUR_MARKS = ((5.75, -5.0), (5.75, 5.08))
 COLOUR_CODES = {'red': 'RED', 'amber': 'AMB', 'green': 'GRN', 'blue': 'BLU', 'white': 'WHT'}
+# The FIRE pushbutton's four red LEDs, in series from +12V, by their (anode, cathode) pins: upper left, lower left,
+# lower right, then upper right, whose cathode goes to the driver's output. Four red LEDs take about 8 V, which leaves
+# the TLC5917 its headroom. Beside each, as a Korry's, the board says it is red.
+FIRE_LEDS = (('2', '1'), ('10', '9'), ('20', '19'), ('12', '11'))
+FIRE_COLOUR_MARKS = ((-15.75, -5.0), (-15.75, 5.08), (15.75, 5.08), (15.75, -5.0))
 # TLC5917 current: I = 15 * 1.25 V / R-EXT, about 12 mA with 1.6k
 REXT = '1.6k'
 # 7-segment displays: MAX7219 chips on their own lines of the input ribbon
@@ -243,8 +250,8 @@ def _contacts(component: Component) -> list[tuple[str, str]]:
     if isinstance(component, FlipSwitch):
         # Common on B; a 2-position switch only needs one side
         return [('A', '1'), ('C', '3')] if component.positions == 3 else [('C', '3')]
-    if isinstance(component, KorrySwitch):
-        return [('PUSH', '4')]
+    if isinstance(component, (KorrySwitch, FirePushButton)):
+        return [('PUSH', '4')]  # a FIRE pushbutton's left switch
     if isinstance(component, PushButton):
         return [('PUSH', '1')]
     if isinstance(component, RotarySelector):
@@ -266,6 +273,8 @@ def _leds(component: Component) -> list[tuple[str, str, str]]:
     """The (signal name, cathode pin, colour) LEDs of a component."""
     if isinstance(component, KorrySwitch):
         return [(light[0], pin, light[1]) for light, pin in zip(component.lights, KORRY_CATHODES, strict=True) if light]
+    if isinstance(component, FirePushButton):
+        return [('FIRE', FIRE_LEDS[-1][1], 'red')]
     return []
 
 
@@ -336,6 +345,26 @@ def panel_circuit(
                         for light, at in zip(component.lights, KORRY_COLOUR_MARKS, strict=True)
                         if light
                     ),
+                )
+            )
+        elif isinstance(component, FirePushButton):
+            nets['3'] = 'GND'
+            anode = '+12V'
+            for index, (anode_pin, cathode_pin) in enumerate(FIRE_LEDS):
+                nets[anode_pin] = anode
+                if index < len(FIRE_LEDS) - 1:
+                    anode = nets[cathode_pin] = f'{net_name(component.id, "LED")}_{index + 1}'
+            parts.append(
+                Part(
+                    refs.next('SW'),
+                    'a320:Fire_Switch',
+                    component.id,
+                    FOOTPRINTS['fire'],
+                    nets,
+                    'FIRE pushbuttons',
+                    {'Type': 'latching', 'LEDs': 'red, 4 in series'},
+                    position=(component.x, component.y),
+                    marks=tuple((COLOUR_CODES['red'], *at) for at in FIRE_COLOUR_MARKS),
                 )
             )
         elif isinstance(component, PushButton):
@@ -524,7 +553,7 @@ def panel_circuit(
         cables.append(ribbon('Inputs', input_lines))
     if output_lines:
         cables.append(ribbon('Outputs', output_lines))
-    if backlight or any('+5VL' in part.nets.values() for part in parts):
+    if backlight or any(rail in part.nets.values() for part in parts for rail in ('+5VL', '+12V')):
         cables.append(POWER)
     connectors = {}
     for cable in cables:
@@ -578,6 +607,7 @@ def panel_circuit(
         'Cables',
         'Toggle switches',
         'Korry switches',
+        'FIRE pushbuttons',
         'Pushbuttons',
         'Rotary selectors',
         'Potentiometers',
