@@ -297,22 +297,40 @@ def marking(pen: _Pen, component: Component) -> list[str]:
     raise TypeError(f'{component.id}: how is a {type(component).__name__} drawn?')
 
 
+def _notched_plate(s: dict[str, float], hinge: float, end: float, back: float) -> list[Point]:
+    """A toggle's cover seen from above, its hinge `hinge` above the toggle, `end` either side: its plate, from
+    `back` behind the hinge out past the lever, and the notch in its free edge, round around the lever, then a V."""
+    notch, straight, mouth, front = s['notch'] / 2, s['notch_straight'], s['notch_mouth'] / 2, -s['plate_front']
+    rounded = [_polar((0, 0), notch, 180 * i / 8) for i in range(9)]  # from the right, round over the lever
+    return [
+        (-end, hinge + back),
+        (end, hinge + back),
+        (end, front),
+        (mouth, front),
+        (notch, -straight),
+        *rounded,
+        (-notch, -straight),
+        (-mouth, front),
+        (-end, front),
+    ]
+
+
 def guard(pen: _Pen, component: Component) -> list[str]:
     """The control's guard, closed, if it has one, as parts/guard/guard.scad makes it: its blocks either side of the
     hinge, and its cover, see-through: over a Korry or a round pushbutton, its outline, its tab and its barrel; over a
-    toggle, its cup on the ring and the arm out to its barrel."""
+    toggle, its plate, notched around the lever, hinged at the toggle's side."""
     if not isinstance(component, PositionedComponent) or not component.guard:
         return []
     s = pen.s
     x, y = component.x, component.y
     korry = isinstance(component, (KorrySwitch, PushButton))
-    hinge = y + s['guard_hinge_korry' if korry else 'guard_hinge_switch']
     width, length, inner = s['guard_block_width'], s['guard_block_length'], s['guard_block_x']
-    block_y = hinge + s['guard_block_back'] - length / 2
-    blocks = [pen.rounded(x + side * (inner + width / 2), block_y, width, length, 1, BLOCK) for side in (-1, 1)]
     barrel = s['pin_dia'] / 2 + s['pin_clearance'] / 2 + s['barrel_wall']
     end = inner - s['gap']
     if korry:
+        hinge = y + s['guard_hinge_korry']
+        block_y = hinge + s['guard_block_back'] - length / 2
+        blocks = [pen.rounded(x + side * (inner + width / 2), block_y, width, length, 1, BLOCK) for side in (-1, 1)]
         outline = s['korry_width'] + s['outline_distance']
         tab_y = y - outline / 2 - s['tab'] / 2
         cover = [
@@ -320,14 +338,20 @@ def guard(pen: _Pen, component: Component) -> list[str]:
             pen.rounded(x, tab_y, s['tab_width'], s['tab'], 0, 'inherit'),
             pen.rounded(x, hinge, 2 * end, 2 * barrel, barrel, 'inherit'),
         ]
+    elif isinstance(component, FlipSwitch):
+        # Drawn with its hinge above the toggle, then turned a quarter to its side
+        turn = 1 if component.hinge == 'left' else -1
+
+        def at(gx: float, gy: float) -> Point:
+            return x - turn * gy, y + turn * gx
+
+        hinge = s['guard_hinge_switch']
+        block_y = hinge + s['guard_block_back'] - length / 2
+        blocks = [pen.rounded(*at(side * (inner + width / 2), block_y), length, width, 1, BLOCK) for side in (-1, 1)]
+        plate = [at(*point) for point in _notched_plate(s, hinge, end, barrel)]
+        cover = [f'<path d="M{" L".join(pen.xy(*point) for point in plate)} Z" fill="inherit"/>']
     else:
-        ring = (s['switch_dia_big'] + s['outline_distance']) / 2
-        arm = (hinge - y - ring + 3) / 2  # half its length, from inside the cup's wall to the axis
-        cover = [
-            pen.circle(x, y, 2 * ring, 'inherit'),
-            pen.rounded(x, (hinge + y + ring - 3) / 2, 2 * end, 2 * arm, 0, 'inherit'),
-            pen.rounded(x, hinge, 2 * end, 2 * barrel, barrel, 'inherit'),
-        ]
+        raise TypeError(f"{component.id}: how is a {type(component).__name__}'s guard drawn?")
     fill, edge = COVERS[component.guard]
     return [
         *blocks,

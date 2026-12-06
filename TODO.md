@@ -4,7 +4,7 @@
 * [ ] guards: `parts/guard/guard.scad` makes them, and the faceplates take their blocks' screw holes (the design and its choices are in its header). To do:
   - print a guard for a Korry and one for a toggle (`make parts`: `guard-korry`, `guard-switch`, `guard-blocks`), to check the hinge, the magnets' hold, and that the cover clears the Korry's button;
   - size the inserts' hole (`insert_dia`, `insert_length`) from the inserts' datasheet: it assumes short M3 inserts, 3 mm long, in a 4 mm hole, with M3 × 6 countersunk screws. Longer inserts raise the hinge, and take longer screws;
-  - measure a mounted toggle: its lever's tip above the faceplate (`lever_height`, 25 mm estimated from the photos) and across (`lever_tip`), and the bushing with its nut (`bushing_height`);
+  - measure a mounted toggle: the bushing with its nut above the faceplate (`bushing_height`), and its lever's diameter `plate_rise` above it, which the toggle's cover's notch must clear (`notch`, computed from `lever_base`, `lever_tip` and `lever_height`, 25 mm estimated from the photos);
   - the FIRE pushbuttons take a Korry's guard: make them a larger one, with its FIRE PUSH legend, if their Korrys grow
 * [ ] a release process: tag the commit the boards are ordered from with their version (`v1`), then bump `VERSION` (`panel/commons/kicad/version.py`)
 * [ ] check the doubts the controls' research left:

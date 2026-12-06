@@ -12,7 +12,10 @@ them, two DISCH lights down the middle (DISCH over AGENT 2, then DISCH 1 over
 DISCH 2, all amber, as msfs-overhead-lights.png shows them), and low on each
 side the compartment's guarded discharge control, AGENT1 or AGENT2. The round
 TEST pushbutton is a PushButton, the lights KorryLights, and the discharge
-controls momentary three-position toggles: up for AGENT1, down for AGENT2.
+controls momentary three-position toggles: up for AGENT1, down for AGENT2. Their
+guards are flat covers hinged at their outer side, notched around the lever
+(msfs-cargo-smoke-guards.png): their blocks, either side of the hinge, reach
+further down than the toggles' rings, so the panel has room under them.
 """
 
 from panel.commons import (
@@ -33,7 +36,7 @@ from panel.commons.panel import Panel
 from panel.overhead.side import FLT_CTL, GRID, KORRY, ROW, WIDTH, separator, title
 
 panel_x = WIDTH
-panel_y = 196
+panel_y = 202  # room under the discharge toggles for their guards' blocks
 
 FAULT_OFF = ('FAULT', 'OFF')
 SECTION = ROW + 2  # a little more room than the grid's, for the board's I/O map
@@ -92,7 +95,7 @@ components: list[Component] = [
         momentary=True,
         guard='red',
     ),
-    FlipSwitch('CARGO AFT DISCH', SMOKE[2], SMOKE_ROWS[2], positions=3, momentary=True, guard='red'),
+    FlipSwitch('CARGO AFT DISCH', SMOKE[2], SMOKE_ROWS[2], positions=3, momentary=True, guard='red', hinge='right'),
     *[Label(f'CARGO AFT DISCH {agent}', SMOKE[2] - AGENT_X, SMOKE_ROWS[2] + dy, text=agent) for agent, dy in AGENTS],
 ]
 

@@ -57,7 +57,7 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Component], bool]]] = {
         lambda component: isinstance(component, (KorrySwitch, PushButton)) and _guarded(component),
     ),
     'guard-switch': (
-        'face up, in its colour',
+        "on its plate's top, in its colour",
         lambda component: isinstance(component, FlipSwitch) and _guarded(component),
     ),
     'guard-blocks': ('on their bottoms, a pair for each guard', _guarded),

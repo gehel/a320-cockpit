@@ -52,7 +52,7 @@ selector_span=90;
 // guard_block_length along the control, their inner sides guard_block_x from its center, and reach
 // guard_block_back behind the hinge's axis. The axis runs guard_hinge_korry above a Korry's center (or a guarded
 // round pushbutton's, in a Korry's outline), inside its outline, so that the hinge stays under its label, or
-// guard_hinge_switch above a toggle's, past its ring.
+// guard_hinge_switch beside a toggle's, past its ring, on its left or right: its flat cover hinges at its side.
 // A Korry's label on its right moves out past the block.
 guard_block_width=7;
 guard_block_length=7.4;
@@ -143,7 +143,9 @@ module switch_outline(text_top_1="", text_top_2="", text_right_up="", text_right
     }
 }
 
-module switch_hole(guard=false) {
+// A guarded toggle's guard hinges on its left or right (`hinge`)
+module switch_hole(guard=false, hinge="left") {
+    assert(hinge == "left" || hinge == "right", str("a guard hinges on the left or the right, not ", hinge));
     color("grey") union() {
         down(1)
             cylinder(h=backplate_thickness+2, d=switch_dia+tolerance);
@@ -151,7 +153,7 @@ module switch_hole(guard=false) {
             cylinder(h=backplate_thickness, d=switch_dia_big);
     }
     if (guard)
-        guard_holes(guard_hinge_switch);
+        rotate(hinge == "left" ? 90 : -90) guard_holes(guard_hinge_switch);
 }
 
 // A guarded one stands in a square housing, as the A320's, under a Korry's guard: it takes a Korry's outline and

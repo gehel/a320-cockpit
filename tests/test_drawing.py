@@ -19,7 +19,7 @@ from panel.commons import (
     RotarySelector,
     SevenSegmentDisplay,
 )
-from panel.commons.drawing import BLOCK, CAP, COVERS, EM, TTB_PITCH, faceplate
+from panel.commons.drawing import BLOCK, CAP, COVERS, EM, TTB_PITCH, _Pen, faceplate, guard
 from panel.commons.kicad.models import scad_settings
 from panel.commons.panel import all_panels
 
@@ -102,10 +102,18 @@ def test_a_guard_goes_over_its_control_and_its_korrys_right_label_past_its_block
     *_, cover = pushbutton.iter(f'{SVG}g')
     assert len(list(cover)) == 3
     assert {text.text for text in _texts(pushbutton)} == {'MAN ON', 'AUTO'}
+    # A toggle's, hinged on its left: its blocks above and below the hinge, its plate notched around the lever
     toggle = _draw([FlipSwitch('T', 0, 0, positions=3, guard='clear')])
     *_, cover = toggle.iter(f'{SVG}g')
     assert cover.get('fill') == COVERS['clear'][0]
-    assert [element.tag for element in cover] == [f'{SVG}circle', f'{SVG}rect', f'{SVG}rect']
+    (plate,) = cover
+    assert plate.tag == f'{SVG}path'
+    xs = [float(point.split(',')[0]) for point in (plate.get('d') or '').strip('MZ ').split(' L')]
+    assert max(xs) == pytest.approx(s['plate_front'])
+    blocks = [rect for rect in toggle.iter(f'{SVG}rect') if rect.get('fill') == BLOCK]
+    assert [float(block.get('x', 0)) for block in blocks] == pytest.approx(
+        [-s['guard_hinge_switch'] - s['guard_block_back']] * 2
+    )
 
 
 def test_text_is_aligned_as_openscad_aligns_it() -> None:
@@ -124,6 +132,20 @@ def test_an_arc_turns_counterclockwise() -> None:
     """From 0° to 90°: from the right to the top, the same way round once y points down (a sweep flag of 0)."""
     (path,) = _draw([Arc('A', (0, 0), 10, start=0, angle=90)]).iter(f'{SVG}path')
     assert path.get('d') == 'M10,0 A10,10 0 0 0 0,-10'
+
+
+def test_a_guard_without_a_drawing_is_refused() -> None:
+    class Gizmo(PositionedComponent):
+        guard = 'red'
+
+        def _hole(self) -> str:
+            return ''
+
+        def _outline(self) -> str:
+            return ''
+
+    with pytest.raises(TypeError, match="how is a Gizmo's guard drawn"):
+        guard(_Pen(lambda x, y: (x, -y), SETTINGS, 'blue'), Gizmo('G', 0, 0))
 
 
 def test_a_component_without_a_drawing_is_refused() -> None:

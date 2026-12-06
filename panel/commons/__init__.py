@@ -31,14 +31,18 @@ PUSHBUTTON_RING_SMALL = 11
 SWITCH_RING = 23
 # A guard's blocks, either side of its hinge, as panels.scad places them: guard_block_width across and
 # guard_block_length along the control, their inner sides guard_block_x from its center, reaching guard_block_back
-# behind the hinge's axis, which runs guard_hinge_korry or guard_hinge_switch above the control's center. Its
-# cover takes a Korry's outline and its tab ahead of it (guard.scad's `tab`), or a toggle's ring.
+# behind the hinge's axis, which runs guard_hinge_korry above a Korry's center or guard_hinge_switch beside a
+# toggle's. Its cover takes a Korry's outline and its tab ahead of it (guard.scad's `tab`), or over a toggle, a plate
+# from the hinge out past the lever (`plate_front`).
 GUARD_BLOCK = (7, 7.4)
 GUARD_BLOCK_X = 9.5
 GUARD_BLOCK_BACK = 2.1
 GUARD_HINGE_KORRY = 8.3
 GUARD_HINGE_SWITCH = 14.6
 GUARD_TAB = 2
+GUARD_PLATE_FRONT = 8
+# The sides a toggle's guard hinges on, and how its blocks and cover, drawn with the hinge above the toggle, turn
+HINGES = ('left', 'right')
 
 # The colours of the lights, as Airbus codes them: red for a warning, amber a caution, green a system working, blue a
 # system working that is only used for a while, white a pushbutton in an abnormal position, a test or maintenance
@@ -201,6 +205,13 @@ class Arc(Component):
             for i in range(steps + 1)
         ]
         return list(pairwise(points))
+
+
+def _turned(box: Box, hinge: str) -> Box:
+    """A box of a guard drawn with its hinge above the control, turned to hinge on its left or right."""
+    if hinge == 'left':  # a quarter turn counterclockwise
+        return Box(-box.max_y, box.min_x, -box.min_y, box.max_x)
+    return Box(box.min_y, -box.max_x, box.max_y, -box.min_x)
 
 
 def _guard_blocks(hinge: float) -> list[Box]:
@@ -460,9 +471,14 @@ class FlipSwitch(PositionedComponent):
         positions: int = 2,
         momentary: bool = False,
         guard: str | None = None,
+        hinge: str = 'left',
     ) -> None:
         super().__init__(id, x, y)
         self.guard = _guard_colour(id, guard)
+        # Its guard, a flat cover, hinges at its side, as the A320's CARGO SMOKE discharge switches'
+        if hinge not in HINGES:
+            raise ValueError(f'{id}: a guard hinges on the {" or the ".join(HINGES)}, not {hinge}')
+        self.hinge = hinge
         if positions not in (2, 3):
             raise ValueError(f'{id}: a toggle switch has 2 or 3 positions, not {positions}')
         self.text_top_1 = text_top_1
@@ -496,14 +512,16 @@ class FlipSwitch(PositionedComponent):
         return f'switch_outline({", ".join(args)})'
 
     def _hole(self) -> str:
-        return 'switch_hole(guard=true)' if self.guard else 'switch_hole()'
+        if not self.guard:
+            return 'switch_hole()'
+        return 'switch_hole(guard=true)' if self.hinge == 'left' else f'switch_hole(guard=true, hinge="{self.hinge}")'
 
     def _guard(self) -> list[Box]:
         if not self.guard:
             return []
-        ring = SWITCH_RING / 2
-        cover = Box(-ring, -ring, ring, GUARD_HINGE_SWITCH + GUARD_BLOCK_BACK)
-        return [*_guard_blocks(GUARD_HINGE_SWITCH), cover]
+        # Its plate, from behind the hinge out past the lever, as wide as between the blocks
+        cover = Box(-GUARD_BLOCK_X, -GUARD_PLATE_FRONT, GUARD_BLOCK_X, GUARD_HINGE_SWITCH + GUARD_BLOCK_BACK)
+        return [_turned(box, self.hinge) for box in [*_guard_blocks(GUARD_HINGE_SWITCH), cover]]
 
     def _keepouts(self) -> list[Box]:
         vertical = self.text_right_direction == 'ttb'

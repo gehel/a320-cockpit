@@ -7,13 +7,18 @@
 //   nothing shows on the front, and nothing reaches toward the board. A pin, a piece of 1.75 mm filament, goes
 //   through both blocks and the cover's barrel. Print a pair of blocks per guard, on their bottom: they need no
 //   supports.
-// - The Korry's cover sits on the Korry's outline, over its button; its tab, at the front, lifts it. The toggle's
-//   is a cup on the toggle's ring, tall enough for the lever.
+// - The Korry's cover sits on the Korry's outline, over its button; its tab, at the front, lifts it.
+// - The toggle's is a flat plate over the toggle, hinged at its side, as the A320's CARGO SMOKE discharge
+//   switches' (panel/overhead/msfs-cargo-smoke-guards.png): a notch in its free edge closes around the lever, its V
+//   guiding the lever to the middle, and its sides keep the lever from moving, up or down. A wall carries the plate
+//   up from the barrel, over the toggle's bushing; a lip under the wall, ahead of the hinge, rests on the faceplate
+//   outside the toggle's ring. The faceplate turns the toggle's blocks to its left or right (switch_hole's `hinge`):
+//   this file draws every guard with its hinge above the control, at +y.
 // - A cheek at each end of the cover's barrel faces a block. A 3 x 2 mm magnet in the cheek and one in the block
 //   hold the cover closed: the block's sits a little lower, so it pulls the cover down onto the outline. The
 //   overhead faces down, so gravity opens the cover, and holds it open; on a bench, it lies back on the faceplate.
-// - Print the covers face up, in the colour controls.md gives them (red, black or clear PETG): they need no
-//   supports.
+// - Print the Korry's covers face up, and the toggle's on its plate's top, in the colour controls.md gives them
+//   (red, black or clear PETG): they need no supports.
 //
 // Assemble: press an insert into each block's bottom with a soldering iron, and glue a magnet into each block's
 // and each cheek's pocket, a cheek's facing its block's (mind their poles). Screw the blocks on, put the cover
@@ -30,7 +35,7 @@
 /* [Show] */
 // The assembly, or a part as printed
 part = "assembly";  // [assembly, korry, switch, blocks]
-// The assembly's control
+// The assembly's control: a toggle's guard is hinged on its left
 control = "korry";  // [korry, switch]
 // The assembly's cover, opened this far
 open = 0;  // [0:5:180]
@@ -54,9 +59,10 @@ magnet_fit = 0.15;  // added to each pocket's diameter and depth: the magnets ar
 korry_button_protrusion = 2.5;
 korry_button = 14.7;
 // The toggle's lever, at rest: its tip's height above the faceplate (an estimate, from photos: measure a mounted one),
-// and its width there
+// and its width there and at its bushing
 lever_height = 25;
 lever_tip = 4;
+lever_base = 5;
 // The toggle's bushing (M12) and its nut, in the faceplate's counterbore
 bushing_height = 8;
 
@@ -69,8 +75,15 @@ barrel_wall = 1;  // around the pin
 cheek = 2.6;  // the cheeks' thickness, at the barrel's ends: the magnet and a skin
 tab = 2;  // the Korry cover's tab, at its front
 tab_width = 8;
-cup_wall = 1.2;  // the toggle's cover
-cup_roof = 3.5;  // the radius of its flat roof, over the lever's tip; 45° down to its side from there
+// The toggle's cover: its plate, its notch, round around the lever then opening into a V out to the plate's free
+// edge, and the lip under its wall
+plate = 2;  // thick
+plate_rise = 4;  // its underside, above the bushing
+plate_front = 8;  // its free edge, past the lever's axis
+notch = 5.6;  // across, around the lever
+notch_straight = 3;  // from the lever's axis, before the V
+notch_mouth = 11;  // the V, at the free edge
+lip = 1.2;  // tall, over the ring's outline
 
 /* [Block] */
 block_wall = 0.6;  // between the block's holes, and over the magnet
@@ -109,11 +122,14 @@ outline = korry_width + outline_distance;  // the outline's outer size
 cover_inside = korry_button + 2 * clearance;
 cover_height = korry_button_protrusion + clearance + cover_top;
 
-// The toggle's cover: a cup on the ring, its roof over the lever's tip
+// The toggle's cover: its plate over the bushing, and the lever there; its wall, from the plate down to the lip, as
+// far ahead as the cheeks reach, and the lip outside the ring
 ring = (switch_dia_big + outline_distance) / 2;  // the ring's outer radius
-cup_inside = ring - cup_wall;
-cup_top = lever_height + clearance;  // inside
-cup_shoulder = cup_top - (cup_inside - cup_roof);  // where the roof starts, 45° up to the flat
+plate_z = bushing_height + plate_rise;
+plate_top = plate_z + plate;
+lever_at_plate = lever_base - (lever_base - lever_tip) * plate_z / lever_height;
+wall_front = guard_hinge_switch + magnet_y - pocket / 2 - block_wall;
+lip_front = ring + clearance;
 
 assert(pocket_depth + 0.4 <= cheek, "the cheeks are too thin for the magnets");
 assert(cover_magnet_z - pocket / 2 - block_wall >= korry_button_protrusion + clearance,
@@ -126,10 +142,17 @@ assert(block_magnet_z - pocket / 2 >= insert_top + 0.4, "the magnet's pocket rea
 assert(guard_block_width / 2 - insert_dia / 2 >= 1.4, "the insert's walls are too thin across");
 assert(min(block_front + insert_y, guard_block_back - insert_y) - insert_dia / 2 >= 1.4,
     "the insert's walls are too thin along");
-assert(cup_inside >= switch_dia_big / 2 + 0.2, "the toggle's cover doesn't clear its counterbore");
-assert(cup_roof >= lever_tip / 2 + clearance, "the toggle's cover's roof doesn't clear its lever");
-assert(cup_shoulder >= bushing_height + clearance, "the toggle's cover's roof comes down onto its bushing");
 assert(guard_hinge_switch - barrel_r >= ring, "the toggle's barrel stands over its ring");
+assert(notch >= lever_at_plate + 2 * clearance, "the toggle's notch doesn't clear its lever");
+assert(notch_straight >= notch / 2 && notch_straight < plate_front, "the notch's V starts past the plate's edge");
+assert(notch_mouth > notch && barrel_end - notch_mouth / 2 >= 2, "the plate's sides, either side of the V, are too thin");
+assert(lever_height >= plate_top + 2, "the lever doesn't stand out of the toggle's plate");
+assert(lip >= outline_height + 0.3, "the toggle's wall comes down onto its ring");
+assert(lip_front <= guard_hinge_switch - 0.5, "the lip has no room ahead of the hinge");
+assert(wall_front >= switch_dia / 2 + clearance, "the toggle's wall reaches its bushing");
+// Opening, the wall's foot swings toward the toggle, at most as near as its distance to the axis
+assert(guard_hinge_switch - norm([guard_hinge_switch - wall_front, axis_z - lip]) >= switch_dia / 2 + clearance,
+    "the toggle's wall swings into its bushing as the cover opens");
 
 // --- The hinge
 
@@ -218,30 +241,36 @@ module korry_cover() {
     }
 }
 
-// The cup's inside, as a profile to turn around z
-module cup_inside_profile() {
-    polygon([[0, -1], [cup_inside, -1], [cup_inside, cup_shoulder], [cup_roof, cup_top], [0, cup_top]]);
+// The toggle's notch, from the lever's axis out through the plate's free edge
+module notch() {
+    circle(d=notch);
+    polygon([
+        [notch / 2, 0],
+        [notch / 2, -notch_straight],
+        [notch_mouth / 2, -plate_front - 1],
+        [-notch_mouth / 2, -plate_front - 1],
+        [-notch / 2, -notch_straight],
+        [-notch / 2, 0],
+    ]);
 }
 
-// The toggle's: a cup on the ring, over the lever, and an arm out to its barrel past the ring
+// The toggle's: its wall up from the barrel, the lip at its foot, and the plate over the toggle. Nothing but the
+// barrel stands behind the axis below it, where the cover dips as it opens; ahead of it, the cover rises
 module switch_cover() {
     axis = guard_hinge_switch;
     color("#c62828", 0.8) difference() {
         union() {
-            rotate_extrude() intersection() {
-                offset(delta=cup_wall) cup_inside_profile();
-                translate([0, outline_height]) square([ring, cup_top + cup_wall]);
-            }
             barrel(axis);
-            difference() {
-                hull() {
-                    translate([0, axis, axis_z]) along_x(-barrel_end, barrel_end) circle(r=barrel_r);
-                    translate([-barrel_end, cup_inside - 3, axis_z - barrel_r]) cube([2 * barrel_end, 1, 2 * barrel_r]);
-                }
-                translate([0, 0, -1]) cylinder(h=cup_top + 2, r=cup_inside);
+            along_x(-barrel_end, barrel_end) {
+                translate([lip_front, 0]) square([axis - lip_front, lip + 0.01]);
+                translate([wall_front, lip]) square([axis - wall_front, plate_top - lip]);
+                translate([axis - 0.01, axis_z]) square([barrel_r + 0.01, plate_top - axis_z]);
+            }
+            translate([0, 0, plate_z]) linear_extrude(plate) difference() {
+                translate([-barrel_end, -plate_front]) square([2 * barrel_end, axis + barrel_r + plate_front]);
+                notch();
             }
         }
-        rotate_extrude() cup_inside_profile();
         barrel_holes(axis);
     }
 }
@@ -251,7 +280,7 @@ module switch_cover() {
 module faceplate_piece(size=44) {
     translate([0, 0, -backplate_thickness]) {
         color("grey", 0.6) difference() {
-            translate([-size / 2, -size / 4, 0]) cube([size, size, backplate_thickness]);
+            translate([-size / 2, control == "korry" ? -size / 4 : -size / 2, 0]) cube([size, size, backplate_thickness]);
             if (control == "korry") korry_hole(guard=true); else switch_hole(guard=true);
         }
         if (control == "korry") korry_outline(text="MAN ON", text_right="AUTO", text_right_direction="ttb", guard=true);
@@ -265,7 +294,7 @@ module control_stand_in() {
     else color("silver") {
         translate([0, 0, -2]) cylinder(h=bushing_height + 2, d=12);
         translate([0, 0, -2]) cylinder(h=2, d=18, $fn=6);
-        cylinder(h=lever_height, d1=5, d2=lever_tip);
+        cylinder(h=lever_height, d1=lever_base, d2=lever_tip);
     }
 }
 
@@ -284,32 +313,36 @@ module hardware(axis) {
         along_x(-guard_block_x - guard_block_width, guard_block_x + guard_block_width) circle(d=pin_dia);
 }
 
+// The guard, its hinge above the control, or for a toggle on its left, as the faceplate turns its blocks
 module assembly() {
     axis = control == "korry" ? guard_hinge_korry : guard_hinge_switch;
     intersection() {
         union() {
             faceplate_piece();
             control_stand_in();
-            blocks(axis);
-            hardware(axis);
-            opened(axis, open) {
-                if (control == "korry") korry_cover(); else switch_cover();
-                for (side = [-1, 1]) color("#888")
-                    translate([side * (barrel_end - magnet_height / 2), axis + magnet_y, cover_magnet_z])
-                        rotate([0, 90, 0]) cylinder(h=magnet_height, d=magnet_dia, center=true);
+            rotate(control == "korry" ? 0 : 90) {
+                blocks(axis);
+                hardware(axis);
+                opened(axis, open) {
+                    if (control == "korry") korry_cover(); else switch_cover();
+                    for (side = [-1, 1]) color("#888")
+                        translate([side * (barrel_end - magnet_height / 2), axis + magnet_y, cover_magnet_z])
+                            rotate([0, 90, 0]) cylinder(h=magnet_height, d=magnet_dia, center=true);
+                }
             }
         }
         if (section) translate([-100, -50, -50]) cube(100);
     }
 }
 
-// --- As printed: the covers face up, standing on their rims; the blocks on their bottoms, side by side
+// --- As printed: the Korry's cover face up, standing on its rim; the toggle's on its plate's top; the blocks on
+// their bottoms, side by side
 
 assert(part == "assembly" || part == "korry" || part == "switch" || part == "blocks", str("no such part: ", part));
 if (part == "korry")
     translate([0, 0, -outline_height]) korry_cover();
 else if (part == "switch")
-    translate([0, 0, -outline_height]) switch_cover();
+    translate([0, 0, plate_top]) rotate([180, 0, 0]) switch_cover();
 else if (part == "blocks")
     translate([0, -guard_hinge_korry, 0]) {
         translate([-guard_block_x + 1, 0, 0]) block(guard_hinge_korry);

@@ -9,6 +9,7 @@ from panel.commons import (
     GUARD_BLOCK_X,
     GUARD_HINGE_KORRY,
     GUARD_HINGE_SWITCH,
+    GUARD_PLATE_FRONT,
     GUARD_SCAD,
     GUARD_TAB,
     KORRY_SIZE,
@@ -72,8 +73,9 @@ def test_guard_dimensions_match_the_scad_files() -> None:
     assert float(settings['guard_block_back']) == GUARD_BLOCK_BACK
     assert float(settings['guard_hinge_korry']) == GUARD_HINGE_KORRY
     assert float(settings['guard_hinge_switch']) == GUARD_HINGE_SWITCH
-    (tab,) = re.findall(r'^tab\s*=\s*(-?[\d.]+);', GUARD_SCAD.read_text(), re.MULTILINE)
-    assert float(tab) == GUARD_TAB
+    guard = scad_settings(GUARD_SCAD)
+    assert guard['tab'] == GUARD_TAB
+    assert guard['plate_front'] == GUARD_PLATE_FRONT
 
 
 def test_a_guarded_korry_takes_its_blocks_holes_and_moves_its_right_label_past_them() -> None:
@@ -113,12 +115,22 @@ def test_only_a_guarded_pushbutton_is_square() -> None:
         PushButton('P', 0, 0, text_right='AUTO')
 
 
-def test_a_guarded_toggle_takes_its_blocks_holes() -> None:
+def test_a_guarded_toggle_takes_its_blocks_holes_at_its_side() -> None:
+    """Its flat cover hinges on its left, or right: its blocks above and below it, the plate out past the lever."""
     toggle = FlipSwitch('T', 0, 0, positions=3, momentary=True, guard='red')
     assert toggle.hole() == 'translate([0, 0]) switch_hole(guard=true);'
     *blocks, cover = toggle.guard_boxes()
-    assert [block.min_y for block in blocks] == [GUARD_HINGE_SWITCH + GUARD_BLOCK_BACK - GUARD_BLOCK[1]] * 2
-    assert cover.min_y == -SWITCH_RING / 2
+    back = -(GUARD_HINGE_SWITCH + GUARD_BLOCK_BACK)
+    assert [block.min_x for block in blocks] == [back] * 2
+    assert sorted(block.min_y for block in blocks) == [-GUARD_BLOCK_X - GUARD_BLOCK[0], GUARD_BLOCK_X]
+    assert (cover.min_x, cover.max_x) == (back, GUARD_PLATE_FRONT)
+    assert back < -SWITCH_RING / 2 - GUARD_BLOCK[1] / 2  # past the ring
+    right = FlipSwitch('T', 0, 0, positions=3, momentary=True, guard='red', hinge='right')
+    assert right.hole() == 'translate([0, 0]) switch_hole(guard=true, hinge="right");'
+    *_, cover = right.guard_boxes()
+    assert (cover.min_x, cover.max_x) == (-GUARD_PLATE_FRONT, -back)
+    with pytest.raises(ValueError, match='T: a guard hinges on the left or the right, not top'):
+        FlipSwitch('T', 0, 0, guard='red', hinge='top')
 
 
 def test_an_unguarded_control_has_no_guard() -> None:
