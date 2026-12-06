@@ -1,6 +1,8 @@
 import re
 from pathlib import Path
 
+import pytest
+
 from panel.commons import (
     GUARD_BLOCK,
     GUARD_BLOCK_BACK,
@@ -36,6 +38,7 @@ from panel.commons import (
     write_scad,
 )
 from panel.commons.geometry import Box
+from panel.commons.kicad.models import scad_settings
 
 
 def test_shared_files_exist() -> None:
@@ -85,6 +88,29 @@ def test_a_guarded_korry_takes_its_blocks_holes_and_moves_its_right_label_past_t
     label = korry.keepouts()[2]
     assert label.min_x == right.max_x + 1
     assert [box for box in korry.guard_boxes() if box in korry.keepouts()] == korry.guard_boxes()
+
+
+def test_a_guarded_pushbutton_stands_in_a_korrys_outline_under_a_korrys_guard() -> None:
+    pushbutton = PushButton('P', 50, 50, text='MAN ON', text_right='AUTO', text_right_direction='ttb', guard='red')
+    korry = KorrySwitch('K', 50, 50, text='MAN ON', text_right='AUTO', text_right_direction='ttb', guard='red')
+    assert pushbutton.hole() == 'translate([50, 50]) pushbutton_hole(guard=true);'
+    assert pushbutton.outline() == korry.outline().replace('korry_outline', 'pushbutton_outline')
+    assert pushbutton.keepouts() == korry.keepouts()
+    assert pushbutton.guard_boxes() == korry.guard_boxes()
+
+
+def test_a_korrys_cover_clears_a_round_pushbuttons_cap() -> None:
+    """A guarded round pushbutton takes a Korry's cover: its cap stands no higher than a Korry's button."""
+    guard = scad_settings(GUARD_SCAD)
+    cap = scad_settings(GUARD_SCAD.parents[1] / 'pushbutton' / 'pushbutton.scad')
+    assert cap['cap_protrusion'] <= guard['korry_button_protrusion']
+
+
+def test_only_a_guarded_pushbutton_is_square() -> None:
+    with pytest.raises(ValueError, match='P: a guarded pushbutton stands in a Korry-sized housing'):
+        PushButton('P', 0, 0, small=True, guard='red')
+    with pytest.raises(ValueError, match='P: only a guarded pushbutton, in its square housing, has a label on its'):
+        PushButton('P', 0, 0, text_right='AUTO')
 
 
 def test_a_guarded_toggle_takes_its_blocks_holes() -> None:

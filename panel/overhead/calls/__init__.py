@@ -3,9 +3,10 @@
 As in the MSFS overhead (msfs-overhead.png), top to bottom, the captain's
 RAIN RPLNT and WIPER side by side, on the side lanes' grid (see
 panel.overhead.side), with more room between the sections for the cables'
-pinouts on the board's back. The guarded pushbuttons are Korrys under guards, the round
-ones (CVR ERASE and TEST, CALLS, RAIN RPLNT) PushButtons, and the PASSENGER
-light a KorryLight.
+pinouts on the board's back. The round pushbuttons are PushButtons: CVR ERASE
+and TEST, CALLS, RAIN RPLNT, and under a guard, in a square housing, MASK MAN ON
+(msfs-left-covers-up.png). The other guarded pushbuttons are Korrys, and the
+PASSENGER light a KorryLight.
 """
 
 from panel.commons import WHITE, Component, KorryLight, KorrySwitch, Label, Line, PushButton, RotarySelector
@@ -16,7 +17,6 @@ from panel.overhead.side import GRID, KORRY, ROW, UPPER_LABEL, WIDTH, columns, s
 panel_x = WIDTH
 panel_y = 164
 
-PLAIN = (None, None)
 SECTION = ROW + 4
 RCDR_TOP = panel_y
 OXYGEN_TOP = RCDR_TOP - SECTION
@@ -40,16 +40,14 @@ components: list[Component] = [
     title('OXYGEN TITLE', 'OXYGEN', OXYGEN_TOP, x=GRID[2]),
     KorrySwitch('HIGH ALT LANDING', GRID[0], OXYGEN_TOP - KORRY, text='LANDING', legends=(None, 'ON'), guard='red'),
     Label('HIGH ALT LANDING LABEL', GRID[0], OXYGEN_TOP - KORRY + UPPER_LABEL, text='HIGH ALT'),
-    KorrySwitch(
+    PushButton(
         'MASK MAN ON',
         GRID[1],
         OXYGEN_TOP - KORRY,
         text='MASK MAN ON',
         text_right='AUTO',
         text_right_direction='ttb',
-        legends=PLAIN,
         guard='red',
-        momentary=True,
     ),
     KorryLight('PASSENGER', GRID[2], OXYGEN_TOP - KORRY, text='PASSENGER', legends=('SYS ON', None)),
     Line('OXYGEN SEPARATOR', (109, OXYGEN_TOP - 30), (109, OXYGEN_TOP - 12)),

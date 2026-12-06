@@ -50,8 +50,9 @@ selector_span=90;
 // beside it, on the faceplate's front. Each block is held by an M3 countersunk screw from the faceplate's back,
 // into a heat-set insert in the middle of its bottom. The blocks are guard_block_width across and
 // guard_block_length along the control, their inner sides guard_block_x from its center, and reach
-// guard_block_back behind the hinge's axis. The axis runs guard_hinge_korry above a Korry's center, inside its
-// outline, so that the hinge stays under its label, or guard_hinge_switch above a toggle's, past its ring.
+// guard_block_back behind the hinge's axis. The axis runs guard_hinge_korry above a Korry's center (or a guarded
+// round pushbutton's, in a Korry's outline), inside its outline, so that the hinge stays under its label, or
+// guard_hinge_switch above a toggle's, past its ring.
 // A Korry's label on its right moves out past the block.
 guard_block_width=7;
 guard_block_length=7.4;
@@ -153,24 +154,31 @@ module switch_hole(guard=false) {
         guard_holes(guard_hinge_switch);
 }
 
-module pushbutton_outline(text="", ring=pushbutton_ring) {
-    color("white")
-    up(backplate_thickness)
-    linear_extrude(outline_height)
-    union() {
-        translate([0, ring/2+2])
-            text(text, size=text_size, font=font, halign="center");
-        difference() {
-            circle(d=ring);
-            circle(d=ring-2*outline_width);
+// A guarded one stands in a square housing, as the A320's, under a Korry's guard: it takes a Korry's outline and
+// labels, its right label past the guard's block
+module pushbutton_outline(text="", ring=pushbutton_ring, text_right="", text_right_direction="ltr", guard=false) {
+    if (guard)
+        korry_outline(text=text, text_right=text_right, text_right_direction=text_right_direction, guard=true);
+    else
+        color("white")
+        up(backplate_thickness)
+        linear_extrude(outline_height)
+        union() {
+            translate([0, ring/2+2])
+                text(text, size=text_size, font=font, halign="center");
+            difference() {
+                circle(d=ring);
+                circle(d=ring-2*outline_width);
+            }
         }
-    }
 }
 
-module pushbutton_hole() {
+module pushbutton_hole(guard=false) {
     color("grey")
     down(1)
     cylinder(h=backplate_thickness+2, d=pushbutton_dia+tolerance);
+    if (guard)
+        guard_holes(guard_hinge_korry);
 }
 
 module pot_outline(text_top_1="", text_top_2="", text_bottom_left="", text_bottom_right="") {

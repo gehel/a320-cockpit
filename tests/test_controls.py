@@ -31,8 +31,10 @@ def test_control_list_is_up_to_date() -> None:
             ),
         ),
         (
-            KorrySwitch('RAT MAN ON', 0, 0, legends=(None, None), momentary=True, guard='red'),
-            Control('RAT MAN ON', 'Korry pushbutton', 'springs back', 'red', '— / —', 'Korry pushbutton, momentary'),
+            KorrySwitch('IDG 1', 0, 0, legends=('FAULT', None), momentary=True, guard='red'),
+            Control(
+                'IDG 1', 'Korry pushbutton', 'springs back', 'red', 'FAULT amber / —', 'Korry pushbutton, momentary'
+            ),
         ),
         (
             KorryLight('ON BAT', 0, 0, legends=('ON BAT', None)),
@@ -41,6 +43,10 @@ def test_control_list_is_up_to_date() -> None:
         (
             PushButton('CALLS MECH', 0, 0),
             Control('CALLS MECH', 'round pushbutton', 'springs back', '', '', 'round pushbutton'),
+        ),
+        (
+            PushButton('RAT MAN ON', 0, 0, guard='red'),
+            Control('RAT MAN ON', 'round pushbutton', 'springs back', 'red', '', 'round pushbutton'),
         ),
         (
             FlipSwitch('BEACON', 0, 0),

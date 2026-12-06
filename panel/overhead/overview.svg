@@ -107,10 +107,10 @@
 <circle cx="139" cy="482" r="3.55" fill="#e8eaed"/>
 <circle cx="173" cy="482" r="10" fill="#45494e"/>
 <circle cx="173" cy="482" r="6.05" fill="#e8eaed"/>
-<rect x="63.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="71" cy="528" r="3.55" fill="#e8eaed"/>
 <rect x="97.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="131.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="165.45" y="520.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="173" cy="528" r="3.55" fill="#e8eaed"/>
 <rect x="62.45" y="562.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="88.45" y="562.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="114.45" y="562.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
@@ -211,7 +211,7 @@
 <circle cx="139" cy="610" r="3.55" fill="#e8eaed"/>
 <circle cx="173" cy="610" r="3.55" fill="#e8eaed"/>
 <rect x="63.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="97.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="105" cy="650" r="3.55" fill="#e8eaed"/>
 <rect x="131.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="165.45" y="642.45" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <circle cx="70" cy="690" r="3.55" fill="#e8eaed"/>
@@ -355,7 +355,7 @@
 <rect x="535.45" y="293.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <circle cx="543" cy="324.7" r="3.55" fill="#e8eaed"/>
 <rect x="312.95" y="384.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
-<rect x="357.55" y="387.95" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
+<circle cx="365.1" cy="395.5" r="3.55" fill="#e8eaed"/>
 <rect x="406.25" y="384.25" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="450.55" y="371.35" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>
 <rect x="495.65" y="386.15" width="15.1" height="15.1" rx="1" fill="#e8eaed"/>

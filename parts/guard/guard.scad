@@ -1,5 +1,6 @@
 // A guard for the panels' guarded controls (panel/overhead/controls.md lists them, with their colours): a printed
-// flip-up cover over a Korry or a toggle, hinged on two blocks screwed to the faceplate's front.
+// flip-up cover over a Korry or a toggle, hinged on two blocks screwed to the faceplate's front. A guarded round
+// pushbutton stands in a Korry's outline, under a Korry's cover.
 //
 // - The blocks stand on the faceplate either side of the cover's hinge. An M3 countersunk screw comes through the
 //   faceplate from behind, its head flush with the faceplate's back, into a heat-set insert in the block's bottom:

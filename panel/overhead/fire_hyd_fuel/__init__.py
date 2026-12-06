@@ -4,7 +4,8 @@ Each section is laid out like its reference picture on aviationhunt.com
 (a320-fire-control-panel, a320-hydraulic-control-panel, a320-fuel-control-panel),
 scaled to the panel's width: positions are picture pixels, converted by the
 section's `at` function. The green synoptics are drawn with raised lines. The
-FIRE TESTs are small round PushButtons.
+FIRE TESTs are small round PushButtons, and RAT MAN ON a guarded one, in a
+square housing (msfs-fire-elec-covers-up.png).
 """
 
 from collections.abc import Callable
@@ -41,7 +42,6 @@ fuel = section(875, 190, 0)
 
 FAULT_OFF = ('FAULT', 'OFF')
 AGENT = ('SQUIB', 'DISCH')
-PLAIN = (None, None)
 
 
 def korry(
@@ -119,7 +119,8 @@ components: list[Component] = [
     *korry(hyd, 'ENG 1 PUMP', 172, 135, FAULT_OFF, 'ENG 1 PUMP', 97),
     bracket(hyd, 'ENG 1 PUMP BRACKET', 133, 211, 90),
     *feed(hyd, 'GREEN', 173, 90, 31),
-    *korry(hyd, 'RAT MAN ON', 293, 145, PLAIN, 'RAT MAN ON', 67, momentary=True, guard='red'),
+    PushButton('RAT MAN ON', *hyd(293, 145), guard='red'),
+    Label('RAT MAN ON LABEL', *hyd(293, 67), text='RAT MAN ON'),
     Polyline('RAT MAN ON BRACKET', [hyd(338, 57), hyd(343, 57), hyd(343, 75), hyd(338, 75)]),
     Arrow('RAT MAN ON ARROW', hyd(343, 66), hyd(382, 66)),
     Line('RAT MAN ON LINE', hyd(382, 66), hyd(422, 66)),

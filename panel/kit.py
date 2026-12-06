@@ -51,9 +51,10 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Component], bool]]] = {
     'korry-housing': ('black, top down', lambda component: isinstance(component, KorrySwitch)),
     'korry-spacer': ('as it stands on the board', lambda component: isinstance(component, KorrySwitch)),
     'pushbutton-cap': ('on its face', lambda component: isinstance(component, PushButton)),
+    # Over a Korry, or a round pushbutton in its square housing
     'guard-korry': (
         'face up, in the colour `overhead/controls.md` gives its guard',
-        lambda component: isinstance(component, KorrySwitch) and _guarded(component),
+        lambda component: isinstance(component, (KorrySwitch, PushButton)) and _guarded(component),
     ),
     'guard-switch': (
         'face up, in its colour',

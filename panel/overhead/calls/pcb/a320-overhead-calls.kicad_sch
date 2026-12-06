@@ -8670,475 +8670,7 @@
 	)
 	(symbol
 		(lib_id "a320:Korry_Switch")
-		(at 182.88 116.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3bd5bbd6-7bf5-5a7d-834c-217ea91a809a")
-		(property "Reference" "SW5"
-			(at 193.76 94.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MASK MAN ON"
-			(at 193.76 134.874 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "a320:Korry Switch"
-			(at 182.88 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
-			(at 182.88 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Type" "momentary"
-			(at 182.88 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LEDs" "none / none"
-			(at 182.88 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a59d3b8b-6d3d-5a37-9a43-04e7b0bd3f30")
-		)
-		(pin "2"
-			(uuid "5460385b-93d0-5f0b-8435-50646b5ef323")
-		)
-		(pin "3"
-			(uuid "9baebe27-2894-54b9-83f4-279f00f0a91f")
-		)
-		(pin "4"
-			(uuid "b46c4b67-b43b-5203-9ab0-94a25c6b083b")
-		)
-		(pin "5"
-			(uuid "4f2afa2a-cfb8-5ada-8181-1bebac70d82b")
-		)
-		(pin "6"
-			(uuid "aabcd8ba-1e63-539b-983d-ea44cbf80a97")
-		)
-		(pin "7"
-			(uuid "18a17b2f-cf66-5ccb-a94b-12392f4de03d")
-		)
-		(pin "8"
-			(uuid "d5ccd3f4-9555-5939-bd2b-83a157366c89")
-		)
-		(pin "9"
-			(uuid "ae9b9ea8-a4b5-5cf6-a5ef-f5d3e478c0ba")
-		)
-		(pin "10"
-			(uuid "40193e31-ab97-5300-bdd8-e9819aa0727b")
-		)
-		(instances
-			(project "a320-overhead-calls"
-				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "SW5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 177.8 104.14)
-		(uuid "5c16b2d0-dfb7-5328-a801-16b04632ea19")
-	)
-	(no_connect
-		(at 187.96 104.14)
-		(uuid "1d8dbd4c-cb92-5fde-8c41-01b81ee16f77")
-	)
-	(wire
-		(pts
-			(xy 177.8 111.76)
-			(xy 175.26 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d673c8e8-3205-5a87-8fec-7b90b4763e28")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 175.26 111.76 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "17cc94b5-831a-5133-a84a-44589e4aacb7")
-		(property "Reference" "#PWR026"
-			(at 170.26 113.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 170.26 111.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 175.26 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 175.26 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 175.26 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9936fe2b-e51a-5429-9727-facb11d64dff")
-		)
-		(instances
-			(project "a320-overhead-calls"
-				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR026")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 187.96 114.3)
-			(xy 199.39 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eda173e6-4311-584b-bedf-56e1d8f8140c")
-	)
-	(label "MASK_MAN_ON_PUSH"
-		(at 199.39 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "77802151-9875-5c02-8525-8531697eae0c")
-	)
-	(wire
-		(pts
-			(xy 199.39 114.3)
-			(xy 199.39 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6c6ae9d7-7aa4-57bf-87fe-aa493c137ad4")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 199.39 107.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c97ee48d-5304-5706-83c4-cb785c1b0f90")
-		(property "Reference" "R5"
-			(at 201.93 107.315 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 201.93 109.855 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 199.39 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 199.39 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 199.39 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 199.39 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CFR-25JB-52-10K"
-			(at 199.39 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c2239d9d-ff59-551d-9071-1fea4298ee2d")
-		)
-		(pin "2"
-			(uuid "18305c9f-f303-51a5-a157-0b82a5b727d3")
-		)
-		(instances
-			(project "a320-overhead-calls"
-				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 199.39 104.14)
-			(xy 199.39 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50de8a96-3285-56f6-a4fc-ab7d8174431a")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 199.39 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5e895010-1bce-5c18-b789-f49aee5fe13e")
-		(property "Reference" "#PWR027"
-			(at 199.39 98.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 199.39 96.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 199.39 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 199.39 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 199.39 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ca85b36c-ceea-5b85-aa8a-0978934ec733")
-		)
-		(instances
-			(project "a320-overhead-calls"
-				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR027")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 187.96 109.22)
-		(uuid "31e20a22-ba53-57ea-a80b-ce555060bda6")
-	)
-	(no_connect
-		(at 177.8 121.92)
-		(uuid "20e4a00e-42a5-5375-b26b-56f633a5a2c7")
-	)
-	(no_connect
-		(at 187.96 119.38)
-		(uuid "90945379-525f-5a30-940b-ef53f80fc4a2")
-	)
-	(no_connect
-		(at 177.8 129.54)
-		(uuid "d4015a31-f342-5b4f-8dff-dc57fae93af1")
-	)
-	(no_connect
-		(at 187.96 129.54)
-		(uuid "ae4c4318-4710-59ff-977e-0b8bff3627b8")
-	)
-	(no_connect
-		(at 187.96 124.46)
-		(uuid "b9b56c00-c45d-5e85-b30b-326db85f1cc4")
-	)
-	(symbol
-		(lib_id "a320:Korry_Switch")
-		(at 256.54 116.84 0)
+		(at 195.58 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9148,7 +8680,7 @@
 		(dnp no)
 		(uuid "b827ab0d-c186-5b2b-aee8-f9b45addee93")
 		(property "Reference" "SW6"
-			(at 259.885 94.33 0)
+			(at 198.925 94.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9158,7 +8690,7 @@
 			)
 		)
 		(property "Value" "PASSENGER"
-			(at 259.885 134.874 0)
+			(at 198.925 134.874 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9168,7 +8700,7 @@
 			)
 		)
 		(property "Footprint" "a320:Korry Switch"
-			(at 256.54 116.84 0)
+			(at 195.58 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9179,7 +8711,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 256.54 116.84 0)
+			(at 195.58 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9190,7 +8722,7 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
-			(at 256.54 116.84 0)
+			(at 195.58 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9201,7 +8733,7 @@
 			)
 		)
 		(property "Type" "momentary"
-			(at 256.54 116.84 0)
+			(at 195.58 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9212,7 +8744,7 @@
 			)
 		)
 		(property "LEDs" "white / none"
-			(at 256.54 116.84 0)
+			(at 195.58 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9263,8 +8795,8 @@
 	)
 	(wire
 		(pts
-			(xy 251.46 104.14)
-			(xy 248.92 104.14)
+			(xy 190.5 104.14)
+			(xy 187.96 104.14)
 		)
 		(stroke
 			(width 0)
@@ -9273,7 +8805,7 @@
 		(uuid "b0836e28-d416-5a99-9df7-1d4acd55e31e")
 	)
 	(label "PASSENGER_SYS ON"
-		(at 248.92 104.14 180)
+		(at 187.96 104.14 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9284,8 +8816,8 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 104.14)
-			(xy 264.16 104.14)
+			(xy 200.66 104.14)
+			(xy 203.2 104.14)
 		)
 		(stroke
 			(width 0)
@@ -9295,7 +8827,7 @@
 	)
 	(symbol
 		(lib_id "power:+5VL")
-		(at 264.16 104.14 270)
+		(at 203.2 104.14 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9304,8 +8836,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "151814b1-6013-55dc-bc65-d3c2c3e8dc6b")
-		(property "Reference" "#PWR028"
-			(at 269.16 105.68 0)
+		(property "Reference" "#PWR026"
+			(at 208.2 105.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9316,7 +8848,7 @@
 			)
 		)
 		(property "Value" "+5VL"
-			(at 269.16 103.87 0)
+			(at 208.2 103.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9326,7 +8858,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 264.16 104.14 0)
+			(at 203.2 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9337,7 +8869,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 104.14 0)
+			(at 203.2 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9348,7 +8880,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5VL\""
-			(at 264.16 104.14 0)
+			(at 203.2 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9364,7 +8896,7 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR028")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -9372,8 +8904,8 @@
 	)
 	(wire
 		(pts
-			(xy 251.46 111.76)
-			(xy 248.92 111.76)
+			(xy 190.5 111.76)
+			(xy 187.96 111.76)
 		)
 		(stroke
 			(width 0)
@@ -9383,7 +8915,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 248.92 111.76 270)
+		(at 187.96 111.76 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9392,8 +8924,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d943522b-29bc-58c1-be18-fe9932702a00")
-		(property "Reference" "#PWR029"
-			(at 243.92 113.3 0)
+		(property "Reference" "#PWR027"
+			(at 182.96 113.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9404,7 +8936,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 243.92 111.49 0)
+			(at 182.96 111.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9414,7 +8946,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 248.92 111.76 0)
+			(at 187.96 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9425,7 +8957,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 248.92 111.76 0)
+			(at 187.96 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9436,7 +8968,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 248.92 111.76 0)
+			(at 187.96 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9452,7 +8984,7 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR029")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -9460,8 +8992,8 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 114.3)
-			(xy 273.05 114.3)
+			(xy 200.66 114.3)
+			(xy 212.09 114.3)
 		)
 		(stroke
 			(width 0)
@@ -9470,7 +9002,7 @@
 		(uuid "486ccb84-92c2-549e-ad42-03c0966d72c2")
 	)
 	(label "PASSENGER_PUSH"
-		(at 273.05 114.3 0)
+		(at 212.09 114.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9481,8 +9013,8 @@
 	)
 	(wire
 		(pts
-			(xy 273.05 114.3)
-			(xy 273.05 111.76)
+			(xy 212.09 114.3)
+			(xy 212.09 111.76)
 		)
 		(stroke
 			(width 0)
@@ -9492,7 +9024,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 273.05 107.95 0)
+		(at 212.09 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9502,7 +9034,7 @@
 		(dnp no)
 		(uuid "0c31ca5c-24ac-5dd7-90aa-d8b0ffa9340a")
 		(property "Reference" "R6"
-			(at 275.59 107.315 0)
+			(at 214.63 107.315 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9513,7 +9045,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 275.59 109.855 0)
+			(at 214.63 109.855 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9524,7 +9056,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 273.05 107.95 0)
+			(at 212.09 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9535,7 +9067,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 273.05 107.95 0)
+			(at 212.09 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9546,7 +9078,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 273.05 107.95 0)
+			(at 212.09 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9557,7 +9089,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 273.05 107.95 0)
+			(at 212.09 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9568,7 +9100,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-10K"
-			(at 273.05 107.95 0)
+			(at 212.09 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9595,8 +9127,8 @@
 	)
 	(wire
 		(pts
-			(xy 273.05 104.14)
-			(xy 273.05 101.6)
+			(xy 212.09 104.14)
+			(xy 212.09 101.6)
 		)
 		(stroke
 			(width 0)
@@ -9606,7 +9138,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 273.05 101.6 0)
+		(at 212.09 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9615,8 +9147,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9b9552f7-ea0c-586a-80ca-22a26d4c1440")
-		(property "Reference" "#PWR030"
-			(at 273.05 98.14 0)
+		(property "Reference" "#PWR028"
+			(at 212.09 98.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9627,7 +9159,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 273.05 96.33 0)
+			(at 212.09 96.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9637,7 +9169,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 273.05 101.6 0)
+			(at 212.09 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9648,7 +9180,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 273.05 101.6 0)
+			(at 212.09 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9659,7 +9191,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 273.05 101.6 0)
+			(at 212.09 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9675,39 +9207,39 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR030")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(no_connect
-		(at 261.62 109.22)
+		(at 200.66 109.22)
 		(uuid "0ef76df1-df79-5b7c-ae14-7d2e4508338f")
 	)
 	(no_connect
-		(at 251.46 121.92)
+		(at 190.5 121.92)
 		(uuid "594ee01f-aed9-5560-b0ad-1702057f3fdb")
 	)
 	(no_connect
-		(at 261.62 119.38)
+		(at 200.66 119.38)
 		(uuid "a51978ce-170e-57e1-a8d5-f821cbd489e9")
 	)
 	(no_connect
-		(at 251.46 129.54)
+		(at 190.5 129.54)
 		(uuid "1779de1c-c566-53e8-a5ec-1e1931796ff7")
 	)
 	(no_connect
-		(at 261.62 129.54)
+		(at 200.66 129.54)
 		(uuid "614f142a-ee2a-5291-958f-d3b242db12dc")
 	)
 	(no_connect
-		(at 261.62 124.46)
+		(at 200.66 124.46)
 		(uuid "2274e396-d3f2-5d95-87d9-8eef499af3a6")
 	)
 	(symbol
 		(lib_id "a320:Korry_Switch")
-		(at 325.12 116.84 0)
+		(at 264.16 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9717,7 +9249,7 @@
 		(dnp no)
 		(uuid "da93e262-df22-5a48-879c-cbec2611ef19")
 		(property "Reference" "SW7"
-			(at 330.115 94.33 0)
+			(at 269.155 94.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9727,7 +9259,7 @@
 			)
 		)
 		(property "Value" "CREW SUPPLY"
-			(at 330.115 134.874 0)
+			(at 269.155 134.874 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9737,7 +9269,7 @@
 			)
 		)
 		(property "Footprint" "a320:Korry Switch"
-			(at 325.12 116.84 0)
+			(at 264.16 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9748,7 +9280,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 325.12 116.84 0)
+			(at 264.16 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9759,7 +9291,7 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
-			(at 325.12 116.84 0)
+			(at 264.16 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9770,7 +9302,7 @@
 			)
 		)
 		(property "Type" "latching"
-			(at 325.12 116.84 0)
+			(at 264.16 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9781,7 +9313,7 @@
 			)
 		)
 		(property "LEDs" "none / white"
-			(at 325.12 116.84 0)
+			(at 264.16 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9831,17 +9363,17 @@
 		)
 	)
 	(no_connect
-		(at 320.04 104.14)
+		(at 259.08 104.14)
 		(uuid "de285677-f2a7-5a5d-b479-af77ca8fc0d3")
 	)
 	(no_connect
-		(at 330.2 104.14)
+		(at 269.24 104.14)
 		(uuid "e15fa8f7-3ff3-58b8-96d7-d1cba48711b1")
 	)
 	(wire
 		(pts
-			(xy 320.04 111.76)
-			(xy 317.5 111.76)
+			(xy 259.08 111.76)
+			(xy 256.54 111.76)
 		)
 		(stroke
 			(width 0)
@@ -9851,7 +9383,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 317.5 111.76 270)
+		(at 256.54 111.76 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9860,8 +9392,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4641bfea-906e-5be3-9ed9-a44cbd802440")
-		(property "Reference" "#PWR031"
-			(at 312.5 113.3 0)
+		(property "Reference" "#PWR029"
+			(at 251.54 113.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9872,7 +9404,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 312.5 111.49 0)
+			(at 251.54 111.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9882,7 +9414,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 317.5 111.76 0)
+			(at 256.54 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9893,7 +9425,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 111.76 0)
+			(at 256.54 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9904,7 +9436,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 317.5 111.76 0)
+			(at 256.54 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9920,7 +9452,7 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR031")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -9928,8 +9460,8 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 114.3)
-			(xy 341.63 114.3)
+			(xy 269.24 114.3)
+			(xy 280.67 114.3)
 		)
 		(stroke
 			(width 0)
@@ -9938,7 +9470,7 @@
 		(uuid "7bb7f726-4848-577d-8632-02c8cf50ebcd")
 	)
 	(label "CREW_SUPPLY_PUSH"
-		(at 341.63 114.3 0)
+		(at 280.67 114.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9949,8 +9481,8 @@
 	)
 	(wire
 		(pts
-			(xy 341.63 114.3)
-			(xy 341.63 111.76)
+			(xy 280.67 114.3)
+			(xy 280.67 111.76)
 		)
 		(stroke
 			(width 0)
@@ -9960,7 +9492,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 341.63 107.95 0)
+		(at 280.67 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9970,7 +9502,7 @@
 		(dnp no)
 		(uuid "e9b55abd-7a89-5701-a912-bb503a1ab8aa")
 		(property "Reference" "R7"
-			(at 344.17 107.315 0)
+			(at 283.21 107.315 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9981,7 +9513,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 344.17 109.855 0)
+			(at 283.21 109.855 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9992,7 +9524,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 341.63 107.95 0)
+			(at 280.67 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10003,7 +9535,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 341.63 107.95 0)
+			(at 280.67 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10014,7 +9546,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 341.63 107.95 0)
+			(at 280.67 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10025,7 +9557,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 341.63 107.95 0)
+			(at 280.67 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10036,7 +9568,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-10K"
-			(at 341.63 107.95 0)
+			(at 280.67 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10063,8 +9595,8 @@
 	)
 	(wire
 		(pts
-			(xy 341.63 104.14)
-			(xy 341.63 101.6)
+			(xy 280.67 104.14)
+			(xy 280.67 101.6)
 		)
 		(stroke
 			(width 0)
@@ -10074,7 +9606,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 341.63 101.6 0)
+		(at 280.67 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10083,8 +9615,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d3218b4a-f7ac-5752-86db-bafe83dfed7a")
-		(property "Reference" "#PWR032"
-			(at 341.63 98.14 0)
+		(property "Reference" "#PWR030"
+			(at 280.67 98.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10095,7 +9627,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 341.63 96.33 0)
+			(at 280.67 96.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10105,7 +9637,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 341.63 101.6 0)
+			(at 280.67 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10116,7 +9648,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 341.63 101.6 0)
+			(at 280.67 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10127,7 +9659,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 341.63 101.6 0)
+			(at 280.67 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10143,28 +9675,28 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR032")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(no_connect
-		(at 330.2 109.22)
+		(at 269.24 109.22)
 		(uuid "0e102c5d-42ac-5a48-a8bf-f4f6f11a7f41")
 	)
 	(no_connect
-		(at 320.04 121.92)
+		(at 259.08 121.92)
 		(uuid "d7428cf6-f45e-5902-9ca7-b42db9b689d7")
 	)
 	(no_connect
-		(at 330.2 119.38)
+		(at 269.24 119.38)
 		(uuid "ac23f2f9-d6cb-5f0c-ac15-a675eaad9128")
 	)
 	(wire
 		(pts
-			(xy 320.04 129.54)
-			(xy 317.5 129.54)
+			(xy 259.08 129.54)
+			(xy 256.54 129.54)
 		)
 		(stroke
 			(width 0)
@@ -10173,7 +9705,7 @@
 		(uuid "58b64f20-85e4-5dd1-9a07-5a2a82d481dd")
 	)
 	(label "CREW_SUPPLY_OFF"
-		(at 317.5 129.54 180)
+		(at 256.54 129.54 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10184,8 +9716,8 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 129.54)
-			(xy 332.74 129.54)
+			(xy 269.24 129.54)
+			(xy 271.78 129.54)
 		)
 		(stroke
 			(width 0)
@@ -10195,7 +9727,7 @@
 	)
 	(symbol
 		(lib_id "power:+5VL")
-		(at 332.74 129.54 270)
+		(at 271.78 129.54 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10204,8 +9736,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8e0f6b7e-71f7-581c-a523-d7700e54b8aa")
-		(property "Reference" "#PWR033"
-			(at 337.74 131.08 0)
+		(property "Reference" "#PWR031"
+			(at 276.78 131.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10216,7 +9748,7 @@
 			)
 		)
 		(property "Value" "+5VL"
-			(at 337.74 129.27 0)
+			(at 276.78 129.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10226,7 +9758,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 332.74 129.54 0)
+			(at 271.78 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10237,7 +9769,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 332.74 129.54 0)
+			(at 271.78 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10248,7 +9780,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5VL\""
-			(at 332.74 129.54 0)
+			(at 271.78 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10264,19 +9796,19 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR033")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(no_connect
-		(at 330.2 124.46)
+		(at 269.24 124.46)
 		(uuid "9a61f578-49c6-5fa2-9b64-2e920f300dee")
 	)
 	(symbol
 		(lib_id "a320:Korry_Switch")
-		(at 396.24 116.84 0)
+		(at 335.28 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10286,7 +9818,7 @@
 		(dnp no)
 		(uuid "81fc37bd-b350-5ae7-a5a7-ee57a94adfe2")
 		(property "Reference" "SW12"
-			(at 400.685 94.33 0)
+			(at 339.725 94.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10296,7 +9828,7 @@
 			)
 		)
 		(property "Value" "CALLS EMER"
-			(at 400.685 134.874 0)
+			(at 339.725 134.874 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10306,7 +9838,7 @@
 			)
 		)
 		(property "Footprint" "a320:Korry Switch"
-			(at 396.24 116.84 0)
+			(at 335.28 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10317,7 +9849,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 116.84 0)
+			(at 335.28 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10328,7 +9860,7 @@
 			)
 		)
 		(property "Description" "Korry pushbutton: an 8x8 mm DPDT switch, self-locking or momentary (its Type), and a 3 mm LED for each lit legend"
-			(at 396.24 116.84 0)
+			(at 335.28 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10339,7 +9871,7 @@
 			)
 		)
 		(property "Type" "momentary"
-			(at 396.24 116.84 0)
+			(at 335.28 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10350,7 +9882,7 @@
 			)
 		)
 		(property "LEDs" "amber / white"
-			(at 396.24 116.84 0)
+			(at 335.28 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10401,8 +9933,8 @@
 	)
 	(wire
 		(pts
-			(xy 391.16 104.14)
-			(xy 388.62 104.14)
+			(xy 330.2 104.14)
+			(xy 327.66 104.14)
 		)
 		(stroke
 			(width 0)
@@ -10411,7 +9943,7 @@
 		(uuid "ca3abf3d-94b0-5663-82bb-6b9bf703c461")
 	)
 	(label "CALLS_EMER_CALL"
-		(at 388.62 104.14 180)
+		(at 327.66 104.14 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10422,8 +9954,8 @@
 	)
 	(wire
 		(pts
-			(xy 401.32 104.14)
-			(xy 403.86 104.14)
+			(xy 340.36 104.14)
+			(xy 342.9 104.14)
 		)
 		(stroke
 			(width 0)
@@ -10433,7 +9965,7 @@
 	)
 	(symbol
 		(lib_id "power:+5VL")
-		(at 403.86 104.14 270)
+		(at 342.9 104.14 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10442,8 +9974,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "81122867-1291-5cd1-b2af-e8a0bfbf0ebe")
-		(property "Reference" "#PWR034"
-			(at 408.86 105.68 0)
+		(property "Reference" "#PWR032"
+			(at 347.9 105.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10454,7 +9986,7 @@
 			)
 		)
 		(property "Value" "+5VL"
-			(at 408.86 103.87 0)
+			(at 347.9 103.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10464,7 +9996,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 403.86 104.14 0)
+			(at 342.9 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10475,7 +10007,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 403.86 104.14 0)
+			(at 342.9 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10486,7 +10018,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5VL\""
-			(at 403.86 104.14 0)
+			(at 342.9 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10502,7 +10034,7 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR034")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -10510,8 +10042,8 @@
 	)
 	(wire
 		(pts
-			(xy 391.16 111.76)
-			(xy 388.62 111.76)
+			(xy 330.2 111.76)
+			(xy 327.66 111.76)
 		)
 		(stroke
 			(width 0)
@@ -10521,7 +10053,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 388.62 111.76 270)
+		(at 327.66 111.76 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10530,8 +10062,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5cd46a49-4aad-58e3-a163-008bb613a8df")
-		(property "Reference" "#PWR035"
-			(at 383.62 113.3 0)
+		(property "Reference" "#PWR033"
+			(at 322.66 113.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10542,7 +10074,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 383.62 111.49 0)
+			(at 322.66 111.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10552,7 +10084,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 388.62 111.76 0)
+			(at 327.66 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10563,7 +10095,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 388.62 111.76 0)
+			(at 327.66 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10574,7 +10106,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 388.62 111.76 0)
+			(at 327.66 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10590,7 +10122,7 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR035")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -10598,8 +10130,8 @@
 	)
 	(wire
 		(pts
-			(xy 401.32 114.3)
-			(xy 412.75 114.3)
+			(xy 340.36 114.3)
+			(xy 351.79 114.3)
 		)
 		(stroke
 			(width 0)
@@ -10608,7 +10140,7 @@
 		(uuid "45af39f2-47f0-5e44-8aee-a6d0850258f3")
 	)
 	(label "CALLS_EMER_PUSH"
-		(at 412.75 114.3 0)
+		(at 351.79 114.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10619,8 +10151,8 @@
 	)
 	(wire
 		(pts
-			(xy 412.75 114.3)
-			(xy 412.75 111.76)
+			(xy 351.79 114.3)
+			(xy 351.79 111.76)
 		)
 		(stroke
 			(width 0)
@@ -10630,7 +10162,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 412.75 107.95 0)
+		(at 351.79 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10640,7 +10172,7 @@
 		(dnp no)
 		(uuid "0d1da11d-d63c-5e5f-9b10-f514d07dc042")
 		(property "Reference" "R12"
-			(at 415.29 107.315 0)
+			(at 354.33 107.315 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10651,7 +10183,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 415.29 109.855 0)
+			(at 354.33 109.855 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10662,7 +10194,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 412.75 107.95 0)
+			(at 351.79 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10673,7 +10205,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 412.75 107.95 0)
+			(at 351.79 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10684,7 +10216,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 412.75 107.95 0)
+			(at 351.79 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10695,7 +10227,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 412.75 107.95 0)
+			(at 351.79 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10706,7 +10238,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-10K"
-			(at 412.75 107.95 0)
+			(at 351.79 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10733,8 +10265,8 @@
 	)
 	(wire
 		(pts
-			(xy 412.75 104.14)
-			(xy 412.75 101.6)
+			(xy 351.79 104.14)
+			(xy 351.79 101.6)
 		)
 		(stroke
 			(width 0)
@@ -10744,7 +10276,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 412.75 101.6 0)
+		(at 351.79 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10753,8 +10285,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b2debb49-db55-5642-a120-5581e03ece64")
-		(property "Reference" "#PWR036"
-			(at 412.75 98.14 0)
+		(property "Reference" "#PWR034"
+			(at 351.79 98.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10765,7 +10297,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 412.75 96.33 0)
+			(at 351.79 96.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10775,7 +10307,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 412.75 101.6 0)
+			(at 351.79 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10786,7 +10318,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 412.75 101.6 0)
+			(at 351.79 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10797,7 +10329,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 412.75 101.6 0)
+			(at 351.79 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10813,28 +10345,28 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR036")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(no_connect
-		(at 401.32 109.22)
+		(at 340.36 109.22)
 		(uuid "df9b2542-ba40-58d3-8b18-a49d8c60fed6")
 	)
 	(no_connect
-		(at 391.16 121.92)
+		(at 330.2 121.92)
 		(uuid "8100cfee-7539-50ba-85b5-559997dde6f3")
 	)
 	(no_connect
-		(at 401.32 119.38)
+		(at 340.36 119.38)
 		(uuid "02442d35-a9d5-56a3-9602-c19f3a55911b")
 	)
 	(wire
 		(pts
-			(xy 391.16 129.54)
-			(xy 388.62 129.54)
+			(xy 330.2 129.54)
+			(xy 327.66 129.54)
 		)
 		(stroke
 			(width 0)
@@ -10843,7 +10375,7 @@
 		(uuid "54eea6dc-4652-505c-a20d-166edac1d41e")
 	)
 	(label "CALLS_EMER_ON"
-		(at 388.62 129.54 180)
+		(at 327.66 129.54 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10854,8 +10386,8 @@
 	)
 	(wire
 		(pts
-			(xy 401.32 129.54)
-			(xy 403.86 129.54)
+			(xy 340.36 129.54)
+			(xy 342.9 129.54)
 		)
 		(stroke
 			(width 0)
@@ -10865,7 +10397,7 @@
 	)
 	(symbol
 		(lib_id "power:+5VL")
-		(at 403.86 129.54 270)
+		(at 342.9 129.54 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10874,8 +10406,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e2e9140b-b03e-560e-a16a-1ae04f088b29")
-		(property "Reference" "#PWR037"
-			(at 408.86 131.08 0)
+		(property "Reference" "#PWR035"
+			(at 347.9 131.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10886,7 +10418,7 @@
 			)
 		)
 		(property "Value" "+5VL"
-			(at 408.86 129.27 0)
+			(at 347.9 129.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10896,7 +10428,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 403.86 129.54 0)
+			(at 342.9 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10907,7 +10439,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 403.86 129.54 0)
+			(at 342.9 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10918,7 +10450,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5VL\""
-			(at 403.86 129.54 0)
+			(at 342.9 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10934,14 +10466,14 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR037")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(no_connect
-		(at 401.32 124.46)
+		(at 340.36 124.46)
 		(uuid "5fd00e2f-b443-598a-b0f5-d7da9f0ff98f")
 	)
 	(symbol
@@ -11213,7 +10745,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7811e5a6-1245-5756-9db1-7a0863a95113")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR036"
 			(at 44.45 166.72 0)
 			(hide yes)
 			(show_name no)
@@ -11273,7 +10805,7 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR038")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -11301,7 +10833,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "428ebbfa-35dd-5920-b8ba-3da04277bab9")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR037"
 			(at 73.58 184.42 0)
 			(hide yes)
 			(show_name no)
@@ -11361,7 +10893,7 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR039")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -11636,7 +11168,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e8a5225d-9f6d-596c-9e00-51e991bcb7b1")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR038"
 			(at 100.33 166.72 0)
 			(hide yes)
 			(show_name no)
@@ -11696,7 +11228,7 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR040")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -11724,7 +11256,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9f452620-ebac-5d6d-ae7b-e93c3509d58d")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR039"
 			(at 129.46 184.42 0)
 			(hide yes)
 			(show_name no)
@@ -11784,7 +11316,7 @@
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR041")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -11800,9 +11332,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4e18d38b-7fc1-57ef-8819-4d7e587db709")
-		(property "Reference" "SW8"
-			(at 164.93 162.91 0)
+		(uuid "3bd5bbd6-7bf5-5a7d-834c-217ea91a809a")
+		(property "Reference" "SW5"
+			(at 164.38 162.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11811,8 +11343,8 @@
 				)
 			)
 		)
-		(property "Value" "CALLS MECH"
-			(at 164.93 186.69 0)
+		(property "Value" "MASK MAN ON"
+			(at 164.38 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11888,15 +11420,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76fa5f5-662d-58a1-9dbc-3ae0d861ff42")
+			(uuid "a59d3b8b-6d3d-5a37-9a43-04e7b0bd3f30")
 		)
 		(pin "2"
-			(uuid "6bc85938-5574-5fa2-8729-137b9c236b69")
+			(uuid "5460385b-93d0-5f0b-8435-50646b5ef323")
 		)
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "SW8")
+					(reference "SW5")
 					(unit 1)
 				)
 			)
@@ -11911,9 +11443,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9e6876de-cb23-5689-9d9c-e1ffa32f2d66")
+		(uuid "be044685-c22a-5f18-a41f-dcfc0361c2d6")
 	)
-	(label "CALLS_MECH_PUSH"
+	(label "MASK_MAN_ON_PUSH"
 		(at 158.75 182.88 180)
 		(effects
 			(font
@@ -11921,7 +11453,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d44358b9-8d68-57ad-8deb-d39af4b706ff")
+		(uuid "298a3942-029c-537c-bea6-1a658700ae95")
 	)
 	(wire
 		(pts
@@ -11932,7 +11464,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "79710dbb-86cd-5b4d-a288-720dd0828f86")
+		(uuid "6c6ae9d7-7aa4-57bf-87fe-aa493c137ad4")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -11944,8 +11476,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7e525824-42d4-518b-a6ca-9954327acdfb")
-		(property "Reference" "R8"
+		(uuid "c97ee48d-5304-5706-83c4-cb785c1b0f90")
+		(property "Reference" "R5"
 			(at 156.21 175.895 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12023,15 +11555,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "c09f0770-0b54-5311-b0f3-1202818d061f")
+			(uuid "c2239d9d-ff59-551d-9071-1fea4298ee2d")
 		)
 		(pin "2"
-			(uuid "0ff2ac56-1bf5-5f5d-943c-365a05ade5b9")
+			(uuid "18305c9f-f303-51a5-a157-0b82a5b727d3")
 		)
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "R8")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -12046,7 +11578,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1b3348a1-d128-572f-bf6e-666b417e8942")
+		(uuid "50de8a96-3285-56f6-a4fc-ab7d8174431a")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -12058,8 +11590,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bcd02007-d48a-517d-b3f9-6f0840c7d6b6")
-		(property "Reference" "#PWR042"
+		(uuid "5e895010-1bce-5c18-b789-f49aee5fe13e")
+		(property "Reference" "#PWR040"
 			(at 158.75 166.72 0)
 			(hide yes)
 			(show_name no)
@@ -12114,12 +11646,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b0fc18d-e2f6-52c6-ae17-585b81d1134b")
+			(uuid "ca85b36c-ceea-5b85-aa8a-0978934ec733")
 		)
 		(instances
 			(project "a320-overhead-calls"
 				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
-					(reference "#PWR042")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -12134,7 +11666,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "53d19d10-642e-5264-b582-35c959f66acd")
+		(uuid "dc729f47-54db-55fd-8c52-7c1fb93182c9")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12146,8 +11678,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7e89242d-02cd-5229-bf6b-e6ddf7bf8d54")
-		(property "Reference" "#PWR043"
+		(uuid "9f6948e1-3d57-58f2-b673-6b7e1420086c")
+		(property "Reference" "#PWR041"
 			(at 187.88 184.42 0)
 			(hide yes)
 			(show_name no)
@@ -12202,6 +11734,429 @@
 			)
 		)
 		(pin "1"
+			(uuid "cdb9457c-0afc-584c-ad3f-1bb43cf53911")
+		)
+		(instances
+			(project "a320-overhead-calls"
+				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
+					(reference "#PWR041")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 233.68 182.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4e18d38b-7fc1-57ef-8819-4d7e587db709")
+		(property "Reference" "SW8"
+			(at 223.35 162.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CALLS MECH"
+			(at 223.35 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
+			(at 233.68 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/ts02.pdf"
+			(at 233.68 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 233.68 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" "momentary"
+			(at 233.68 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Same Sky"
+			(at 233.68 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TS02-66-130-BK-260-LCR-D"
+			(at 233.68 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f76fa5f5-662d-58a1-9dbc-3ae0d861ff42")
+		)
+		(pin "2"
+			(uuid "6bc85938-5574-5fa2-8729-137b9c236b69")
+		)
+		(instances
+			(project "a320-overhead-calls"
+				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
+					(reference "SW8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 228.6 182.88)
+			(xy 217.17 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e6876de-cb23-5689-9d9c-e1ffa32f2d66")
+	)
+	(label "CALLS_MECH_PUSH"
+		(at 217.17 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d44358b9-8d68-57ad-8deb-d39af4b706ff")
+	)
+	(wire
+		(pts
+			(xy 217.17 182.88)
+			(xy 217.17 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79710dbb-86cd-5b4d-a288-720dd0828f86")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 217.17 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7e525824-42d4-518b-a6ca-9954327acdfb")
+		(property "Reference" "R8"
+			(at 214.63 175.895 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 214.63 178.435 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 217.17 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 217.17 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 217.17 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 217.17 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CFR-25JB-52-10K"
+			(at 217.17 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c09f0770-0b54-5311-b0f3-1202818d061f")
+		)
+		(pin "2"
+			(uuid "0ff2ac56-1bf5-5f5d-943c-365a05ade5b9")
+		)
+		(instances
+			(project "a320-overhead-calls"
+				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 217.17 172.72)
+			(xy 217.17 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b3348a1-d128-572f-bf6e-666b417e8942")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 217.17 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bcd02007-d48a-517d-b3f9-6f0840c7d6b6")
+		(property "Reference" "#PWR042"
+			(at 217.17 166.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 217.17 164.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 217.17 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 217.17 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 217.17 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b0fc18d-e2f6-52c6-ae17-585b81d1134b")
+		)
+		(instances
+			(project "a320-overhead-calls"
+				(path "/23835872-095b-5b65-8b9e-2d29c3d98821"
+					(reference "#PWR042")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 238.76 182.88)
+			(xy 241.3 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53d19d10-642e-5264-b582-35c959f66acd")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 241.3 182.88 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7e89242d-02cd-5229-bf6b-e6ddf7bf8d54")
+		(property "Reference" "#PWR043"
+			(at 246.3 184.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 246.3 182.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 241.3 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 241.3 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 241.3 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
 			(uuid "cb1b39ed-d357-56fa-ba3e-5912cc0f238d")
 		)
 		(instances
@@ -12215,7 +12170,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 231.14 182.88 0)
+		(at 292.1 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12225,7 +12180,7 @@
 		(dnp no)
 		(uuid "406ec1f1-c2ee-55f1-acb6-bb8e13dbe1de")
 		(property "Reference" "SW9"
-			(at 221.36 162.91 0)
+			(at 282.32 162.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12235,7 +12190,7 @@
 			)
 		)
 		(property "Value" "CALLS ALL"
-			(at 221.36 186.69 0)
+			(at 282.32 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12245,7 +12200,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
-			(at 231.14 182.88 0)
+			(at 292.1 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12256,7 +12211,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.sameskydevices.com/product/resource/ts02.pdf"
-			(at 231.14 182.88 0)
+			(at 292.1 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12267,7 +12222,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 231.14 182.88 0)
+			(at 292.1 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12278,7 +12233,7 @@
 			)
 		)
 		(property "Type" "momentary"
-			(at 231.14 182.88 0)
+			(at 292.1 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12289,7 +12244,7 @@
 			)
 		)
 		(property "Manufacturer" "Same Sky"
-			(at 231.14 182.88 0)
+			(at 292.1 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12300,7 +12255,7 @@
 			)
 		)
 		(property "MPN" "TS02-66-130-BK-260-LCR-D"
-			(at 231.14 182.88 0)
+			(at 292.1 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12327,8 +12282,8 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 182.88)
-			(xy 214.63 182.88)
+			(xy 287.02 182.88)
+			(xy 275.59 182.88)
 		)
 		(stroke
 			(width 0)
@@ -12337,7 +12292,7 @@
 		(uuid "4fc9d38c-36a2-582e-b562-afa4c4aaf425")
 	)
 	(label "CALLS_ALL_PUSH"
-		(at 214.63 182.88 180)
+		(at 275.59 182.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12348,8 +12303,8 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 182.88)
-			(xy 214.63 180.34)
+			(xy 275.59 182.88)
+			(xy 275.59 180.34)
 		)
 		(stroke
 			(width 0)
@@ -12359,7 +12314,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 214.63 176.53 0)
+		(at 275.59 176.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12369,7 +12324,7 @@
 		(dnp no)
 		(uuid "7d5531a5-1336-5a56-8a2e-2d627a6aa665")
 		(property "Reference" "R9"
-			(at 212.09 175.895 0)
+			(at 273.05 175.895 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12380,7 +12335,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 212.09 178.435 0)
+			(at 273.05 178.435 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12391,7 +12346,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 214.63 176.53 0)
+			(at 275.59 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12402,7 +12357,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 214.63 176.53 0)
+			(at 275.59 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12413,7 +12368,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 214.63 176.53 0)
+			(at 275.59 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12424,7 +12379,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 214.63 176.53 0)
+			(at 275.59 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12435,7 +12390,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-10K"
-			(at 214.63 176.53 0)
+			(at 275.59 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12462,8 +12417,8 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 172.72)
-			(xy 214.63 170.18)
+			(xy 275.59 172.72)
+			(xy 275.59 170.18)
 		)
 		(stroke
 			(width 0)
@@ -12473,7 +12428,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 214.63 170.18 0)
+		(at 275.59 170.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12483,7 +12438,7 @@
 		(dnp no)
 		(uuid "de253766-2f38-5476-b95e-cfe7a5a2a73c")
 		(property "Reference" "#PWR044"
-			(at 214.63 166.72 0)
+			(at 275.59 166.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12494,7 +12449,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 214.63 164.91 0)
+			(at 275.59 164.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12504,7 +12459,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 214.63 170.18 0)
+			(at 275.59 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12515,7 +12470,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 214.63 170.18 0)
+			(at 275.59 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12526,7 +12481,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 214.63 170.18 0)
+			(at 275.59 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12550,8 +12505,8 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 182.88)
-			(xy 238.76 182.88)
+			(xy 297.18 182.88)
+			(xy 299.72 182.88)
 		)
 		(stroke
 			(width 0)
@@ -12561,7 +12516,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 238.76 182.88 90)
+		(at 299.72 182.88 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12571,7 +12526,7 @@
 		(dnp no)
 		(uuid "cbec0ec6-b425-573f-9387-3130d0ea3f1d")
 		(property "Reference" "#PWR045"
-			(at 243.76 184.42 0)
+			(at 304.72 184.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12582,7 +12537,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 243.76 182.61 0)
+			(at 304.72 182.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12592,7 +12547,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 238.76 182.88 0)
+			(at 299.72 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12603,7 +12558,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 182.88 0)
+			(at 299.72 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12614,7 +12569,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 238.76 182.88 0)
+			(at 299.72 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12638,7 +12593,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 289.56 182.88 0)
+		(at 347.98 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12648,7 +12603,7 @@
 		(dnp no)
 		(uuid "4f997796-d6f2-527d-9198-89f5a65d0cad")
 		(property "Reference" "SW10"
-			(at 279.78 162.91 0)
+			(at 338.2 162.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12658,7 +12613,7 @@
 			)
 		)
 		(property "Value" "CALLS FWD"
-			(at 279.78 186.69 0)
+			(at 338.2 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12668,7 +12623,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
-			(at 289.56 182.88 0)
+			(at 347.98 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12679,7 +12634,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.sameskydevices.com/product/resource/ts02.pdf"
-			(at 289.56 182.88 0)
+			(at 347.98 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12690,7 +12645,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 289.56 182.88 0)
+			(at 347.98 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12701,7 +12656,7 @@
 			)
 		)
 		(property "Type" "momentary"
-			(at 289.56 182.88 0)
+			(at 347.98 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12712,7 +12667,7 @@
 			)
 		)
 		(property "Manufacturer" "Same Sky"
-			(at 289.56 182.88 0)
+			(at 347.98 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12723,7 +12678,7 @@
 			)
 		)
 		(property "MPN" "TS02-66-130-BK-260-LCR-D"
-			(at 289.56 182.88 0)
+			(at 347.98 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12750,8 +12705,8 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 182.88)
-			(xy 273.05 182.88)
+			(xy 342.9 182.88)
+			(xy 331.47 182.88)
 		)
 		(stroke
 			(width 0)
@@ -12760,7 +12715,7 @@
 		(uuid "5f4744be-c77f-5f18-900d-e19b19d616b5")
 	)
 	(label "CALLS_FWD_PUSH"
-		(at 273.05 182.88 180)
+		(at 331.47 182.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12771,8 +12726,8 @@
 	)
 	(wire
 		(pts
-			(xy 273.05 182.88)
-			(xy 273.05 180.34)
+			(xy 331.47 182.88)
+			(xy 331.47 180.34)
 		)
 		(stroke
 			(width 0)
@@ -12782,7 +12737,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 273.05 176.53 0)
+		(at 331.47 176.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12792,7 +12747,7 @@
 		(dnp no)
 		(uuid "756570e7-cc59-512f-b28c-39aafa5ca573")
 		(property "Reference" "R10"
-			(at 270.51 175.895 0)
+			(at 328.93 175.895 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12803,7 +12758,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 270.51 178.435 0)
+			(at 328.93 178.435 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12814,7 +12769,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 273.05 176.53 0)
+			(at 331.47 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12825,7 +12780,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 273.05 176.53 0)
+			(at 331.47 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12836,7 +12791,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 273.05 176.53 0)
+			(at 331.47 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12847,7 +12802,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 273.05 176.53 0)
+			(at 331.47 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12858,7 +12813,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-10K"
-			(at 273.05 176.53 0)
+			(at 331.47 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12885,8 +12840,8 @@
 	)
 	(wire
 		(pts
-			(xy 273.05 172.72)
-			(xy 273.05 170.18)
+			(xy 331.47 172.72)
+			(xy 331.47 170.18)
 		)
 		(stroke
 			(width 0)
@@ -12896,7 +12851,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 273.05 170.18 0)
+		(at 331.47 170.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12906,7 +12861,7 @@
 		(dnp no)
 		(uuid "8cbe9c6c-d893-5e9d-aa9b-1f7c57b1be9a")
 		(property "Reference" "#PWR046"
-			(at 273.05 166.72 0)
+			(at 331.47 166.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12917,7 +12872,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 273.05 164.91 0)
+			(at 331.47 164.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12927,7 +12882,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 273.05 170.18 0)
+			(at 331.47 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12938,7 +12893,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 273.05 170.18 0)
+			(at 331.47 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12949,7 +12904,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 273.05 170.18 0)
+			(at 331.47 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12973,8 +12928,8 @@
 	)
 	(wire
 		(pts
-			(xy 294.64 182.88)
-			(xy 297.18 182.88)
+			(xy 353.06 182.88)
+			(xy 355.6 182.88)
 		)
 		(stroke
 			(width 0)
@@ -12984,7 +12939,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 297.18 182.88 90)
+		(at 355.6 182.88 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12994,7 +12949,7 @@
 		(dnp no)
 		(uuid "27c13065-9766-5dc5-8922-b12e7dadab79")
 		(property "Reference" "#PWR047"
-			(at 302.18 184.42 0)
+			(at 360.6 184.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13005,7 +12960,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 302.18 182.61 0)
+			(at 360.6 182.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13015,7 +12970,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 297.18 182.88 0)
+			(at 355.6 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13026,7 +12981,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 297.18 182.88 0)
+			(at 355.6 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13037,7 +12992,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 297.18 182.88 0)
+			(at 355.6 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13061,7 +13016,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 345.44 182.88 0)
+		(at 403.86 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13071,7 +13026,7 @@
 		(dnp no)
 		(uuid "9d1b2a2c-4edb-5239-b7c4-eb40efefc195")
 		(property "Reference" "SW11"
-			(at 335.66 162.91 0)
+			(at 394.08 162.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13081,7 +13036,7 @@
 			)
 		)
 		(property "Value" "CALLS AFT"
-			(at 335.66 186.69 0)
+			(at 394.08 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13091,7 +13046,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
-			(at 345.44 182.88 0)
+			(at 403.86 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13102,7 +13057,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.sameskydevices.com/product/resource/ts02.pdf"
-			(at 345.44 182.88 0)
+			(at 403.86 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13113,7 +13068,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 345.44 182.88 0)
+			(at 403.86 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13124,7 +13079,7 @@
 			)
 		)
 		(property "Type" "momentary"
-			(at 345.44 182.88 0)
+			(at 403.86 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13135,7 +13090,7 @@
 			)
 		)
 		(property "Manufacturer" "Same Sky"
-			(at 345.44 182.88 0)
+			(at 403.86 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13146,7 +13101,7 @@
 			)
 		)
 		(property "MPN" "TS02-66-130-BK-260-LCR-D"
-			(at 345.44 182.88 0)
+			(at 403.86 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13173,8 +13128,8 @@
 	)
 	(wire
 		(pts
-			(xy 340.36 182.88)
-			(xy 328.93 182.88)
+			(xy 398.78 182.88)
+			(xy 387.35 182.88)
 		)
 		(stroke
 			(width 0)
@@ -13183,7 +13138,7 @@
 		(uuid "ca43ee16-92c3-5245-9cbf-31a76fec710b")
 	)
 	(label "CALLS_AFT_PUSH"
-		(at 328.93 182.88 180)
+		(at 387.35 182.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13194,8 +13149,8 @@
 	)
 	(wire
 		(pts
-			(xy 328.93 182.88)
-			(xy 328.93 180.34)
+			(xy 387.35 182.88)
+			(xy 387.35 180.34)
 		)
 		(stroke
 			(width 0)
@@ -13205,7 +13160,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 328.93 176.53 0)
+		(at 387.35 176.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13215,7 +13170,7 @@
 		(dnp no)
 		(uuid "fc800c0d-bd8f-55ba-99fb-b00431bf29f7")
 		(property "Reference" "R11"
-			(at 326.39 175.895 0)
+			(at 384.81 175.895 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13226,7 +13181,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 326.39 178.435 0)
+			(at 384.81 178.435 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13237,7 +13192,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 328.93 176.53 0)
+			(at 387.35 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13248,7 +13203,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 176.53 0)
+			(at 387.35 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13259,7 +13214,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 328.93 176.53 0)
+			(at 387.35 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13270,7 +13225,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 328.93 176.53 0)
+			(at 387.35 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13281,7 +13236,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-10K"
-			(at 328.93 176.53 0)
+			(at 387.35 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13308,8 +13263,8 @@
 	)
 	(wire
 		(pts
-			(xy 328.93 172.72)
-			(xy 328.93 170.18)
+			(xy 387.35 172.72)
+			(xy 387.35 170.18)
 		)
 		(stroke
 			(width 0)
@@ -13319,7 +13274,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 328.93 170.18 0)
+		(at 387.35 170.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13329,7 +13284,7 @@
 		(dnp no)
 		(uuid "b62ef7d5-76af-5cb1-b2a9-f3dd9b903d7e")
 		(property "Reference" "#PWR048"
-			(at 328.93 166.72 0)
+			(at 387.35 166.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13340,7 +13295,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 328.93 164.91 0)
+			(at 387.35 164.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13350,7 +13305,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 328.93 170.18 0)
+			(at 387.35 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13361,7 +13316,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 170.18 0)
+			(at 387.35 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13372,7 +13327,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 328.93 170.18 0)
+			(at 387.35 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13396,8 +13351,8 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 182.88)
-			(xy 353.06 182.88)
+			(xy 408.94 182.88)
+			(xy 411.48 182.88)
 		)
 		(stroke
 			(width 0)
@@ -13407,7 +13362,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 353.06 182.88 90)
+		(at 411.48 182.88 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13417,7 +13372,7 @@
 		(dnp no)
 		(uuid "b09281b0-99b7-5d4d-897d-078660be8ada")
 		(property "Reference" "#PWR049"
-			(at 358.06 184.42 0)
+			(at 416.48 184.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13428,7 +13383,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 358.06 182.61 0)
+			(at 416.48 182.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13438,7 +13393,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 353.06 182.88 0)
+			(at 411.48 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13449,7 +13404,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 182.88 0)
+			(at 411.48 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13460,7 +13415,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 353.06 182.88 0)
+			(at 411.48 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13484,7 +13439,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 408.94 182.88 0)
+		(at 469.9 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13494,7 +13449,7 @@
 		(dnp no)
 		(uuid "374957a8-4908-5f47-a92b-462441d76476")
 		(property "Reference" "SW13"
-			(at 395.86 162.91 0)
+			(at 456.82 162.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13504,7 +13459,7 @@
 			)
 		)
 		(property "Value" "CAPT RAIN RPLNT"
-			(at 395.86 186.69 0)
+			(at 456.82 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13514,7 +13469,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
-			(at 408.94 182.88 0)
+			(at 469.9 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13525,7 +13480,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.sameskydevices.com/product/resource/ts02.pdf"
-			(at 408.94 182.88 0)
+			(at 469.9 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13536,7 +13491,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 408.94 182.88 0)
+			(at 469.9 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13547,7 +13502,7 @@
 			)
 		)
 		(property "Type" "momentary"
-			(at 408.94 182.88 0)
+			(at 469.9 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13558,7 +13513,7 @@
 			)
 		)
 		(property "Manufacturer" "Same Sky"
-			(at 408.94 182.88 0)
+			(at 469.9 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13569,7 +13524,7 @@
 			)
 		)
 		(property "MPN" "TS02-66-130-BK-260-LCR-D"
-			(at 408.94 182.88 0)
+			(at 469.9 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13596,8 +13551,8 @@
 	)
 	(wire
 		(pts
-			(xy 403.86 182.88)
-			(xy 392.43 182.88)
+			(xy 464.82 182.88)
+			(xy 453.39 182.88)
 		)
 		(stroke
 			(width 0)
@@ -13606,7 +13561,7 @@
 		(uuid "7e2ddf45-208b-5b99-950a-8679e30d3681")
 	)
 	(label "CAPT_RAIN_RPLNT_PUSH"
-		(at 392.43 182.88 180)
+		(at 453.39 182.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13617,8 +13572,8 @@
 	)
 	(wire
 		(pts
-			(xy 392.43 182.88)
-			(xy 392.43 180.34)
+			(xy 453.39 182.88)
+			(xy 453.39 180.34)
 		)
 		(stroke
 			(width 0)
@@ -13628,7 +13583,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 392.43 176.53 0)
+		(at 453.39 176.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13638,7 +13593,7 @@
 		(dnp no)
 		(uuid "8e90de88-c015-5756-94e0-9dd6efd4d2ef")
 		(property "Reference" "R13"
-			(at 389.89 175.895 0)
+			(at 450.85 175.895 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13649,7 +13604,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 389.89 178.435 0)
+			(at 450.85 178.435 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13660,7 +13615,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 392.43 176.53 0)
+			(at 453.39 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13671,7 +13626,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 392.43 176.53 0)
+			(at 453.39 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13682,7 +13637,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 392.43 176.53 0)
+			(at 453.39 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13693,7 +13648,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 392.43 176.53 0)
+			(at 453.39 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13704,7 +13659,7 @@
 			)
 		)
 		(property "MPN" "CFR-25JB-52-10K"
-			(at 392.43 176.53 0)
+			(at 453.39 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13731,8 +13686,8 @@
 	)
 	(wire
 		(pts
-			(xy 392.43 172.72)
-			(xy 392.43 170.18)
+			(xy 453.39 172.72)
+			(xy 453.39 170.18)
 		)
 		(stroke
 			(width 0)
@@ -13742,7 +13697,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 392.43 170.18 0)
+		(at 453.39 170.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13752,7 +13707,7 @@
 		(dnp no)
 		(uuid "623544e5-aa27-5094-a503-dc90d1d3a825")
 		(property "Reference" "#PWR050"
-			(at 392.43 166.72 0)
+			(at 453.39 166.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13763,7 +13718,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 392.43 164.91 0)
+			(at 453.39 164.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13773,7 +13728,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 392.43 170.18 0)
+			(at 453.39 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13784,7 +13739,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 392.43 170.18 0)
+			(at 453.39 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13795,7 +13750,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 392.43 170.18 0)
+			(at 453.39 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13819,8 +13774,8 @@
 	)
 	(wire
 		(pts
-			(xy 414.02 182.88)
-			(xy 416.56 182.88)
+			(xy 474.98 182.88)
+			(xy 477.52 182.88)
 		)
 		(stroke
 			(width 0)
@@ -13830,7 +13785,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 416.56 182.88 90)
+		(at 477.52 182.88 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13840,7 +13795,7 @@
 		(dnp no)
 		(uuid "5885d2ba-6458-5761-9c7f-dc79aa5cfb80")
 		(property "Reference" "#PWR051"
-			(at 421.56 184.42 0)
+			(at 482.52 184.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13851,7 +13806,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 421.56 182.61 0)
+			(at 482.52 182.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13861,7 +13816,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 416.56 182.88 0)
+			(at 477.52 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13872,7 +13827,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 416.56 182.88 0)
+			(at 477.52 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13883,7 +13838,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 416.56 182.88 0)
+			(at 477.52 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

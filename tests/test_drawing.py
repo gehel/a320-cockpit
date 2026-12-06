@@ -15,6 +15,7 @@ from panel.commons import (
     KorrySwitch,
     Label,
     PositionedComponent,
+    PushButton,
     RotarySelector,
     SevenSegmentDisplay,
 )
@@ -42,7 +43,7 @@ def _written(component: Component) -> list[str]:
     vertical: list[str | None] = []
     if isinstance(component, Label):
         (vertical if component.direction == 'ttb' else texts).append(component.text)
-    elif isinstance(component, (KorrySwitch, FlipSwitch)):
+    elif isinstance(component, (KorrySwitch, FlipSwitch, PushButton)):
         right = [getattr(component, name, None) for name in ('text_right_up', 'text_right', 'text_right_down')]
         (vertical if component.text_right_direction == 'ttb' else texts).extend(right)
         texts += [getattr(component, name, None) for name in ('text', 'text_top_1', 'text_top_2', 'text_bottom')]
@@ -90,6 +91,17 @@ def test_a_guard_goes_over_its_control_and_its_korrys_right_label_past_its_block
     assert len(list(cover)) == 3  # the lid on the outline, its tab and its barrel
     (label,) = _texts(svg)
     assert float(label.get('x', 0)) == pytest.approx(s['guard_block_x'] + s['guard_block_width'] + 1)
+    # A guarded round pushbutton stands in a Korry's outline, under a Korry's guard
+    pushbutton = _draw([PushButton('P', 0, 0, text='MAN ON', text_right='AUTO', guard='red')])
+    hole, *_ = pushbutton.iter(f'{SVG}circle')
+    assert float(hole.get('r', 0)) == pytest.approx((s['pushbutton_dia'] + s['tolerance']) / 2)
+    frame, *_ = pushbutton.iter(f'{SVG}rect')
+    assert float(frame.get('width', 0)) + float(frame.get('stroke-width', 0)) == pytest.approx(
+        s['korry_width'] + s['outline_distance']
+    )
+    *_, cover = pushbutton.iter(f'{SVG}g')
+    assert len(list(cover)) == 3
+    assert {text.text for text in _texts(pushbutton)} == {'MAN ON', 'AUTO'}
     toggle = _draw([FlipSwitch('T', 0, 0, positions=3, guard='clear')])
     *_, cover = toggle.iter(f'{SVG}g')
     assert cover.get('fill') == COVERS['clear'][0]

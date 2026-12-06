@@ -287,6 +287,44 @@ def _guard_colour(id: str, guard: str | None) -> str | None:
     return guard
 
 
+def _korry_outline(
+    module: str, text: str | None, text_right: str | None, text_right_direction: str | None, guard: str | None
+) -> str:
+    """A Korry's markings, or a guarded round pushbutton's, which takes the same: `module`'s call."""
+    args = []
+    if text:
+        args.append(f'text="{text}"')
+    if text_right:
+        args.append(f'text_right="{text_right}"')
+    if text_right_direction:
+        args.append(f'text_right_direction="{text_right_direction}"')
+    if guard:
+        args.append('guard=true')
+    return f'{module}({", ".join(args)})'
+
+
+def _korry_keepouts(
+    text: str | None, text_right: str | None, text_right_direction: str | None, guard: str | None
+) -> list[Box]:
+    """As korry_outline() draws them: the outline, its label above and the one on its right, past the guard's block."""
+    outline = (KORRY_SIZE + OUTLINE_DISTANCE) / 2
+    above = KORRY_SIZE / 2 + OUTLINE_DISTANCE
+    right_x = (GUARD_BLOCK_X + GUARD_BLOCK[0] if guard else above) + 1
+    right = (
+        _vertical_text(right_x, 0, text_right)
+        if text_right_direction == 'ttb'
+        else _text(right_x, 0, text_right, halign='left', valign='center')
+    )
+    return [Box.around(0, 0, outline), *_text(0, above, text), *right]
+
+
+def _korry_guard() -> list[Box]:
+    """A Korry's guard: its blocks, and its cover on the outline, its tab ahead of it."""
+    outline = (KORRY_SIZE + OUTLINE_DISTANCE) / 2
+    cover = Box(-outline, -outline - GUARD_TAB, outline, GUARD_HINGE_KORRY + GUARD_BLOCK_BACK)
+    return [*_guard_blocks(GUARD_HINGE_KORRY), cover]
+
+
 class KorrySwitch(PositionedComponent):
     def __init__(
         self,
@@ -320,39 +358,16 @@ class KorrySwitch(PositionedComponent):
         return (False, self.legends[1] is not None)
 
     def _outline(self) -> str:
-        args = []
-        if self.text:
-            args.append(f'text="{self.text}"')
-        if self.text_right:
-            args.append(f'text_right="{self.text_right}"')
-        if self.text_right_direction:
-            args.append(f'text_right_direction="{self.text_right_direction}"')
-        if self.guard:
-            args.append('guard=true')
-
-        return f'korry_outline({", ".join(args)})'
+        return _korry_outline('korry_outline', self.text, self.text_right, self.text_right_direction, self.guard)
 
     def _hole(self) -> str:
         return 'korry_hole(guard=true)' if self.guard else 'korry_hole()'
 
     def _keepouts(self) -> list[Box]:
-        # As korry_outline() draws them: the outline, its label above and the one on its right, past the guard's block
-        outline = (KORRY_SIZE + OUTLINE_DISTANCE) / 2
-        above = KORRY_SIZE / 2 + OUTLINE_DISTANCE
-        right_x = (GUARD_BLOCK_X + GUARD_BLOCK[0] if self.guard else above) + 1
-        right = (
-            _vertical_text(right_x, 0, self.text_right)
-            if self.text_right_direction == 'ttb'
-            else _text(right_x, 0, self.text_right, halign='left', valign='center')
-        )
-        return [Box.around(0, 0, outline), *_text(0, above, self.text), *right]
+        return _korry_keepouts(self.text, self.text_right, self.text_right_direction, self.guard)
 
     def _guard(self) -> list[Box]:
-        if not self.guard:
-            return []
-        outline = (KORRY_SIZE + OUTLINE_DISTANCE) / 2
-        cover = Box(-outline, -outline - GUARD_TAB, outline, GUARD_HINGE_KORRY + GUARD_BLOCK_BACK)
-        return [*_guard_blocks(GUARD_HINGE_KORRY), cover]
+        return _korry_guard() if self.guard else []
 
 
 class KorryLight(KorrySwitch):
@@ -381,25 +396,52 @@ class PushButton(PositionedComponent):
     """A round pushbutton without lights, as the A320's TEST, CALLS or RAIN RPLNT: a momentary tactile switch on the
     board, its tall actuator under a printed cap in the faceplate's hole (parts/pushbutton/pushbutton.scad).
 
-    Its ring is the A320's bezel: as wide as a Korry's outline, or `small` (the FIRE TESTs).
+    Its ring is the A320's bezel: as wide as a Korry's outline, or `small` (the FIRE TESTs). A guarded one, as RAT MAN
+    ON, stands in a square housing, as the A320's: it takes a Korry's outline and labels, the one on its right past
+    the guard's block, and a Korry's guard.
     """
 
-    def __init__(self, id: str, x: float, y: float, text: str | None = None, small: bool = False) -> None:
+    def __init__(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        text: str | None = None,
+        small: bool = False,
+        text_right: str | None = None,
+        text_right_direction: str | None = None,
+        guard: str | None = None,
+    ) -> None:
         super().__init__(id, x, y)
+        self.guard = _guard_colour(id, guard)
+        if guard and small:
+            raise ValueError(f'{id}: a guarded pushbutton stands in a Korry-sized housing, not a small ring')
+        if text_right and not guard:
+            raise ValueError(f'{id}: only a guarded pushbutton, in its square housing, has a label on its right')
         self.text = text
+        self.text_right = text_right
+        self.text_right_direction = text_right_direction
         self.ring = PUSHBUTTON_RING_SMALL if small else PUSHBUTTON_RING
 
     def _outline(self) -> str:
+        if self.guard:
+            text, right, direction = self.text, self.text_right, self.text_right_direction
+            return _korry_outline('pushbutton_outline', text, right, direction, self.guard)
         args = [f'text="{self.text}"'] if self.text else []
         if self.ring != PUSHBUTTON_RING:
             args.append(f'ring={self.ring}')
         return f'pushbutton_outline({", ".join(args)})'
 
     def _hole(self) -> str:
-        return 'pushbutton_hole()'
+        return 'pushbutton_hole(guard=true)' if self.guard else 'pushbutton_hole()'
 
     def _keepouts(self) -> list[Box]:
+        if self.guard:
+            return _korry_keepouts(self.text, self.text_right, self.text_right_direction, self.guard)
         return [Box.around(0, 0, self.ring / 2), *_text(0, self.ring / 2 + 2, self.text)]
+
+    def _guard(self) -> list[Box]:
+        return _korry_guard() if self.guard else []
 
 
 class FlipSwitch(PositionedComponent):

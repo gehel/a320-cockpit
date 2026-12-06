@@ -237,9 +237,9 @@ def marking(pen: _Pen, component: Component) -> list[str]:
     x, y = component.x, component.y
     if isinstance(component, ScrewHole):
         return []
-    if isinstance(component, KorrySwitch):
+    if isinstance(component, KorrySwitch) or (isinstance(component, PushButton) and component.guard):
+        # A Korry's, which a guarded round pushbutton takes too: the label on the right past the guard's block, if any
         width, height = s['korry_width'], s['korry_heigth']
-        # The label on the right, past the guard's block if it has one
         right_x = s['guard_block_x'] + s['guard_block_width'] if component.guard else width / 2 + distance
         right = (x + right_x + 1, y, component.text_right, None, 'left', 'center')
         return [
@@ -299,13 +299,13 @@ def marking(pen: _Pen, component: Component) -> list[str]:
 
 def guard(pen: _Pen, component: Component) -> list[str]:
     """The control's guard, closed, if it has one, as parts/guard/guard.scad makes it: its blocks either side of the
-    hinge, and its cover, see-through: over a Korry, its outline, its tab and its barrel; over a toggle, its cup on
-    the ring and the arm out to its barrel."""
+    hinge, and its cover, see-through: over a Korry or a round pushbutton, its outline, its tab and its barrel; over a
+    toggle, its cup on the ring and the arm out to its barrel."""
     if not isinstance(component, PositionedComponent) or not component.guard:
         return []
     s = pen.s
     x, y = component.x, component.y
-    korry = isinstance(component, KorrySwitch)
+    korry = isinstance(component, (KorrySwitch, PushButton))
     hinge = y + s['guard_hinge_korry' if korry else 'guard_hinge_switch']
     width, length, inner = s['guard_block_width'], s['guard_block_length'], s['guard_block_x']
     block_y = hinge + s['guard_block_back'] - length / 2

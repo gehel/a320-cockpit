@@ -72,7 +72,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 
 - `korry-switch/korry.scad`: the Korry pushbutton, our own design; its header explains it;
 - `pushbutton/pushbutton.scad`: the round pushbutton's cap, on a tactile switch's 13 mm actuator, in the same style;
-- `guard/guard.scad`: the guards, in the same style: a flip-up cover over a Korry (on its outline) or a toggle (a cup on its ring), its barrel on a 1.75 mm filament pin through two blocks beside it. Each block takes a short M3 heat-set insert, for an M3 × 6 countersunk screw from the faceplate's back, and a 3 × 2 mm magnet that faces one in the cover's cheek, a little lower, to hold it down closed. The overhead faces down, so gravity opens the covers;
+- `guard/guard.scad`: the guards, in the same style: a flip-up cover over a Korry or a guarded round pushbutton (on its outline) or a toggle (a cup on its ring), its barrel on a 1.75 mm filament pin through two blocks beside it. Each block takes a short M3 heat-set insert, for an M3 × 6 countersunk screw from the faceplate's back, and a 3 × 2 mm magnet that faces one in the cover's cheek, a little lower, to hold it down closed. The overhead faces down, so gravity opens the covers;
 - `support-mcdu-throttle.FCStd`: FreeCAD;
 - `korry-switch/korry/`: a drawsvg experiment, with its own `requirements.txt` outside the Poetry env.
 
@@ -140,10 +140,10 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - `board_gap` = 12 mm, from the board's front to the faceplate's back. MobiFlight's 12 mm panel-mount toggles set it: it is the standoffs' length, and every front part must fit under it (the Lorlin CK doesn't: see `TODO.md`).
   - Toggle and pot holes are counterbored to leave 1 mm of plate for the nut.
   - The Korry's cut-out is 15 × 15 mm, so the footprint's LEDs, 5 mm off center, shine through a hollow button. `KORRY_SIZE` and `OUTLINE_DISTANCE` repeat it in Python; a test checks they match.
-  - The round pushbutton's hole is `pushbutton_dia` (7 mm), for its printed cap, in a ring as wide as a Korry's outline (`pushbutton_ring`, 18 mm) or, `small`, 11 mm (the FIRE TESTs). `PUSHBUTTON_RING` and `PUSHBUTTON_RING_SMALL` repeat them.
+  - The round pushbutton's hole is `pushbutton_dia` (7 mm), for its printed cap, in a ring as wide as a Korry's outline (`pushbutton_ring`, 18 mm) or, `small`, 11 mm (the FIRE TESTs). `PUSHBUTTON_RING` and `PUSHBUTTON_RING_SMALL` repeat them. A guarded one stands in a square housing, as the A320's: `pushbutton_outline(guard=true)` draws a Korry's outline and labels, under a Korry's guard.
   - The rotary selector has a hole for the Lorlin CK's M10 bushing, and one for its anti-rotation pin, 9.5 mm right of center, between positions 1 and 12. Its position labels spread over `selector_span` (90°); past 160° they would reach the pin's hole.
   - A display's window is `digits` × 10.5 mm + 2 mm wide, for SC39-11 digits.
-  - A guarded control's guard stands on the faceplate (`guard_block_*`, `guard_hinge_*`): `korry_hole(guard=true)` and `switch_hole(guard=true)` also cut its blocks' screw holes, countersunk from the back, and `korry_outline(guard=true)` moves the label on the right past the block. `GUARD_*` repeat them in Python (a test checks); `guard_boxes()` gives the blocks and the cover, which the keepouts include, and a test keeps every other marking off them.
+  - A guarded control's guard stands on the faceplate (`guard_block_*`, `guard_hinge_*`): `korry_hole(guard=true)`, `pushbutton_hole(guard=true)` and `switch_hole(guard=true)` also cut its blocks' screw holes, countersunk from the back, and `korry_outline(guard=true)` moves the label on the right past the block. `GUARD_*` repeat them in Python (a test checks); `guard_boxes()` gives the blocks and the cover, which the keepouts include, and a test keeps every other marking off them.
   - The markings are as wide, tall and bold as on a bought lights panel that came out readable once painted and sanded (`Lights v2.stl`, see Rules): lines `outline_width` (0.8 mm) wide and `outline_height` (0.8 mm) tall, text in Liberation Sans Bold. A control's labels are `text_size` (2.9, capitals 2.8 mm, strokes 0.55 mm), two stacked ones `text_pitch` apart; titles 4.3, the center lane's side names and FIRE's ENG 1, APU and ENG 2 5.8. `TEXT_SIZE` and `TEXT_PITCH` repeat them (a test checks).
   - `tolerance` is added to through-holes only.
 - **Coordinates:** mm, origin at the bottom-left of the panel as drawn, y up. The faceplate adds a `RAIL_STRIP` (10 mm) down each side: a 310 mm panel has a 330 mm faceplate, from x = -10 to 320. KiCad is y down: `Layout.placements()` flips, putting the panel's top-left at `ORIGIN`.
@@ -174,7 +174,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
     - `momentary=True` for the A320's momentary pushbuttons (AGENT, IDG, EXT PWR, APU START, MAN ON…): an 8 × 8 mm momentary switch instead of the self-locking one, same footprint. The part's `Type` says which, and `io-map.md` gives each input's action: latching, momentary, or unused.
     - `KorryLight`: a light without a switch (ON BAT, SMOKE…), a Korry whose push contact is wired but unused (a momentary switch).
     - The part's `LEDs` field (upper / lower, a BoM column) and `io-map.md` give the colours, and the board's front silkscreen marks each beside its LED (`AMB`, `WHT`…: `Part.marks`, footprint texts).
-  - `PushButton(small)`: a round pushbutton without lights, a momentary input: a Same Sky TS02-66-130 tactile switch (6 × 6 mm, its actuator 13 mm above the board) on KiCad's `Button_Switch_THT:SW_PUSH_6mm_H13mm` (`ANCHORS` gives its center), under a printed cap pressed onto the actuator, which the faceplate's hole guides (`parts/pushbutton/`).
+  - `PushButton(small, guard)`: a round pushbutton without lights, a momentary input: a Same Sky TS02-66-130 tactile switch (6 × 6 mm, its actuator 13 mm above the board) on KiCad's `Button_Switch_THT:SW_PUSH_6mm_H13mm` (`ANCHORS` gives its center), under a printed cap pressed onto the actuator, which the faceplate's hole guides (`parts/pushbutton/`). A guarded one takes a Korry's outline, labels (`text_right` too) and guard.
   - `SevenSegmentDisplay`: SC39-11 digits on a MAX7219. Each chip takes 8 digits, a display never spans two chips, and MobiFlight chains 8 chips. MobiFlight writes from the highest digit line down, so digits are wired left to right on descending DIG lines.
   - `RotarySelector(positions)`: a Lorlin CK with as many ways as positions, so its stop allows no other (`ROTARY_SWITCHES`). 3 positions take a 4P3T (pole A), 12 a 1P12T; other counts are an error.
   - `Potentiometer`: MobiFlight reads pots on analog pins only, so a panel takes 3 at most.
@@ -252,9 +252,9 @@ Packages under `panel.overhead`; their sizes are in `overview.svg`.
 
   Each panel stacks the A320's small panels as sections: a name, a row of controls on `side.GRID` (or `side.columns`), a line under it. The sections are as tall as the boards need to print their cables' pinouts.
 - **Stand-ins:**
-  - guarded controls are Korrys and toggles under printed guards (`parts/guard/guard.scad`), their `guard` red, black or clear, as the screenshot shows it;
+  - guarded controls are Korrys, round pushbuttons and toggles under printed guards (`parts/guard/guard.scad`), their `guard` red, black or clear, as the screenshot shows it;
   - CARGO SMOKE's guarded discharge controls (AGENT1, AGENT2) are momentary three-position toggles;
-  - round pushbuttons (FIRE and CARGO SMOKE TEST, HORN SHUT OFF, CVR ERASE and TEST, CALLS, RAIN RPLNT) are `PushButton`s: tall tactile switches under printed caps;
+  - round pushbuttons (FIRE and CARGO SMOKE TEST, HORN SHUT OFF, CVR ERASE and TEST, CALLS, RAIN RPLNT; and guarded, in a square housing, RAT MAN ON, EMER GEN TEST, EMER ELEC MAN ON and MASK MAN ON, as `msfs-overhead-covers-up.png` shows them) are `PushButton`s: tall tactile switches under printed caps;
   - lights without a switch (ON BAT, …) are `KorryLight`s: Korrys whose push contact is unused.
 
   Not modeled: the large FIRE pushbuttons, whose guards are a Korry's for now.

@@ -2,8 +2,9 @@
 
 As in the MSFS overhead (msfs-overhead.png), top to bottom, on the side lanes'
 grid (see panel.overhead.side), with more room between the sections for the
-cables' pinouts on the board's back. The guarded pushbuttons are Korrys under guards, and the
-round one (HORN SHUT OFF) a PushButton.
+cables' pinouts on the board's back. The round pushbuttons are PushButtons:
+HORN SHUT OFF, and under a guard, in a square housing, EMER GEN TEST and MAN ON
+(msfs-left-covers-up.png). The other guarded pushbuttons are Korrys.
 """
 
 from panel.commons import RED, WHITE, Component, FlipSwitch, KorryLight, KorrySwitch, Line, PushButton
@@ -15,7 +16,6 @@ panel_x = WIDTH
 panel_y = 172
 
 FAULT_OFF = ('FAULT', 'OFF')
-PLAIN = (None, None)
 SECTION = ROW + 5
 FLT_CTL_TOP = panel_y
 EVAC_TOP = FLT_CTL_TOP - SECTION - 1  # room for the board's screw between FAC 1 and the line under it
@@ -42,27 +42,17 @@ components: list[Component] = [
     separator('EVAC LINE', EMER_ELEC_TOP),
     # EMER ELEC PWR
     title('EMER ELEC TITLE', 'EMER ELEC PWR', EMER_ELEC_TOP),
-    KorrySwitch(
-        'EMER GEN TEST',
-        GRID[0],
-        EMER_ELEC_TOP - KORRY,
-        text='EMER GEN TEST',
-        legends=PLAIN,
-        momentary=True,
-        guard='black',
-    ),
+    PushButton('EMER GEN TEST', GRID[0], EMER_ELEC_TOP - KORRY, text='EMER GEN TEST', guard='black'),
     Line('EMER ELEC SEPARATOR', (43, EMER_ELEC_TOP - 30), (43, EMER_ELEC_TOP - 12)),  # past EMER GEN TEST
     KorrySwitch('GEN 1 LINE', GRID[1], EMER_ELEC_TOP - KORRY, text='GEN 1 LINE', legends=('SMOKE', 'OFF')),
     KorryLight('RAT & EMER GEN', GRID[2], EMER_ELEC_TOP - KORRY, text='RAT & EMER GEN', legends=(('FAULT', RED), None)),
-    KorrySwitch(
+    PushButton(
         'EMER ELEC MAN ON',
         GRID[3],
         EMER_ELEC_TOP - KORRY,
         text='MAN ON',
         text_right='AUTO',
         text_right_direction='ttb',
-        legends=PLAIN,
-        momentary=True,
         guard='red',
     ),
     separator('EMER ELEC LINE', GPWS_TOP),

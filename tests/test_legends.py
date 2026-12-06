@@ -41,9 +41,15 @@ def test_each_korry_takes_one_square_and_the_same_legends_the_same() -> None:
     found = legends(OVERHEAD.stacks)
     assert sorted(switch for legend in found for switch in legend.switches) == sorted(korrys)
     assert len({(legend.texts, legend.boxed) for legend in found}) == len(found)
-    # The most taken first, the blank ones last
+    # The most taken first. No Korry is blank: the unlit guarded pushbuttons are round ones
     assert found[0].name == 'FAULT / OFF'
-    assert found[-1].name == 'blank'
+    assert (None, None) not in {legend.texts for legend in found}
+
+
+def test_a_blank_square_is_named_so() -> None:
+    blank = Legend((None, None), (('panel', 'PLAIN'),))
+    assert blank.name == 'blank'
+    assert '>blank</text>' in sheet([Legend(('FAULT', 'OFF'), (('panel', 'PUMP'),)), blank])
 
 
 def test_a_square_fits_its_buttons_recess_and_covers_its_windows() -> None:
@@ -70,7 +76,7 @@ def test_a_pushbuttons_lower_legend_is_boxed_and_a_lights_none() -> None:
     assert {('FAULT', 'OFF'), ('FAULT', 'ALTN'), ('AVAIL', 'ON'), ('SQUIB', 'DISCH'), (None, 'OFF')} <= set(found)
     assert ('adirs', 'COCKPIT DOOR VIDEO') in found[(None, 'OFF')].switches
     lights = {legend.texts: legend for legend in legends(OVERHEAD.stacks) if legend.boxed == (False, False)}
-    assert {('ON BAT', None), ('DISCH 1', 'DISCH 2'), (None, 'OFF'), (None, None)} <= set(lights)
+    assert {('ON BAT', None), ('DISCH 1', 'DISCH 2'), (None, 'OFF')} <= set(lights)
     assert ('lights', 'EMER EXIT LT LIGHT') in lights[(None, 'OFF')].switches
     assert KorrySwitch('K', 0, 0, legends=(None, None)).boxed == (False, False)
 

@@ -21,9 +21,9 @@ On the built panels:
 | knob | 6 |
 | Korry light | 8 |
 | Korry pushbutton, latching | 70 |
-| Korry pushbutton, momentary | 14 |
+| Korry pushbutton, momentary | 10 |
 | rotary selector, 3 positions | 7 |
-| round pushbutton | 13 |
+| round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
 | toggle switch, 3 positions | 9 |
 | toggle switch, 3 positions, springs back to the middle | 3 |
@@ -59,10 +59,10 @@ On the built panels:
 | EVAC COMMAND | Korry pushbutton | in, out | clear | EVAC red / ON white |
 | HORN SHUT OFF | round pushbutton | springs back |  |  |
 | CAPT & PURS | toggle switch | 2 |  |  |
-| EMER GEN TEST | Korry pushbutton | springs back | black | — / — |
+| EMER GEN TEST | round pushbutton | springs back | black |  |
 | GEN 1 LINE | Korry pushbutton | in, out |  | SMOKE amber / OFF white |
 | RAT & EMER GEN | Korry light |  |  | FAULT red / — |
-| EMER ELEC MAN ON | Korry pushbutton | springs back | red | — / — |
+| EMER ELEC MAN ON | round pushbutton | springs back | red |  |
 | GPWS TERR | Korry pushbutton | in, out |  | FAULT amber / OFF white |
 | GPWS SYS | Korry pushbutton | in, out |  | FAULT amber / OFF white |
 | G/S MODE | Korry pushbutton | in, out |  | — / OFF white |
@@ -77,7 +77,7 @@ On the built panels:
 | CVR ERASE | round pushbutton | springs back |  |  |
 | CVR TEST | round pushbutton | springs back |  |  |
 | HIGH ALT LANDING | Korry pushbutton | in, out | red | — / ON blue |
-| MASK MAN ON | Korry pushbutton | springs back | red | — / — |
+| MASK MAN ON | round pushbutton | springs back | red |  |
 | PASSENGER | Korry light |  |  | SYS ON white / — |
 | CREW SUPPLY | Korry pushbutton | in, out |  | — / OFF white |
 | CALLS MECH | round pushbutton | springs back |  |  |
@@ -119,7 +119,7 @@ On the built panels:
 | ENG 2 AGENT 2 | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
 | ENG 2 TEST | round pushbutton | springs back |  |  |
 | ENG 1 PUMP | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| RAT MAN ON | Korry pushbutton | springs back | red | — / — |
+| RAT MAN ON | round pushbutton | springs back | red |  |
 | BLUE ELEC PUMP | Korry pushbutton | in, out | clear | FAULT amber / OFF white |
 | PTU | Korry pushbutton | in, out |  | FAULT amber / OFF white |
 | ENG 2 PUMP | Korry pushbutton | in, out |  | FAULT amber / OFF white |
