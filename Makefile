@@ -1,21 +1,28 @@
-# Python toolchain. Only pyenv (and what it needs to build Python) comes from the system:
-# - pyenv builds the Python in .python-version (override PYTHON_VERSION for another one);
+# Python toolchain, in .tools/, whatever Python the system has: only make, curl and tar come from it.
+# - uv, pinned, downloaded from its GitHub release: a single binary;
+# - uv installs the Python in .python-version (override PYTHON_VERSION for another one), a prebuilt one that it checks
+#   against the checksums it ships with. A Python newer than the pinned uv takes a newer uv;
 # - Poetry, pinned to the version that wrote poetry.lock, runs from that Python, in .tools/;
 # - Poetry installs the dependencies in .venv, with the same Python.
 # Every Python target depends on the toolchain, so a fresh clone only needs `make check`.
-PYENV ?= pyenv
 PYTHON_VERSION ?= $(shell cat .python-version)
+UV_VERSION ?= 0.13.13
 POETRY_VERSION ?= 2.3.2
-PYENV_ROOT := $(shell $(PYENV) root 2>/dev/null)
-PYTHON := $(PYENV_ROOT)/versions/$(PYTHON_VERSION)/bin/python
 TOOLS := $(CURDIR)/.tools
+# uv's release for this machine: x86_64 or aarch64, Linux (glibc) or macOS
+UV_PLATFORM ?= $(subst arm64,aarch64,$(shell uname -m))-$(if $(filter Darwin,$(shell uname -s)),apple-darwin,unknown-linux-gnu)
+UV_HOME := $(TOOLS)/uv-$(UV_VERSION)
+UV := $(UV_HOME)/uv
+PYTHON_HOME := $(TOOLS)/python-$(PYTHON_VERSION)
+PYTHON := $(PYTHON_HOME)/bin/python3
 POETRY_HOME := $(TOOLS)/poetry-$(POETRY_VERSION)-python-$(PYTHON_VERSION)
 POETRY := $(POETRY_HOME)/bin/poetry
 VENV_STAMP := .venv/.installed-$(PYTHON_VERSION)
-# Poetry keeps the environment in .venv. The pinned Python comes first on the PATH, so that no
-# other `python` is used.
+# uv keeps its Pythons and its cache in .tools/, not in the home directory. Poetry keeps the environment in .venv.
+# The pinned Python comes first on the PATH, so that no other `python` is used.
+export UV_PYTHON_INSTALL_DIR := $(TOOLS)/python
+export UV_CACHE_DIR := $(TOOLS)/uv-cache
 export POETRY_VIRTUALENVS_IN_PROJECT := true
-export PYENV_VERSION := $(PYTHON_VERSION)
 export PATH := $(dir $(PYTHON)):$(PATH)
 
 RUN ?= $(POETRY) run
@@ -79,14 +86,25 @@ help:  ## List the targets
 install: $(VENV_STAMP)  ## Install the Python toolchain and dependencies, and the BOSL2 submodule
 	git submodule update --init
 
-python: $(VENV_STAMP)  ## Install Python with pyenv, Poetry in .tools/ and the dependencies in .venv/
+python: $(VENV_STAMP)  ## Install uv, Python and Poetry in .tools/ and the dependencies in .venv/
 
 toolchain-key:  ## Print the toolchain versions, as a cache key
-	@echo python-$(PYTHON_VERSION)-poetry-$(POETRY_VERSION)
+	@echo python-$(PYTHON_VERSION)-uv-$(UV_VERSION)-poetry-$(POETRY_VERSION)
 
-$(PYTHON):
-	@command -v $(PYENV) >/dev/null || { echo 'pyenv not found: install it, see https://github.com/pyenv/pyenv#installation' >&2; exit 1; }
-	$(PYENV) install --skip-existing $(PYTHON_VERSION)
+$(UV):
+	mkdir -p $(UV_HOME)
+	curl -fsSL -o $(UV_HOME)/uv.tar.gz \
+		https://github.com/astral-sh/uv/releases/download/$(UV_VERSION)/uv-$(UV_PLATFORM).tar.gz
+	tar -xzf $(UV_HOME)/uv.tar.gz -C $(UV_HOME) --strip-components=1
+	rm $(UV_HOME)/uv.tar.gz
+
+# --no-bin: no python3.x in ~/.local/bin. uv names the installation after its version and platform
+# (cpython-3.10.22-linux-x86_64-gnu): PYTHON_HOME links to it. Order-only: a newer uv keeps the Python.
+$(PYTHON): | $(UV)
+	$(UV) python install --no-bin $(PYTHON_VERSION)
+	set -- $(UV_PYTHON_INSTALL_DIR)/cpython-$(PYTHON_VERSION)-*; \
+		test $$# = 1 -a -x "$$1/bin/python3" || { echo "uv's Python $(PYTHON_VERSION) not found: $$*" >&2; exit 1; }; \
+		ln -sfn "python/$${1##*/}" $(PYTHON_HOME)
 
 # Poetry and the environment are made again when their Python is (re)installed
 $(POETRY): $(PYTHON)
@@ -168,5 +186,5 @@ kit: faceplates parts pcbs bom  ## Gather what it takes to build the panels into
 clean:  ## Remove build outputs and caches
 	rm -rf build .coverage .pytest_cache .mypy_cache .ruff_cache
 
-distclean: clean  ## Also remove Poetry (.tools) and the environment (.venv)
+distclean: clean  ## Also remove the toolchain (.tools: uv, Python, Poetry) and the environment (.venv)
 	rm -rf .tools .venv

@@ -22,38 +22,20 @@ jobs:
         # Oldest supported (requires-python, as in .python-version) and newest
         python-version: ["3.10.22", "3.14.10"]
     env:
-      # The Makefile installs this Python with pyenv
+      # The Makefile installs this Python with uv, in .tools/
       PYTHON_VERSION: ${{ matrix.python-version }}
-      PYENV_TAG: v2.8.15
-      PYENV_ROOT: ${{ github.workspace }}/../pyenv
     steps:
       - uses: actions/checkout@v7
-
-      - name: Install pyenv
-        run: |
-          git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$PYENV_TAG" \
-            https://github.com/pyenv/pyenv.git "$PYENV_ROOT"
-          echo "$PYENV_ROOT/bin" >> "$GITHUB_PATH"
 
       - name: Toolchain versions
         id: toolchain
         run: echo "key=$(make -s toolchain-key)" >> "$GITHUB_OUTPUT"
 
+      # uv, its Python and Poetry
       - uses: actions/cache@v6
-        id: cache
         with:
-          path: |
-            ${{ env.PYENV_ROOT }}/versions
-            .tools
-          key: ${{ runner.os }}-pyenv-${{ env.PYENV_TAG }}-${{ steps.toolchain.outputs.key }}
-
-      # Libraries that pyenv needs to build Python, as its wiki lists them for Ubuntu
-      - name: Install the Python build dependencies
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev \
-            libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+          path: .tools
+          key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.toolchain.outputs.key }}
 
       - name: Install the toolchain and dependencies
         run: make python

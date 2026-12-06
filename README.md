@@ -54,7 +54,7 @@ The cables from the controller to the panels are in the BoM: ribbons to press, a
 
 ## Building
 
-You need make, Docker and [pyenv](https://github.com/pyenv/pyenv#installation), with [what it needs to build Python](https://github.com/pyenv/pyenv/wiki#suggested-build-environment). The Makefile does the rest: pyenv installs the Python in `.python-version`, a pinned [Poetry](https://python-poetry.org/) goes in `.tools/`, and the dependencies in `.venv/`. OpenSCAD and [KiBot](https://github.com/INTI-CMNB/KiBot) run from pinned Docker images.
+You need make, curl and Docker: whatever Python the system has, the Makefile installs its own. It downloads a pinned [uv](https://docs.astral.sh/uv/) into `.tools/`, which installs the Python in `.python-version` there, a prebuilt one; a pinned [Poetry](https://python-poetry.org/) goes in `.tools/` too, and the dependencies in `.venv/`. OpenSCAD and [KiBot](https://github.com/INTI-CMNB/KiBot) run from pinned Docker images.
 
 ```bash
 git clone --recurse-submodules git@github.com:gehel/a320-cockpit.git
