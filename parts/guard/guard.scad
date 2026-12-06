@@ -10,7 +10,7 @@
 // - The Korry's cover sits on the Korry's outline, over its button; its tab, at the front, lifts it. The FIRE
 //   pushbutton's is the same, as wide as its outline, its blocks further out.
 // - The toggle's is a flat plate over the toggle, hinged at its side, as the A320's CARGO SMOKE discharge
-//   switches' (panel/overhead/msfs-cargo-smoke-guards.png): a notch in its free edge closes around the lever, its V
+//   switches' (panel/overhead/screenshots/msfs-cargo-smoke-guards.png): a notch in its free edge closes around the lever, its V
 //   guiding the lever to the middle, and its sides keep the lever from moving, up or down. A wall carries the plate
 //   up from the barrel, over the toggle's bushing; a lip under the wall, ahead of the hinge, rests on the faceplate
 //   outside the toggle's ring. The faceplate turns the toggle's blocks to its left or right (switch_hole's `hinge`):

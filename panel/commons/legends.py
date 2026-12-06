@@ -2,7 +2,7 @@
 
 A Korry's button takes its legend in a recess on its face (parts/korry-switch/korry.scad): a square of film,
 black but for its upper and lower legends, which stay clear over the button's two windows. As the A320's
-(panel/overhead/msfs-elec-lights.png), a pushbutton's lower legend is in a box, which shows how the button
+(panel/overhead/screenshots/msfs-elec-lights.png), a pushbutton's lower legend is in a box, which shows how the button
 stands (OFF, ON…); a light's legends aren't. Only the letters and boxes light up, in the colour of the LED
 behind them; unlit, they show as dark as the button. The squares abut in one block, with cut marks around it
 on every line between them, so that each cut runs across the whole block. The Korrys with the same legends,

@@ -23,7 +23,7 @@
 // The A320's FIRE pushbutton (control="fire", on the `a320:Fire Switch` footprint) is the same,
 // as wide as two Korrys: its button, housing and spacer go over two of the switches side by side,
 // and their four LEDs. Lit, the whole button glows red, FIRE and PUSH dark on it
-// (panel/overhead/msfs-overhead-lights.png): the LEDs' holes widen into one window, under a thin
+// (panel/overhead/screenshots/msfs-overhead-lights.png): the LEDs' holes widen into one window, under a thin
 // skin of the button's face, which diffuses their light. Print its button in translucent red, and
 // glue on it a clear legend with the letters black (legends.svg). Both switches latch together;
 // only the left one is read.
