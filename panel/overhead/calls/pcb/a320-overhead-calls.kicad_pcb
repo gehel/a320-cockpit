@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 overhead RCDR, OXYGEN, CALLS and WIPER panel")
-		(rev "1.0.0")
+		(rev "1.0.1")
 		(comment 1 "License: CERN-OHL-P-2.0")
 	)
 	(general
@@ -21965,7 +21965,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1.0.0 ${COMMIT}"
+	(gr_text "v1.0.1 ${COMMIT}"
 		(at 78.51 190.03 0)
 		(layer "B.SilkS")
 		(uuid "a3d404dc-9eee-52ba-959e-4967b55a6b17")

@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 overhead FLT CTL, EVAC, EMER ELEC PWR and GPWS panel")
-		(rev "1.0.0")
+		(rev "1.0.1")
 		(comment 1 "License: CERN-OHL-P-2.0")
 	)
 	(general
@@ -25149,7 +25149,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1.0.0 ${COMMIT}"
+	(gr_text "v1.0.1 ${COMMIT}"
 		(at 128.04 173.9 0)
 		(layer "B.SilkS")
 		(uuid "6d6285ad-3c28-5f46-bfe2-6173eeb98dec")

@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 overhead FLT CTL, CARGO HEAT and CARGO SMOKE panel")
-		(rev "1.0.0")
+		(rev "1.0.1")
 		(comment 1 "License: CERN-OHL-P-2.0")
 	)
 	(general
@@ -25835,7 +25835,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1.0.0 ${COMMIT}"
+	(gr_text "v1.0.1 ${COMMIT}"
 		(at 89.94 200.09 0)
 		(layer "B.SilkS")
 		(uuid "dbde140f-ee52-56e7-bb52-c7fb5b0e1a9b")

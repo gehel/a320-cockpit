@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 overhead AIR COND panel")
-		(rev "1.0.0")
+		(rev "1.0.1")
 		(comment 1 "License: CERN-OHL-P-2.0")
 	)
 	(general
@@ -25857,7 +25857,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1.0.0 ${COMMIT}"
+	(gr_text "v1.0.1 ${COMMIT}"
 		(at 294.41 113.9 0)
 		(layer "B.SilkS")
 		(uuid "64edebef-3eb3-5f69-ae11-292490bd9333")

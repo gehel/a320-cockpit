@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 overhead FIRE, HYD and FUEL panel")
-		(rev "1.0.0")
+		(rev "1.0.1")
 		(comment 1 "License: CERN-OHL-P-2.0")
 	)
 	(general
@@ -49393,7 +49393,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1.0.0 ${COMMIT}"
+	(gr_text "v1.0.1 ${COMMIT}"
 		(at 300.76 209.98 0)
 		(layer "B.SilkS")
 		(uuid "9755cd03-9801-5ab0-9239-0af6f6718624")
