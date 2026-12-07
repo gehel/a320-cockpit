@@ -314,6 +314,8 @@ The process:
 2. The tag starts `release.yml`: it checks the tag is the version's and on `main`, runs `python.yml` (both Pythons: lint, types, tests, the version's level among them) and `kit.yml` on it, zips the kit (`a320-cockpit-kit-v1.0.0.zip`, a folder of that name) and Printables' files (`a320-cockpit-printables-v1.0.0.zip`), and publishes a GitHub release with both. Put the Printables files on the model's page by hand, as `doc/printables.md` says. The notes (`python -m panel.release notes`) give the release's level, what changed since the last release, and the commits.
 3. It then fingerprints the tag (`record`), checks out `main` (which may have moved on), writes the fingerprint as `release.json`, moves the version to the release's next patch unless `main` already moved it (`released`), runs `make generate` and `make check`, and pushes the commit as `github-actions[bot]`. Its push starts no workflow (GitHub's token).
 
+Changing what `fingerprint()` digests, or how, changes the digests: `release.json` no longer compares. Record the last release again, its tag's tree with the new `compatibility.py` (`record`, then `released`), in the same change.
+
 If a job fails before the release is published, `main` keeps its version: delete the tag (`git push --delete origin v…`, `git tag -d v…`), fix, and `make release` again. If the last job fails (`main` moved during it), re-run it.
 
 ## PCB status

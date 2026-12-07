@@ -212,10 +212,11 @@ def test_the_same_panel_is_a_patch(base: Fingerprint) -> None:
 
 
 def test_the_printables_pages_version_is_left_out() -> None:
-    """Every release moves it."""
+    """Every release moves it: in its text, in its links to the version's tag, and as its major."""
     text = PAGE.read_text()
-    moved = text.replace(f'**Version {VERSION}**', '**Version 9.9.9**')
-    assert moved != text
+    major = VERSION.split('.')[0]
+    moved = text.replace(VERSION, '9.9.9').replace(f'any {major}.x', 'any 9.x')
+    assert '/blob/v9.9.9/panel/overhead/controls.md) gives its guard' in moved  # a link outside the version's block
     assert required(changes(page_fingerprint(text), page_fingerprint(moved))) == 'patch'
 
 

@@ -31,7 +31,7 @@ MINOR: what was built from the last release still works with this version, which
   - what else the kit holds to build from: the MobiFlight and pin maps, the overview, the list of controls, the
     legend sheet, the hardware list, KiBot's outputs;
   - the Printables page (doc/printables.md), which publishes the printed files, but its version, which every
-    release moves.
+    release moves: in its text, in its links to the version's tag, and as its major (1.x).
 PATCH: nothing a builder gets changes: the code, the tests, the tooling, CI, the documentation for developers.
 
 `fingerprint()` digests what each level covers. release.json holds the last release's, recorded when it was released
@@ -62,7 +62,7 @@ from panel.commons.kicad.version import PYPROJECT, VERSION_TEXT
 from panel.commons.panel import Panel, all_panels
 from panel.kit import hardware
 from panel.overhead.lanes import CONTROLS, LEGENDS, OVERVIEW
-from panel.printables import BLOCK, PAGE
+from panel.printables import PAGE
 
 Level = Literal['patch', 'minor', 'major']
 LEVELS: tuple[Level, ...] = ('patch', 'minor', 'major')
@@ -260,12 +260,13 @@ def files_fingerprint() -> Fingerprint:
     }
 
 
+# A version, as the Printables page gives it: 1.0.0, in a link to its tag (v1.0.0), and its major (1.x)
+VERSIONED = re.compile(r'\bv?\d+\.\d+\.\d+\b|\b\d+\.x\b')
+
+
 def page_fingerprint(text: str) -> Fingerprint:
-    """The Printables page's, its `text`, but its version's block, which every release moves."""
-    unversioned = BLOCK.sub(
-        lambda found: found.group(0) if found.group(2) != 'version' else found.expand(r'\1\3'), text
-    )
-    return {'major': {}, 'minor': {'Printables page': digest(unversioned)}}
+    """The Printables page's, its `text`, but its version, wherever it gives it: every release moves it."""
+    return {'major': {}, 'minor': {'Printables page': digest(VERSIONED.sub('<version>', text))}}
 
 
 def merged(*fingerprints: Fingerprint) -> Fingerprint:
