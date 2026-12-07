@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 overhead RCDR, OXYGEN, CALLS and WIPER panel")
-		(rev "1")
+		(rev "1.0.0")
 	)
 	(general
 		(thickness 1.6)
@@ -21964,8 +21964,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1 ${COMMIT}"
-		(at 81.51 190.03 0)
+	(gr_text "v1.0.0 ${COMMIT}"
+		(at 78.51 190.03 0)
 		(layer "B.SilkS")
 		(uuid "a3d404dc-9eee-52ba-959e-4967b55a6b17")
 		(effects

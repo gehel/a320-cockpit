@@ -26,6 +26,7 @@ from panel.commons.controller import PANELS as PORTS
 from panel.commons.controller import PCB_DIR as CONTROLLER_PCB
 from panel.commons.controller import PROJECT as CONTROLLER
 from panel.commons.kicad.models import scad_settings
+from panel.commons.kicad.version import VERSION
 from panel.commons.overview import Stack
 from panel.commons.panel import Panel
 from panel.overhead.lanes import CONTROLS, LEGENDS, OVERHEAD, OVERVIEW
@@ -151,7 +152,12 @@ def copy_board(board: Board, kit: Path) -> None:
 def _commit() -> str:
     try:
         found = subprocess.run(
-            ['git', 'describe', '--always', '--dirty'], cwd=REPO, capture_output=True, text=True, check=True
+            # As the boards print it: its short hash, not the last release's tag
+            ['git', 'describe', '--always', '--dirty', '--exclude=*'],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            check=True,
         )
     except (OSError, subprocess.CalledProcessError):
         return 'an unknown commit'
@@ -190,7 +196,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
     lines = [
         '# A320 cockpit: the build kit',
         '',
-        f"What it takes to build the panels, from {commit} of the repository: `make kit` writes it, don't edit it.",
+        f'What it takes to build the panels, at version {VERSION}, from {commit} of the repository: `make kit` writes'
+        " it, don't edit it. The boards print the same on their back.",
         '',
         "## What's here",
         '',

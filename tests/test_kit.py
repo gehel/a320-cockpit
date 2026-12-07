@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from panel import kit
+from panel.commons.kicad.version import VERSION
 from panel.overhead import adirs, lights
 from panel.overhead.lanes import OVERHEAD
 
@@ -59,7 +60,7 @@ def test_a_missing_output_says_how_to_build_it(tmp_path: Path, monkeypatch: pyte
 def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
     panels = kit.built_panels(OVERHEAD.stacks)
     readme = kit.readme(panels, 'commit `abc1234`')
-    assert 'from commit `abc1234` of the repository' in readme
+    assert f'at version {VERSION}, from commit `abc1234` of the repository' in readme
     # Each faceplate's size, for a bed that takes it whole
     assert (
         '| Center lane | A320 overhead lights panel | `overhead/lights/` | 330 \N{MULTIPLICATION SIGN} 130 mm | 2'

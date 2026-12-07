@@ -1,7 +1,8 @@
 [project]
 name = "a320-cockpit"
-# The project's one version, a whole number: the boards print it (panel/commons/kicad/version.py), a release tags it
-version = "1"
+# The project's one version, semantic (panel/compatibility.py says what each level covers): the boards print it
+# (panel/commons/kicad/version.py), a release tags it (panel/release.py)
+version = "1.0.0"
 description = "Generates 3D-printed panels and their PCBs for an A320 home cockpit"
 authors = [{ name = "Guillaume Lederrey", email = "guillaume.lederrey@gmail.com" }]
 license = "Apache-2.0"

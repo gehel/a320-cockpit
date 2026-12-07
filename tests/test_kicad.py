@@ -18,7 +18,7 @@ from panel.commons.kicad.schematic import Circuit, Part, symbol_uuid, write_sche
 from panel.commons.kicad.sexpr import Node, QStr, child, children, dumps, head, number, parse
 from panel.commons.kicad.symbols import KICAD_LIB, Libraries
 from panel.commons.kicad.vendor import vendor_footprints, vendor_symbols
-from panel.commons.kicad.version import COMMIT, UNKNOWN_COMMIT, VERSION
+from panel.commons.kicad.version import COMMIT, UNKNOWN_COMMIT, VERSION, VERSION_TEXT
 
 
 @pytest.fixture(scope='module')
@@ -458,10 +458,10 @@ def test_kibot_prints_the_commit_the_makefile_passes() -> None:
 
 
 def test_the_boards_print_the_projects_version() -> None:
-    """The boards' version is pyproject.toml's, the project's one version: a whole number, which a release bumps."""
+    """The boards' version is pyproject.toml's, the project's one version."""
     pyproject = Path(__file__).resolve().parent.parent / 'pyproject.toml'
     assert tomllib.loads(pyproject.read_text())['project']['version'] == VERSION
-    assert re.fullmatch(r'[1-9][0-9]*', VERSION)
+    assert f'v{VERSION} ${{{COMMIT}}}' == VERSION_TEXT
 
 
 def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Libraries) -> None:

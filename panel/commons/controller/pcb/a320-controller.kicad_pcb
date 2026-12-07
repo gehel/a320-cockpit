@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 cockpit controller")
-		(rev "1")
+		(rev "1.0.0")
 	)
 	(general
 		(thickness 1.6)
@@ -11260,8 +11260,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1 ${COMMIT}"
-		(at 129.77 131.44 0)
+	(gr_text "v1.0.0 ${COMMIT}"
+		(at 126.77 131.44 0)
 		(layer "B.SilkS")
 		(uuid "4d91455d-a4b0-5776-8495-26fb1050fb39")
 		(effects

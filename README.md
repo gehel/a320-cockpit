@@ -84,6 +84,16 @@ Edit its `__init__.py`, run `make generate` (or `.venv/bin/python -m panel.overh
 
 Regenerating keeps a board's routing, even if its parts moved: after changing a panel's layout, route its board again with `make route BOARDS=panel/overhead/lights/pcb/a320-overhead-lights.kicad_pcb`. To edit the routing by hand, open the `pcb/` project in KiCad 10, save, and run `make generate` before committing: it keeps the tracks, and writes the file as the tests expect it.
 
+## Versions
+
+The version, in `pyproject.toml`, is semantic: it says what you can mix, what you built or ordered from one release with what you make from another. Every board prints it on its back, with the commit it is built from.
+
+- **Major** (2.0.0): what was built from the last release no longer works with this one. A control moved or its hole changed, another part behind a hole, the screws between a board and its faceplate, a cable's pinout, a MobiFlight number (a profile set up for the last release no longer works), the controller's pins.
+- **Minor** (1.1.0): what was built still works. A new panel, the markings, a board's other parts, routing or silkscreen, the BoM but the parts behind the holes, the LEDs' colours, the printed parts.
+- **Patch** (1.0.1): nothing to build changes: code, tests, tooling.
+
+`panel/compatibility.py` lists what each level covers. A test compares what each level covers with the last release's (`release.json`) and fails until the version has gone as far as the changes: `python -m panel.release bump minor` (or `major`, `patch`) sets it, then `make generate` prints it on the boards.
+
 ## CI
 
 Every pull request and every push to `main` runs the Python checks, renders the faceplates and the printed parts, and checks and builds the PCBs and the BoM with KiBot. Each run keeps its STLs and PCB outputs (gerbers, PDFs, BoM) as artifacts.

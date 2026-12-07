@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 overhead lights panel")
-		(rev "1")
+		(rev "1.0.0")
 	)
 	(general
 		(thickness 1.6)
@@ -34646,7 +34646,7 @@
 	(footprint "a320:JLCPCB_Barcode_5x5mm"
 		(layer "B.Cu")
 		(uuid "7bc70f80-eb39-5297-ac34-3941527f39fb")
-		(at 316.7 92.53)
+		(at 259.55 115.39)
 		(descr "Where JLCPCB prints its 2D barcode, 5 x 5 mm (Mark on PCB: 2D barcode, Specify position): a solid square on the silkscreen. https://jlcpcb.com/help/article/How-to-mark-on-PCB")
 		(tags "JLCPCB 2D barcode QR data matrix serial number marking")
 		(property "Reference" "QR1"
@@ -34873,8 +34873,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1 ${COMMIT}"
-		(at 299.95 92.53 0)
+	(gr_text "v1.0.0 ${COMMIT}"
+		(at 239.8 115.39 0)
 		(layer "B.SilkS")
 		(uuid "08b5333d-5b2b-5d14-8768-6e0d34dbbe11")
 		(effects

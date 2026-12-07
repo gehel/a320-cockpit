@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 overhead FLT CTL, CARGO HEAT and CARGO SMOKE panel")
-		(rev "1")
+		(rev "1.0.0")
 	)
 	(general
 		(thickness 1.6)
@@ -25607,7 +25607,7 @@
 	(footprint "a320:JLCPCB_Barcode_5x5mm"
 		(layer "B.Cu")
 		(uuid "1b1f7043-9395-5c4b-8705-15462f4eefe7")
-		(at 109.69 210.25)
+		(at 109.69 200.09)
 		(descr "Where JLCPCB prints its 2D barcode, 5 x 5 mm (Mark on PCB: 2D barcode, Specify position): a solid square on the silkscreen. https://jlcpcb.com/help/article/How-to-mark-on-PCB")
 		(tags "JLCPCB 2D barcode QR data matrix serial number marking")
 		(property "Reference" "QR1"
@@ -25834,8 +25834,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1 ${COMMIT}"
-		(at 92.94 210.25 0)
+	(gr_text "v1.0.0 ${COMMIT}"
+		(at 89.94 200.09 0)
 		(layer "B.SilkS")
 		(uuid "dbde140f-ee52-56e7-bb52-c7fb5b0e1a9b")
 		(effects
