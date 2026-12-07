@@ -1,0 +1,70 @@
+# Which license each file takes, after the REUSE specification (https://reuse.software). LICENSE.md says what each
+# covers, and LICENSES/ holds their texts. `make licenses` checks that every file has one (`make check` runs it).
+# When a file matches several annotations, the last one wins.
+version = 1
+
+# The code, and everything else: the Python that describes the panels and generates their files, the tests, the
+# tooling, the documentation
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Guillaume Lederrey"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The panels: the faceplates and the printed parts, as OpenSCAD and FreeCAD sources, and what they print and look like
+[[annotations]]
+path = [
+    "panel/**/*.scad",
+    "panel/overhead/controls.md",
+    "panel/overhead/legends.svg",
+    "panel/overhead/overview.svg",
+    "parts/**/*.scad",
+    "parts/**/*.FCStd",
+]
+SPDX-FileCopyrightText = "2026 Guillaume Lederrey"
+SPDX-License-Identifier = "CC0-1.0"
+
+# The boards: the KiCad projects, with their MobiFlight and pin maps and cables, the empty project they start from,
+# and the KiCad libraries' own parts
+[[annotations]]
+path = [
+    "panel/**/pcb/**",
+    "panel/commons/kicad/empty.*",
+    "panel/commons/kicad-lib/**",
+]
+SPDX-FileCopyrightText = "2026 Guillaume Lederrey"
+SPDX-License-Identifier = "CERN-OHL-P-2.0"
+
+# KiCad's stock symbols and footprints, copied
+[[annotations]]
+path = [
+    "panel/commons/kicad-lib/stock/**",
+    "panel/commons/kicad-lib/a320.pretty/Sx39-1xxxxx.kicad_mod",
+]
+SPDX-FileCopyrightText = "KiCad Library contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0 WITH KiCad-libraries-exception"
+
+# The Arduino Mega 2560 Pro socket, from arduino-kicad-library: with an exception for the designs that use it, which
+# panel/commons/kicad-lib/README.md quotes
+[[annotations]]
+path = [
+    "panel/commons/kicad-lib/arduino-library.kicad_sym",
+    "panel/commons/kicad-lib/arduino-library.pretty/**",
+]
+SPDX-FileCopyrightText = "2017-2023 Nicholas Parks Young"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Not the project's to license: screenshots of Microsoft Flight Simulator, the panels' references, and parts' 3D models
+[[annotations]]
+path = "panel/overhead/screenshots/**"
+SPDX-FileCopyrightText = "The publishers of Microsoft Flight Simulator and of its A320"
+SPDX-License-Identifier = "LicenseRef-NotLicensed"
+
+[[annotations]]
+path = "panel/commons/kicad-lib/a320.3dshapes/ptv09a-4x15f-xxxx.stp"
+SPDX-FileCopyrightText = "2016 Bourns, Inc."
+SPDX-License-Identifier = "LicenseRef-NotLicensed"
+
+[[annotations]]
+path = "panel/commons/kicad-lib/a320.3dshapes/MTS-1xx-C1-blue.step"
+SPDX-FileCopyrightText = "The MTS-102 toggle model's maker"
+SPDX-License-Identifier = "LicenseRef-NotLicensed"

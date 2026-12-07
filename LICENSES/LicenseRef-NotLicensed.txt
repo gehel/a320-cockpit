@@ -1,0 +1,3 @@
+These files are not this project's to license: screenshots of Microsoft Flight Simulator, kept as references for the
+panels' layout, controls and lights, and 3D models of parts from their makers, which KiCad shows on the boards. Their
+copyright is their owners', and their owners' terms apply: this project grants no license to them.

@@ -10,7 +10,7 @@ To publish a release on the page, replace its files with the zip's: `stl/`, `3mf
 - **Summary:** Faceplates, Korry pushbuttons and guards for a home A320 cockpit's overhead panel, on boards for MobiFlight.
 - **Tags:** a320, airbus, cockpit, home cockpit, flight simulator, msfs, mobiflight, overhead panel, korry, openscad
 - **Category:** the closest Printables has to flight simulator hardware: its list is fixed.
-- **License:** the page needs one: CC0, as `TODO.md` plans for the panels, once the repository has its licenses.
+- **License:** Creative Commons, public domain (CC0 1.0), as the faceplates' and printed parts' sources (`LICENSE.md`).
 - **AI tag:** Printables requires it when AI made the geometry, and leaves it optional for models a script makes, as OpenSCAD does here, though it encourages it ([its rules](https://help.prusa3d.com/article/printables-ai-tag-rules-guidelines_1306155)). It asks the description to say what made the models: its paragraph "Everything comes from…" does.
 - **Images:** at least one. Until the panels are built, renders: a faceplate, from OpenSCAD; a board, the kit's `pcb/…-top.png`; a Korry assembled, from `parts/korry-switch/korry.scad`.
 
@@ -80,5 +80,7 @@ A Korry is a printed button, housing and spacer over an 8 × 8 mm push switch an
 A round pushbutton's cap goes on a 6 × 6 mm tactile switch with a 13 mm actuator (Same Sky TS02-66-130), and slides in the faceplate's hole.
 
 A guard hinges on two blocks screwed to the faceplate from behind. Each takes two M3 × 6 mm countersunk screws, two short M3 heat-set inserts, four 3 × 2 mm magnets, which hold it closed, and a piece of 1.75 mm filament for its pin.
+
+The faceplates and the printed parts are in the public domain (CC0 1.0): print them, change them, share them. The boards are under the CERN Open Hardware Licence version 2, Permissive, and the code under the Apache License 2.0 ([the licenses](https://github.com/gehel/a320-cockpit/blob/main/LICENSE.md)).
 
 A home cockpit project, not affiliated with Airbus.

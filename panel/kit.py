@@ -48,6 +48,8 @@ BOARD_FILES = {
     'docs/{project}-bottom.png': 'a render of its back',
 }
 BOM_FILES = ('a320-cockpit-bom.html', 'a320-cockpit-bom.csv', 'a320-cockpit-digikey.csv')
+# The licenses of what the kit holds (REUSE.toml): the boards', and the faceplates' and printed parts'
+LICENSES = {'boards': 'CERN-OHL-P-2.0', 'panels': 'CC0-1.0'}
 
 
 def _guarded(component: Component) -> bool:
@@ -234,6 +236,7 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' lanes to scale, every faceplate with its markings.',
         '- `controller/`: the controller board, with `pin-map.md`, its cables to the panels, and `cables.csv`,'
         ' their parts.',
+        "- `licenses/`: the licenses' texts (see License, below).",
         '',
         "A board's folder holds:",
         '',
@@ -279,6 +282,13 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         " lane's rails.",
         '7. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
         ' after its `io-map.md`.',
+        '',
+        '## License',
+        '',
+        'The boards, with their `pcb/` files, their maps and the BoM, are under the CERN Open Hardware Licence'
+        f' version 2, Permissive (`licenses/{LICENSES["boards"]}.txt`): keep its notice when you share them or'
+        ' what you make of them. The faceplates and the printed parts, with the legend sheet, the overview and'
+        f' the list of controls, are in the public domain (CC0 1.0, `licenses/{LICENSES["panels"]}.txt`).',
     ]
     return '\n'.join(lines) + '\n'
 
@@ -298,6 +308,8 @@ def build_kit(kit: Path = KIT) -> None:
     copy_built(LEGENDS, kit / 'printed-parts' / LEGEND_SHEET)
     for file in (CONTROLS, OVERVIEW):
         copy_built(file, kit / 'overhead' / file.name)
+    for name in LICENSES.values():
+        copy_built(REPO / 'LICENSES' / f'{name}.txt', kit / 'licenses' / f'{name}.txt')
     (kit / 'README.md').write_text(readme(panels, _commit()))
 
 

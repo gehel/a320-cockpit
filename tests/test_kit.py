@@ -1,5 +1,6 @@
 """The build kit: each board's files in its own folder, and a README that lists the panels and what they take."""
 
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -77,6 +78,22 @@ def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
     assert f'  - `korry-button`: {korrys}, opaque, face up;' in readme
     assert '  - `guard-blocks`: ' in readme
     assert 'face up, in the colour `overhead/controls.md` gives its guard;' in readme
+
+
+def test_the_kits_licenses_are_the_repositorys() -> None:
+    """As REUSE.toml gives them to the boards' projects and to the faceplates' sources, with their texts."""
+    annotations = tomllib.loads((kit.REPO / 'REUSE.toml').read_text())['annotations']
+    by_path = {
+        path: annotation['SPDX-License-Identifier']
+        for annotation in annotations
+        for path in ([annotation['path']] if isinstance(annotation['path'], str) else annotation['path'])
+    }
+    assert by_path['panel/**/pcb/**'] == kit.LICENSES['boards']
+    assert by_path['panel/**/*.scad'] == by_path['parts/**/*.scad'] == kit.LICENSES['panels']
+    for name in kit.LICENSES.values():
+        assert (kit.REPO / 'LICENSES' / f'{name}.txt').is_file()
+    readme = kit.readme(kit.built_panels(OVERHEAD.stacks), 'commit `abc1234`')
+    assert '## License' in readme and all(f'`licenses/{name}.txt`' in readme for name in kit.LICENSES.values())
 
 
 def test_each_guard_takes_a_cover_and_a_pair_of_blocks() -> None:

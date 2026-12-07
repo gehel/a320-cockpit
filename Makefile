@@ -78,7 +78,7 @@ BOARDS ?= $(PCB_PROJECTS:.kicad_pro=.kicad_pcb)
 # The build kit needs only Python's standard library: CI runs it without the project's environment
 KIT_PYTHON ?= python3
 
-.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts route pcbs bom kit release clean distclean
+.PHONY: help install python toolchain-key check lint format typecheck licenses test generate faceplates parts route pcbs bom kit release clean distclean
 
 help:  ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -118,7 +118,7 @@ $(VENV_STAMP): pyproject.toml poetry.lock $(POETRY)
 	$(POETRY) install
 	touch $@
 
-check: lint typecheck test  ## Run every Python check: lint, typecheck, test
+check: lint typecheck licenses test  ## Run every Python check: lint, typecheck, licenses, test
 
 lint: $(VENV_STAMP)  ## Lint and check formatting with ruff
 	$(RUN) ruff check
@@ -130,6 +130,9 @@ format: $(VENV_STAMP)  ## Format the code and apply ruff's safe fixes
 
 typecheck: $(VENV_STAMP)  ## Type check with mypy
 	$(RUN) mypy
+
+licenses: $(VENV_STAMP)  ## Check every file has its license and copyright, as REUSE.toml gives them (reuse lint)
+	$(RUN) reuse lint --lines
 
 test: $(VENV_STAMP)  ## Run the tests with coverage
 	$(RUN) pytest

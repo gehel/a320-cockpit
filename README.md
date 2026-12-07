@@ -102,3 +102,7 @@ To release, push `main` and run `make release`: it tags the version and pushes t
 ## CI
 
 Every pull request and every push to `main` runs the Python checks, renders the faceplates and the printed parts, and checks and builds the PCBs and the BoM with KiBot. Each run keeps its STLs and PCB outputs (gerbers, PDFs, BoM) as artifacts. A version's tag runs the checks and builds the kit on it, then publishes the release (see Versions and releases).
+
+## License
+
+The panels, the faceplates and the printed parts, are in the public domain (CC0 1.0). The boards are under the CERN Open Hardware Licence version 2, Permissive (CERN-OHL-P-2.0), and the code under the Apache License 2.0. [`LICENSE.md`](LICENSE.md) says which files take which, and what comes from others with its own license; [`REUSE.toml`](REUSE.toml) gives each file's, and `make licenses` checks every file has one.

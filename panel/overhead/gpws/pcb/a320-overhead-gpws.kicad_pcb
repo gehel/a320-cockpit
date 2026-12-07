@@ -6,6 +6,7 @@
 	(title_block
 		(title "A320 overhead FLT CTL, EVAC, EMER ELEC PWR and GPWS panel")
 		(rev "1.0.0")
+		(comment 1 "License: CERN-OHL-P-2.0")
 	)
 	(general
 		(thickness 1.6)

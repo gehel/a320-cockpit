@@ -18,7 +18,7 @@ from panel.commons.kicad.schematic import Circuit, Part, symbol_uuid, write_sche
 from panel.commons.kicad.sexpr import Node, QStr, child, children, dumps, head, number, parse
 from panel.commons.kicad.symbols import KICAD_LIB, Libraries
 from panel.commons.kicad.vendor import vendor_footprints, vendor_symbols
-from panel.commons.kicad.version import COMMIT, UNKNOWN_COMMIT, VERSION, VERSION_TEXT
+from panel.commons.kicad.version import COMMIT, LICENSE, UNKNOWN_COMMIT, VERSION, VERSION_TEXT
 
 
 @pytest.fixture(scope='module')
@@ -462,6 +462,17 @@ def test_the_boards_print_the_projects_version() -> None:
     pyproject = Path(__file__).resolve().parent.parent / 'pyproject.toml'
     assert tomllib.loads(pyproject.read_text())['project']['version'] == VERSION
     assert f'v{VERSION} ${{{COMMIT}}}' == VERSION_TEXT
+
+
+def test_the_boards_title_blocks_carry_their_license() -> None:
+    """As REUSE.toml gives it to the boards' projects."""
+    repo = Path(__file__).resolve().parent.parent
+    annotations = tomllib.loads((repo / 'REUSE.toml').read_text())['annotations']
+    boards = next(annotation for annotation in annotations if 'panel/**/pcb/**' in annotation['path'])
+    assert boards['SPDX-License-Identifier'] == LICENSE
+    for suffix in ('kicad_sch', 'kicad_pcb'):
+        path = repo / 'panel/overhead/lights/pcb' / f'a320-overhead-lights.{suffix}'
+        assert f'"License: {LICENSE}"' in path.read_text(), path.name
 
 
 def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Libraries) -> None:
