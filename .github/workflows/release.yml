@@ -1,0 +1,128 @@
+name: Release
+
+# A version's tag, pushed by `make release`, releases it (panel/release.py): the tag is checked, then the Python
+# checks and the kit run on it, as on main (python.yml, kit.yml); the kit's zip is published in a GitHub release;
+# then main records the release (release.json) and moves the version to its next patch.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Check the tag
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # main, which the tag must be on
+
+      # The runner's Python is enough: panel.release needs only the standard library
+      - name: The version's tag, on main
+        run: |
+          expected=$(python3 -m panel.release tag)
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::$GITHUB_REF_NAME is not the version's tag, $expected"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_REF_NAME^{commit}" origin/main; then
+            echo "::error::$GITHUB_REF_NAME is not on main"
+            exit 1
+          fi
+
+  # Lint, types and tests, which check the version went as far as the changes since the last release
+  check:
+    name: Python
+    needs: tag
+    uses: ./.github/workflows/python.yml
+
+  # Faceplates, printed parts, boards (ERC and DRC) and BoM, gathered into the kit: the a320-cockpit-kit artifact
+  kit:
+    name: Kit
+    needs: tag
+    uses: ./.github/workflows/kit.yml
+
+  publish:
+    name: Publish the release
+    needs: [check, kit]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # the release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the tags: the notes list the commits since the last release
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: a320-cockpit-kit
+          path: build/a320-cockpit-kit-${{ github.ref_name }}
+
+      - name: Zip the kit
+        working-directory: build
+        run: zip -qr "a320-cockpit-kit-$GITHUB_REF_NAME.zip" "a320-cockpit-kit-$GITHUB_REF_NAME"
+
+      # What kind of release, what changed since the last one (release.json, on the tag) and the commits
+      - name: Write the notes
+        run: python3 -m panel.release notes "$GITHUB_REF_NAME" > build/notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" "build/a320-cockpit-kit-$GITHUB_REF_NAME.zip"
+          --verify-tag --title "$GITHUB_REF_NAME" --notes-file build/notes.md
+
+  # On main: the release's fingerprint, taken from the tag, becomes release.json, and the version moves to the next
+  # patch, unless main moved it already. Its push starts no workflow (GitHub's token), so it is checked here.
+  record:
+    name: Record the release on main
+    needs: publish
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # the commit on main
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # main
+
+      - name: Toolchain versions
+        id: toolchain
+        run: echo "key=$(make -s toolchain-key)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        with:
+          path: .tools
+          key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.toolchain.outputs.key }}
+
+      - name: Install the toolchain and dependencies
+        run: make python
+
+      - name: Fingerprint the release
+        run: .venv/bin/python -m panel.release record build/release.json
+
+      - name: Record it on main, and move the version on
+        run: |
+          git checkout -B main origin/main
+          echo "NEXT_VERSION=$(.venv/bin/python -m panel.release released build/release.json)" >> "$GITHUB_ENV"
+
+      # The boards print the version
+      - name: Generate
+        run: make generate
+
+      - name: Check
+        run: make check
+
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit --quiet -m "Record the release of $GITHUB_REF_NAME, and go on with $NEXT_VERSION"
+          git push origin main

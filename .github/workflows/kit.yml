@@ -4,12 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:  # by the Release workflow, which publishes the kit built from its tag
 
 permissions:
   contents: read
 
+# Named, not the caller's workflow: called by the Release workflow, it doesn't wait for the Python checks
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: kit-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:

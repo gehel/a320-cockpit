@@ -21,6 +21,7 @@ make route        # Freerouting: route the boards (BOARDS=… for some), then ma
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
 make bom          # KiBot: every board's parts together, into build/pcb/bom/ (HTML, CSV)
 make kit          # all of the above, then what it takes to build the panels into build/kit/ (panel/kit.py)
+make release      # tag the version on main as pushed, and push the tag: CI's Release workflow publishes it
 .venv/bin/python -m panel.release bump minor                              # the version: the last release's next minor
 .venv/bin/pytest --no-cov tests/test_commons.py::test_label_has_no_hole   # one test
 .venv/bin/python -m panel.overhead.lights                                 # one generator, from the repo root
@@ -38,7 +39,7 @@ make kit          # all of the above, then what it takes to build the panels int
 - `Lights v2.stl`, in the repo root, is a lights panel the user bought: a reference for the markings' sizes, gitignored (`*.stl`), never commit or publish it.
 - Keep new panels in the style of the lights faceplate: it was first written by hand, and the user is happy with it.
 - The Korry footprint is tested on hardware, with 8 × 8 mm self-locking switches (the LEDs stand on the switch's body): don't move its pads.
-- The project has one version, `pyproject.toml`'s, semantic (MAJOR.MINOR.PATCH): `VERSION` (`panel/commons/kicad/version.py`) reads it, every board's back prints it beside its barcode, with the commit it is built from, and the title blocks carry it as their revision. A test fails when the changes since the last release take a higher level than the version says (see Versions): bump it with `python -m panel.release bump <level>`, then `make generate`, in the commit that makes the change. `release.json` is the last release's record: never edit it.
+- The project has one version, `pyproject.toml`'s, semantic (MAJOR.MINOR.PATCH): `VERSION` (`panel/commons/kicad/version.py`) reads it, every board's back prints it beside its barcode, with the commit it is built from, and the title blocks carry it as their revision. A test fails when the changes since the last release take a higher level than the version says (see Releases): bump it with `python -m panel.release bump <level>`, then `make generate`, in the commit that makes the change. Never edit `release.json`: the Release workflow writes it.
 
 ## Layout
 
@@ -52,7 +53,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 
 `panel/kit.py` gathers the build kit from `build/` into `build/kit/`: a folder for each board (`overhead/<panel>/`, `controller/`) with its faceplate's pieces (STL and 3MF) and, when it takes several, the whole faceplate (`faceplate/whole/`, for a larger bed; the README gives each faceplate's size), its fabrication zip, assembly guide, BoM, schematic and renders (`BOARD_FILES`) and its MobiFlight map, then `bom/`, `printed-parts/` (with the legend sheet) and a README it writes, the build steps (the hardware list comes from README.md's). It needs only Python's standard library (`KIT_PYTHON`, `python3`): CI runs it without the project's environment. Its README gives the version and the commit, as the boards print them.
 
-`panel/compatibility.py` says what each level of the version covers, and fingerprints it; `panel/release.py` handles the version and the last release's record, `release.json` (see Versions).
+`panel/compatibility.py` says what each level of the version covers, and fingerprints it; `panel/release.py` handles the version, the release's record (`release.json`) and its notes (see Releases).
 
 `panel/commons/`:
 
@@ -116,7 +117,8 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - `python.yml`: lint, typecheck and test on Python 3.11 and 3.14, `.tools` cached by `make toolchain-key`;
   - `faceplates.yml`: `make faceplates` and `make parts`, the STLs and 3MFs as artifacts;
   - `pcbs.yml`: `make pcbs` and `make bom`, `build/pcb/` as an artifact even on failure. On pull requests it runs only when PCB files change.
-  - `kit.yml`, on pushes to `main` only: `make kit`, the kit as the `a320-cockpit-kit` artifact.
+  - `kit.yml`, on pushes to `main` only: `make kit`, the kit as the `a320-cockpit-kit` artifact;
+  - `release.yml`, on a version's tag: see Releases. It calls `python.yml` and `kit.yml` (`workflow_call`), whose concurrency groups are named after them, not after the caller.
 
   Lint the workflows with `docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:latest`.
 
@@ -292,7 +294,7 @@ A Mega 2560 Pro running MobiFlight, with a port for each panel in `PANELS`: the 
   - Each cable's length is estimated from both connectors' places in the lane: along the boards, square to their edges, out by the controller's nearest edge for one that starts under it, plus the step to the controller and `CABLE_SLACK`. Ribbons are cut to 10 mm, power cables take the next JST lead, or past the longest, 22 AWG wire cut to 10 mm with crimped contacts.
   - `pin-map.md` lists them. `cables.csv` lists their parts (IDC sockets, ribbon by the foot, XH housings and leads), one row per item, as KiBot aggregates a CSV file: `kibot-bom.yaml` adds it to the BoM.
 
-## Versions (`panel/compatibility.py`, `panel/release.py`)
+## Releases (`panel/release.py`, `panel/compatibility.py`)
 
 The version (`pyproject.toml`'s) tells a builder what they can mix, from one release to another. `panel/compatibility.py`'s docstring lists what each level covers:
 
@@ -302,7 +304,13 @@ The version (`pyproject.toml`'s) tells a builder what they can mix, from one rel
 
 `fingerprint()` digests what the major and the minor levels cover, as structured data from the descriptions (positions, footprints, fields, pinouts, MobiFlight numbers), not as the generated files' text, so a refactor stays a patch. A control is known by its place, so renaming it is minor; the version's text and the barcode's square, which move with the version's length, are left out. `release.json` holds the last release's version and fingerprint; `changes()` compares them with the tree's, a key new at the major level (a panel) being minor. `test_the_version_has_moved_as_far_as_the_changes_since_the_last_release` requires the version to be one of the last release's next versions at that level or above (no skipping); before the first release, `release.json` is absent and anything goes. The other tests in `tests/test_compatibility.py` change a small panel one way at a time to show each change's level: keep them in step with the docstring.
 
-To release a version, record it (`python -m panel.release record release.json`), tag its commit `v<version>`, then move the version to its next patch (`python -m panel.release bump patch`, `make generate`).
+The process:
+
+1. Commit and push to `main`, then `make release`: it checks `main` is clean and as pushed and the tag is new, then tags `v<version>` (annotated) and pushes the tag.
+2. The tag starts `release.yml`: it checks the tag is the version's and on `main`, runs `python.yml` (both Pythons: lint, types, tests, the version's level among them) and `kit.yml` on it, zips the kit (`a320-cockpit-kit-v1.0.0.zip`, a folder of that name) and publishes a GitHub release with it. The notes (`python -m panel.release notes`) give the release's level, what changed since the last release, and the commits.
+3. It then fingerprints the tag (`record`), checks out `main` (which may have moved on), writes the fingerprint as `release.json`, moves the version to the release's next patch unless `main` already moved it (`released`), runs `make generate` and `make check`, and pushes the commit as `github-actions[bot]`. Its push starts no workflow (GitHub's token).
+
+If a job fails before the release is published, `main` keeps its version: delete the tag (`git push --delete origin v…`, `git tag -d v…`), fix, and `make release` again. If the last job fails (`main` moved during it), re-run it.
 
 ## PCB status
 

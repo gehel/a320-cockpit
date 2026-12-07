@@ -68,6 +68,7 @@ make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 make bom         # every board's parts together, to build/pcb/bom/
 make kit         # all of the above, then what it takes to build the panels, to build/kit/
 make route       # route the boards with Freerouting, then regenerate them
+make release     # tag the version and push the tag: CI publishes the release
 ```
 
 `make kit` gathers, into `build/kit/`, only what it takes to build the panels: a folder for each board, with its faceplate's pieces (STL, and 3MF with their colours) and, for a larger bed, the whole faceplate, its fabrication zip for a PCB maker, its assembly guide, BoM and schematic and its MobiFlight map; the printed parts every panel shares; every board's parts together; and a README with the build steps. CI builds it on every push to `main`: download the `a320-cockpit-kit` artifact from the Kit workflow's run.
@@ -84,7 +85,7 @@ Edit its `__init__.py`, run `make generate` (or `.venv/bin/python -m panel.overh
 
 Regenerating keeps a board's routing, even if its parts moved: after changing a panel's layout, route its board again with `make route BOARDS=panel/overhead/lights/pcb/a320-overhead-lights.kicad_pcb`. To edit the routing by hand, open the `pcb/` project in KiCad 10, save, and run `make generate` before committing: it keeps the tracks, and writes the file as the tests expect it.
 
-## Versions
+## Versions and releases
 
 The version, in `pyproject.toml`, is semantic: it says what you can mix, what you built or ordered from one release with what you make from another. Every board prints it on its back, with the commit it is built from.
 
@@ -94,6 +95,8 @@ The version, in `pyproject.toml`, is semantic: it says what you can mix, what yo
 
 `panel/compatibility.py` lists what each level covers. A test compares what each level covers with the last release's (`release.json`) and fails until the version has gone as far as the changes: `python -m panel.release bump minor` (or `major`, `patch`) sets it, then `make generate` prints it on the boards.
 
+To release, push `main` and run `make release`: it tags the version and pushes the tag. CI's Release workflow then runs the checks and builds the kit from the tag, publishes it as a GitHub release (`a320-cockpit-kit-v1.0.0.zip`, with notes on what changed), records the release in `release.json` on `main` and moves the version to the next patch. If it fails before publishing, delete the tag (`git push --delete origin v1.0.0` and `git tag -d v1.0.0`), fix, and run `make release` again.
+
 ## CI
 
-Every pull request and every push to `main` runs the Python checks, renders the faceplates and the printed parts, and checks and builds the PCBs and the BoM with KiBot. Each run keeps its STLs and PCB outputs (gerbers, PDFs, BoM) as artifacts.
+Every pull request and every push to `main` runs the Python checks, renders the faceplates and the printed parts, and checks and builds the PCBs and the BoM with KiBot. Each run keeps its STLs and PCB outputs (gerbers, PDFs, BoM) as artifacts. A version's tag runs the checks and builds the kit on it, then publishes the release (see Versions and releases).

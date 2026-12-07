@@ -78,7 +78,7 @@ BOARDS ?= $(PCB_PROJECTS:.kicad_pro=.kicad_pcb)
 # The build kit needs only Python's standard library: CI runs it without the project's environment
 KIT_PYTHON ?= python3
 
-.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts route pcbs bom kit clean distclean
+.PHONY: help install python toolchain-key check lint format typecheck test generate faceplates parts route pcbs bom kit release clean distclean
 
 help:  ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -182,6 +182,18 @@ bom:  ## Bill of materials of every board together (HTML and CSV), with KiBot, i
 
 kit: faceplates parts pcbs bom  ## Gather what it takes to build the panels into build/kit/: STL and 3MF, gerbers, BoM, guides
 	$(KIT_PYTHON) -m panel.kit
+
+# A release is the version's tag on main as pushed: pushing the tag starts CI's Release workflow, which checks and
+# builds it, publishes the kit, then records the release on main and moves the version on (panel/release.py)
+release: $(VENV_STAMP)  ## Tag pyproject.toml's version and push the tag: CI checks, builds and publishes the release
+	@tag=$$($(RUN) python -m panel.release tag) || exit 1; \
+	test "$$(git rev-parse --abbrev-ref HEAD)" = main || { echo 'Release from main' >&2; exit 1; }; \
+	test -z "$$(git status --porcelain)" || { echo 'Commit or stash your changes first' >&2; exit 1; }; \
+	git fetch --quiet origin main --tags || exit 1; \
+	test "$$(git rev-parse HEAD)" = "$$(git rev-parse origin/main)" || { echo 'Push or pull main first' >&2; exit 1; }; \
+	if git rev-parse --quiet --verify "refs/tags/$$tag" >/dev/null; then echo "$$tag is tagged already" >&2; exit 1; fi; \
+	git tag -a "$$tag" -m "Release $$tag" && git push origin "$$tag" && \
+	echo "Pushed $$tag: the Release workflow checks, builds and publishes it (GitHub, Actions, Release)"
 
 clean:  ## Remove build outputs and caches
 	rm -rf build .coverage .pytest_cache .mypy_cache .ruff_cache
