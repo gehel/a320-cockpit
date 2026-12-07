@@ -37,7 +37,7 @@ make kit          # all of the above, then what it takes to build the panels int
 - `Lights v2.stl`, in the repo root, is a lights panel the user bought: a reference for the markings' sizes, gitignored (`*.stl`), never commit or publish it.
 - Keep new panels in the style of the lights faceplate: it was first written by hand, and the user is happy with it.
 - The Korry footprint is tested on hardware, with 8 × 8 mm self-locking switches (the LEDs stand on the switch's body): don't move its pads.
-- The boards' version is `VERSION` (`panel/commons/kicad/version.py`), which every board's back prints beside its barcode, with the commit it is built from: bump it when ordering boards, or after a significant change to them.
+- The project has one version, `pyproject.toml`'s, a whole number: `VERSION` (`panel/commons/kicad/version.py`) reads it, every board's back prints it beside its barcode, with the commit it is built from, and the title blocks carry it as their revision. Bump it when ordering boards, or after a significant change to them, then `make generate`.
 
 ## Layout
 

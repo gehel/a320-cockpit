@@ -1,11 +1,16 @@
-"""The boards' version, and the commit they are built from: each board's back prints them beside its barcode.
+"""The project's version, and the commit the boards are built from: each board's back prints them beside its barcode.
 
-VERSION is the boards' own: bump it when ordering boards, or after a significant change to them. The commit is a
-KiCad text variable, COMMIT: `make pcbs` has KiBot set it to the commit the boards are built from (`git describe`,
-`-dirty` with uncommitted changes, kibot.yaml), and in KiCad the project's own value, UNKNOWN_COMMIT, stands in for it.
+VERSION is pyproject.toml's, the project's one version: the boards print it, their title blocks carry it as their
+revision, and a release tags it (`v1`). It is a whole number, which a release bumps by one. The commit is a KiCad text
+variable, COMMIT: `make pcbs` has KiBot set it to the commit the boards are built from (`git describe`, `-dirty` with
+uncommitted changes, kibot.yaml), and in KiCad the project's own value, UNKNOWN_COMMIT, stands in for it.
 """
 
-VERSION = 1
+import tomllib
+from pathlib import Path
+
+PYPROJECT = Path(__file__).resolve().parents[3] / 'pyproject.toml'
+VERSION: str = tomllib.loads(PYPROJECT.read_text())['project']['version']
 COMMIT = 'COMMIT'
 UNKNOWN_COMMIT = 'unknown'
 COMMIT_WIDTH = len('01234567-dirty')  # git describe's short hash, in a tree with changes

@@ -339,7 +339,7 @@ class _Writer:
         template = parse(EMPTY_BOARD.read_text())
         doc: list[Node] = [item for item in template if head(item) not in ('net', 'embedded_fonts', 'paper')]
         doc.insert(4, ['paper', QStr(self.board.paper)])
-        doc.insert(5, ['title_block', ['title', QStr(self.circuit.title)], ['rev', QStr(str(VERSION))]])
+        doc.insert(5, ['title_block', ['title', QStr(self.circuit.title)], ['rev', QStr(VERSION)]])
         setup: Node | None = None
         routing: list[Node] = []
         if self.routing and self.routing.exists():

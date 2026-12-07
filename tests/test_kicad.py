@@ -2,6 +2,7 @@ import json
 import math
 import os
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -96,7 +97,7 @@ def test_written_schematic_has_the_circuit_connectivity(tmp_path: Path, librarie
     assert nets == {net: set(pins) for net, pins in circuit.nets().items()}
     assert flagged == {('U1', '7'), *{('J1', str(pin)) for pin in range(6, 11)}}
     title_block = child(parse(path.read_text()), 'title_block')
-    assert title_block and child(title_block, 'rev') == ['rev', str(VERSION)]
+    assert title_block and child(title_block, 'rev') == ['rev', VERSION]
 
 
 def test_writing_is_deterministic(tmp_path: Path, libraries: Libraries) -> None:
@@ -434,7 +435,7 @@ def test_the_barcodes_square_is_solid_on_the_back_silkscreen(tmp_path: Path, lib
     write_board(circuit, Board({'QR1': Placement(50, 30, back=True)}, (0, 0, 120, 60)), path, libraries=libraries)
     tree = parse(path.read_text())
     title_block = child(tree, 'title_block')
-    assert title_block and child(title_block, 'rev') == ['rev', str(VERSION)]
+    assert title_block and child(title_block, 'rev') == ['rev', VERSION]
     _, footprints = _board_nets(path)
     footprint = footprints['QR1']
     assert child(footprint, 'layer') == ['layer', 'B.Cu']
@@ -454,6 +455,13 @@ def test_kibot_prints_the_commit_the_makefile_passes() -> None:
     assert f'definitions:\n  {COMMIT}: {UNKNOWN_COMMIT}\n' in config
     assert 'restore_project: true' in config
     assert f'-E {COMMIT}=$({COMMIT})' in (root / 'Makefile').read_text()
+
+
+def test_the_boards_print_the_projects_version() -> None:
+    """The boards' version is pyproject.toml's, the project's one version: a whole number, which a release bumps."""
+    pyproject = Path(__file__).resolve().parent.parent / 'pyproject.toml'
+    assert tomllib.loads(pyproject.read_text())['project']['version'] == VERSION
+    assert re.fullmatch(r'[1-9][0-9]*', VERSION)
 
 
 def test_rewriting_a_board_keeps_its_routing(tmp_path: Path, libraries: Libraries) -> None:
