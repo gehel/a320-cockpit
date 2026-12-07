@@ -29,7 +29,9 @@ MINOR: what was built from the last release still works with this version, which
   - the cables' lengths, and the controller's board;
   - the printed parts (parts/), which still fit, and the KiCad libraries' footprints, symbols and 3D models;
   - what else the kit holds to build from: the MobiFlight and pin maps, the overview, the list of controls, the
-    legend sheet, the hardware list, KiBot's outputs.
+    legend sheet, the hardware list, KiBot's outputs;
+  - the Printables page (doc/printables.md), which publishes the printed files, but its version, which every
+    release moves.
 PATCH: nothing a builder gets changes: the code, the tests, the tooling, CI, the documentation for developers.
 
 `fingerprint()` digests what each level covers. release.json holds the last release's, recorded when it was released
@@ -60,6 +62,7 @@ from panel.commons.kicad.version import PYPROJECT, VERSION_TEXT
 from panel.commons.panel import Panel, all_panels
 from panel.kit import hardware
 from panel.overhead.lanes import CONTROLS, LEGENDS, OVERVIEW
+from panel.printables import BLOCK, PAGE
 
 Level = Literal['patch', 'minor', 'major']
 LEVELS: tuple[Level, ...] = ('patch', 'minor', 'major')
@@ -257,6 +260,14 @@ def files_fingerprint() -> Fingerprint:
     }
 
 
+def page_fingerprint(text: str) -> Fingerprint:
+    """The Printables page's, its `text`, but its version's block, which every release moves."""
+    unversioned = BLOCK.sub(
+        lambda found: found.group(0) if found.group(2) != 'version' else found.expand(r'\1\3'), text
+    )
+    return {'major': {}, 'minor': {'Printables page': digest(unversioned)}}
+
+
 def merged(*fingerprints: Fingerprint) -> Fingerprint:
     return {level: {k: v for f in fingerprints for k, v in f.get(level, {}).items()} for level in ('major', 'minor')}
 
@@ -269,6 +280,7 @@ def fingerprint() -> Fingerprint:
         controller_fingerprint(),
         faceplates_fingerprint(PANELS_SCAD.read_text()),
         files_fingerprint(),
+        page_fingerprint(PAGE.read_text()),
     )
 
 

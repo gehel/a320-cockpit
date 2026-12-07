@@ -11,7 +11,7 @@ from panel import release
 from panel.commons import PANELS_SCAD, Component, KorrySwitch, Label
 from panel.commons.electronics import Backlight, Cable
 from panel.commons.kicad.board import Board
-from panel.commons.kicad.version import PYPROJECT
+from panel.commons.kicad.version import PYPROJECT, VERSION
 from panel.commons.layout import Spot
 from panel.commons.panel import Panel
 from panel.compatibility import (
@@ -21,10 +21,12 @@ from panel.compatibility import (
     digest,
     faceplates_fingerprint,
     fingerprint,
+    page_fingerprint,
     panel_fingerprint,
     required,
 )
 from panel.overhead.side import GRID, WIDTH
+from panel.printables import PAGE
 
 ROW = 30
 
@@ -193,11 +195,28 @@ def test_moving_the_backlight_is_minor() -> None:
     assert layout.leds and found['major'] == [] and found['minor']
 
 
+def test_the_printables_pages_text_is_minor() -> None:
+    text = PAGE.read_text()
+    old = 'A home cockpit project, not affiliated with Airbus.'
+    assert text.count(old) == 1
+    assert required(
+        changes(page_fingerprint(text), page_fingerprint(text.replace(old, 'A home cockpit project.')))
+    ) == ('minor')
+
+
 # Patch: nothing a builder gets changes
 
 
 def test_the_same_panel_is_a_patch(base: Fingerprint) -> None:
     assert required(changes(base, panel_fingerprint(_panel(*_korrys())))) == 'patch'
+
+
+def test_the_printables_pages_version_is_left_out() -> None:
+    """Every release moves it."""
+    text = PAGE.read_text()
+    moved = text.replace(f'**Version {VERSION}**', '**Version 9.9.9**')
+    assert moved != text
+    assert required(changes(page_fingerprint(text), page_fingerprint(moved))) == 'patch'
 
 
 def test_the_board_leaves_out_what_moves_with_the_versions_length(monkeypatch: pytest.MonkeyPatch) -> None:

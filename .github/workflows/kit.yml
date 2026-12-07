@@ -24,7 +24,8 @@ jobs:
           submodules: true  # BOSL2
 
       # Renders the faceplates and printed parts (STL and 3MF), builds every board and the BoM with KiBot, then
-      # gathers what it takes to build the panels into build/kit/. Gathering needs only the runner's Python.
+      # gathers what it takes to build the panels into build/kit/, and the Printables page's files into
+      # build/printables/. Gathering needs only the runner's Python.
       - name: Build the kit
         run: make kit
 
@@ -32,5 +33,12 @@ jobs:
         with:
           name: a320-cockpit-kit
           path: build/kit/
+          if-no-files-found: error
+          retention-days: 90
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: a320-cockpit-printables
+          path: build/printables/
           if-no-files-found: error
           retention-days: 90

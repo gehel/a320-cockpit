@@ -64,9 +64,19 @@ jobs:
           name: a320-cockpit-kit
           path: build/a320-cockpit-kit-${{ github.ref_name }}
 
-      - name: Zip the kit
+      # The faceplates and printed parts, the legend sheet, the list of controls and the page: Printables has no API
+      # to upload to, they go on its page by hand (doc/printables.md)
+      - uses: actions/download-artifact@v8
+        with:
+          name: a320-cockpit-printables
+          path: build/a320-cockpit-printables-${{ github.ref_name }}
+
+      - name: Zip the kit and the Printables files
         working-directory: build
-        run: zip -qr "a320-cockpit-kit-$GITHUB_REF_NAME.zip" "a320-cockpit-kit-$GITHUB_REF_NAME"
+        run: |
+          for zipped in kit printables; do
+            zip -qr "a320-cockpit-$zipped-$GITHUB_REF_NAME.zip" "a320-cockpit-$zipped-$GITHUB_REF_NAME"
+          done
 
       # What kind of release, what changed since the last one (release.json, on the tag) and the commits
       - name: Write the notes
@@ -77,7 +87,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           gh release create "$GITHUB_REF_NAME" "build/a320-cockpit-kit-$GITHUB_REF_NAME.zip"
-          --verify-tag --title "$GITHUB_REF_NAME" --notes-file build/notes.md
+          "build/a320-cockpit-printables-$GITHUB_REF_NAME.zip" --verify-tag --title "$GITHUB_REF_NAME" --notes-file build/notes.md
 
   # On main: the release's fingerprint, taken from the tag, becomes release.json, and the version moves to the next
   # patch, unless main moved it already. Its push starts no workflow (GitHub's token), so it is checked here.

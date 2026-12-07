@@ -66,12 +66,14 @@ make faceplates  # render the faceplates to build/faceplates/, in pieces and who
 make parts       # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/ (STL and 3MF)
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 make bom         # every board's parts together, to build/pcb/bom/
-make kit         # all of the above, then what it takes to build the panels, to build/kit/
+make kit         # all of the above, then what it takes to build the panels, to build/kit/, and Printables' files
 make route       # route the boards with Freerouting, then regenerate them
 make release     # tag the version and push the tag: CI publishes the release
 ```
 
 `make kit` gathers, into `build/kit/`, only what it takes to build the panels: a folder for each board, with its faceplate's pieces (STL, and 3MF with their colours) and, for a larger bed, the whole faceplate, its fabrication zip for a PCB maker, its assembly guide, BoM and schematic and its MobiFlight map; the printed parts every panel shares; every board's parts together; and a README with the build steps. CI builds it on every push to `main`: download the `a320-cockpit-kit` artifact from the Kit workflow's run.
+
+It also gathers, into `build/printables/`, what the model's page on Printables publishes: the faceplates and the printed parts, as STL and 3MF, the legend sheet, the list of controls, and the page, [`doc/printables.md`](doc/printables.md): its settings and its description, which `make generate` keeps up to date.
 
 `make route` needs KiCad 10, with the Freerouting plugin from its Plugin and Content Manager, and Java.
 
@@ -95,7 +97,7 @@ The version, in `pyproject.toml`, is semantic: it says what you can mix, what yo
 
 `panel/compatibility.py` lists what each level covers. A test compares what each level covers with the last release's (`release.json`) and fails until the version has gone as far as the changes: `python -m panel.release bump minor` (or `major`, `patch`) sets it, then `make generate` prints it on the boards.
 
-To release, push `main` and run `make release`: it tags the version and pushes the tag. CI's Release workflow then runs the checks and builds the kit from the tag, publishes it as a GitHub release (`a320-cockpit-kit-v1.0.0.zip`, with notes on what changed), records the release in `release.json` on `main` and moves the version to the next patch. If it fails before publishing, delete the tag (`git push --delete origin v1.0.0` and `git tag -d v1.0.0`), fix, and run `make release` again.
+To release, push `main` and run `make release`: it tags the version and pushes the tag. CI's Release workflow then runs the checks and builds the kit from the tag, publishes it as a GitHub release (`a320-cockpit-kit-v1.0.0.zip`, with notes on what changed, and `a320-cockpit-printables-v1.0.0.zip`), records the release in `release.json` on `main` and moves the version to the next patch. If it fails before publishing, delete the tag (`git push --delete origin v1.0.0` and `git tag -d v1.0.0`), fix, and run `make release` again. Printables has no API to upload to: put the release's Printables files on its page by hand, as `doc/printables.md` says.
 
 ## CI
 

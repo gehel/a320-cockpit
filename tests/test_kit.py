@@ -76,6 +76,7 @@ def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
     korrys = kit.counts(panel for _, panel in panels)['korry-button']
     assert f'  - `korry-button`: {korrys}, opaque, face up;' in readme
     assert '  - `guard-blocks`: ' in readme
+    assert 'face up, in the colour `overhead/controls.md` gives its guard;' in readme
 
 
 def test_each_guard_takes_a_cover_and_a_pair_of_blocks() -> None:

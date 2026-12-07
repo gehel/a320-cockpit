@@ -180,8 +180,9 @@ pcbs:  ## Check (ERC, DRC) and build every PCB with KiBot into build/pcb/
 bom:  ## Bill of materials of every board together (HTML and CSV), with KiBot, into build/pcb/bom/
 	$(KIBOT) -c kibot-bom.yaml -e $(CONTROLLER_PCB).kicad_sch -b $(CONTROLLER_PCB).kicad_pcb -d build/pcb/bom
 
-kit: faceplates parts pcbs bom  ## Gather what it takes to build the panels into build/kit/: STL and 3MF, gerbers, BoM, guides
+kit: faceplates parts pcbs bom  ## Gather the build kit into build/kit/, and the Printables page's files into build/printables/
 	$(KIT_PYTHON) -m panel.kit
+	$(KIT_PYTHON) -m panel.printables
 
 # A release is the version's tag on main as pushed: pushing the tag starts CI's Release workflow, which checks and
 # builds it, publishes the kit, then records the release on main and moves the version on (panel/release.py)

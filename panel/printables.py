@@ -1,0 +1,90 @@
+"""The model's page on Printables, and its files: `python -m panel.printables` gathers them into build/printables/.
+
+Printables has no API to upload to, so each release's files go up by hand. `make kit` gathers them, and the Release
+workflow publishes them as a zip: every faceplate, in pieces and whole, and every printed part, as STL in stl/ and as
+3MF in 3mf/, under the same names; the Korrys' legend sheet, the list of controls, and the page, doc/printables.md.
+
+The page is written by hand, but for its blocks between `<!-- generated: <name> -->` and `<!-- end -->`: the version
+and its links, the faceplates and the printed parts. `make generate` writes them (`page`), from the panels'
+descriptions. It needs only Python's standard library, as the kit.
+"""
+
+import re
+import shutil
+from itertools import groupby
+from pathlib import Path
+
+from panel import kit
+from panel.commons.kicad.version import VERSION
+from panel.commons.overview import Stack
+from panel.commons.panel import Panel
+from panel.overhead.lanes import CONTROLS, LEGENDS, OVERHEAD
+
+PAGE = kit.REPO / 'doc' / 'printables.md'
+PRINTABLES = kit.BUILD / 'printables'
+REPOSITORY = 'https://github.com/gehel/a320-cockpit'
+BLOCK = re.compile(r'(<!-- generated: (\S+) -->\n).*?(<!-- end -->)', re.DOTALL)
+
+
+def at_version(path: Path) -> str:
+    """A file of the repository, as it is at this version's tag."""
+    return f'{REPOSITORY}/blob/v{VERSION}/{path.relative_to(kit.REPO).as_posix()}'
+
+
+def faceplate_files(panel: Panel) -> str:
+    """The names of a faceplate's files: its pieces, and when it takes several, the whole one."""
+    names = [f'`{piece.stem}`' for piece in panel.pieces]
+    if len(names) == 1:
+        return names[0]
+    return f'{", ".join(names[:-1])} and {names[-1]}, or whole, `{panel.faceplate.stem}`'
+
+
+def blocks(panels: list[tuple[Stack, Panel]]) -> dict[str, str]:
+    """The page's generated blocks, by name."""
+    major = VERSION.split('.')[0]
+    controls = f'[the list of controls]({at_version(CONTROLS)})'
+    version = [
+        f'**Version {VERSION}**, as the boards print it on their back: these files fit the boards of any {major}.x'
+        ' version.',
+        '',
+        f"- [The build kit]({REPOSITORY}/releases/tag/v{VERSION}): the boards' fabrication files, their parts, the"
+        ' assembly guides and the MobiFlight maps;',
+        f'- [the legend sheet]({at_version(LEGENDS)}) and {controls}, also among the files here;',
+        f'- [the sources]({REPOSITORY}/tree/v{VERSION}): OpenSCAD, KiCad and Python.',
+    ]
+    faceplates = [f'Print them {kit.faceplate_finish()}', '']
+    for title, lane in groupby(panels, key=lambda pair: pair[0].title):
+        faceplates.append(f'- {title}, top to bottom:')
+        faceplates += [f'  - {panel.title}, {kit.faceplate_size(panel)}: {faceplate_files(panel)}' for _, panel in lane]
+    parts = kit.printed_parts((panel for _, panel in panels), controls)
+    return {'version': '\n'.join(version), 'faceplates': '\n'.join(faceplates), 'parts': '\n'.join(parts)}
+
+
+def page(text: str, panels: list[tuple[Stack, Panel]]) -> str:
+    """The page `text`, its generated blocks up to date."""
+    generated = blocks(panels)
+    names = [found.group(2) for found in BLOCK.finditer(text)]
+    if sorted(names) != sorted(generated):
+        raise ValueError(f'{PAGE.name} has the generated blocks {names}, not {list(generated)}')
+    return BLOCK.sub(lambda found: f'{found.group(1)}\n{generated[found.group(2)]}\n\n{found.group(3)}', text)
+
+
+def build_printables(panels: list[tuple[Stack, Panel]], printables: Path = PRINTABLES) -> None:
+    """Gather the page's files into `printables`, from scratch, from what `make kit` built."""
+    shutil.rmtree(printables, ignore_errors=True)
+    models = []
+    for _, panel in panels:
+        board = kit.panel_board(panel)
+        models += [*board.pieces, *([board.whole] if board.whole else [])]
+    models += [kit.BUILD / 'parts' / name for name in kit.PRINTED_PARTS]
+    for model in models:
+        for extension in kit.FORMATS:
+            kit.copy_built(model.with_suffix(f'.{extension}'), printables / extension / f'{model.name}.{extension}')
+    kit.copy_built(LEGENDS, printables / kit.LEGEND_SHEET)
+    for file in (CONTROLS, PAGE):
+        kit.copy_built(file, printables / file.name)
+
+
+if __name__ == '__main__':
+    build_printables(kit.built_panels(OVERHEAD.stacks))
+    print(f'{PRINTABLES.relative_to(kit.REPO)}/: {sum(1 for path in PRINTABLES.rglob("*") if path.is_file())} files')

@@ -1,0 +1,84 @@
+# The Printables page
+
+The model's page on [Printables](https://www.printables.com/): its settings, then its description. Printables has no API to upload to, so each release's files go up by hand: the release on GitHub has them in `a320-cockpit-printables-v<version>.zip`, with this page as it is at that version.
+
+To publish a release on the page, replace its files with the zip's: `stl/`, `3mf/`, `korry-legends.svg` and `controls.md`. Then copy the description below into the page's, at least its version. `make generate` writes the blocks between `<!-- generated: … -->` and `<!-- end -->` from the panels' descriptions (`panel/printables.py`): edit the rest.
+
+## Settings
+
+- **Name:** A320 cockpit overhead panels
+- **Summary:** Faceplates, Korry pushbuttons and guards for a home A320 cockpit's overhead panel, on boards for MobiFlight.
+- **Tags:** a320, airbus, cockpit, home cockpit, flight simulator, msfs, mobiflight, overhead panel, korry, openscad
+- **Category:** the closest Printables has to flight simulator hardware: its list is fixed.
+- **License:** the page needs one: CC0, as `TODO.md` plans for the panels, once the repository has its licenses.
+- **AI tag:** Printables requires it when AI made the geometry, and leaves it optional for models a script makes, as OpenSCAD does here, though it encourages it ([its rules](https://help.prusa3d.com/article/printables-ai-tag-rules-guidelines_1306155)). It asks the description to say what made the models: its paragraph "Everything comes from…" does.
+- **Images:** at least one. Until the panels are built, renders: a faceplate, from OpenSCAD; a board, the kit's `pcb/…-top.png`; a Korry assembled, from `parts/korry-switch/korry.scad`.
+
+## Description
+
+<!-- generated: version -->
+
+**Version 1.0.0**, as the boards print it on their back: these files fit the boards of any 1.x version.
+
+- [The build kit](https://github.com/gehel/a320-cockpit/releases/tag/v1.0.0): the boards' fabrication files, their parts, the assembly guides and the MobiFlight maps;
+- [the legend sheet](https://github.com/gehel/a320-cockpit/blob/v1.0.0/panel/overhead/legends.svg) and [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.0.0/panel/overhead/controls.md), also among the files here;
+- [the sources](https://github.com/gehel/a320-cockpit/tree/v1.0.0): OpenSCAD, KiCad and Python.
+
+<!-- end -->
+
+The faceplates of a home A320 cockpit's overhead panel, for a flight simulator, and the printed parts its controls take: the Korry pushbuttons, the FIRE pushbuttons, the round pushbuttons' caps and the guards. The panels' layout, controls and labels follow the A320's overhead, as Microsoft Flight Simulator shows it.
+
+Each faceplate goes on a board of its own, which carries its controls' switches and lights, its displays and its backlight. A controller board, an Arduino Mega running [MobiFlight](https://www.mobiflight.com/), reads and drives them for the simulator. The build kit has what it takes to build them.
+
+Everything comes from one Python description per panel: the faceplates, modelled in OpenSCAD with BOSL2, the boards, in KiCad, routed by Freerouting, and the legends.
+
+### The faceplates
+
+Each is a 3 mm plate, its markings raised on its face and lit from behind. A faceplate wider than a Prusa MK3S's bed comes in pieces, which its board holds together, and whole, for a bed that takes it. Countersunk M3 screws hold it on its board's 12 mm standoffs, and on its lane's two 1515 aluminium rails.
+
+<!-- generated: faceplates -->
+
+Print them face up in clear PLA or PETG. Paint their faces grey, then sand the paint off the markings, raised 0.8 mm on the 3 mm plate: the backlight shines through them.
+
+- Left lane, top to bottom:
+  - A320 overhead COCKPIT DOOR VIDEO and ADIRS panel, 170 × 187 mm: `a320-overhead-adirs`
+  - A320 overhead FLT CTL, EVAC, EMER ELEC PWR and GPWS panel, 170 × 172 mm: `a320-overhead-gpws`
+  - A320 overhead RCDR, OXYGEN, CALLS and WIPER panel, 170 × 164 mm: `a320-overhead-calls`
+- Center lane, top to bottom:
+  - A320 overhead FIRE, HYD and FUEL panel, 330 × 203 mm: `a320-overhead-fire-hyd-fuel-left` and `a320-overhead-fire-hyd-fuel-right`, or whole, `a320-overhead-fire-hyd-fuel`
+  - A320 overhead ELEC panel, 330 × 99 mm: `a320-overhead-elec-left` and `a320-overhead-elec-right`, or whole, `a320-overhead-elec`
+  - A320 overhead AIR COND panel, 330 × 112 mm: `a320-overhead-air-cond-left` and `a320-overhead-air-cond-right`, or whole, `a320-overhead-air-cond`
+  - A320 overhead lights panel, 330 × 130 mm: `a320-overhead-lights-left` and `a320-overhead-lights-right`, or whole, `a320-overhead-lights`
+- Right lane, top to bottom:
+  - A320 overhead FLT CTL, CARGO HEAT and CARGO SMOKE panel, 170 × 202 mm: `a320-overhead-cargo-smoke`
+  - A320 overhead VENTILATION, ENG and WIPER panel, 170 × 120 mm: `a320-overhead-ventilation`
+
+<!-- end -->
+
+### The parts
+
+None needs supports. As many as all the panels take:
+
+<!-- generated: parts -->
+
+- `korry-button`: 85, opaque, face up
+- `korry-housing`: 85, black, top down
+- `korry-spacer`: 85, as it stands on the board
+- `fire-button`: 3, translucent red, face up
+- `fire-housing`: 3, black, top down
+- `fire-spacer`: 3, as it stands on the board
+- `pushbutton-cap`: 17, on its face
+- `guard-korry`: 14, face up, in the colour [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.0.0/panel/overhead/controls.md) gives its guard
+- `guard-fire`: 3, face up, in its colour
+- `guard-switch`: 2, on its plate's top, in its colour
+- `guard-blocks`: 19, on their bottoms, a pair for each guard
+
+<!-- end -->
+
+A Korry is a printed button, housing and spacer over an 8 × 8 mm push switch and two 3 mm LEDs, which light its legends. Print the legend sheet on transparency film, at its actual size, cut the legends out and glue each in its button's face: the sheet says which switch takes each. A FIRE pushbutton is as wide as two Korrys, over two of their switches and four red LEDs: its button glows red, FIRE and PUSH dark on it.
+
+A round pushbutton's cap goes on a 6 × 6 mm tactile switch with a 13 mm actuator (Same Sky TS02-66-130), and slides in the faceplate's hole.
+
+A guard hinges on two blocks screwed to the faceplate from behind. Each takes two M3 × 6 mm countersunk screws, two short M3 heat-set inserts, four 3 × 2 mm magnets, which hold it closed, and a piece of 1.75 mm filament for its pin.
+
+A home cockpit project, not affiliated with Airbus.

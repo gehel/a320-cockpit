@@ -54,7 +54,8 @@ def _guarded(component: Component) -> bool:
     return isinstance(component, PositionedComponent) and component.guard is not None
 
 
-# The printed parts that belong to no single panel (build/parts/), how to print each, and which components take one
+# The printed parts that belong to no single panel (build/parts/), how to print each ({controls}: where the list of
+# controls is), and which components take one
 PRINTED_PARTS: dict[str, tuple[str, Callable[[Component], bool]]] = {
     'korry-button': ('opaque, face up', lambda component: isinstance(component, KorrySwitch)),
     'korry-housing': ('black, top down', lambda component: isinstance(component, KorrySwitch)),
@@ -65,7 +66,7 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Component], bool]]] = {
     'pushbutton-cap': ('on its face', lambda component: isinstance(component, PushButton)),
     # Over a Korry, or a round pushbutton in its square housing
     'guard-korry': (
-        'face up, in the colour `overhead/controls.md` gives its guard',
+        'face up, in the colour {controls} gives its guard',
         lambda component: isinstance(component, (KorrySwitch, PushButton)) and _guarded(component),
     ),
     'guard-fire': (
@@ -126,7 +127,8 @@ def built_panels(stacks: Iterable[Stack]) -> list[tuple[Stack, Panel]]:
     ]
 
 
-def _copy(source: Path, target: Path) -> None:
+def copy_built(source: Path, target: Path) -> None:
+    """Copy a file `make kit` builds, or say how to build it."""
     if not source.is_file():
         shown = source.relative_to(REPO) if source.is_relative_to(REPO) else source
         raise Missing(f'{shown} is missing: run `make kit`, which builds it first')
@@ -141,12 +143,12 @@ def copy_board(board: Board, kit: Path) -> None:
         models.append((board.whole, folder / 'faceplate' / WHOLE))
     for model, target in models:
         for extension in FORMATS:
-            _copy(model.with_suffix(f'.{extension}'), target / f'{model.name}.{extension}')
+            copy_built(model.with_suffix(f'.{extension}'), target / f'{model.name}.{extension}')
     for pattern in BOARD_FILES:
         name = pattern.format(project=board.project)
-        _copy(board.outputs / name, folder / 'pcb' / Path(name).name)
+        copy_built(board.outputs / name, folder / 'pcb' / Path(name).name)
     for file in board.files:
-        _copy(file, folder / file.name)
+        copy_built(file, folder / file.name)
 
 
 def _commit() -> str:
@@ -178,20 +180,41 @@ def counts(panels: Iterable[Panel]) -> dict[str, int]:
     return {name: sum(takes(component) for component in components) for name, (_, takes) in PRINTED_PARTS.items()}
 
 
-def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
+def printed_parts(panels: Iterable[Panel], controls: str) -> list[str]:
+    """Each printed part, how many the panels take and how to print it, as markdown items; `controls` is where the
+    list of controls is."""
+    return [
+        f'- `{name}`: {count}, {PRINTED_PARTS[name][0].format(controls=controls)}'
+        for name, count in counts(panels).items()
+    ]
+
+
+def faceplate_finish() -> str:
+    """How to print a faceplate, and finish it."""
     scad = scad_settings(PANELS_SCAD)
     plate, markings = scad['backplate_thickness'], scad['outline_height']
+    return (
+        'face up in clear PLA or PETG. Paint their faces grey, then sand the paint off the markings, raised'
+        f' {markings:g} mm on the {plate:g} mm plate: the backlight shines through them.'
+    )
+
+
+def faceplate_size(panel: Panel) -> str:
+    face = panel.plate
+    return f'{face.max_x - face.min_x:g} \N{MULTIPLICATION SIGN} {face.max_y - face.min_y:g} mm'
+
+
+def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
     rows = []
     for stack, panel in panels:
         board = panel_board(panel)
         port = f'P{PORTS.index(panel.module) + 1}' if panel.module in PORTS else 'not yet'
-        face = panel.plate
-        size = f'{face.max_x - face.min_x:g} \N{MULTIPLICATION SIGN} {face.max_y - face.min_y:g} mm'
-        rows.append(f'| {stack.title} | {panel.title} | `{board.folder}/` | {size} | {len(board.pieces)} | {port} |')
+        pieces = len(board.pieces)
+        rows.append(
+            f'| {stack.title} | {panel.title} | `{board.folder}/` | {faceplate_size(panel)} | {pieces} | {port} |'
+        )
     board_files = [f'  - `{Path(name).name.format(project="…")}`: {what};' for name, what in BOARD_FILES.items()]
-    parts = [
-        f'  - `{name}`: {count}, {PRINTED_PARTS[name][0]};' for name, count in counts(p for _, p in panels).items()
-    ]
+    parts = [f'  {item};' for item in printed_parts((p for _, p in panels), '`overhead/controls.md`')]
     parts[-1] = parts[-1][:-1] + '.'
     lines = [
         '# A320 cockpit: the build kit',
@@ -238,9 +261,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' selectors, pots and the Arduino come from elsewhere: `bom/a320-cockpit-bom.html` lists them. You also'
         ' need:',
         *[f'   {item}' for item in hardware()],
-        f"3. **Print** its faceplate's pieces, or `faceplate/{WHOLE}/` if your bed takes it whole, face up in clear"
-        ' PLA or PETG. Paint their faces grey, then sand the paint off the markings, raised'
-        f' {markings:g} mm on the {plate:g} mm plate: the backlight shines through them.'
+        f"3. **Print** its faceplate's pieces, or `faceplate/{WHOLE}/` if your bed takes it whole,"
+        f' {faceplate_finish()}'
         ' Print the parts in `printed-parts/`, as many as all the panels take:',
         *[f' {item}' for item in parts],
         '',
@@ -269,13 +291,13 @@ def build_kit(kit: Path = KIT) -> None:
         copy_board(panel_board(panel), kit)
     copy_board(controller_board(), kit)
     for name in BOM_FILES:
-        _copy(BUILD / 'pcb' / 'bom' / name, kit / 'bom' / name)
+        copy_built(BUILD / 'pcb' / 'bom' / name, kit / 'bom' / name)
     for name in PRINTED_PARTS:
         for extension in FORMATS:
-            _copy(BUILD / 'parts' / f'{name}.{extension}', kit / 'printed-parts' / f'{name}.{extension}')
-    _copy(LEGENDS, kit / 'printed-parts' / LEGEND_SHEET)
+            copy_built(BUILD / 'parts' / f'{name}.{extension}', kit / 'printed-parts' / f'{name}.{extension}')
+    copy_built(LEGENDS, kit / 'printed-parts' / LEGEND_SHEET)
     for file in (CONTROLS, OVERVIEW):
-        _copy(file, kit / 'overhead' / file.name)
+        copy_built(file, kit / 'overhead' / file.name)
     (kit / 'README.md').write_text(readme(panels, _commit()))
 
 
