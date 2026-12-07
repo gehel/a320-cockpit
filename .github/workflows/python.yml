@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         # Oldest supported (requires-python, as in .python-version) and newest
-        python-version: ["3.10.22", "3.14.10"]
+        python-version: ["3.11.18", "3.14.10"]
     env:
       # The Makefile installs this Python with uv, in .tools/
       PYTHON_VERSION: ${{ matrix.python-version }}

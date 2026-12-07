@@ -80,9 +80,11 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 
 - **Python:** the Makefile installs it in `.tools/`, whatever Python the system has (only `make`, `curl` and `tar` come from it):
   - uv at `UV_VERSION`, from its GitHub release;
-  - Python at `.python-version` (3.10.22, the `requires-python` floor), a prebuilt one that uv installs (`--no-bin`: nothing in `~/.local/bin`) and checks against the checksums it ships with, linked as `.tools/python-<version>`; `make check PYTHON_VERSION=3.14.10` picks another. A Python newer than the pinned uv takes a newer `UV_VERSION`;
+  - Python at `.python-version` (3.11.18, the `requires-python` floor), a prebuilt one that uv installs (`--no-bin`: nothing in `~/.local/bin`) and checks against the checksums it ships with, linked as `.tools/python-<version>`; `make check PYTHON_VERSION=3.14.10` picks another. A Python newer than the pinned uv takes a newer `UV_VERSION`;
   - Poetry at `POETRY_VERSION` in `.tools/` (bump it together with `poetry.lock`);
   - the dependencies in `.venv`.
+
+  `make kit` and `make route` run on the system's Python instead (`KIT_PYTHON`, `KICAD_PYTHON`), which must meet the floor too: Ubuntu 24.04's (3.12, CI's) or later, not 22.04's 3.10, though KiCad 10's PPA still builds for it. Check them before raising the floor.
 - **OpenSCAD** runs from a pinned Docker image (`OPENSCAD_IMAGE`), as in CI; `make faceplates OPENSCAD=openscad` uses a local 2025+ one.
   - `--hardwarnings` always: otherwise a missing library is only a warning, and OpenSCAD exports a blank plate.
   - `--backend=manifold`: seconds instead of 10+ minutes on CGAL. Ubuntu's 2021.01 has no such option.
@@ -108,7 +110,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - **Freerouting** comes with its KiCad plugin (Plugin and Content Manager). `make route` runs the plugin's jar (`FREEROUTING_JAR`) as the plugin's DSN mode does, with Java: `route.py` rips up a board's tracks, exports a Specctra DSN, routes it headless and imports the session. It runs in KiCad's Python (`KICAD_PYTHON`, for `pcbnew`), so it is outside the project's environment and coverage. Freerouting reads the net classes' widths from the `.kicad_pro`, and clears a keepout or a board cut-out by the default clearance only: keep tracks further away with a rule area in the footprint (the Korry's), never by editing the DSN.
 - **kicad-happy review skills** are pinned in `skills-lock.json`, installed in the gitignored `.agents/skills/`: `npx skills experimental_install`.
 - **CI** (`.github/workflows/`, on pull requests and pushes to `main`):
-  - `python.yml`: lint, typecheck and test on Python 3.10 and 3.14, `.tools` cached by `make toolchain-key`;
+  - `python.yml`: lint, typecheck and test on Python 3.11 and 3.14, `.tools` cached by `make toolchain-key`;
   - `faceplates.yml`: `make faceplates` and `make parts`, the STLs and 3MFs as artifacts;
   - `pcbs.yml`: `make pcbs` and `make bom`, `build/pcb/` as an artifact even on failure. On pull requests it runs only when PCB files change.
   - `kit.yml`, on pushes to `main` only: `make kit`, the kit as the `a320-cockpit-kit` artifact.

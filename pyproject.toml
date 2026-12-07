@@ -5,7 +5,7 @@ description = "Generates 3D-printed panels and their PCBs for an A320 home cockp
 authors = [{ name = "Guillaume Lederrey", email = "guillaume.lederrey@gmail.com" }]
 license = "Apache-2.0"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = []
 
 [dependency-groups]
@@ -22,7 +22,7 @@ package-mode = false
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 extend-exclude = ["panel/commons/BOSL2"]
 
 [tool.ruff.lint]
@@ -49,7 +49,7 @@ filterwarnings = ["error"]
 omit = ["panel/commons/BOSL2/*", "panel/commons/kicad/route.py"]  # route.py runs in KiCad's Python
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 files = ["panel", "tests"]
 exclude = ["^panel/commons/BOSL2/"]
 check_untyped_defs = true

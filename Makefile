@@ -99,7 +99,7 @@ $(UV):
 	rm $(UV_HOME)/uv.tar.gz
 
 # --no-bin: no python3.x in ~/.local/bin. uv names the installation after its version and platform
-# (cpython-3.10.22-linux-x86_64-gnu): PYTHON_HOME links to it. Order-only: a newer uv keeps the Python.
+# (cpython-3.11.18-linux-x86_64-gnu): PYTHON_HOME links to it. Order-only: a newer uv keeps the Python.
 $(PYTHON): | $(UV)
 	$(UV) python install --no-bin $(PYTHON_VERSION)
 	set -- $(UV_PYTHON_INSTALL_DIR)/cpython-$(PYTHON_VERSION)-*; \

@@ -74,6 +74,8 @@ make route       # route the boards with Freerouting, then regenerate them
 
 `make route` needs KiCad 10, with the Freerouting plugin from its Plugin and Content Manager, and Java.
 
+`make kit` and `make route` run on the system's Python (KiCad's, for its `pcbnew` module), not the Makefile's: it must be 3.11 or later, as on Ubuntu 24.04 and later.
+
 `make help` lists every target.
 
 ## Changing a panel
