@@ -81,9 +81,9 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def test_the_commands_tag_record_and_bump(project: Path, capsys: pytest.CaptureFixture[str]) -> None:
     release.main(['tag'])
     release.main(['bump', 'minor'])  # before the first release: from the version
-    release.main(['record', str(project / 'v1.3.0.json')])
-    assert json.loads((project / 'v1.3.0.json').read_text()) == {'version': '1.3.0', **PRINTS}
-    release.main(['released', str(project / 'v1.3.0.json')])
+    release.main(['record', str(project / 'build' / 'v1.3.0.json')])  # build/ made, as in CI's fresh checkout
+    assert json.loads((project / 'build' / 'v1.3.0.json').read_text()) == {'version': '1.3.0', **PRINTS}
+    release.main(['released', str(project / 'build' / 'v1.3.0.json')])
     assert release.load(project / 'release.json') == {'version': '1.3.0', **PRINTS}
     release.main(['bump', 'major'])  # from the last release
     release.main(['bump', 'patch'])

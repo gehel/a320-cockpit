@@ -168,6 +168,8 @@ def main(args: list[str]) -> None:
             PYPROJECT.write_text(with_version(pyproject, new))
             print(text(new))
         case ['record', path]:
+            # Into build/ in CI, which a fresh checkout doesn't have
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
             Path(path).write_text(dump({'version': text(version(PYPROJECT.read_text())), **fingerprint()}))
         case ['released', path]:
             record = load(Path(path))
