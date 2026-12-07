@@ -2,7 +2,8 @@
 
 Printables has no API to upload to, so each release's files go up by hand. `make kit` gathers them, and the Release
 workflow publishes them as a zip: every faceplate, in pieces and whole, and every printed part, as STL in stl/ and as
-3MF in 3mf/, under the same names; the Korrys' legend sheet, the list of controls, and the page, doc/printables.md.
+3MF in 3mf/, under the same names; a picture of each faceplate, in images/, for the page's gallery; the Korrys' legend
+sheet, the list of controls, and the page, doc/printables.md.
 
 The page is written by hand, but for its blocks between `<!-- generated: <name> -->` and `<!-- end -->`: the version
 and its links, the faceplates and the printed parts. `make generate` writes them (`page`), from the panels'
@@ -80,6 +81,9 @@ def build_printables(panels: list[tuple[Stack, Panel]], printables: Path = PRINT
     for model in models:
         for extension in kit.FORMATS:
             kit.copy_built(model.with_suffix(f'.{extension}'), printables / extension / f'{model.name}.{extension}')
+    for _, panel in panels:
+        image = kit.rendered(panel).with_suffix('.png')
+        kit.copy_built(image, printables / 'images' / image.name)
     kit.copy_built(LEGENDS, printables / kit.LEGEND_SHEET)
     for file in (CONTROLS, PAGE):
         kit.copy_built(file, printables / file.name)

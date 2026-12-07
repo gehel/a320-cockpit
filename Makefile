@@ -42,6 +42,10 @@ FACEPLATES := $(shell find panel -path '*/print/*.scad')
 PANEL_DIRS := $(sort $(dir $(patsubst %/,%,$(dir $(FACEPLATES)))))
 WHOLE_FACEPLATES := $(foreach d,$(PANEL_DIRS),$(if $(word 2,$(wildcard $(d)print/*.scad)),$(wildcard $(d)*.scad)))
 STLS := $(patsubst panel/%.scad,build/faceplates/%.stl,$(FACEPLATES) $(WHOLE_FACEPLATES))
+# A picture of each panel's faceplate, whole, as it looks finished (grey, its markings white), for its Printables page:
+# tilted to show the markings' relief, the whole faceplate in view
+FACEPLATE_IMAGES := $(patsubst panel/%.scad,build/faceplates/%.png,$(foreach d,$(PANEL_DIRS),$(wildcard $(d)*.scad)))
+IMAGE_VIEW := --autocenter --viewall --camera=0,0,0,25,0,0,0 --colorscheme='Tomorrow Night' --imgsize=1600,1200
 # Each printed model comes as binary STL (ASCII is 5 times larger) and as 3MF, which keeps its colours (a faceplate's
 # grey plate and white markings). OpenSCAD's --export-format, which binary STL needs, applies to every output of a
 # run, so each takes its own render. $(1): more options, as the part to render
@@ -140,11 +144,15 @@ test: $(VENV_STAMP)  ## Run the tests with coverage
 generate: $(VENV_STAMP)  ## Run every generator: faceplates, boards, schematics, MobiFlight maps
 	@for module in $(PANEL_MODULES); do echo "$$module"; $(RUN) python -m $$module || exit 1; done
 
-faceplates: $(STLS) $(STLS:.stl=.3mf)  ## Render every faceplate piece, and those cut in pieces whole, to build/faceplates/ (STL and 3MF)
+faceplates: $(STLS) $(STLS:.stl=.3mf) $(FACEPLATE_IMAGES)  ## Render the faceplates to build/faceplates/: their pieces, and whole (STL, 3MF), and a picture of each (PNG)
 
 build/faceplates/%.stl build/faceplates/%.3mf: panel/%.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
 	$(call render)
+
+build/faceplates/%.png: panel/%.scad panel/commons/panels.scad
+	@mkdir -p $(@D)
+	$(OPENSCAD) --hardwarnings --backend=manifold --render $(IMAGE_VIEW) -o $@ $<
 
 parts: $(PART_STLS) $(PART_STLS:.stl=.3mf)  ## Render the printed parts (the Korry's, the FIRE pushbutton's, the round pushbutton's, the guards) to build/parts/
 

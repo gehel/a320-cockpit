@@ -77,25 +77,35 @@ def test_a_block_is_replaced_and_the_text_around_it_kept(panels: list) -> None:
 
 
 def test_what_gets_printed_goes_to_printables(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, panels: list) -> None:
-    """Every faceplate, in pieces and whole, and every printed part, as STL and as 3MF under the same names."""
+    """Every faceplate, in pieces and whole, and every printed part, as STL and as 3MF under the same names, and a
+    picture of each faceplate, whole."""
     monkeypatch.setattr(kit, 'BUILD', tmp_path / 'build')
     boards = [kit.panel_board(panel) for _, panel in panels]
     models = [model for board in boards for model in (*board.pieces, *([board.whole] if board.whole else []))]
     models += [tmp_path / 'build' / 'parts' / name for name in kit.PRINTED_PARTS]
-    for model in models:
-        for extension in kit.FORMATS:
-            model.parent.mkdir(parents=True, exist_ok=True)
-            model.with_suffix(f'.{extension}').write_text(model.name)
+    built = [model.with_suffix(f'.{extension}') for model in models for extension in kit.FORMATS]
+    images = [kit.rendered(panel).with_suffix('.png') for _, panel in panels]
+    for path in (*built, *images):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(path.name)
     printables.build_printables(panels, tmp_path / 'printables')
     found = {str(path.relative_to(tmp_path / 'printables')) for path in (tmp_path / 'printables').rglob('*.*')}
     names = sorted(model.name for model in models)
     assert found == {
         *(f'{extension}/{name}.{extension}' for extension in kit.FORMATS for name in names),
+        *(f'images/{image.name}' for image in images),
         kit.LEGEND_SHEET,
         'controls.md',
         'printables.md',
     }
     assert {'a320-overhead-lights-left', 'a320-overhead-lights', 'a320-overhead-adirs', 'korry-button'} <= set(names)
+    # One picture of each panel, whole, beside its pieces when it takes several
+    assert len(images) == len(panels) == 9
+    assert {'images/a320-overhead-lights.png', 'images/a320-overhead-adirs.png'} <= found
+    lights = next(panel for _, panel in panels if panel.project == 'a320-overhead-lights')
+    whole = kit.rendered(lights)
+    assert kit.panel_board(lights).whole == whole
+    assert [piece.parent for piece in kit.panel_board(lights).pieces] == [whole.parent / 'print'] * 2
 
 
 def test_a_missing_model_says_how_to_build_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, panels: list) -> None:

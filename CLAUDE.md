@@ -15,7 +15,7 @@ make install      # BOSL2 submodule, uv, Python, Poetry (in .tools/) and the dep
 make check        # ruff check + format --check, mypy, reuse lint (make licenses), pytest with coverage
 make format       # ruff format + safe fixes
 make generate     # every __main__.py: the panels, the overhead's overview, the controller
-make faceplates   # render every print/*.scad, and the faceplates cut in pieces whole, to build/faceplates/, STL and 3MF (OpenSCAD in Docker)
+make faceplates   # render every print/*.scad, and the faceplates cut in pieces whole, to build/faceplates/, STL and 3MF, and a PNG of each faceplate (OpenSCAD in Docker)
 make parts        # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/, STL and 3MF
 make route        # Freerouting: route the boards (BOARDS=… for some), then make generate
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
@@ -55,7 +55,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 
 `panel/kit.py` gathers the build kit from `build/` into `build/kit/`: a folder for each board (`overhead/<panel>/`, `controller/`) with its faceplate's pieces (STL and 3MF) and, when it takes several, the whole faceplate (`faceplate/whole/`, for a larger bed; the README gives each faceplate's size), its fabrication zip, assembly guide, BoM, schematic and renders (`BOARD_FILES`) and its MobiFlight map, then `bom/`, `printed-parts/` (with the legend sheet), `licenses/` (the boards' and the panels', `LICENSES`) and a README it writes, the build steps (the hardware list comes from README.md's). It needs only Python's standard library (`KIT_PYTHON`, `python3`): CI runs it without the project's environment. Its README gives the version and the commit, as the boards print them.
 
-`doc/` holds the documents for builders. `doc/printables.md` is the model's page on Printables: its settings, then its description, to paste. Printables has no API to upload to, so a release's files go on the page by hand. `panel/printables.py` gathers them into `build/printables/` (`make kit`): every faceplate, in pieces and whole, and every printed part, in `stl/` and `3mf/` under the same names, the legend sheet, `controls.md` and the page. The page's blocks between `<!-- generated: <name> -->` and `<!-- end -->` (the version and its links, the faceplates by lane, the printed parts and their counts) come from the descriptions: `python -m panel.overhead` writes them, and a test checks; edit the rest by hand.
+`doc/` holds the documents for builders. `doc/printables.md` is the model's page on Printables: its settings, then its description, to paste. Printables has no API to upload to, so a release's files go on the page by hand. `panel/printables.py` gathers them into `build/printables/` (`make kit`): every faceplate, in pieces and whole, and every printed part, in `stl/` and `3mf/` under the same names, a picture of each faceplate in `images/` (`make faceplates` renders them, `IMAGE_VIEW`), the legend sheet, `controls.md` and the page. The page's blocks between `<!-- generated: <name> -->` and `<!-- end -->` (the version and its links, the faceplates by lane, the printed parts and their counts) come from the descriptions: `python -m panel.overhead` writes them, and a test checks; edit the rest by hand.
 
 `panel/compatibility.py` says what each level of the version covers, and fingerprints it; `panel/release.py` handles the version, the release's record (`release.json`) and its notes (see Releases).
 

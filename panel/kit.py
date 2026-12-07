@@ -102,13 +102,20 @@ class Board:
     whole: Path | None = None  # its faceplate in one piece, when it is cut in several, for a bed that takes it
 
 
+def rendered(panel: Panel) -> Path:
+    """Where `make faceplates` renders a panel's whole faceplate, without its extension: its pieces are in print/
+    beside it."""
+    return BUILD / 'faceplates' / panel.directory.relative_to(REPO / 'panel') / panel.faceplate.stem
+
+
 def panel_board(panel: Panel) -> Board:
     """A panel's board, faceplate and MobiFlight map, in overhead/fire-hyd-fuel/ for panel.overhead.fire_hyd_fuel."""
     path = panel.directory.relative_to(REPO / 'panel')
     folder = '/'.join([*path.parts[:-1], path.name.replace('_', '-')])
-    rendered = BUILD / 'faceplates' / path / 'print'
-    pieces = tuple(rendered / scad.stem for scad in sorted((panel.directory / 'print').glob('*.scad')))
-    whole = BUILD / 'faceplates' / path / panel.faceplate.stem if len(pieces) > 1 else None
+    faceplate = rendered(panel)
+    names = sorted(scad.stem for scad in (panel.directory / 'print').glob('*.scad'))
+    pieces = tuple(faceplate.parent / 'print' / name for name in names)
+    whole = faceplate if len(pieces) > 1 else None
     return Board(folder, panel.title, panel.project, BUILD / 'pcb' / path, (panel.io_map,), pieces, whole)
 
 

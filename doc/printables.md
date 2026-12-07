@@ -2,7 +2,7 @@
 
 The model's page on [Printables](https://www.printables.com/): its settings, then its description. Printables has no API to upload to, so each release's files go up by hand: the release on GitHub has them in `a320-cockpit-printables-v<version>.zip`, with this page as it is at that version.
 
-To publish a release on the page, replace its files with the zip's: `stl/`, `3mf/`, `korry-legends.svg` and `controls.md`. Then copy the description below into the page's, at least its version. `make generate` writes the blocks between `<!-- generated: … -->` and `<!-- end -->` from the panels' descriptions (`panel/printables.py`): edit the rest.
+To publish a release on the page, replace its files with the zip's: `stl/`, `3mf/`, `korry-legends.svg` and `controls.md`, and its pictures with `images/`, one of each faceplate. Then copy the description below into the page's, at least its version. `make generate` writes the blocks between `<!-- generated: … -->` and `<!-- end -->` from the panels' descriptions (`panel/printables.py`): edit the rest.
 
 ## Settings
 
@@ -12,7 +12,7 @@ To publish a release on the page, replace its files with the zip's: `stl/`, `3mf
 - **Category:** the closest Printables has to flight simulator hardware: its list is fixed.
 - **License:** Creative Commons, public domain (CC0 1.0), as the faceplates' and printed parts' sources (`LICENSE.md`).
 - **AI tag:** set it. Printables requires it when AI made the geometry, and leaves it optional for models a script makes, as OpenSCAD does here, but encourages it ([its rules](https://help.prusa3d.com/article/printables-ai-tag-rules-guidelines_1306155)). The project says how it uses AI, and so does the description, as the rules ask: what made the models.
-- **Images:** at least one. Until the panels are built, renders: a faceplate, from OpenSCAD; a board, the kit's `pcb/…-top.png`; a Korry assembled, from `parts/korry-switch/korry.scad`.
+- **Images:** the zip's `images/`, a render of each faceplate as it looks finished, grey with its markings white, in the description's order. Photos of built panels can join them, or replace them.
 
 ## Description
 

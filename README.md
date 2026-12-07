@@ -37,7 +37,7 @@ Each [release](https://github.com/gehel/a320-cockpit/releases) has two zips:
   - `printed-parts/`: the Korry and FIRE pushbuttons' parts, the round pushbuttons' caps and the guards, as STL and 3MF, and the legend sheet;
   - `overhead/`: the list of controls and the overview;
   - `licenses/`.
-- `a320-cockpit-printables-v<version>.zip`: only what you print, the faceplates and the printed parts as STL and 3MF, the legend sheet and the list of controls. They are what the project's Printables page publishes, once it is up.
+- `a320-cockpit-printables-v<version>.zip`: only what you print, the faceplates and the printed parts as STL and 3MF, the legend sheet and the list of controls, with a picture of each faceplate. They are what the project's Printables page publishes, once it is up.
 
 What's on `main`, before it is released, is in the latest run of the [Kit workflow](https://github.com/gehel/a320-cockpit/actions/workflows/kit.yml): its `a320-cockpit-kit` and `a320-cockpit-printables` artifacts (downloading them takes a GitHub account).
 
@@ -154,7 +154,7 @@ cd a320-cockpit
 make install     # Python toolchain and dependencies, and the BOSL2 submodule
 make check       # ruff, mypy, reuse (every file's license) and pytest
 make generate    # generate the faceplates, schematics, boards and the overhead's overview
-make faceplates  # render the faceplates to build/faceplates/, in pieces and whole (STL and 3MF)
+make faceplates  # render the faceplates to build/faceplates/, in pieces and whole (STL and 3MF), and a picture of each (PNG)
 make parts       # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/ (STL and 3MF)
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 make bom         # every board's parts together, to build/pcb/bom/
