@@ -106,6 +106,11 @@ def test_each_guard_takes_a_cover_and_a_pair_of_blocks() -> None:
     assert counts['guard-fire'] == counts['fire-button'] == 3  # ENG 1, APU and ENG 2
 
 
+def test_the_readme_says_how_to_print_each_part() -> None:
+    printing = (kit.REPO / 'README.md').read_text().split('\n## Printing\n')[1].split('\n## ')[0]
+    assert [name for name in kit.PRINTED_PARTS if f'`{name}`' not in printing] == []
+
+
 def test_the_hardware_comes_from_the_readme() -> None:
     items = kit.hardware()
     assert items and all(item.startswith('- for ') for item in items)

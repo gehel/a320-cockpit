@@ -275,7 +275,7 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         " colour (RED, AMB, GRN, BLU, WHT). Glue each Korry's legend in its button's face, the upper legend"
         " toward the top of the panel: the legend sheet's notes say which switch takes which. A FIRE pushbutton"
         ' takes two Korry switches, latching, and four red LEDs.',
-        '5. **Fit the guards** to the faceplate, as `parts/guard/guard.scad` says: an insert in each'
+        '5. **Fit the guards** to the faceplate: an insert in each'
         " block's bottom, a magnet in each block and each cover's cheek, the blocks screwed on from the faceplate's"
         ' back, then the pin through the blocks and the cover.',
         '6. **Mount** the faceplate, or its pieces, on the board, on the standoffs, then the faceplate on its'
