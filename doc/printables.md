@@ -11,7 +11,7 @@ To publish a release on the page, replace its files with the zip's: `stl/`, `3mf
 - **Tags:** a320, airbus, cockpit, home cockpit, flight simulator, msfs, mobiflight, overhead panel, korry, openscad
 - **Category:** the closest Printables has to flight simulator hardware: its list is fixed.
 - **License:** Creative Commons, public domain (CC0 1.0), as the faceplates' and printed parts' sources (`LICENSE.md`).
-- **AI tag:** Printables requires it when AI made the geometry, and leaves it optional for models a script makes, as OpenSCAD does here, though it encourages it ([its rules](https://help.prusa3d.com/article/printables-ai-tag-rules-guidelines_1306155)). It asks the description to say what made the models: its paragraph "Everything comes from…" does.
+- **AI tag:** set it. Printables requires it when AI made the geometry, and leaves it optional for models a script makes, as OpenSCAD does here, but encourages it ([its rules](https://help.prusa3d.com/article/printables-ai-tag-rules-guidelines_1306155)). The project says how it uses AI, and so does the description, as the rules ask: what made the models.
 - **Images:** at least one. Until the panels are built, renders: a faceplate, from OpenSCAD; a board, the kit's `pcb/…-top.png`; a Korry assembled, from `parts/korry-switch/korry.scad`.
 
 ## Description
@@ -30,7 +30,7 @@ The faceplates of a home A320 cockpit's overhead panel, for a flight simulator, 
 
 Each faceplate goes on a board of its own, which carries its controls' switches and lights, its displays and its backlight. A controller board, an Arduino Mega running [MobiFlight](https://www.mobiflight.com/), reads and drives them for the simulator. The build kit has what it takes to build them.
 
-Everything comes from one Python description per panel: the faceplates, modelled in OpenSCAD with BOSL2, the boards, in KiCad, routed by Freerouting, and the legends.
+Nothing here is invented: the panels reproduce the A320's. AI writes the code that builds them: Claude Code, Anthropic's AI coding assistant, writes the Python that describes each panel and the OpenSCAD that models the parts, as the author directs it. No AI model makes the geometry: OpenSCAD, with BOSL2, makes the faceplates and the parts from those sources, and KiCad the boards, which Freerouting routes. The project's README says [how it uses AI](https://github.com/gehel/a320-cockpit#how-this-project-uses-ai).
 
 ### The faceplates
 

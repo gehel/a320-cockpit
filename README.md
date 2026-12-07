@@ -1,8 +1,18 @@
 # a320-cockpit
 
+[![Built with AI: Claude Code](https://img.shields.io/badge/built_with_AI-Claude_Code-D97757?logo=claude&logoColor=white)](#how-this-project-uses-ai)
+
 3D-printed panels and their PCBs for a home A320 cockpit simulator, driven by [MobiFlight](https://www.mobiflight.com/).
 
 Each panel is described once, in Python, as a list of positioned components. Its faceplate (OpenSCAD), its schematic and its board's placement (KiCad) are generated from that description; [Freerouting](https://freerouting.app/) then routes the boards.
+
+## How this project uses AI
+
+The panels aren't invented: they reproduce the A320's overhead, its controls, labels, lights and layout, after screenshots of Microsoft Flight Simulator's A320 and reference pictures of the aircraft. AI writes the code that builds them.
+
+- [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, writes the code, as the author directs it: the Python that describes each panel and generates its faceplate, schematic and board, the OpenSCAD models of the printed parts, the tests and the documentation. Nearly every commit says so, `Co-Authored-By: Claude`.
+- The author decides what to build and how, reviews the changes, and checks the results: the renders against the references, and the parts on hardware as they get built. The Korry's footprint is tested; [`TODO.md`](TODO.md) lists what is still to check.
+- No AI model makes the geometry or the boards: OpenSCAD makes the faceplates and the printed parts from their sources, the generators the schematics and the boards, Freerouting routes them, and KiCad's ERC and DRC check them.
 
 ## Status
 
