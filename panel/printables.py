@@ -1,10 +1,9 @@
 """The model's page on Printables, and its files: `python -m panel.printables` gathers them into build/printables/.
 
 Printables has no API to upload to, so each release's files go up by hand. `make kit` gathers them, and the Release
-workflow publishes them as a zip: each faceplate in its panel's folder, as the kit names it (overhead/lights/), its
-pieces and the whole one, as STL and as 3MF; every printed part in parts/, as STL and as 3MF; a picture of each
-faceplate, in images/, for the page's gallery; the Korrys' legend sheet, the list of controls, and the page,
-doc/printables.md.
+workflow publishes them as a zip, one folder deep: each faceplate in its panel's folder (lights/), its pieces and
+the whole one, as STL and as 3MF; every printed part in parts/, as STL and as 3MF; a picture of each faceplate, in
+images/, for the page's gallery; the Korrys' legend sheet, the list of controls, and the page, doc/printables.md.
 
 The page is written by hand, but for its blocks between `<!-- generated: <name> -->` and `<!-- end -->`: the version
 and its links, the faceplates and the printed parts. `make generate` writes them (`page`), from the panels'
@@ -73,6 +72,11 @@ def page(text: str, panels: list[tuple[Stack, Panel]]) -> str:
     return BLOCK.sub(lambda found: f'{found.group(1)}\n{generated[found.group(2)]}\n\n{found.group(3)}', text)
 
 
+def panel_folder(panel: Panel) -> str:
+    """A panel's folder, at the top: its kit folder's last part, lights for overhead/lights/."""
+    return Path(kit.panel_board(panel).folder).name
+
+
 def copy_models(models: Iterable[Path], folder: Path) -> None:
     """Copy each model, rendered without its extension, into `folder`, as STL and as 3MF."""
     for model in models:
@@ -85,7 +89,7 @@ def build_printables(panels: list[tuple[Stack, Panel]], printables: Path = PRINT
     shutil.rmtree(printables, ignore_errors=True)
     for _, panel in panels:
         board = kit.panel_board(panel)
-        copy_models([*board.pieces, *([board.whole] if board.whole else [])], printables / board.folder)
+        copy_models([*board.pieces, *([board.whole] if board.whole else [])], printables / panel_folder(panel))
         image = kit.rendered(panel).with_suffix('.png')
         kit.copy_built(image, printables / 'images' / image.name)
     copy_models((kit.BUILD / 'parts' / name for name in kit.PRINTED_PARTS), printables / PARTS)

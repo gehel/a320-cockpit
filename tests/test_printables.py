@@ -80,9 +80,12 @@ def test_what_gets_printed_goes_to_printables(tmp_path: Path, monkeypatch: pytes
     """Each faceplate in its panel's folder, its pieces and the whole one, every printed part in parts/, as STL and
     as 3MF under the same names, and a picture of each faceplate, whole."""
     monkeypatch.setattr(kit, 'BUILD', tmp_path / 'build')
-    boards = [kit.panel_board(panel) for _, panel in panels]
     # Each panel's faceplate, by its folder
-    faceplates = {board.folder: [*board.pieces, *([board.whole] if board.whole else [])] for board in boards}
+    faceplates = {
+        printables.panel_folder(panel): [*board.pieces, *([board.whole] if board.whole else [])]
+        for _, panel in panels
+        for board in [kit.panel_board(panel)]
+    }
     parts = [tmp_path / 'build' / 'parts' / name for name in kit.PRINTED_PARTS]
     models = [*(model for pieces in faceplates.values() for model in pieces), *parts]
     built = [model.with_suffix(f'.{extension}') for model in models for extension in kit.FORMATS]
@@ -107,12 +110,15 @@ def test_what_gets_printed_goes_to_printables(tmp_path: Path, monkeypatch: pytes
     }
     # A faceplate cut in pieces, whole beside them, both formats in one folder
     assert {
-        f'overhead/lights/{name}.{extension}'
+        f'lights/{name}.{extension}'
         for name in ('a320-overhead-lights-left', 'a320-overhead-lights-right', 'a320-overhead-lights')
         for extension in ('stl', '3mf')
     } <= found
-    assert {'overhead/adirs/a320-overhead-adirs.stl', 'parts/korry-button.3mf', 'parts/guard-blocks.stl'} <= found
-    assert len(faceplates) == len(panels)
+    assert {'adirs/a320-overhead-adirs.stl', 'fire-hyd-fuel/a320-overhead-fire-hyd-fuel-left.3mf'} <= found
+    assert {'parts/korry-button.3mf', 'parts/guard-blocks.stl'} <= found
+    # One folder deep: a folder for each panel, none shared, none another's name
+    assert all(path.count('/') <= 1 for path in found)
+    assert len(faceplates) == len(panels) and not {printables.PARTS, 'images'} & faceplates.keys()
     # One picture of each panel, whole, beside its pieces when it takes several
     assert len(images) == len(panels) == 9
     assert {'images/a320-overhead-lights.png', 'images/a320-overhead-adirs.png'} <= found

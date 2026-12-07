@@ -2,7 +2,7 @@
 
 The model's page on [Printables](https://www.printables.com/): its settings, then its description. Printables has no API to upload to, so each release's files go up by hand: the release on GitHub has them in `a320-cockpit-printables-v<version>.zip`, with this page as it is at that version.
 
-To publish a release on the page, replace its files with the zip's: a folder for each panel (`overhead/lights/`…) with its faceplate, in pieces and whole, and `parts/` with the printed parts, all as STL and 3MF, then `korry-legends.svg` and `controls.md`; and its pictures with `images/`, one of each faceplate. Then copy the description below into the page's, at least its version. `make generate` writes the blocks between `<!-- generated: … -->` and `<!-- end -->` from the panels' descriptions (`panel/printables.py`): edit the rest.
+To publish a release on the page, replace its files with the zip's: a folder for each panel (`lights/`…) with its faceplate, in pieces and whole, and `parts/` with the printed parts, all as STL and 3MF, then `korry-legends.svg` and `controls.md`; and its pictures with `images/`, one of each faceplate. Then copy the description below into the page's, at least its version. `make generate` writes the blocks between `<!-- generated: … -->` and `<!-- end -->` from the panels' descriptions (`panel/printables.py`): edit the rest.
 
 ## Settings
 
