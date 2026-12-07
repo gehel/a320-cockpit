@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
 
-from panel.commons import Component, RailHole, ScrewHole, write_scad
+from panel.commons import Component, RailHole, ScrewHole, scad
 from panel.commons.electronics import Backlight, PanelCircuit, io_map, panel_circuit
 from panel.commons.geometry import Box, Point
 from panel.commons.kicad.board import Board, write_board
@@ -106,13 +106,19 @@ class Panel:
         rails = [RailHole(f'RAIL {n}', x, y) for n, (x, y) in enumerate(layout.rails, 1)]
         return [*self.components, *screws, *rails]
 
+    def faceplate_files(self) -> dict[Path, str]:
+        """The OpenSCAD source of the whole faceplate, then of each of its pieces."""
+        components = self.faceplate_components()
+        files = {self.faceplate: scad(self.faceplate, components, self.plate)}
+        for path, region in zip(self.pieces, self.layout().pieces(), strict=True):
+            files[path] = scad(path, components, self.plate, region if len(self.pieces) > 1 else None)
+        return files
+
     def generate(self) -> None:
         """Write the faceplate and its pieces, the board, its schematic, its MobiFlight I/O map and the project."""
-        layout = self.layout()
-        components = self.faceplate_components()
-        write_scad(self.faceplate, components, self.plate)
-        for path, region in zip(self.pieces, layout.pieces(), strict=True):
-            write_scad(path, components, self.plate, region if len(self.pieces) > 1 else None)
+        for path, source in self.faceplate_files().items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(source)
         circuit = self.circuit()
         write_schematic(circuit, self.schematic)
         write_board(circuit, self.board_layout(), self.board, routing=self.board)

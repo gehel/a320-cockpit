@@ -123,10 +123,14 @@ def lorlin_ck_rotary(pads: list[tuple[float, float]]) -> list[Mesh]:
     ]
 
 
+def scad_numbers(source: str) -> dict[str, float]:
+    """The numbers an OpenSCAD source sets at its top level (`name = 1.5;`): vectors and expressions are left out."""
+    return {name: float(value) for name, value in re.findall(r'^(\w+)\s*=\s*(-?[\d.]+)\s*;', source, re.MULTILINE)}
+
+
 def scad_settings(*paths: Path) -> dict[str, float]:
-    """The numbers OpenSCAD files set at their top level (`name = 1.5;`): vectors and expressions are left out."""
-    pattern = re.compile(r'^(\w+)\s*=\s*(-?[\d.]+)\s*;', re.MULTILINE)
-    return {name: float(value) for path in paths for name, value in pattern.findall(path.read_text())}
+    """The numbers OpenSCAD files set at their top level, the later files' over the earlier's."""
+    return {name: value for path in paths for name, value in scad_numbers(path.read_text()).items()}
 
 
 def korry(pads: list[tuple[float, float]], scad: dict[str, float], fire: bool = False) -> list[Mesh]:
