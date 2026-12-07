@@ -5,7 +5,7 @@
 	(paper "A3")
 	(title_block
 		(title "A320 overhead VENTILATION, ENG and WIPER panel")
-		(rev "1.0.1")
+		(rev "1.1.0")
 		(comment 1 "License: CERN-OHL-P-2.0")
 	)
 	(general
@@ -17225,7 +17225,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1.0.1 ${COMMIT}"
+	(gr_text "v1.1.0 ${COMMIT}"
 		(at 82.32 83.8 0)
 		(layer "B.SilkS")
 		(uuid "ba313076-a5cd-5594-bdd8-133ee82e19f6")

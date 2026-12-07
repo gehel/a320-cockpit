@@ -1,9 +1,10 @@
 """The model's page on Printables, and its files: `python -m panel.printables` gathers them into build/printables/.
 
 Printables has no API to upload to, so each release's files go up by hand. `make kit` gathers them, and the Release
-workflow publishes them as a zip: every faceplate, in pieces and whole, and every printed part, as STL in stl/ and as
-3MF in 3mf/, under the same names; a picture of each faceplate, in images/, for the page's gallery; the Korrys' legend
-sheet, the list of controls, and the page, doc/printables.md.
+workflow publishes them as a zip: each faceplate in its panel's folder, as the kit names it (overhead/lights/), its
+pieces and the whole one, as STL and as 3MF; every printed part in parts/, as STL and as 3MF; a picture of each
+faceplate, in images/, for the page's gallery; the Korrys' legend sheet, the list of controls, and the page,
+doc/printables.md.
 
 The page is written by hand, but for its blocks between `<!-- generated: <name> -->` and `<!-- end -->`: the version
 and its links, the faceplates and the printed parts. `make generate` writes them (`page`), from the panels'
@@ -12,6 +13,7 @@ descriptions. It needs only Python's standard library, as the kit.
 
 import re
 import shutil
+from collections.abc import Iterable
 from itertools import groupby
 from pathlib import Path
 
@@ -23,6 +25,7 @@ from panel.overhead.lanes import CONTROLS, LEGENDS, OVERHEAD
 
 PAGE = kit.REPO / 'doc' / 'printables.md'
 PRINTABLES = kit.BUILD / 'printables'
+PARTS = 'parts'  # the printed parts' folder, beside the panels'
 REPOSITORY = 'https://github.com/gehel/a320-cockpit'
 BLOCK = re.compile(r'(<!-- generated: (\S+) -->\n).*?(<!-- end -->)', re.DOTALL)
 
@@ -70,20 +73,22 @@ def page(text: str, panels: list[tuple[Stack, Panel]]) -> str:
     return BLOCK.sub(lambda found: f'{found.group(1)}\n{generated[found.group(2)]}\n\n{found.group(3)}', text)
 
 
+def copy_models(models: Iterable[Path], folder: Path) -> None:
+    """Copy each model, rendered without its extension, into `folder`, as STL and as 3MF."""
+    for model in models:
+        for extension in kit.FORMATS:
+            kit.copy_built(model.with_suffix(f'.{extension}'), folder / f'{model.name}.{extension}')
+
+
 def build_printables(panels: list[tuple[Stack, Panel]], printables: Path = PRINTABLES) -> None:
     """Gather the page's files into `printables`, from scratch, from what `make kit` built."""
     shutil.rmtree(printables, ignore_errors=True)
-    models = []
     for _, panel in panels:
         board = kit.panel_board(panel)
-        models += [*board.pieces, *([board.whole] if board.whole else [])]
-    models += [kit.BUILD / 'parts' / name for name in kit.PRINTED_PARTS]
-    for model in models:
-        for extension in kit.FORMATS:
-            kit.copy_built(model.with_suffix(f'.{extension}'), printables / extension / f'{model.name}.{extension}')
-    for _, panel in panels:
+        copy_models([*board.pieces, *([board.whole] if board.whole else [])], printables / board.folder)
         image = kit.rendered(panel).with_suffix('.png')
         kit.copy_built(image, printables / 'images' / image.name)
+    copy_models((kit.BUILD / 'parts' / name for name in kit.PRINTED_PARTS), printables / PARTS)
     kit.copy_built(LEGENDS, printables / kit.LEGEND_SHEET)
     for file in (CONTROLS, PAGE):
         kit.copy_built(file, printables / file.name)

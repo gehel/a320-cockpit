@@ -77,12 +77,14 @@ def test_a_block_is_replaced_and_the_text_around_it_kept(panels: list) -> None:
 
 
 def test_what_gets_printed_goes_to_printables(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, panels: list) -> None:
-    """Every faceplate, in pieces and whole, and every printed part, as STL and as 3MF under the same names, and a
-    picture of each faceplate, whole."""
+    """Each faceplate in its panel's folder, its pieces and the whole one, every printed part in parts/, as STL and
+    as 3MF under the same names, and a picture of each faceplate, whole."""
     monkeypatch.setattr(kit, 'BUILD', tmp_path / 'build')
     boards = [kit.panel_board(panel) for _, panel in panels]
-    models = [model for board in boards for model in (*board.pieces, *([board.whole] if board.whole else []))]
-    models += [tmp_path / 'build' / 'parts' / name for name in kit.PRINTED_PARTS]
+    # Each panel's faceplate, by its folder
+    faceplates = {board.folder: [*board.pieces, *([board.whole] if board.whole else [])] for board in boards}
+    parts = [tmp_path / 'build' / 'parts' / name for name in kit.PRINTED_PARTS]
+    models = [*(model for pieces in faceplates.values() for model in pieces), *parts]
     built = [model.with_suffix(f'.{extension}') for model in models for extension in kit.FORMATS]
     images = [kit.rendered(panel).with_suffix('.png') for _, panel in panels]
     for path in (*built, *images):
@@ -90,15 +92,27 @@ def test_what_gets_printed_goes_to_printables(tmp_path: Path, monkeypatch: pytes
         path.write_text(path.name)
     printables.build_printables(panels, tmp_path / 'printables')
     found = {str(path.relative_to(tmp_path / 'printables')) for path in (tmp_path / 'printables').rglob('*.*')}
-    names = sorted(model.name for model in models)
     assert found == {
-        *(f'{extension}/{name}.{extension}' for extension in kit.FORMATS for name in names),
+        *(
+            f'{folder}/{model.name}.{extension}'
+            for folder, pieces in faceplates.items()
+            for model in pieces
+            for extension in kit.FORMATS
+        ),
+        *(f'parts/{model.name}.{extension}' for model in parts for extension in kit.FORMATS),
         *(f'images/{image.name}' for image in images),
         kit.LEGEND_SHEET,
         'controls.md',
         'printables.md',
     }
-    assert {'a320-overhead-lights-left', 'a320-overhead-lights', 'a320-overhead-adirs', 'korry-button'} <= set(names)
+    # A faceplate cut in pieces, whole beside them, both formats in one folder
+    assert {
+        f'overhead/lights/{name}.{extension}'
+        for name in ('a320-overhead-lights-left', 'a320-overhead-lights-right', 'a320-overhead-lights')
+        for extension in ('stl', '3mf')
+    } <= found
+    assert {'overhead/adirs/a320-overhead-adirs.stl', 'parts/korry-button.3mf', 'parts/guard-blocks.stl'} <= found
+    assert len(faceplates) == len(panels)
     # One picture of each panel, whole, beside its pieces when it takes several
     assert len(images) == len(panels) == 9
     assert {'images/a320-overhead-lights.png', 'images/a320-overhead-adirs.png'} <= found

@@ -2,7 +2,7 @@
 
 The model's page on [Printables](https://www.printables.com/): its settings, then its description. Printables has no API to upload to, so each release's files go up by hand: the release on GitHub has them in `a320-cockpit-printables-v<version>.zip`, with this page as it is at that version.
 
-To publish a release on the page, replace its files with the zip's: `stl/`, `3mf/`, `korry-legends.svg` and `controls.md`, and its pictures with `images/`, one of each faceplate. Then copy the description below into the page's, at least its version. `make generate` writes the blocks between `<!-- generated: … -->` and `<!-- end -->` from the panels' descriptions (`panel/printables.py`): edit the rest.
+To publish a release on the page, replace its files with the zip's: a folder for each panel (`overhead/lights/`…) with its faceplate, in pieces and whole, and `parts/` with the printed parts, all as STL and 3MF, then `korry-legends.svg` and `controls.md`; and its pictures with `images/`, one of each faceplate. Then copy the description below into the page's, at least its version. `make generate` writes the blocks between `<!-- generated: … -->` and `<!-- end -->` from the panels' descriptions (`panel/printables.py`): edit the rest.
 
 ## Settings
 
@@ -18,11 +18,11 @@ To publish a release on the page, replace its files with the zip's: `stl/`, `3mf
 
 <!-- generated: version -->
 
-**Version 1.0.1**, as the boards print it on their back: these files fit the boards of any 1.x version.
+**Version 1.1.0**, as the boards print it on their back: these files fit the boards of any 1.x version.
 
-- [The build kit](https://github.com/gehel/a320-cockpit/releases/tag/v1.0.1): the boards' fabrication files, their parts, the assembly guides and the MobiFlight maps;
-- [the legend sheet](https://github.com/gehel/a320-cockpit/blob/v1.0.1/panel/overhead/legends.svg) and [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.0.1/panel/overhead/controls.md), also among the files here;
-- [the sources](https://github.com/gehel/a320-cockpit/tree/v1.0.1): OpenSCAD, KiCad and Python.
+- [The build kit](https://github.com/gehel/a320-cockpit/releases/tag/v1.1.0): the boards' fabrication files, their parts, the assembly guides and the MobiFlight maps;
+- [the legend sheet](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/legends.svg) and [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md), also among the files here;
+- [the sources](https://github.com/gehel/a320-cockpit/tree/v1.1.0): OpenSCAD, KiCad and Python.
 
 <!-- end -->
 
@@ -68,7 +68,7 @@ None needs supports. As many as all the panels take:
 - `fire-housing`: 3, black, top down
 - `fire-spacer`: 3, as it stands on the board
 - `pushbutton-cap`: 17, on its face
-- `guard-korry`: 14, face up, in the colour [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.0.1/panel/overhead/controls.md) gives its guard
+- `guard-korry`: 14, face up, in the colour [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md) gives its guard
 - `guard-fire`: 3, face up, in its colour
 - `guard-switch`: 2, on its plate's top, in its colour
 - `guard-blocks`: 19, on their bottoms, a pair for each guard
