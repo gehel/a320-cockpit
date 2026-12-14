@@ -2,9 +2,10 @@ include <BOSL2/std.scad>
 
 
 backplate_thickness=3;
-// From the board's front to the faceplate's back, the standoffs' length: set by the toggle
-// switches (MobiFlight's 12 mm panel-mount toggle). Every part on the board's front fits under it.
-board_gap=12;
+// From the board's front to the faceplate's back, the standoffs' length: set by the tallest part on the board's
+// front, the rotary selector (an RS264, a Lorlin CK clone: its body and plate 14.3 mm by its drawing, 14.5 as
+// measured), with some play, at a length standoffs are sold in. Every part on the board's front fits under it.
+board_gap=15;
 // The markings, raised on the plate's face. The faceplate is printed in clear PLA or PETG, painted grey, and its
 // markings sanded back to the clear plastic, for the backlight to shine through: as wide, tall and bold as on a
 // bought lights panel that came out readable that way. Lines are outline_width wide, outline_height tall. A control's

@@ -60,13 +60,14 @@ magnet_fit = 0.15;  // added to each pocket's diameter and depth: the magnets ar
 // pushbutton's stands as far out, as much smaller than its hole.
 korry_button_protrusion = 2.5;
 korry_button = 14.7;
-// The toggle's lever, at rest: its tip's height above the faceplate (an estimate, from photos: measure a mounted one),
-// and its width there and at its bushing
-lever_height = 25;
+// The toggle's lever, at rest: its tip's height above the faceplate (an estimate from photos, with a 15 mm board_gap:
+// measure a mounted one), and its width there and at its bushing. The toggle stands on the board: a larger board_gap
+// lowers its heights above the faceplate.
+lever_height = 22;
 lever_tip = 4;
 lever_base = 5;
 // The toggle's bushing (M12) and its nut, in the faceplate's counterbore
-bushing_height = 8;
+bushing_height = 5;
 
 /* [Cover] */
 clearance = 0.5;  // around the button or the lever

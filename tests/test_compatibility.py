@@ -112,6 +112,7 @@ def test_another_mobiflight_number_for_a_control_is_major(base: Fingerprint) -> 
     ('old', 'new', 'level'),
     [
         ('korry_width=15;', 'korry_width=15.5;', 'major'),  # a hole's size
+        ('board_gap=15;', 'board_gap=16;', 'major'),  # the standoffs' length: the printed parts no longer fit
         (
             'translate([0, korry_width/2+outline_distance])',
             'translate([0, korry_width/2+outline_distance+1])',

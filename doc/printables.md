@@ -18,11 +18,11 @@ To publish a release on the page, replace its files with the zip's: a folder for
 
 <!-- generated: version -->
 
-**Version 1.1.0**, as the boards print it on their back: these files fit the boards of any 1.x version.
+**Version 2.0.0**, as the boards print it on their back: these files fit the boards of any 2.x version.
 
-- [The build kit](https://github.com/gehel/a320-cockpit/releases/tag/v1.1.0): the boards' fabrication files, their parts, the assembly guides and the MobiFlight maps;
-- [the legend sheet](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/legends.svg) and [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md), also among the files here;
-- [the sources](https://github.com/gehel/a320-cockpit/tree/v1.1.0): OpenSCAD, KiCad and Python.
+- [The build kit](https://github.com/gehel/a320-cockpit/releases/tag/v2.0.0): the boards' fabrication files, their parts, the assembly guides and the MobiFlight maps;
+- [the legend sheet](https://github.com/gehel/a320-cockpit/blob/v2.0.0/panel/overhead/legends.svg) and [the list of controls](https://github.com/gehel/a320-cockpit/blob/v2.0.0/panel/overhead/controls.md), also among the files here;
+- [the sources](https://github.com/gehel/a320-cockpit/tree/v2.0.0): OpenSCAD, KiCad and Python.
 
 <!-- end -->
 
@@ -34,7 +34,7 @@ Nothing here is invented: the panels reproduce the A320's. AI writes the code th
 
 ### The faceplates
 
-Each is a 3 mm plate, its markings raised on its face and lit from behind. A faceplate wider than a Prusa MK3S's bed comes in pieces, which its board holds together, and whole, for a bed that takes it. Countersunk M3 screws hold it on its board's 12 mm standoffs, and on its lane's two 1515 aluminium rails.
+Each is a 3 mm plate, its markings raised on its face and lit from behind. A faceplate wider than a Prusa MK3S's bed comes in pieces, which its board holds together, and whole, for a bed that takes it. Countersunk M3 screws hold it on its board's 15 mm standoffs, and on its lane's two 1515 aluminium rails.
 
 <!-- generated: faceplates -->
 
@@ -68,7 +68,7 @@ None needs supports. As many as all the panels take:
 - `fire-housing`: 3, black, top down
 - `fire-spacer`: 3, as it stands on the board
 - `pushbutton-cap`: 17, on its face
-- `guard-korry`: 14, face up, in the colour [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md) gives its guard
+- `guard-korry`: 14, face up, in the colour [the list of controls](https://github.com/gehel/a320-cockpit/blob/v2.0.0/panel/overhead/controls.md) gives its guard
 - `guard-fire`: 3, face up, in its colour
 - `guard-switch`: 2, on its plate's top, in its colour
 - `guard-blocks`: 19, on their bottoms, a pair for each guard

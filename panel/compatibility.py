@@ -10,7 +10,8 @@ MAJOR: what was built or ordered from the last release no longer works with what
     (`hole_modules`): a printed faceplate no longer fits the boards;
   - the part behind each hole: its place, its footprint, the part itself (its maker's part number, its type: a
     momentary switch for a self-locking one), but not its LEDs' colours: the parts ordered no longer fit;
-  - the screws that hold each board to its faceplate, and the holes of the board it carries (the controller);
+  - the screws that hold each board to its faceplate, the standoffs' length (panels.scad's board_gap), which the
+    printed parts behind the faceplate are made for, and the holes of the board it carries (the controller);
   - the cables: each board's connectors and the line on each of their pins;
   - the MobiFlight numbers: which control and contact, Korry light, digit, pot or backlight string each input's,
     output's, display's and analog line's number reaches, and each input's action. A MobiFlight profile set up
