@@ -65,6 +65,11 @@ SPDX-FileCopyrightText = "2016 Bourns, Inc."
 SPDX-License-Identifier = "LicenseRef-NotLicensed"
 
 [[annotations]]
+path = "panel/commons/kicad-lib/datasheets/rotary-switch-RS263-RS264.webp"
+SPDX-FileCopyrightText = "The RS263 and RS264 rotary switches' maker"
+SPDX-License-Identifier = "LicenseRef-NotLicensed"
+
+[[annotations]]
 path = "panel/commons/kicad-lib/a320.3dshapes/MTS-1xx-C1-blue.step"
 SPDX-FileCopyrightText = "The MTS-102 toggle model's maker"
 SPDX-License-Identifier = "LicenseRef-NotLicensed"
