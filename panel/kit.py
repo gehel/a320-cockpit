@@ -56,30 +56,45 @@ def _guarded(component: Component) -> bool:
     return isinstance(component, PositionedComponent) and component.guard is not None
 
 
+def _each(takes: Callable[[Component], bool]) -> Callable[[Panel], int]:
+    """One for each of a panel's components that `takes` one."""
+    return lambda panel: sum(takes(component) for component in panel.components)
+
+
+def _korry(component: Component) -> bool:
+    return isinstance(component, KorrySwitch)
+
+
+def _fire(component: Component) -> bool:
+    return isinstance(component, FirePushButton)
+
+
 # The printed parts that belong to no single panel (build/parts/), how to print each ({controls}: where the list of
-# controls is), and which components take one
-PRINTED_PARTS: dict[str, tuple[str, Callable[[Component], bool]]] = {
-    'korry-button': ('opaque, face up', lambda component: isinstance(component, KorrySwitch)),
-    'korry-housing': ('black, top down', lambda component: isinstance(component, KorrySwitch)),
-    'korry-spacer': ('as it stands on the board', lambda component: isinstance(component, KorrySwitch)),
-    'fire-button': ('translucent red, face up', lambda component: isinstance(component, FirePushButton)),
-    'fire-housing': ('black, top down', lambda component: isinstance(component, FirePushButton)),
-    'fire-spacer': ('as it stands on the board', lambda component: isinstance(component, FirePushButton)),
-    'pushbutton-cap': ('on its face', lambda component: isinstance(component, PushButton)),
+# controls is), and how many a panel takes
+PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
+    'korry-button': ('opaque, face up', _each(_korry)),
+    'korry-housing': ('black, top down', _each(_korry)),
+    'korry-spacer': ('as it stands on the board', _each(_korry)),
+    'fire-button': ('translucent red, face up', _each(_fire)),
+    'fire-housing': ('black, top down', _each(_fire)),
+    'fire-spacer': ('as it stands on the board', _each(_fire)),
+    'pushbutton-cap': ('on its face', _each(lambda component: isinstance(component, PushButton))),
     # Over a Korry, or a round pushbutton in its square housing
     'guard-korry': (
         'face up, in the colour {controls} gives its guard',
-        lambda component: isinstance(component, (KorrySwitch, PushButton)) and _guarded(component),
+        _each(lambda component: isinstance(component, (KorrySwitch, PushButton)) and _guarded(component)),
     ),
-    'guard-fire': (
-        'face up, in its colour',
-        lambda component: isinstance(component, FirePushButton) and _guarded(component),
-    ),
+    'guard-fire': ('face up, in its colour', _each(lambda component: _fire(component) and _guarded(component))),
     'guard-switch': (
         "on its plate's top, in its colour",
-        lambda component: isinstance(component, FlipSwitch) and _guarded(component),
+        _each(lambda component: isinstance(component, FlipSwitch) and _guarded(component)),
     ),
-    'guard-blocks': ('on their bottoms, a pair for each guard', _guarded),
+    'guard-blocks': ('on their bottoms, a pair for each guard', _each(_guarded)),
+    # Between each board and its faceplate, at each of their screws
+    'standoff': (
+        'on a flat side, one for each screw between a board and its faceplate',
+        lambda panel: len(panel.layout().screws),
+    ),
 }
 # The Korrys' legends, every panel's on one sheet
 LEGEND_SHEET = 'korry-legends.svg'
@@ -185,8 +200,8 @@ def hardware() -> list[str]:
 
 def counts(panels: Iterable[Panel]) -> dict[str, int]:
     """How many of each printed part the panels take."""
-    components = [component for panel in panels for component in panel.components]
-    return {name: sum(takes(component) for component in components) for name, (_, takes) in PRINTED_PARTS.items()}
+    panels = list(panels)
+    return {name: sum(takes(panel) for panel in panels) for name, (_, takes) in PRINTED_PARTS.items()}
 
 
 def printed_parts(panels: Iterable[Panel], controls: str) -> list[str]:
@@ -237,8 +252,9 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' colours and switch types, and `a320-cockpit-digikey.csv` orders those DigiKey sells, through its BOM'
         ' Manager.',
         '- `printed-parts/`: the parts each Korry, FIRE pushbutton and round pushbutton takes, whatever its panel,'
-        f" the guards over the guarded controls, and `{LEGEND_SHEET}`, every Korry's and FIRE pushbutton's legend on"
-        ' one A4 sheet, with which switch takes each.',
+        ' the guards over the guarded controls, the standoffs between each board and its faceplate, and'
+        f" `{LEGEND_SHEET}`, every Korry's and FIRE pushbutton's legend on one A4 sheet, with which switch takes"
+        ' each.',
         '- `overhead/`: a folder for each panel, `controls.md`, how each control works, and `overview.svg`, the'
         ' lanes to scale, every faceplate with its markings.',
         '- `controller/`: the controller board, with `pin-map.md`, its cables to the panels, and `cables.csv`,'
@@ -285,8 +301,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '5. **Fit the guards** to the faceplate: an insert in each'
         " block's bottom, a magnet in each block and each cover's cheek, the blocks screwed on from the faceplate's"
         ' back, then the pin through the blocks and the cover.',
-        '6. **Mount** the faceplate, or its pieces, on the board, on the standoffs, then the faceplate on its'
-        " lane's rails.",
+        '6. **Mount** the faceplate, or its pieces, on the board, on the standoffs (an insert in each end of a'
+        " printed one), then the faceplate on its lane's rails.",
         '7. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
         ' after its `io-map.md`.',
         '',

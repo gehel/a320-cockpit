@@ -13,6 +13,7 @@ from panel.commons.electronics import DIGIT, FOOTPRINTS, cable_blocks, io_map
 from panel.commons.geometry import Box, Point, segment_distance
 from panel.commons.kicad.board import write_board
 from panel.commons.kicad.footprints import Footprints
+from panel.commons.kicad.models import scad_settings
 from panel.commons.kicad.schematic import write_schematic
 from panel.commons.kicad.sexpr import Node, child, children, number, parse, text
 from panel.commons.kicad.version import VERSION_TEXT
@@ -32,6 +33,7 @@ from panel.commons.layout import (
 from panel.commons.panel import Panel, all_panels
 
 PANELS = all_panels()
+STANDOFF_SCAD = PANELS_SCAD.parents[2] / 'parts' / 'standoff' / 'standoff.scad'
 GUARD_CLEARANCE = 0.5  # mm, between a guard and a line: half the line's width, and some play
 TEXT_CLEARANCE = 0.7  # mm, between text and a line: half the line's width, and a gap the paint fills
 
@@ -150,6 +152,21 @@ def test_each_faceplate_piece_is_screwed_to_the_board(panel: Panel) -> None:
         for x, y in screws:
             assert layout.board.distance(x, y) == 0
             assert not [box for box in keepouts if box.overlaps(Box.around(x, y, 3.3))]
+
+
+def test_the_standoffs_stand_clear_of_the_boards_parts_and_the_faceplates_holes(panel: Panel) -> None:
+    """The standoff at each screw (parts/standoff/standoff.scad), a hexagon, stands on the board clear of its parts,
+    front and back (their leads come through), and under the faceplate clear of its holes."""
+    corners = scad_settings(STANDOFF_SCAD)['across_flats'] / math.sqrt(3)  # the hexagon's circumradius
+    layout = panel.layout()
+    holes = {part.ref for part in layout.circuit.parts if part.footprint == FOOTPRINTS['screw']}
+    parts = {ref: box for ref, box in layout.keepouts.items() if ref not in holes}
+    keepouts = [box for component in panel.components for box in component.keepouts()]
+    assert layout.screws
+    for x, y in layout.screws:
+        standoff = Box.around(x, y, corners)
+        assert not [ref for ref, box in parts.items() if box.overlaps(standoff)], (x, y)
+        assert not [box for box in keepouts if box.overlaps(standoff)], (x, y)
 
 
 def test_boards_of_panels_as_wide_share_their_columns_and_fit_behind_the_faceplate(panel: Panel) -> None:

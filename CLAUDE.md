@@ -16,7 +16,7 @@ make check        # ruff check + format --check, mypy, reuse lint (make licenses
 make format       # ruff format + safe fixes
 make generate     # every __main__.py: the panels, the overhead's overview, the controller
 make faceplates   # render every print/*.scad, and the faceplates cut in pieces whole, to build/faceplates/, STL and 3MF, and a PNG of each faceplate (OpenSCAD in Docker)
-make parts        # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/, STL and 3MF
+make parts        # render the printed parts (the Korry's, the round pushbutton's, the guards, the standoff) to build/parts/, STL and 3MF
 make route        # Freerouting: route the boards (BOARDS=… for some), then make generate
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
 make bom          # KiBot: every board's parts together, into build/pcb/bom/ (HTML, CSV)
@@ -81,6 +81,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - `korry-switch/korry.scad`: the Korry pushbutton, our own design; its header explains it. With `control="fire"`, the FIRE pushbutton: the same parts, two Korrys wide, over two of its switches and their four LEDs, the button printed in translucent red;
 - `pushbutton/pushbutton.scad`: the round pushbutton's cap, on a tactile switch's 13 mm actuator, in the same style;
 - `guard/guard.scad`: the guards, in the same style: a flip-up cover over a Korry, a FIRE pushbutton or a guarded round pushbutton (on its outline), or a flat one over a toggle, hinged at its side, a V notch in its free edge closing around the lever (as the A320's CARGO SMOKE discharge switches'), its barrel on a 1.75 mm filament pin through two blocks beside it. Each block takes a short M3 heat-set insert, for an M3 × 6 countersunk screw from the faceplate's back, and a 3 × 2 mm magnet that faces one in the cover's cheek, a little lower, to hold it down closed. The overhead faces down, so gravity opens the covers;
+- `standoff/standoff.scad`: the standoff between a board and its faceplate, one at each screw: a hexagon `board_gap` long, a short M3 heat-set insert in each end. It is no wider than the room the boards keep around each screw (a test checks), so it has no foot: it prints lying on a flat side;
 - `support-mcdu-throttle.FCStd`: FreeCAD;
 - `korry-switch/korry/`: a drawsvg experiment, with its own `requirements.txt` outside the Poetry env.
 
@@ -149,7 +150,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - **Components:** `PositionedComponent(id, x, y)` → `KorrySwitch` (`KorryLight`), `FirePushButton`, `PushButton`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `SevenSegmentDisplay`, `Label` (`direction='ttb'` for vertical text). `Line`, `Polyline` (brackets; boxes when closed), `Arrow` and `Arc` (hops over crossing lines; full circles for valves) take points: separators and synoptics are raised lines.
 - **Holes and markings:** each component emits `hole()`, cut from the plate, and `outline()`, its markings raised on the 3 mm plate. The faceplate prints in clear filament, painted grey, its markings sanded back for the backlight to shine through. Both call a module pair in `panels.scad` (`korry_hole`/`korry_outline`, …) whose parameters are its keyword arguments: a new component or label slot needs both sides, and its drawing in `drawing.py` for the overview (a test checks every component is drawn with all its text). `keepouts()` and `segments()` give the room its hole, text (measured with Arial Bold's widths, `panel/commons/font.py`, and vertical text's `TTB_PITCH`) and lines take: cuts stay out of keepouts, screws out of both.
 - **Dimensions** live at the top of `panels.scad`:
-  - `board_gap` = 15 mm, from the board's front to the faceplate's back. The rotary selectors set it (RS264 switches, Lorlin CK clones: 14.5 mm as measured; their drawing is in `panel/commons/kicad-lib/datasheets/`), with some play, at a length standoffs are sold in: it is the standoffs' length, and every front part must fit under it. The Korry's, the FIRE pushbutton's and the round pushbutton's printed parts follow it.
+  - `board_gap` = 15 mm, from the board's front to the faceplate's back. The rotary selectors set it (RS264 switches, Lorlin CK clones: 14.5 mm as measured; their drawing is in `panel/commons/kicad-lib/datasheets/`), with some play, at a length standoffs are sold in: it is the standoffs' length (`parts/standoff/`), and every front part must fit under it. The Korry's, the FIRE pushbutton's and the round pushbutton's printed parts follow it.
   - Toggle and pot holes are counterbored to leave 1 mm of plate for the nut.
   - The Korry's cut-out is 15 × 15 mm, so the footprint's LEDs, 5 mm off center, shine through a hollow button. `KORRY_SIZE` and `OUTLINE_DISTANCE` repeat it in Python; a test checks they match.
   - The FIRE pushbutton's hole is `fire_width` × `fire_height` (40 × 20 mm), in a Korry's outline; `FIRE_SIZE` repeats it.

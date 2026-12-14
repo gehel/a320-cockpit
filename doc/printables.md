@@ -26,7 +26,7 @@ To publish a release on the page, replace its files with the zip's: a folder for
 
 <!-- end -->
 
-The faceplates of a home A320 cockpit's overhead panel, for a flight simulator, and the printed parts its controls take: the Korry pushbuttons, the FIRE pushbuttons, the round pushbuttons' caps and the guards. The panels' layout, controls and labels follow the A320's overhead, as Microsoft Flight Simulator shows it.
+The faceplates of a home A320 cockpit's overhead panel, for a flight simulator, and the printed parts its controls take: the Korry pushbuttons, the FIRE pushbuttons, the round pushbuttons' caps and the guards, and the standoffs that hold each faceplate on its board. The panels' layout, controls and labels follow the A320's overhead, as Microsoft Flight Simulator shows it.
 
 Each faceplate goes on a board of its own, which carries its controls' switches and lights, its displays and its backlight. A controller board, an Arduino Mega running [MobiFlight](https://www.mobiflight.com/), reads and drives them for the simulator. The build kit has what it takes to build them.
 
@@ -72,6 +72,7 @@ None needs supports. As many as all the panels take:
 - `guard-fire`: 3, face up, in its colour
 - `guard-switch`: 2, on its plate's top, in its colour
 - `guard-blocks`: 19, on their bottoms, a pair for each guard
+- `standoff`: 63, on a flat side, one for each screw between a board and its faceplate
 
 <!-- end -->
 
@@ -80,6 +81,8 @@ A Korry is a printed button, housing and spacer over an 8 × 8 mm push switch an
 A round pushbutton's cap goes on a 6 × 6 mm tactile switch with a 13 mm actuator (Same Sky TS02-66-130), and slides in the faceplate's hole.
 
 A guard hinges on two blocks screwed to the faceplate from behind. Each takes two M3 × 6 mm countersunk screws, two short M3 heat-set inserts, four 3 × 2 mm magnets, which hold it closed, and a piece of 1.75 mm filament for its pin.
+
+A standoff holds a faceplate 15 mm in front of its board, at each of the board's screws: a hexagon, which prints lying on a flat side, with a short M3 heat-set insert in each end, an M3 × 6 mm countersunk screw through the faceplate into one and an M3 × 6 mm pan head screw through the board into the other.
 
 The faceplates and the printed parts are in the public domain (CC0 1.0): print them, change them, share them. The boards are under the CERN Open Hardware Licence version 2, Permissive, and the code under the Apache License 2.0 ([the licenses](https://github.com/gehel/a320-cockpit/blob/main/LICENSE.md)).
 
