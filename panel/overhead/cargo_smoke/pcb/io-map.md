@@ -11,12 +11,12 @@ position), a momentary one only while held; a light's is unused.
 
 | Input | Component | Contact | Action |
 | ---: | --- | --- | --- |
-| 0 | ELAC 2 | PUSH | latching |
-| 1 | SEC 2 | PUSH | latching |
-| 2 | SEC 3 | PUSH | latching |
-| 3 | FAC 2 | PUSH | latching |
-| 4 | CARGO HOT AIR | PUSH | latching |
-| 5 | AFT ISOL VALVE | PUSH | latching |
+| 0 | ELAC 2 | PUSH | momentary |
+| 1 | SEC 2 | PUSH | momentary |
+| 2 | SEC 3 | PUSH | momentary |
+| 3 | FAC 2 | PUSH | momentary |
+| 4 | CARGO HOT AIR | PUSH | momentary |
+| 5 | AFT ISOL VALVE | PUSH | momentary |
 | 6 | CARGO SMOKE FWD | PUSH | unused |
 | 7 | CARGO SMOKE TEST | PUSH | momentary |
 | 8 | CARGO SMOKE AFT | PUSH | unused |

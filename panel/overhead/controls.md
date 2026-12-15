@@ -21,8 +21,8 @@ On the built panels:
 | FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 11 |
-| Korry pushbutton, momentary | 66 |
+| Korry pushbutton, latching | 5 |
+| Korry pushbutton, momentary | 72 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
@@ -219,12 +219,12 @@ On the built panels:
 
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
-| ELAC 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| SEC 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| SEC 3 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| FAC 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| CARGO HOT AIR | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| AFT ISOL VALVE | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| ELAC 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| SEC 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| SEC 3 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| FAC 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| CARGO HOT AIR | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| AFT ISOL VALVE | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | CARGO HEAT AFT | knob | continuous |  |  |
 | CARGO SMOKE FWD | Korry light |  |  | SMOKE red / — |
 | CARGO SMOKE TEST | round pushbutton | springs back |  |  |

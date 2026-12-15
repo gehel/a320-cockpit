@@ -60,15 +60,17 @@ components: list[Component] = [
     # FLT CTL, the first officer's side
     title('FLT CTL TITLE', 'FLT CTL', FLT_CTL_TOP),
     *[
-        KorrySwitch(computer, x, FLT_CTL_TOP - KORRY, text=computer, legends=FAULT_OFF)
+        KorrySwitch(computer, x, FLT_CTL_TOP - KORRY, text=computer, legends=FAULT_OFF, momentary=True)
         for computer, x in zip(('ELAC 2', 'SEC 2', 'SEC 3', 'FAC 2'), FLT_CTL, strict=True)
     ],
     separator('FLT CTL LINE', CARGO_HEAT_TOP),
     # CARGO HEAT: its name over the line, the controls right of it
     title('CARGO HEAT TITLE', 'CARGO HEAT', CARGO_HEAT_TOP),
     Line('CARGO HEAT SEPARATOR', (WIDTH / 2, CARGO_HEAT_TOP - 9), (WIDTH / 2, CARGO_SMOKE_TOP + 4)),
-    KorrySwitch('CARGO HOT AIR', GRID[2], CARGO_HEAT_TOP - KORRY, text='HOT AIR', legends=FAULT_OFF),
-    KorrySwitch('AFT ISOL VALVE', GRID[3], CARGO_HEAT_TOP - KORRY, text='AFT ISOL VALVE', legends=FAULT_OFF),
+    KorrySwitch('CARGO HOT AIR', GRID[2], CARGO_HEAT_TOP - KORRY, text='HOT AIR', legends=FAULT_OFF, momentary=True),
+    KorrySwitch(
+        'AFT ISOL VALVE', GRID[3], CARGO_HEAT_TOP - KORRY, text='AFT ISOL VALVE', legends=FAULT_OFF, momentary=True
+    ),
     Polyline(
         'AFT BOX',
         [(AFT - 6, AFT_BOX - 3), (AFT + 6, AFT_BOX - 3), (AFT + 6, AFT_BOX + 3), (AFT - 6, AFT_BOX + 3)],
