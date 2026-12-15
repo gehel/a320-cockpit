@@ -21,8 +21,8 @@ On the built panels:
 | FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 14 |
-| Korry pushbutton, momentary | 63 |
+| Korry pushbutton, latching | 11 |
+| Korry pushbutton, momentary | 66 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
@@ -74,13 +74,13 @@ On the built panels:
 
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
-| GND CTL | Korry pushbutton | in, out |  | — / ON blue |
+| GND CTL | Korry pushbutton | springs back |  | — / ON blue |
 | CVR ERASE | round pushbutton | springs back |  |  |
 | CVR TEST | round pushbutton | springs back |  |  |
-| HIGH ALT LANDING | Korry pushbutton | in, out | red | — / ON blue |
+| HIGH ALT LANDING | Korry pushbutton | springs back | red | — / ON blue |
 | MASK MAN ON | round pushbutton | springs back | red |  |
 | PASSENGER | Korry light |  |  | SYS ON white / — |
-| CREW SUPPLY | Korry pushbutton | in, out |  | — / OFF white |
+| CREW SUPPLY | Korry pushbutton | springs back |  | — / OFF white |
 | CALLS MECH | round pushbutton | springs back |  |  |
 | CALLS ALL | round pushbutton | springs back |  |  |
 | CALLS FWD | round pushbutton | springs back |  |  |

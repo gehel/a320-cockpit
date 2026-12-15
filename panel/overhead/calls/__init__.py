@@ -32,13 +32,21 @@ WIPER = 105
 components: list[Component] = [
     # RCDR, its name over CVR ERASE
     title('RCDR TITLE', 'RCDR', RCDR_TOP, x=rcdr[1]),
-    KorrySwitch('GND CTL', rcdr[0], RCDR_TOP - KORRY, text='GND CTL', legends=(None, 'ON')),
+    KorrySwitch('GND CTL', rcdr[0], RCDR_TOP - KORRY, text='GND CTL', legends=(None, 'ON'), momentary=True),
     PushButton('CVR ERASE', rcdr[1], RCDR_TOP - KORRY, text='CVR ERASE'),
     PushButton('CVR TEST', rcdr[2], RCDR_TOP - KORRY, text='CVR TEST'),
     separator('RCDR LINE', OXYGEN_TOP),
     # OXYGEN, its name over PASSENGER
     title('OXYGEN TITLE', 'OXYGEN', OXYGEN_TOP, x=GRID[2]),
-    KorrySwitch('HIGH ALT LANDING', GRID[0], OXYGEN_TOP - KORRY, text='LANDING', legends=(None, 'ON'), guard='red'),
+    KorrySwitch(
+        'HIGH ALT LANDING',
+        GRID[0],
+        OXYGEN_TOP - KORRY,
+        text='LANDING',
+        legends=(None, 'ON'),
+        momentary=True,
+        guard='red',
+    ),
     Label('HIGH ALT LANDING LABEL', GRID[0], OXYGEN_TOP - KORRY + UPPER_LABEL, text='HIGH ALT'),
     PushButton(
         'MASK MAN ON',
@@ -51,7 +59,7 @@ components: list[Component] = [
     ),
     KorryLight('PASSENGER', GRID[2], OXYGEN_TOP - KORRY, text='PASSENGER', legends=('SYS ON', None)),
     Line('OXYGEN SEPARATOR', (109, OXYGEN_TOP - 30), (109, OXYGEN_TOP - 12)),
-    KorrySwitch('CREW SUPPLY', GRID[3], OXYGEN_TOP - KORRY, text='CREW SUPPLY', legends=(None, 'OFF')),
+    KorrySwitch('CREW SUPPLY', GRID[3], OXYGEN_TOP - KORRY, text='CREW SUPPLY', legends=(None, 'OFF'), momentary=True),
     separator('OXYGEN LINE', CALLS_TOP),
     # CALLS
     title('CALLS TITLE', 'CALLS', CALLS_TOP),

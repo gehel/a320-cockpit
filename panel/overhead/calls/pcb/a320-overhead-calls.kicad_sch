@@ -7595,7 +7595,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 48.26 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -8164,7 +8164,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 119.38 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9302,7 +9302,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 264.16 116.84 0)
 			(hide yes)
 			(show_name no)

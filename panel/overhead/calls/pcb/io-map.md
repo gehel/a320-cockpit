@@ -11,13 +11,13 @@ position), a momentary one only while held; a light's is unused.
 
 | Input | Component | Contact | Action |
 | ---: | --- | --- | --- |
-| 0 | GND CTL | PUSH | latching |
+| 0 | GND CTL | PUSH | momentary |
 | 1 | CVR ERASE | PUSH | momentary |
 | 2 | CVR TEST | PUSH | momentary |
-| 3 | HIGH ALT LANDING | PUSH | latching |
+| 3 | HIGH ALT LANDING | PUSH | momentary |
 | 4 | MASK MAN ON | PUSH | momentary |
 | 5 | PASSENGER | PUSH | unused |
-| 6 | CREW SUPPLY | PUSH | latching |
+| 6 | CREW SUPPLY | PUSH | momentary |
 | 7 | CALLS MECH | PUSH | momentary |
 | 8 | CALLS ALL | PUSH | momentary |
 | 9 | CALLS FWD | PUSH | momentary |
