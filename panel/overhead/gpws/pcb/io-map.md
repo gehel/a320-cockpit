@@ -11,21 +11,21 @@ position), a momentary one only while held; a light's is unused.
 
 | Input | Component | Contact | Action |
 | ---: | --- | --- | --- |
-| 0 | ELAC 1 | PUSH | latching |
-| 1 | SEC 1 | PUSH | latching |
-| 2 | FAC 1 | PUSH | latching |
-| 3 | EVAC COMMAND | PUSH | latching |
+| 0 | ELAC 1 | PUSH | momentary |
+| 1 | SEC 1 | PUSH | momentary |
+| 2 | FAC 1 | PUSH | momentary |
+| 3 | EVAC COMMAND | PUSH | momentary |
 | 4 | HORN SHUT OFF | PUSH | momentary |
 | 5 | CAPT & PURS | C | latching |
 | 6 | EMER GEN TEST | PUSH | momentary |
-| 7 | GEN 1 LINE | PUSH | latching |
+| 7 | GEN 1 LINE | PUSH | momentary |
 | 8 | RAT & EMER GEN | PUSH | unused |
 | 9 | EMER ELEC MAN ON | PUSH | momentary |
-| 10 | GPWS TERR | PUSH | latching |
-| 11 | GPWS SYS | PUSH | latching |
-| 12 | G/S MODE | PUSH | latching |
-| 13 | FLAP MODE | PUSH | latching |
-| 14 | LDG FLAP 3 | PUSH | latching |
+| 10 | GPWS TERR | PUSH | momentary |
+| 11 | GPWS SYS | PUSH | momentary |
+| 12 | G/S MODE | PUSH | momentary |
+| 13 | FLAP MODE | PUSH | momentary |
+| 14 | LDG FLAP 3 | PUSH | momentary |
 
 ## Output shift register
 

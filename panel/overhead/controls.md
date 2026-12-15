@@ -21,8 +21,8 @@ On the built panels:
 | FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 24 |
-| Korry pushbutton, momentary | 53 |
+| Korry pushbutton, latching | 14 |
+| Korry pushbutton, momentary | 63 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
@@ -54,21 +54,21 @@ On the built panels:
 
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
-| ELAC 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| SEC 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| FAC 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| EVAC COMMAND | Korry pushbutton | in, out | clear | EVAC red / ON white |
+| ELAC 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| SEC 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| FAC 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| EVAC COMMAND | Korry pushbutton | springs back | clear | EVAC red / ON white |
 | HORN SHUT OFF | round pushbutton | springs back |  |  |
 | CAPT & PURS | toggle switch | 2 |  |  |
 | EMER GEN TEST | round pushbutton | springs back | black |  |
-| GEN 1 LINE | Korry pushbutton | in, out |  | SMOKE amber / OFF white |
+| GEN 1 LINE | Korry pushbutton | springs back |  | SMOKE amber / OFF white |
 | RAT & EMER GEN | Korry light |  |  | FAULT red / — |
 | EMER ELEC MAN ON | round pushbutton | springs back | red |  |
-| GPWS TERR | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| GPWS SYS | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| G/S MODE | Korry pushbutton | in, out |  | — / OFF white |
-| FLAP MODE | Korry pushbutton | in, out |  | — / OFF white |
-| LDG FLAP 3 | Korry pushbutton | in, out |  | — / ON white |
+| GPWS TERR | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| GPWS SYS | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| G/S MODE | Korry pushbutton | springs back |  | — / OFF white |
+| FLAP MODE | Korry pushbutton | springs back |  | — / OFF white |
+| LDG FLAP 3 | Korry pushbutton | springs back |  | — / ON white |
 
 ### Forward overhead: A320 overhead RCDR, OXYGEN, CALLS and WIPER panel
 
