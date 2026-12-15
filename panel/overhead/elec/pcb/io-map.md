@@ -11,17 +11,17 @@ position), a momentary one only while held; a light's is unused.
 
 | Input | Component | Contact | Action |
 | ---: | --- | --- | --- |
-| 0 | COMMERCIAL | PUSH | latching |
-| 1 | GALY & CAB | PUSH | latching |
+| 0 | COMMERCIAL | PUSH | momentary |
+| 1 | GALY & CAB | PUSH | momentary |
 | 2 | IDG 1 | PUSH | momentary |
-| 3 | BAT 1 | PUSH | latching |
-| 4 | BAT 2 | PUSH | latching |
-| 5 | AC ESS FEED | PUSH | latching |
-| 6 | BUS TIE | PUSH | latching |
-| 7 | GEN 1 | PUSH | latching |
-| 8 | APU GEN | PUSH | latching |
+| 3 | BAT 1 | PUSH | momentary |
+| 4 | BAT 2 | PUSH | momentary |
+| 5 | AC ESS FEED | PUSH | momentary |
+| 6 | BUS TIE | PUSH | momentary |
+| 7 | GEN 1 | PUSH | momentary |
+| 8 | APU GEN | PUSH | momentary |
 | 9 | EXT PWR | PUSH | momentary |
-| 10 | GEN 2 | PUSH | latching |
+| 10 | GEN 2 | PUSH | momentary |
 | 11 | IDG 2 | PUSH | momentary |
 
 ## Output shift register

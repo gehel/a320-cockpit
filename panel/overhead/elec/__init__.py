@@ -40,11 +40,10 @@ def korry(
     py: float,
     legends: tuple[str | None, str | None],
     label: str | None = None,
-    momentary: bool = False,
     guard: str | None = None,
 ) -> list:
     """A Korry switch, and its label where the picture prints it, 38 px above."""
-    switch: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends, momentary=momentary, guard=guard)]
+    switch: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends, momentary=True, guard=guard)]
     if label:
         switch.append(Label(f'{id} LABEL', *at(px, py - 38), text=label))
     return switch
@@ -79,7 +78,7 @@ components: list[Component] = [
     *korry('COMMERCIAL', 90, 52, (None, 'OFF'), 'COMMERCIAL'),
     *korry('GALY & CAB', 90, 132, FAULT_OFF, 'GALY & CAB'),
     Label('GALY & CAB AUTO', *at(128, 130), text='AUTO', direction='ttb'),
-    *korry('IDG 1', 90, 215, ('FAULT', None), 'IDG 1', momentary=True, guard='red'),
+    *korry('IDG 1', 90, 215, ('FAULT', None), 'IDG 1', guard='red'),
     # Batteries
     SevenSegmentDisplay('BAT 1 VOLTAGE', *at(275, 55), digits=3, text='BAT 1', unit='V'),
     *korry('BAT 1', 362, 55, FAULT_OFF, '1'),
@@ -105,11 +104,11 @@ components: list[Component] = [
     Line('IDG 1 TO GEN 1', at(90 + KORRY, 213), at(168 - KORRY, 213)),
     *korry('APU GEN', 317, 212, FAULT_OFF, 'APU GEN'),
     Polyline('APU GEN TO BUS TIE', [at(317 + KORRY, 210), at(400, 210), at(400, 172 + KORRY)]),
-    *korry('EXT PWR', 524, 213, ('AVAIL', 'ON'), 'EXT PWR', momentary=True),
+    *korry('EXT PWR', 524, 213, ('AVAIL', 'ON'), 'EXT PWR'),
     Polyline('EXT PWR TO BUS TIE', [at(524 - KORRY, 210), at(440, 210), at(440, 172 + KORRY)]),
     *korry('GEN 2', 663, 212, FAULT_OFF, 'GEN 2'),
     Line('GEN 2 TO IDG 2', at(663 + KORRY, 213), at(749 - KORRY, 213)),
-    *korry('IDG 2', 749, 215, ('FAULT', None), 'IDG 2', momentary=True, guard='red'),
+    *korry('IDG 2', 749, 215, ('FAULT', None), 'IDG 2', guard='red'),
 ]
 
 PANEL = Panel(

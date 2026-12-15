@@ -21,8 +21,8 @@ On the built panels:
 | FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 60 |
-| Korry pushbutton, momentary | 17 |
+| Korry pushbutton, latching | 51 |
+| Korry pushbutton, momentary | 26 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
@@ -138,19 +138,19 @@ On the built panels:
 
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
-| COMMERCIAL | Korry pushbutton | in, out |  | — / OFF white |
-| GALY & CAB | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| COMMERCIAL | Korry pushbutton | springs back |  | — / OFF white |
+| GALY & CAB | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | IDG 1 | Korry pushbutton | springs back | red | FAULT amber / — |
 | BAT 1 VOLTAGE | display | 3 digits |  |  |
-| BAT 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| BAT 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| BAT 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| BAT 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | BAT 2 VOLTAGE | display | 3 digits |  |  |
-| AC ESS FEED | Korry pushbutton | in, out |  | FAULT amber / ALTN white |
-| BUS TIE | Korry pushbutton | in, out |  | — / OFF white |
-| GEN 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| APU GEN | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| AC ESS FEED | Korry pushbutton | springs back |  | FAULT amber / ALTN white |
+| BUS TIE | Korry pushbutton | springs back |  | — / OFF white |
+| GEN 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| APU GEN | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | EXT PWR | Korry pushbutton | springs back |  | AVAIL green / ON blue |
-| GEN 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| GEN 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | IDG 2 | Korry pushbutton | springs back | red | FAULT amber / — |
 
 ### Forward overhead: A320 overhead AIR COND panel
