@@ -48,7 +48,7 @@ def blocks(panels: list[tuple[Stack, Panel]]) -> dict[str, str]:
     controls = f'[the list of controls]({at_version(CONTROLS)})'
     version = [
         f'**Version {VERSION}**, as the boards print it on their back: these files fit the boards of any {major}.x'
-        ' version.',
+        ' version. Print the parts in `parts/` from one version: they are made for each other.',
         '',
         f"- [The build kit]({REPOSITORY}/releases/tag/v{VERSION}): the boards' fabrication files, their parts, the"
         ' assembly guides and the MobiFlight maps;',

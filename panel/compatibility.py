@@ -4,31 +4,34 @@ The project's version, pyproject.toml's MAJOR.MINOR.PATCH, tells a builder what 
 ordered from one release with what they make from another. Since the last release, it must have gone up at least
 as far as its largest change, by these rules.
 
-MAJOR: what was built or ordered from the last release no longer works with what this version makes.
+MAJOR: a faceplate or a board made from the last release can't be reused with what this version makes.
   - the faceplates' holes: a control moved, added or removed, the shape or size of its hole (a guard's blocks too),
-    the dimensions of panels.scad that make them (all but the markings', MARKINGS) and its modules that cut them
-    (`hole_modules`): a printed faceplate no longer fits the boards;
-  - the part behind each hole: its place, its footprint, the part itself (its maker's part number, its type: a
-    momentary switch for a self-locking one), but not its LEDs' colours: the parts ordered no longer fit;
-  - the screws that hold each board to its faceplate, the standoffs' length (panels.scad's board_gap), which the
-    printed parts behind the faceplate are made for, and the holes of the board it carries (the controller);
+    panels.scad's modules that cut them (`hole_modules`) and the dimensions these use: a printed faceplate no
+    longer fits the boards;
+  - what each board has behind each hole: the part's place, its symbol (its pinout) and its footprint: a board no
+    longer fits the faceplate, or no longer takes the part;
+  - the screws that hold each board to its faceplate, and the holes of the board it carries (the controller);
   - the cables: each board's connectors and the line on each of their pins;
   - the MobiFlight numbers: which control and contact, Korry light, digit, pot or backlight string each input's,
-    output's, display's and analog line's number reaches, and each input's action. A MobiFlight profile set up
-    for the last release would no longer work;
+    output's, display's and analog line's number reaches. The boards' wiring sets them: a board from the last
+    release wouldn't answer to this version's;
   - the controller: its Arduino, its power input, its mounting holes, and the Arduino pin behind each line of a
     port;
   - a panel removed, or its port on the controller.
   A control is known by its place on the faceplate, not by its name: renaming it is minor.
-MINOR: what was built from the last release still works with this version, which adds or changes something.
+MINOR: the faceplates and the boards made from the last release can be reused with this version, which adds or
+changes something. Other printed parts may have to be printed again, and standoffs or parts bought again.
   - a new panel, with its board and its port on the controller;
   - the faceplates' markings: labels, lines, titles, their sizes, and panels.scad's modules that draw them; the
     faceplates' cuts into pieces, and their screws into the rails;
   - the boards: their other parts (the backlight, the chips, the resistors), their places, the routing, the outline
-    and the silkscreen; their BoM but the parts behind the holes (a resistor's value, an added capacitor, an
-    equivalent part), and the LEDs' colours;
+    and the silkscreen; their BoM (a resistor's value, an added capacitor), with the parts behind the holes that
+    the same footprint takes: another part number, a momentary switch for a self-locking one (and its input's
+    action), the LEDs' colours;
   - the cables' lengths, and the controller's board;
-  - the printed parts (parts/), which still fit, and the KiCad libraries' footprints, symbols and 3D models;
+  - the printed parts (parts/) and the dimensions only they use: panels.scad's board_gap, the standoffs' length,
+    which the parts behind the faceplate are made for. They may no longer fit those of the last release;
+  - the KiCad libraries' footprints, symbols and 3D models;
   - what else the kit holds to build from: the MobiFlight and pin maps, the overview, the list of controls, the
     legend sheet, the hardware list, KiBot's outputs;
   - the Printables page (doc/printables.md), which publishes the printed files, but its version, which every
@@ -71,21 +74,6 @@ LEVELS: tuple[Level, ...] = ('patch', 'minor', 'major')
 Fingerprint = dict[str, dict[str, str]]
 
 REPO = PYPROJECT.parent
-# panels.scad's dimensions of the markings: the others make holes
-MARKINGS = frozenset(
-    {
-        'outline_height',
-        'outline_width',
-        'outline_distance',
-        'text_size',
-        'text_pitch',
-        'selector_span',
-        'pushbutton_ring',
-        'pushbutton_ring_small',
-    }
-)
-# The fields of a part behind a hole that leave it the same part: its LEDs' colours
-COLOURS = frozenset({'LEDs'})
 # The parts placed on the faceplate's grid but behind no hole: the backlight's LEDs, which are the board's own, and
 # the mounting holes, which the screws cover
 BEHIND_NO_HOLE = frozenset({'Backlight', 'Mounting'})
@@ -143,10 +131,13 @@ def hole_modules(modules: Mapping[str, str]) -> dict[str, str]:
 
 
 def faceplates_fingerprint(source: str) -> Fingerprint:
-    """panels.scad's, its `source`: the dimensions and the modules that make the holes, then the whole file."""
-    holes = {name: value for name, value in scad_numbers(source).items() if name not in MARKINGS}
+    """panels.scad's, its `source`: the modules that cut the holes and the dimensions they use, then the whole
+    file."""
+    modules = hole_modules(scad_modules(source))
+    used = set(re.findall(r'\w+', ' '.join(modules.values())))
+    dimensions = {name: value for name, value in scad_numbers(source).items() if name in used}
     return {
-        'major': {'panels.scad: holes': digest([holes, hole_modules(scad_modules(source))])},
+        'major': {'panels.scad: holes': digest([dimensions, modules])},
         'minor': {'panels.scad': digest(source)},
     }
 
@@ -160,15 +151,14 @@ def panel_name(panel: Panel) -> str:
 
 def reaches(panel: Panel, assignment: Assignment) -> list[Any]:
     """What a MobiFlight number reaches: a control, by its place, and its contact, light (upper or lower), digit or
-    wiper; or a backlight string. An input's action goes with it, an LED's colour doesn't."""
+    wiper; or a backlight string. An input's action and an LED's colour, the part's, are left out."""
     component = next((c for c in panel.components if c.id == assignment.component), None)
     signal, target = assignment.signal, assignment.component
     if isinstance(component, PositionedComponent):
         target = f'{component.x:g}, {component.y:g}'
         if isinstance(component, KorrySwitch) and assignment.device == 'LED':
             signal = ('upper', 'lower')[component.legends.index(signal)]
-    action = assignment.detail if assignment.device.startswith('IN_') else ''
-    return [assignment.device, assignment.number, target, signal, action]
+    return [assignment.device, assignment.number, target, signal]
 
 
 def _cables(cables: Iterable[Any]) -> list[Any]:
@@ -195,7 +185,7 @@ def panel_fingerprint(panel: Panel) -> Fingerprint:
     circuit = layout.circuit
     key = panel_name(panel)
     behind = [
-        [part.position, part.lib_id, part.footprint, {k: v for k, v in part.fields.items() if k not in COLOURS}]
+        [part.position, part.lib_id, part.footprint]
         for part in circuit.parts
         if part.position and part.section not in BEHIND_NO_HOLE
     ]
@@ -223,7 +213,7 @@ def controller_fingerprint() -> Fingerprint:
     circuit = controller_board.circuit()
     pins = controller_board.port_pins()
     own = [
-        [part.lib_id, part.footprint, part.fields]
+        [part.lib_id, part.footprint]
         for part in circuit.parts
         if part.lib_id == controller_board.ARDUINO or part.value == '12V in'
     ]

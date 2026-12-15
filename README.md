@@ -41,7 +41,7 @@ Each [release](https://github.com/gehel/a320-cockpit/releases) has two zips:
 
 What's on `main`, before it is released, is in the latest run of the [Kit workflow](https://github.com/gehel/a320-cockpit/actions/workflows/kit.yml): its `a320-cockpit-kit` and `a320-cockpit-printables` artifacts (downloading them takes a GitHub account).
 
-Every board prints its version on its back. Within a major version, everything fits together: a faceplate printed from 1.0 fits a board from 1.3, and a MobiFlight setup made for 1.0 still works. A new major version (2.0) changes a hole, the part behind one, a cable's pinout or a MobiFlight number: its release notes say what changed, and what to build again.
+Every board prints its version on its back. Within a major version, the faceplates and the boards fit together: a faceplate printed from 1.0 fits a board from 1.3, and a MobiFlight setup made for 1.0 still works. The other printed parts and the standoffs may change from one minor version to the next: take them all from the same one. A new major version (2.0) changes a hole, the footprint behind one, a cable's pinout or a MobiFlight number. The release notes say what changed.
 
 ## What to buy
 
@@ -186,8 +186,8 @@ Every file takes a license: `REUSE.toml` gives each its own, after the [REUSE](h
 
 The version, in `pyproject.toml`, is semantic: it says what a builder can mix, what they built or ordered from one release with what they make from another.
 
-- **Major** (2.0.0): what was built from the last release no longer works with this one. A control moved or its hole changed, another part behind a hole, the screws between a board and its faceplate, a cable's pinout, a MobiFlight number (a profile set up for the last release no longer works), the controller's pins.
-- **Minor** (1.1.0): what was built still works. A new panel, the markings, a board's other parts, routing or silkscreen, the BoM but the parts behind the holes, the LEDs' colours, the printed parts, the documents in the kit.
+- **Major** (2.0.0): a faceplate or a board made from the last release can't be reused with this one. A control moved or its hole changed, another footprint behind a hole, the screws between a board and its faceplate, a cable's pinout, a MobiFlight number (a profile set up for the last release no longer works), the controller's pins.
+- **Minor** (1.1.0): the faceplates and the boards can be reused. A new panel, the markings, a board's other parts, routing or silkscreen, the BoM, the LEDs' colours, the standoffs' length and the printed parts other than the faceplates (which may have to be printed again), the documents in the kit.
 - **Patch** (1.0.1): nothing to build changes: code, tests, tooling.
 
 `panel/compatibility.py` lists what each level covers. A test compares what each level covers with the last release's (`release.json`) and fails until the version has gone as far as the changes: `python -m panel.release bump minor` (or `major`, `patch`) sets it, then `make generate` prints it on the boards.

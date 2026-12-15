@@ -68,7 +68,7 @@ def test_a_digest_is_the_same_wherever_the_repository_is() -> None:
     assert digest({PYPROJECT: 1.0, 'list': [PYPROJECT]}) == digest({'pyproject.toml': 1.0, 'list': ['pyproject.toml']})
 
 
-# Major: what was built no longer works with what this version makes
+# Major: a faceplate or a board made from the last release can't be reused
 
 
 def test_moving_a_control_is_major(base: Fingerprint) -> None:
@@ -81,10 +81,13 @@ def test_guarding_a_control_is_major(base: Fingerprint) -> None:
     assert _changes(base, _panel(*_korrys(guard='red')))['major'] == ['holes']
 
 
-def test_another_part_behind_a_hole_is_major(base: Fingerprint) -> None:
-    """A momentary switch for a self-locking one: another part, its input's action another."""
-    found = _changes(base, _panel(*_korrys(momentary=True)))
-    assert found['major'] == ['MobiFlight numbers', 'parts behind the holes']
+def test_another_footprint_behind_a_hole_is_major(base: Fingerprint) -> None:
+    """The boards no longer take the part."""
+    panel = _panel(*_korrys())
+    parts = panel.layout().circuit.parts
+    index = next(n for n, part in enumerate(parts) if part.ref.startswith('SW'))
+    parts[index] = replace(parts[index], footprint='a320:Fire Switch')
+    assert _changes(base, panel)['major'] == ['parts behind the holes']
 
 
 def test_moving_a_screw_between_the_board_and_the_faceplate_is_major(base: Fingerprint) -> None:
@@ -112,7 +115,8 @@ def test_another_mobiflight_number_for_a_control_is_major(base: Fingerprint) -> 
     ('old', 'new', 'level'),
     [
         ('korry_width=15;', 'korry_width=15.5;', 'major'),  # a hole's size
-        ('board_gap=15;', 'board_gap=16;', 'major'),  # the standoffs' length: the printed parts no longer fit
+        ('screw_dia=3.4;', 'screw_dia=3.5;', 'major'),  # a screw's hole
+        ('board_gap=15;', 'board_gap=16;', 'minor'),  # the standoffs' length: the printed parts' alone
         (
             'translate([0, korry_width/2+outline_distance])',
             'translate([0, korry_width/2+outline_distance+1])',
@@ -152,13 +156,20 @@ def test_the_controllers_pins_are_major(monkeypatch: pytest.MonkeyPatch) -> None
     ]
 
 
-# Minor: what was built still works with this version
+# Minor: the faceplates and the boards made from the last release can be reused
 
 
 def test_renaming_a_control_or_its_label_is_minor(base: Fingerprint) -> None:
     found = _changes(base, _panel(*_korrys(id='BLOWERS', text='BLOWERS')))
     assert found['major'] == []
     assert {'MobiFlight map', 'circuit', 'faceplate'} <= set(found['minor'])
+
+
+def test_another_part_on_the_same_footprint_is_minor(base: Fingerprint) -> None:
+    """A momentary switch for a self-locking one, its input's action another: the board takes either."""
+    found = _changes(base, _panel(*_korrys(momentary=True)))
+    assert found['major'] == []
+    assert {'MobiFlight map', 'circuit'} <= set(found['minor'])
 
 
 def test_another_legend_or_colour_is_minor(base: Fingerprint) -> None:

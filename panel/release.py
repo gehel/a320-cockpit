@@ -37,8 +37,8 @@ Version = tuple[int, int, int]
 
 # What a release says to whoever built from the one before
 SAYS: dict[Level, str] = {
-    'major': 'what was built or ordered from {} no longer all works with it',
-    'minor': 'what was built from {} still works with it',
+    'major': 'the faceplates and the boards made from {} no longer all work with it',
+    'minor': 'the faceplates and the boards made from {} still work with it; the other printed parts may not',
     'patch': 'what there is to build is as in {}',
 }
 

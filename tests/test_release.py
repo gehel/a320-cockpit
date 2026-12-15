@@ -101,7 +101,7 @@ def test_the_first_releases_notes() -> None:
 
 def test_a_releases_notes_say_what_kind_it_is_what_changed_and_the_commits() -> None:
     notes = release.notes('v2.0.0', 'v1.2.3', {'major': ['lights: holes'], 'minor': []}, ['- Move a Korry'])
-    assert 'A major release: what was built or ordered from v1.2.3 no longer all works with it' in notes
+    assert 'A major release: the faceplates and the boards made from v1.2.3 no longer all work with it' in notes
     assert notes.endswith('What changed:\n\n- major: lights: holes\n\nCommits since v1.2.3:\n\n- Move a Korry\n')
 
 
