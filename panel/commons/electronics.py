@@ -51,7 +51,7 @@ POTS = ('POT_A', 'POT_B', 'POT_C')
 # Datasheets of the parts placed with a generic symbol, by footprint. The toggle switch, an MTS-102 sold
 # under many brands, has no manufacturer's datasheet; generic resistors, capacitors, LEDs and headers have none.
 DATASHEETS = {
-    'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical': 'https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf',
+    'a320:Potentiometer_Bourns_PTV09A-1_Single_Vertical': 'https://www.sameskydevices.com/product/resource/pt01-d130d-b103.pdf',
     'Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical': 'https://www.jst-mfg.com/product/pdf/eng/eXH.pdf',
     'Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal': 'https://gct.co/files/drawings/dcj200-10.pdf',
     'Button_Switch_THT:SW_PUSH_6mm_H13mm': 'https://www.sameskydevices.com/product/resource/ts02.pdf',
@@ -60,8 +60,7 @@ DATASHEETS = {
 
 # What to order, as (manufacturer, part number), by symbol and value: a None value stands for any, where the symbol
 # tells the part. All of them sold by DigiKey (checked in 2026-12). The Korry and toggle switches, the rotary
-# selectors and the Arduino have none: they come from elsewhere. Nor have the pots: the PTV09A snaps in, while the
-# faceplate's pot hole is counterbored for a bushing's nut, so that is to settle first.
+# selectors and the Arduino have none: they come from elsewhere.
 PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
     ('74xx:74HC165', None): ('Texas Instruments', 'SN74HC165N'),
     ('Driver_LED:TLC5917', None): ('Texas Instruments', 'TLC5917IN'),
@@ -70,6 +69,9 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
     ('Device:LED', None): ('TT Electronics/Optek', 'OVLAW4CB7'),  # the backlight's: 3 mm, white, 45°
     # A round pushbutton's: 6 x 6 mm tactile, its actuator 13 mm high, 260 gf, long crimped pins
     ('Switch:SW_Push', None): ('Same Sky', 'TS02-66-130-BK-260-LCR-D'),
+    # A pot: 10k linear, on the same holes as Bourns' PTV09A-4030F-B103, often out of stock. It has no bushing: the
+    # board holds it. Its 6 mm D shaft is 30 mm long from the board, 12 mm past the faceplate's front, for the knob
+    ('Device:R_Potentiometer_MountingPin', None): ('Same Sky', 'PT01-D130D-B103'),
     # 1/4 W carbon film, 5 %
     ('Device:R', '10k'): ('Yageo', 'CFR-25JB-52-10K'),
     ('Device:R', '1.6k'): ('Yageo', 'CFR-25JB-52-1K6'),

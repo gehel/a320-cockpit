@@ -215,14 +215,13 @@ def test_bill_of_materials_takes_every_board() -> None:
     assert f'{{file: {(PCB_DIR / "cables.csv").relative_to(root).as_posix()}, ' in config
 
 
-# Parts with no part number: bought elsewhere than DigiKey, or not settled yet (see PART_NUMBERS)
+# Parts with no part number: bought elsewhere than DigiKey (see PART_NUMBERS)
 UNORDERED = {
     'a320:Korry_Switch',
     'a320:Fire_Switch',
     'Switch:SW_SPDT',
     'a320:SW_Rotary_4x3',
     'Switch:SW_Rotary_1x12',
-    'Device:R_Potentiometer_MountingPin',
     ARDUINO,
     'Mechanical:MountingHole',
     'power:PWR_FLAG',

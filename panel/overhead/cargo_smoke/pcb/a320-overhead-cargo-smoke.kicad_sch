@@ -15324,7 +15324,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf"
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/pt01-d130d-b103.pdf"
 			(at 40.64 299.72 0)
 			(hide yes)
 			(show_name no)
@@ -15347,6 +15347,28 @@
 			)
 		)
 		(property "Resistance" "10k"
+			(at 40.64 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Same Sky"
+			(at 40.64 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PT01-D130D-B103"
 			(at 40.64 299.72 0)
 			(hide yes)
 			(show_name no)

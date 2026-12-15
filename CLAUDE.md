@@ -192,7 +192,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - `PushButton(small, guard)`: a round pushbutton without lights, a momentary input: a Same Sky TS02-66-130 tactile switch (6 × 6 mm, its actuator 13 mm above the board) on KiCad's `Button_Switch_THT:SW_PUSH_6mm_H13mm` (`ANCHORS` gives its center), under a printed cap pressed onto the actuator, which the faceplate's hole guides (`parts/pushbutton/`). A guarded one takes a Korry's outline, labels (`text_right` too) and guard.
   - `SevenSegmentDisplay`: SC39-11 digits on a MAX7219. Each chip takes 8 digits, a display never spans two chips, and MobiFlight chains 8 chips. MobiFlight writes from the highest digit line down, so digits are wired left to right on descending DIG lines.
   - `RotarySelector(positions)`: a Lorlin CK with as many ways as positions, so its stop allows no other (`ROTARY_SWITCHES`). 3 positions take a 4P3T (pole A), 12 a 1P12T; other counts are an error.
-  - `Potentiometer`: MobiFlight reads pots on analog pins only, so a panel takes 3 at most.
+  - `Potentiometer`: MobiFlight reads pots on analog pins only, so a panel takes 3 at most. A Same Sky PT01-D130D-B103, on Bourns' PTV09A footprint (the same holes): the board holds it, without a nut, and its 30 mm shaft, measured from the board, stands 12 mm past the faceplate's front for the knob. A change to `board_gap` changes that.
   - `Backlight(pitch, leds_per_string=3)`: white LEDs in strings of three on `+12V`, leaving the TLC5917 headroom.
 - **Layout hints:**
   - `Part.position` puts a front part at a faceplate position.

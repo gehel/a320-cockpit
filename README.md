@@ -46,7 +46,7 @@ Every board prints its version on its back. Within a major version, the faceplat
 ## What to buy
 
 - **The boards:** upload each board's `pcb/…-fabrication.zip` to a PCB maker: two layers, 1.6 mm thick. At JLCPCB, ask for a 2D barcode where the solid square on the board's back marks it: Mark on PCB, 2D barcode, Specify position, 5 mm square.
-- **Their parts:** `bom/a320-cockpit-bom.html` (and `.csv`) lists every board's parts together, how many of each and on which boards, with the LEDs' colours and the switches' types; each board's `pcb/…-bom.csv` lists its own. Upload `bom/a320-cockpit-digikey.csv` to DigiKey's BOM Manager for every part DigiKey sells. The Korry and toggle switches, the rotary selectors, the pots and the Arduino Mega 2560 Pro come from elsewhere: the BoM lists them.
+- **Their parts:** `bom/a320-cockpit-bom.html` (and `.csv`) lists every board's parts together, how many of each and on which boards, with the LEDs' colours and the switches' types; each board's `pcb/…-bom.csv` lists its own. Upload `bom/a320-cockpit-digikey.csv` to DigiKey's BOM Manager for every part DigiKey sells. The Korry and toggle switches, the rotary selectors and the Arduino Mega 2560 Pro come from elsewhere: the BoM lists them.
 - **The cables** from the controller to the panels are in the BoM too: ribbons with IDC sockets to press, and power cables to assemble from pre-crimped JST XH leads, or to crimp from wire where they are longer than the longest lead. The controller's `pin-map.md` lists each, with its length.
 
 ## Hardware
@@ -59,6 +59,7 @@ Besides the BoM, you need:
 - for each Korry, its three printed parts, and its legend, printed on transparency film and glued in the button's face (the switch and its two 3 mm LEDs are on the board's BoM as one part, the LEDs in the A320's lights' colours: the board marks each beside its LED);
 - for each FIRE pushbutton, its three printed parts, the button in translucent red, and its legend, clear with black letters, from the same sheet as the Korrys' (its two momentary switches and four red LEDs are on the board's BoM as one part);
 - for each round pushbutton, its printed cap;
+- for each pot, a knob for a 6 mm D shaft, at most 11 mm deep: the shaft stands 12 mm out of the faceplate;
 - for each guard (the list of controls gives the guarded controls, with their colours), its printed cover and pair of blocks, two M3 × 6 mm countersunk screws (ISO 10642), two short M3 heat-set inserts (3 mm long, in a 4 mm hole), four 3 × 2 mm neodymium magnets and a piece of 1.75 mm filament for its pin;
 - for the controller, four 30 mm M3 standoffs and eight M3 screws, to fix it behind the AIR COND board, and a 12 V supply with a barrel plug.
 
