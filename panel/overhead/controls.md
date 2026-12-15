@@ -21,8 +21,7 @@ On the built panels:
 | FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 5 |
-| Korry pushbutton, momentary | 72 |
+| Korry pushbutton, momentary | 77 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
@@ -238,10 +237,10 @@ On the built panels:
 
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
-| BLOWER | Korry pushbutton | in, out |  | FAULT amber / OVRD white |
-| EXTRACT | Korry pushbutton | in, out |  | FAULT amber / OVRD white |
-| CAB FANS | Korry pushbutton | in, out |  | — / OFF white |
-| ENG 1 MAN START | Korry pushbutton | in, out | clear | — / ON blue |
-| ENG 2 MAN START | Korry pushbutton | in, out | clear | — / ON blue |
+| BLOWER | Korry pushbutton | springs back |  | FAULT amber / OVRD white |
+| EXTRACT | Korry pushbutton | springs back |  | FAULT amber / OVRD white |
+| CAB FANS | Korry pushbutton | springs back |  | — / OFF white |
+| ENG 1 MAN START | Korry pushbutton | springs back | clear | — / ON blue |
+| ENG 2 MAN START | Korry pushbutton | springs back | clear | — / ON blue |
 | F/O WIPER | rotary selector | 3: OFF, SLOW, FAST |  |  |
 | F/O RAIN RPLNT | round pushbutton | springs back |  |  |

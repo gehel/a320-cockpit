@@ -11,11 +11,11 @@ position), a momentary one only while held; a light's is unused.
 
 | Input | Component | Contact | Action |
 | ---: | --- | --- | --- |
-| 0 | BLOWER | PUSH | latching |
-| 1 | EXTRACT | PUSH | latching |
-| 2 | CAB FANS | PUSH | latching |
-| 3 | ENG 1 MAN START | PUSH | latching |
-| 4 | ENG 2 MAN START | PUSH | latching |
+| 0 | BLOWER | PUSH | momentary |
+| 1 | EXTRACT | PUSH | momentary |
+| 2 | CAB FANS | PUSH | momentary |
+| 3 | ENG 1 MAN START | PUSH | momentary |
+| 4 | ENG 2 MAN START | PUSH | momentary |
 | 5 | F/O WIPER | OFF | latching |
 | 6 | F/O WIPER | SLOW | latching |
 | 7 | F/O WIPER | FAST | latching |

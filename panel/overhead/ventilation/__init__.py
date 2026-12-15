@@ -32,16 +32,18 @@ RAIN_RPLNT = GRID[2]
 components: list[Component] = [
     # VENTILATION
     title('VENTILATION TITLE', 'VENTILATION', VENTILATION_TOP),
-    KorrySwitch('BLOWER', GRID[0], VENTILATION_TOP - KORRY, text='BLOWER', legends=FAULT_OVRD),
-    KorrySwitch('EXTRACT', GRID[1], VENTILATION_TOP - KORRY, text='EXTRACT', legends=FAULT_OVRD),
+    KorrySwitch('BLOWER', GRID[0], VENTILATION_TOP - KORRY, text='BLOWER', legends=FAULT_OVRD, momentary=True),
+    KorrySwitch('EXTRACT', GRID[1], VENTILATION_TOP - KORRY, text='EXTRACT', legends=FAULT_OVRD, momentary=True),
     Line('VENTILATION SEPARATOR', (110, VENTILATION_TOP - 30), (110, VENTILATION_TOP - 12)),
-    KorrySwitch('CAB FANS', GRID[3], VENTILATION_TOP - KORRY, text='CAB FANS', legends=(None, 'OFF')),
+    KorrySwitch('CAB FANS', GRID[3], VENTILATION_TOP - KORRY, text='CAB FANS', legends=(None, 'OFF'), momentary=True),
     separator('VENTILATION LINE', ENG_TOP),
     # ENG MAN START: its name over the line between the pushbuttons and the empty right half
     title('ENG TITLE', 'ENG', ENG_TOP, x=ENG_SEPARATOR),
     Line('ENG SEPARATOR', (ENG_SEPARATOR, ENG_TOP - 9), (ENG_SEPARATOR, ENG_TOP - 33)),
     *[
-        KorrySwitch(f'ENG {n} MAN START', x, ENG_TOP - KORRY, text=str(n), legends=(None, 'ON'), guard='clear')
+        KorrySwitch(
+            f'ENG {n} MAN START', x, ENG_TOP - KORRY, text=str(n), legends=(None, 'ON'), momentary=True, guard='clear'
+        )
         for n, x in zip((1, 2), eng, strict=True)
     ],
     Label('MAN START', *MAN_START, text='MAN START'),
