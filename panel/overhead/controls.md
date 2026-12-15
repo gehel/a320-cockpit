@@ -21,8 +21,8 @@ On the built panels:
 | FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 67 |
-| Korry pushbutton, momentary | 10 |
+| Korry pushbutton, latching | 60 |
+| Korry pushbutton, momentary | 17 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
@@ -174,19 +174,19 @@ On the built panels:
 
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
-| WING ANTI ICE | Korry pushbutton | in, out |  | FAULT amber / ON blue |
-| ENG 1 ANTI ICE | Korry pushbutton | in, out |  | FAULT amber / ON blue |
-| ENG 2 ANTI ICE | Korry pushbutton | in, out |  | FAULT amber / ON blue |
-| PROBE/WINDOW HEAT | Korry pushbutton | in, out |  | — / ON blue |
+| WING ANTI ICE | Korry pushbutton | springs back |  | FAULT amber / ON blue |
+| ENG 1 ANTI ICE | Korry pushbutton | springs back |  | FAULT amber / ON blue |
+| ENG 2 ANTI ICE | Korry pushbutton | springs back |  | FAULT amber / ON blue |
+| PROBE/WINDOW HEAT | Korry pushbutton | springs back |  | — / ON blue |
 | MAN V/S CTL | toggle switch | 3, springs back to the middle |  |  |
-| MODE SEL | Korry pushbutton | in, out |  | FAULT amber / MAN white |
+| MODE SEL | Korry pushbutton | springs back |  | FAULT amber / MAN white |
 | LDG ELEV | knob | continuous |  |  |
-| DITCHING | Korry pushbutton | in, out | clear | — / ON white |
+| DITCHING | Korry pushbutton | springs back | clear | — / ON white |
 | STROBE | toggle switch | 3 |  |  |
 | BEACON | toggle switch | 2 |  |  |
 | EXT LT WING | toggle switch | 2 |  |  |
 | NAV & LOGO | toggle switch | 3 |  |  |
-| APU MASTER SW | Korry pushbutton | in, out |  | FAULT amber / ON blue |
+| APU MASTER SW | Korry pushbutton | springs back |  | FAULT amber / ON blue |
 | OVHD INTEG LT | knob | continuous |  |  |
 | ICE IND & STBY COMPASS | toggle switch | 2 |  |  |
 | DOME | toggle switch | 3 |  |  |

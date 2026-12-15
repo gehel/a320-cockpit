@@ -48,12 +48,20 @@ components: list[Component] = [
     Line('L15', (237.5, 34.5), (237.5, 5)),
     # Top row (y=100)
     Label('ANTI ICE', 65, 120, text='ANTI ICE', size=4.3),
-    KorrySwitch('WING ANTI ICE', 20, 100, text='WING', legends=FAULT_ON),
-    KorrySwitch('ENG 1 ANTI ICE', 80, 100, text='ENG 1', legends=FAULT_ON),
-    KorrySwitch('ENG 2 ANTI ICE', 110, 100, text='ENG 2', legends=FAULT_ON),
+    KorrySwitch('WING ANTI ICE', 20, 100, text='WING', legends=FAULT_ON, momentary=True),
+    KorrySwitch('ENG 1 ANTI ICE', 80, 100, text='ENG 1', legends=FAULT_ON, momentary=True),
+    KorrySwitch('ENG 2 ANTI ICE', 110, 100, text='ENG 2', legends=FAULT_ON, momentary=True),
     Label('PROBE_WINDOW', 150, 120, text='PROBE/WINDOW', size=4.3),
     Label('HEAT', 150, 114, text='HEAT', size=4.3),
-    KorrySwitch('PROBE/WINDOW HEAT', 150, 100, text_right='AUTO', text_right_direction='ttb', legends=(None, 'ON')),
+    KorrySwitch(
+        'PROBE/WINDOW HEAT',
+        150,
+        100,
+        text_right='AUTO',
+        text_right_direction='ttb',
+        legends=(None, 'ON'),
+        momentary=True,
+    ),
     FlipSwitch(
         'MAN V/S CTL',
         189,
@@ -66,12 +74,19 @@ components: list[Component] = [
     ),
     Label('CABIN_PRESS', 217, 120, text='CABIN PRESS', size=4.3),
     KorrySwitch(
-        'MODE SEL', 218, 100, text='MODE SEL', text_right='AUTO', text_right_direction='ttb', legends=('FAULT', 'MAN')
+        'MODE SEL',
+        218,
+        100,
+        text='MODE SEL',
+        text_right='AUTO',
+        text_right_direction='ttb',
+        legends=('FAULT', 'MAN'),
+        momentary=True,
     ),
     Potentiometer('LDG ELEV', 252, 100),
     Label('LDG ELEV LABEL', 252, 120, text='LDG ELEV'),
     *dial('LDG ELEV', 252, 100, LDG_ELEV_SCALE),
-    KorrySwitch('DITCHING', 285, 100, text='DITCHING', legends=(None, ('ON', WHITE)), guard='clear'),
+    KorrySwitch('DITCHING', 285, 100, text='DITCHING', legends=(None, ('ON', WHITE)), momentary=True, guard='clear'),
     # Middle row (y=55), the titles over its labels; INT LT's a little higher (y=59.5), over its line from SIGNS
     FlipSwitch(
         'STROBE',
@@ -98,7 +113,7 @@ components: list[Component] = [
         positions=3,
     ),
     Label('APU', 150, 78.2, text='APU', size=4.3),
-    KorrySwitch('APU MASTER SW', 150, 55, text='MASTER SW', legends=FAULT_ON),
+    KorrySwitch('APU MASTER SW', 150, 55, text='MASTER SW', legends=FAULT_ON, momentary=True),
     Potentiometer(
         'OVHD INTEG LT', 187, 59.5, text_top_1='OVHD INTEG LT', text_bottom_left='OFF', text_bottom_right='BRT'
     ),

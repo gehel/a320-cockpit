@@ -11,21 +11,21 @@ position), a momentary one only while held; a light's is unused.
 
 | Input | Component | Contact | Action |
 | ---: | --- | --- | --- |
-| 0 | WING ANTI ICE | PUSH | latching |
-| 1 | ENG 1 ANTI ICE | PUSH | latching |
-| 2 | ENG 2 ANTI ICE | PUSH | latching |
-| 3 | PROBE/WINDOW HEAT | PUSH | latching |
+| 0 | WING ANTI ICE | PUSH | momentary |
+| 1 | ENG 1 ANTI ICE | PUSH | momentary |
+| 2 | ENG 2 ANTI ICE | PUSH | momentary |
+| 3 | PROBE/WINDOW HEAT | PUSH | momentary |
 | 4 | MAN V/S CTL | A | momentary |
 | 5 | MAN V/S CTL | C | momentary |
-| 6 | MODE SEL | PUSH | latching |
-| 7 | DITCHING | PUSH | latching |
+| 6 | MODE SEL | PUSH | momentary |
+| 7 | DITCHING | PUSH | momentary |
 | 8 | STROBE | A | latching |
 | 9 | STROBE | C | latching |
 | 10 | BEACON | C | latching |
 | 11 | EXT LT WING | C | latching |
 | 12 | NAV & LOGO | A | latching |
 | 13 | NAV & LOGO | C | latching |
-| 14 | APU MASTER SW | PUSH | latching |
+| 14 | APU MASTER SW | PUSH | momentary |
 | 15 | ICE IND & STBY COMPASS | C | latching |
 | 16 | DOME | A | latching |
 | 17 | DOME | C | latching |
