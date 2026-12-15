@@ -21,8 +21,8 @@ On the built panels:
 | FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 31 |
-| Korry pushbutton, momentary | 46 |
+| Korry pushbutton, latching | 24 |
+| Korry pushbutton, momentary | 53 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
@@ -38,17 +38,17 @@ On the built panels:
 
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
-| COCKPIT DOOR VIDEO | Korry pushbutton | in, out |  | — / OFF white |
+| COCKPIT DOOR VIDEO | Korry pushbutton | springs back |  | — / OFF white |
 | ON BAT | Korry light |  |  | ON BAT amber / — |
-| IR 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| IR 3 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| IR 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| IR 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| IR 3 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| IR 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | IR 1 MODE | rotary selector | 3: OFF, NAV, ATT |  |  |
 | IR 3 MODE | rotary selector | 3: OFF, NAV, ATT |  |  |
 | IR 2 MODE | rotary selector | 3: OFF, NAV, ATT |  |  |
-| ADR 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| ADR 3 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| ADR 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| ADR 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| ADR 3 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| ADR 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 
 ### Forward overhead: A320 overhead FLT CTL, EVAC, EMER ELEC PWR and GPWS panel
 

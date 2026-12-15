@@ -11,11 +11,11 @@ position), a momentary one only while held; a light's is unused.
 
 | Input | Component | Contact | Action |
 | ---: | --- | --- | --- |
-| 0 | COCKPIT DOOR VIDEO | PUSH | latching |
+| 0 | COCKPIT DOOR VIDEO | PUSH | momentary |
 | 1 | ON BAT | PUSH | unused |
-| 2 | IR 1 | PUSH | latching |
-| 3 | IR 3 | PUSH | latching |
-| 4 | IR 2 | PUSH | latching |
+| 2 | IR 1 | PUSH | momentary |
+| 3 | IR 3 | PUSH | momentary |
+| 4 | IR 2 | PUSH | momentary |
 | 5 | IR 1 MODE | OFF | latching |
 | 6 | IR 1 MODE | NAV | latching |
 | 7 | IR 1 MODE | ATT | latching |
@@ -25,9 +25,9 @@ position), a momentary one only while held; a light's is unused.
 | 11 | IR 2 MODE | OFF | latching |
 | 12 | IR 2 MODE | NAV | latching |
 | 13 | IR 2 MODE | ATT | latching |
-| 14 | ADR 1 | PUSH | latching |
-| 15 | ADR 3 | PUSH | latching |
-| 16 | ADR 2 | PUSH | latching |
+| 14 | ADR 1 | PUSH | momentary |
+| 15 | ADR 3 | PUSH | momentary |
+| 16 | ADR 2 | PUSH | momentary |
 
 ## Output shift register
 

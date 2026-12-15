@@ -25,16 +25,23 @@ DOOR_VIDEO = IRS[-1][1]  # over IR 2
 
 components: list[Component] = [
     # COCKPIT DOOR VIDEO: its name on two lines, a line on its left
-    KorrySwitch('COCKPIT DOOR VIDEO', DOOR_VIDEO, DOOR_VIDEO_TOP - KORRY, text='DOOR VIDEO', legends=(None, 'OFF')),
+    KorrySwitch(
+        'COCKPIT DOOR VIDEO',
+        DOOR_VIDEO,
+        DOOR_VIDEO_TOP - KORRY,
+        text='DOOR VIDEO',
+        legends=(None, 'OFF'),
+        momentary=True,
+    ),
     Label('COCKPIT DOOR VIDEO LABEL', DOOR_VIDEO, DOOR_VIDEO_TOP - KORRY + UPPER_LABEL, text='COCKPIT'),
     Line('COCKPIT DOOR VIDEO BAR', (DOOR_VIDEO - 15, DOOR_VIDEO_TOP - 4), (DOOR_VIDEO - 15, DOOR_VIDEO_TOP - 31)),
     separator('DOOR VIDEO LINE', ADIRS_TOP),
     # ADIRS
     title('ADIRS TITLE', 'ADIRS', ADIRS_TOP),
     KorryLight('ON BAT', WIDTH / 2, ADIRS_TOP - KORRY, legends=('ON BAT', None)),
-    *[KorrySwitch(f'IR {n}', x, ADIRS_TOP - 50, text=f'IR{n}', legends=FAULT_OFF) for n, x in IRS],
+    *[KorrySwitch(f'IR {n}', x, ADIRS_TOP - 50, text=f'IR{n}', legends=FAULT_OFF, momentary=True) for n, x in IRS],
     *[RotarySelector(f'IR {n} MODE', x, ADIRS_TOP - 80, ['OFF', 'NAV', 'ATT']) for n, x in IRS],
-    *[KorrySwitch(f'ADR {n}', x, ADIRS_TOP - 107, text=f'ADR{n}', legends=FAULT_OFF) for n, x in IRS],
+    *[KorrySwitch(f'ADR {n}', x, ADIRS_TOP - 107, text=f'ADR{n}', legends=FAULT_OFF, momentary=True) for n, x in IRS],
     separator('ADIRS LINE', BLANK_TOP),
 ]
 
