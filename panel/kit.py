@@ -297,7 +297,7 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '4. **Assemble the board** with its `pcb/…-ibom.html`. The silkscreen marks each Korry LED with its'
         " colour (RED, AMB, GRN, BLU, WHT). Glue each Korry's legend in its button's face, the upper legend"
         " toward the top of the panel: the legend sheet's notes say which switch takes which. A FIRE pushbutton"
-        ' takes two Korry switches, latching, and four red LEDs.',
+        ' takes two Korry switches and four red LEDs.',
         '5. **Fit the guards** to the faceplate: an insert in each'
         " block's bottom, a magnet in each block and each cover's cheek, the blocks screwed on from the faceplate's"
         ' back, then the pin through the blocks and the cover.',

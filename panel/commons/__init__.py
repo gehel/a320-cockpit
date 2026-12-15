@@ -463,12 +463,13 @@ class PushButton(PositionedComponent):
 
 
 class FirePushButton(PositionedComponent):
-    """The A320's FIRE pushbutton (ENG 1, APU, ENG 2), under its red guard: it latches, and lit, it glows red all
-    over, FIRE and PUSH dark on it (msfs-overhead-lights.png).
+    """The A320's FIRE pushbutton (ENG 1, APU, ENG 2), under its red guard: lit, it glows red all over, FIRE
+    and PUSH dark on it (msfs-overhead-lights.png).
 
-    A Korry as wide as two (parts/korry-switch/korry.scad's `fire`): one button on two of its self-locking switches,
-    side by side, which latch together (the left one is read), and four red LEDs, lit together. Its outline is a
-    Korry's, around its wider hole; its guard's cover a Korry's on it, its blocks further out.
+    A Korry as wide as two (parts/korry-switch/korry.scad's `fire`): one button on two of its momentary switches, side
+    by side (the left one is read), and four red LEDs, lit together. It springs back as the panels' Korrys, though the
+    A320's stays in. Its outline is a Korry's, around its wider hole; its guard's cover a Korry's on it, its blocks
+    further out.
     """
 
     legends = ('FIRE', 'PUSH')

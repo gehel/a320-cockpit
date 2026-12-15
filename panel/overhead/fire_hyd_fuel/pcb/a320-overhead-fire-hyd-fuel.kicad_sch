@@ -2579,7 +2579,7 @@
 					)
 				)
 			)
-			(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT self-locking switches side by side under one wide button, poles 1 and 2 the left one, 3 and 4 the right, and four 3 mm red LEDs, 1 and 2 by the left switch, 3 and 4 by the right"
+			(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT momentary switches side by side under one wide button, poles 1 and 2 the left one, 3 and 4 the right, and four 3 mm red LEDs, 1 and 2 by the left switch, 3 and 4 by the right"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10566,7 +10566,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 434.34 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -11236,7 +11236,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 508 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -11906,7 +11906,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 576.58 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -12576,7 +12576,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 640.08 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -13246,7 +13246,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 716.28 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -13916,7 +13916,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 789.94 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -14586,7 +14586,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 855.98 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -15256,7 +15256,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 929.64 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -15926,7 +15926,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 1003.3 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -16596,7 +16596,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 1074.42 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -17266,7 +17266,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 55.88 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -17936,7 +17936,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 132.08 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -18606,7 +18606,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 203.2 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -19265,7 +19265,7 @@
 				)
 			)
 		)
-		(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT self-locking switches side by side under one wide button, poles 1 and 2 the left one, 3 and 4 the right, and four 3 mm red LEDs, 1 and 2 by the left switch, 3 and 4 by the right"
+		(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT momentary switches side by side under one wide button, poles 1 and 2 the left one, 3 and 4 the right, and four 3 mm red LEDs, 1 and 2 by the left switch, 3 and 4 by the right"
 			(at 81.28 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -19276,7 +19276,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 81.28 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -20006,7 +20006,7 @@
 				)
 			)
 		)
-		(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT self-locking switches side by side under one wide button, poles 1 and 2 the left one, 3 and 4 the right, and four 3 mm red LEDs, 1 and 2 by the left switch, 3 and 4 by the right"
+		(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT momentary switches side by side under one wide button, poles 1 and 2 the left one, 3 and 4 the right, and four 3 mm red LEDs, 1 and 2 by the left switch, 3 and 4 by the right"
 			(at 177.8 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -20017,7 +20017,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 177.8 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -20747,7 +20747,7 @@
 				)
 			)
 		)
-		(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT self-locking switches side by side under one wide button, poles 1 and 2 the left one, 3 and 4 the right, and four 3 mm red LEDs, 1 and 2 by the left switch, 3 and 4 by the right"
+		(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT momentary switches side by side under one wide button, poles 1 and 2 the left one, 3 and 4 the right, and four 3 mm red LEDs, 1 and 2 by the left switch, 3 and 4 by the right"
 			(at 274.32 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -20758,7 +20758,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 274.32 238.76 0)
 			(hide yes)
 			(show_name no)

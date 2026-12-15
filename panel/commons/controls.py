@@ -65,7 +65,7 @@ def control(component: Component) -> Control | None:
         return Control(component.id, kind, positions, guard, _lights(component), f'{kind}, {action}')
     if isinstance(component, FirePushButton):
         # Lit, it glows red all over, its legends dark
-        return Control(component.id, 'FIRE pushbutton', 'in, out', guard, 'FIRE / PUSH red', 'FIRE pushbutton')
+        return Control(component.id, 'FIRE pushbutton', 'springs back', guard, 'FIRE / PUSH red', 'FIRE pushbutton')
     if isinstance(component, PushButton):
         return Control(component.id, 'round pushbutton', 'springs back', guard, '', 'round pushbutton')
     if isinstance(component, FlipSwitch):

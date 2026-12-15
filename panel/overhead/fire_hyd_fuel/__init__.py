@@ -64,11 +64,10 @@ def korry(
     legends,
     label: str | None,
     ly: float,
-    momentary: bool = False,
     guard: str | None = None,
 ):
     """A Korry switch, and its label at `ly` in the picture."""
-    parts: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends, momentary=momentary, guard=guard)]
+    parts: list[Component] = [KorrySwitch(id, *at(px, py), legends=legends, momentary=True, guard=guard)]
     if label:
         parts.append(Label(f'{id} LABEL', *at(px, ly), text=label))
     return parts
@@ -109,19 +108,19 @@ components: list[Component] = [
     Line('ENG 1 SEPARATOR', fire(334, 15), fire(334, 170)),
     Line('ENG 2 SEPARATOR', fire(507, 15), fire(507, 170)),
     Label('ENG 1', *fire(177, 42), text='ENG 1', size=5.8),
-    *korry(fire, 'ENG 1 AGENT 1', 62, 78, AGENT, 'AGENT 1', 37, momentary=True),
+    *korry(fire, 'ENG 1 AGENT 1', 62, 78, AGENT, 'AGENT 1', 37),
     FirePushButton('ENG 1 FIRE', *fire(177, 115)),
-    *korry(fire, 'ENG 1 AGENT 2', 293, 78, AGENT, 'AGENT 2', 37, momentary=True),
+    *korry(fire, 'ENG 1 AGENT 2', 293, 78, AGENT, 'AGENT 2', 37),
     *test('ENG 1 TEST', 62, 143, 112),
     Label('APU', *fire(422, 18), text='APU', size=5.8),
     FirePushButton('APU FIRE', *fire(422, 75)),
-    *korry(fire, 'APU AGENT', 370, 154, AGENT, None, 0, momentary=True),
+    *korry(fire, 'APU AGENT', 370, 154, AGENT, None, 0),
     Label('APU AGENT LABEL', *fire(428, 168), text='AGENT'),
     *test('APU TEST', 483, 154, 123),
     Label('ENG 2', *fire(663, 42), text='ENG 2', size=5.8),
-    *korry(fire, 'ENG 2 AGENT 1', 542, 78, AGENT, 'AGENT 1', 37, momentary=True),
+    *korry(fire, 'ENG 2 AGENT 1', 542, 78, AGENT, 'AGENT 1', 37),
     FirePushButton('ENG 2 FIRE', *fire(663, 115)),
-    *korry(fire, 'ENG 2 AGENT 2', 775, 78, AGENT, 'AGENT 2', 37, momentary=True),
+    *korry(fire, 'ENG 2 AGENT 2', 775, 78, AGENT, 'AGENT 2', 37),
     *test('ENG 2 TEST', 775, 143, 112),
     # HYD
     *side_names('HYD', hyd(22, 115), hyd(814, 115)),

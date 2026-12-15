@@ -43,7 +43,7 @@ def test_control_list_is_up_to_date() -> None:
         ),
         (
             FirePushButton('ENG 1 FIRE', 0, 0),
-            Control('ENG 1 FIRE', 'FIRE pushbutton', 'in, out', 'red', 'FIRE / PUSH red', 'FIRE pushbutton'),
+            Control('ENG 1 FIRE', 'FIRE pushbutton', 'springs back', 'red', 'FIRE / PUSH red', 'FIRE pushbutton'),
         ),
         (
             PushButton('CALLS MECH', 0, 0),

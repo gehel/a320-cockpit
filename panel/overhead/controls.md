@@ -21,8 +21,8 @@ On the built panels:
 | FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 51 |
-| Korry pushbutton, momentary | 26 |
+| Korry pushbutton, latching | 38 |
+| Korry pushbutton, momentary | 39 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
@@ -109,30 +109,30 @@ On the built panels:
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
 | ENG 1 AGENT 1 | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
-| ENG 1 FIRE | FIRE pushbutton | in, out | red | FIRE / PUSH red |
+| ENG 1 FIRE | FIRE pushbutton | springs back | red | FIRE / PUSH red |
 | ENG 1 AGENT 2 | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
 | ENG 1 TEST | round pushbutton | springs back |  |  |
-| APU FIRE | FIRE pushbutton | in, out | red | FIRE / PUSH red |
+| APU FIRE | FIRE pushbutton | springs back | red | FIRE / PUSH red |
 | APU AGENT | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
 | APU TEST | round pushbutton | springs back |  |  |
 | ENG 2 AGENT 1 | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
-| ENG 2 FIRE | FIRE pushbutton | in, out | red | FIRE / PUSH red |
+| ENG 2 FIRE | FIRE pushbutton | springs back | red | FIRE / PUSH red |
 | ENG 2 AGENT 2 | Korry pushbutton | springs back |  | SQUIB white / DISCH amber |
 | ENG 2 TEST | round pushbutton | springs back |  |  |
-| ENG 1 PUMP | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| ENG 1 PUMP | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | RAT MAN ON | round pushbutton | springs back | red |  |
-| BLUE ELEC PUMP | Korry pushbutton | in, out | clear | FAULT amber / OFF white |
-| PTU | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| ENG 2 PUMP | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| YELLOW ELEC PUMP | Korry pushbutton | in, out |  | FAULT amber / ON white |
-| X FEED | Korry pushbutton | in, out |  | OPEN green / ON white |
-| L TK PUMP 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| L TK PUMP 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| CTR TK L XFR | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| MODE SEL | Korry pushbutton | in, out |  | FAULT amber / MAN white |
-| CTR TK R XFR | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| R TK PUMP 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| R TK PUMP 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| BLUE ELEC PUMP | Korry pushbutton | springs back | clear | FAULT amber / OFF white |
+| PTU | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| ENG 2 PUMP | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| YELLOW ELEC PUMP | Korry pushbutton | springs back |  | FAULT amber / ON white |
+| X FEED | Korry pushbutton | springs back |  | OPEN green / ON white |
+| L TK PUMP 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| L TK PUMP 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| CTR TK L XFR | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| MODE SEL | Korry pushbutton | springs back |  | FAULT amber / MAN white |
+| CTR TK R XFR | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| R TK PUMP 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| R TK PUMP 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 
 ### Forward overhead: A320 overhead ELEC panel
 

@@ -57,7 +57,7 @@ Besides the BoM, you need:
 - for each lane, two 1515 aluminium profiles, with M3 T-nuts and countersunk screws for the faceplates' rail holes;
 - for each board, a 15 mm M3 standoff at each of its screws, female at both ends, or a printed one (`standoff`), which the screws cut their thread in; into each, an M3 × 8 mm countersunk screw (ISO 10642) through the faceplate and an M3 × 8 mm pan head screw through the board;
 - for each Korry, its three printed parts, and its legend, printed on transparency film and glued in the button's face (the switch and its two 3 mm LEDs are on the board's BoM as one part, the LEDs in the A320's lights' colours: the board marks each beside its LED);
-- for each FIRE pushbutton, its three printed parts, the button in translucent red, and its legend, clear with black letters, from the same sheet as the Korrys' (its two self-locking switches and four red LEDs are on the board's BoM as one part);
+- for each FIRE pushbutton, its three printed parts, the button in translucent red, and its legend, clear with black letters, from the same sheet as the Korrys' (its two momentary switches and four red LEDs are on the board's BoM as one part);
 - for each round pushbutton, its printed cap;
 - for each guard (the list of controls gives the guarded controls, with their colours), its printed cover and pair of blocks, two M3 × 6 mm countersunk screws (ISO 10642), two short M3 heat-set inserts (3 mm long, in a 4 mm hole), four 3 × 2 mm neodymium magnets and a piece of 1.75 mm filament for its pin;
 - for the controller, four 30 mm M3 standoffs and eight M3 screws, to fix it behind the AIR COND board, and a 12 V supply with a barrel plug.

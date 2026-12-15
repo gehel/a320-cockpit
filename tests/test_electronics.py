@@ -287,7 +287,7 @@ def test_a_fire_pushbutton_lights_four_red_leds_in_series_on_one_output() -> Non
     """Its left switch is read; its four red LEDs, in series from +12V, take one output, as a Korry's legend."""
     board = panel_circuit('t', 'T', [FirePushButton('ENG 1 FIRE', 10, 20)])
     (fire,) = _parts(board, 'a320:Fire_Switch')
-    assert (fire.footprint, fire.position, fire.fields['Type']) == (FOOTPRINTS['fire'], (10, 20), 'latching')
+    assert (fire.footprint, fire.position, fire.fields['Type']) == (FOOTPRINTS['fire'], (10, 20), 'momentary')
     assert fire.nets == {
         '4': 'ENG_1_FIRE_PUSH',
         '3': 'GND',
@@ -302,7 +302,7 @@ def test_a_fire_pushbutton_lights_four_red_leds_in_series_on_one_output() -> Non
     }
     assert [mark[0] for mark in fire.marks] == ['RED'] * 4
     assert [(a.device, a.component, a.signal, a.detail) for a in board.assignments] == [
-        ('IN_A', 'ENG 1 FIRE', 'PUSH', 'latching'),
+        ('IN_A', 'ENG 1 FIRE', 'PUSH', 'momentary'),
         ('LED', 'ENG 1 FIRE', 'FIRE', 'red'),
     ]
     # Its LEDs take the power cable's +12V, even without a backlight

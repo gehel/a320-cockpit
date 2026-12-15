@@ -264,7 +264,9 @@ def _action(component: Component) -> str:
     """Whether a switch's inputs stay on, as a toggle's or selector's position or a latched Korry, or not."""
     if isinstance(component, KorryLight):
         return 'unused'
-    if isinstance(component, PushButton) or (isinstance(component, (FlipSwitch, KorrySwitch)) and component.momentary):
+    if isinstance(component, (PushButton, FirePushButton)):
+        return 'momentary'
+    if isinstance(component, (FlipSwitch, KorrySwitch)) and component.momentary:
         return 'momentary'
     return 'latching'
 
@@ -362,7 +364,7 @@ def panel_circuit(
                     FOOTPRINTS['fire'],
                     nets,
                     'FIRE pushbuttons',
-                    {'Type': 'latching', 'LEDs': 'red, 4 in series'},
+                    {'Type': 'momentary', 'LEDs': 'red, 4 in series'},
                     position=(component.x, component.y),
                     marks=tuple((COLOUR_CODES['red'], *at) for at in FIRE_COLOUR_MARKS),
                 )

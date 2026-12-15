@@ -26,8 +26,7 @@
 // and their four LEDs. Lit, the whole button glows red, FIRE and PUSH dark on it
 // (panel/overhead/screenshots/msfs-overhead-lights.png): the LEDs' holes widen into one window, under a thin
 // skin of the button's face, which diffuses their light. Print its button in translucent red, and
-// glue on it a clear legend with the letters black (legends.svg). Both switches latch together;
-// only the left one is read.
+// glue on it a clear legend with the letters black (legends.svg). Only its left switch is read.
 //
 // Open this file to see the Korry assembled on its board, behind a piece of faceplate. Pick a
 // part to print in the Customizer, or on the command line (`make parts` renders them all):

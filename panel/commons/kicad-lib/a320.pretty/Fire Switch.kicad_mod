@@ -40,7 +40,7 @@
 			)
 		)
 	)
-	(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT self-locking switches side by side under one wide button (the left one read), and four 3 mm red LEDs"
+	(property "Description" "The A320's FIRE pushbutton: two 8x8 mm DPDT momentary switches side by side under one wide button (the left one read), and four 3 mm red LEDs"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")

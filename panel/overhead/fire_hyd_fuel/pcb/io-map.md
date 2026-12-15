@@ -12,30 +12,30 @@ position), a momentary one only while held; a light's is unused.
 | Input | Component | Contact | Action |
 | ---: | --- | --- | --- |
 | 0 | ENG 1 AGENT 1 | PUSH | momentary |
-| 1 | ENG 1 FIRE | PUSH | latching |
+| 1 | ENG 1 FIRE | PUSH | momentary |
 | 2 | ENG 1 AGENT 2 | PUSH | momentary |
 | 3 | ENG 1 TEST | PUSH | momentary |
-| 4 | APU FIRE | PUSH | latching |
+| 4 | APU FIRE | PUSH | momentary |
 | 5 | APU AGENT | PUSH | momentary |
 | 6 | APU TEST | PUSH | momentary |
 | 7 | ENG 2 AGENT 1 | PUSH | momentary |
-| 8 | ENG 2 FIRE | PUSH | latching |
+| 8 | ENG 2 FIRE | PUSH | momentary |
 | 9 | ENG 2 AGENT 2 | PUSH | momentary |
 | 10 | ENG 2 TEST | PUSH | momentary |
-| 11 | ENG 1 PUMP | PUSH | latching |
+| 11 | ENG 1 PUMP | PUSH | momentary |
 | 12 | RAT MAN ON | PUSH | momentary |
-| 13 | BLUE ELEC PUMP | PUSH | latching |
-| 14 | PTU | PUSH | latching |
-| 15 | ENG 2 PUMP | PUSH | latching |
-| 16 | YELLOW ELEC PUMP | PUSH | latching |
-| 17 | X FEED | PUSH | latching |
-| 18 | L TK PUMP 1 | PUSH | latching |
-| 19 | L TK PUMP 2 | PUSH | latching |
-| 20 | CTR TK L XFR | PUSH | latching |
-| 21 | MODE SEL | PUSH | latching |
-| 22 | CTR TK R XFR | PUSH | latching |
-| 23 | R TK PUMP 1 | PUSH | latching |
-| 24 | R TK PUMP 2 | PUSH | latching |
+| 13 | BLUE ELEC PUMP | PUSH | momentary |
+| 14 | PTU | PUSH | momentary |
+| 15 | ENG 2 PUMP | PUSH | momentary |
+| 16 | YELLOW ELEC PUMP | PUSH | momentary |
+| 17 | X FEED | PUSH | momentary |
+| 18 | L TK PUMP 1 | PUSH | momentary |
+| 19 | L TK PUMP 2 | PUSH | momentary |
+| 20 | CTR TK L XFR | PUSH | momentary |
+| 21 | MODE SEL | PUSH | momentary |
+| 22 | CTR TK R XFR | PUSH | momentary |
+| 23 | R TK PUMP 1 | PUSH | momentary |
+| 24 | R TK PUMP 2 | PUSH | momentary |
 
 ## Output shift register
 
