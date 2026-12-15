@@ -92,7 +92,7 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
     'guard-blocks': ('on their bottoms, a pair for each guard', _each(_guarded)),
     # Between each board and its faceplate, at each of their screws
     'standoff': (
-        'on a flat side, one for each screw between a board and its faceplate',
+        'on a flat side, solid, one for each screw between a board and its faceplate',
         lambda panel: len(panel.layout().screws),
     ),
 }
@@ -301,8 +301,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '5. **Fit the guards** to the faceplate: an insert in each'
         " block's bottom, a magnet in each block and each cover's cheek, the blocks screwed on from the faceplate's"
         ' back, then the pin through the blocks and the cover.',
-        '6. **Mount** the faceplate, or its pieces, on the board, on the standoffs (an insert in each end of a'
-        " printed one), then the faceplate on its lane's rails.",
+        '6. **Mount** the faceplate, or its pieces, on the board, on the standoffs, then the faceplate on its'
+        " lane's rails.",
         '7. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
         ' after its `io-map.md`.',
         '',

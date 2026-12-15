@@ -1,19 +1,19 @@
 // A standoff between a board and its faceplate, one at each of the board's screws: a printed hexagon, as long as
 // panels.scad's board_gap, in place of a bought M3 standoff as long, female at both ends.
 //
-// - A short M3 heat-set insert in each end takes a screw: a countersunk one through the faceplate, its head flush
-//   with its face, and one through the board, from its back. A bore between the inserts takes the screws' tips.
+// - A screw goes into each end and cuts its own thread in the plastic, along a hole through it: a countersunk one
+//   through the faceplate, its head flush with its face, and one through the board, from its back.
 // - It is as wide as the room the boards keep around each screw: the mounting hole's courtyard and the board's
 //   clearance, under the faceplate's screw head and its clearance (panel/commons/layout.py), 8.6 mm across. A
 //   test keeps its corners inside on every board, so it has no foot: a wider base would stand on the parts beside
 //   it.
 // - Print it lying on a flat side, as this file exports it: a hexagon lies flat, so it needs no brim and no
 //   supports, its ends come out square, without an elephant's foot, and its layers run along it, from one screw to
-//   the other.
+//   the other. Print it solid (4 perimeters fill it, or 100 % infill): the screws cut their thread in it.
 //
-// Assemble: press an insert into each end with a soldering iron. Screw the standoffs on the board's front, an M3 x 6
-// pan head screw through the board from its back into each; then the faceplate on them, an M3 x 6 countersunk
-// screw (ISO 10642) through its face into each.
+// Assemble: screw the standoffs on the board's front, an M3 x 8 pan head screw through the board from its back into
+// each; then the faceplate on them, an M3 x 8 countersunk screw (ISO 10642) through its face into each. Drive each
+// screw in straight, and stop once it is snug: the plastic thread strips under force.
 //
 // Open this file to see a standoff between a piece of board and a piece of faceplate. Pick the part to print in the
 // Customizer, or on the command line (`make parts` renders it):
@@ -32,15 +32,14 @@ section = true;
 pcb_thickness = 1.6;
 
 /* [Hardware] */
-// An M3 heat-set insert in each end, short, as the guards' blocks take: its hole
-insert_dia = 4;
-insert_length = 3;
-insert_extra = 0.5;  // the hole's depth past the insert, for the plastic it pushes ahead
-lead_in = 0.4;  // the chamfer round each hole's mouth, to start the insert straight
+// The hole the M3 screws cut their thread in: an M3's core is 2.4 mm across, and printed holes come out smaller
+pilot = 2.7;
+lead_in = 0.4;  // the chamfer round each end's mouth, to start the screw straight
 // The screws, heads included: an M3 countersunk (ISO 10642) through the faceplate, an M3 pan head through the board
-faceplate_screw = 6;
-board_screw = 6;
+faceplate_screw = 8;
+board_screw = 8;
 pan_head = [5.6, 1.8];  // across, and tall
+thread = 4.5;  // the thread each screw cuts, at least: 1.5 times its diameter
 
 /* [Standoff] */
 across_flats = 7;
@@ -53,27 +52,23 @@ $fs = 0.2;
 
 length = board_gap;
 across_corners = across_flats / cos(30);
-insert_hole = insert_length + insert_extra;
 faceplate_reach = faceplate_screw - backplate_thickness;  // into the standoff
 board_reach = board_screw - pcb_thickness;
 
 assert(part == "assembly" || part == "standoff", str("no such part: ", part));
-assert((across_flats - insert_dia) / 2 >= 1.5, "the wall round the inserts is too thin");
-assert(length - 2 * insert_hole >= 2, "the standoff is too short for two inserts");
-assert(faceplate_reach >= insert_length, "the faceplate's screw doesn't reach through its insert");
-assert(board_reach >= insert_length, "the board's screw doesn't reach through its insert");
-assert(max(faceplate_reach, board_reach) <= length / 2, "the screws' tips meet in the bore");
+assert((across_flats - pilot) / 2 >= 1.5, "the wall round the screws' thread is too thin");
+assert(faceplate_reach >= thread, "the faceplate's screw is too short to hold");
+assert(board_reach >= thread, "the board's screw is too short to hold");
+assert(faceplate_reach + board_reach <= length - 1, "the screws' tips meet");
 
 // Standing on the board, along z
 module standoff() {
     color("#555") difference() {
         linear_extrude(length) hexagon(id=across_flats);
-        // The bore, for the screws' tips, then each end's insert, its mouth chamfered
-        down(0.01) cylinder(h=length + 0.02, d=screw_dia);
-        for (z = [0, length]) translate([0, 0, z]) mirror([0, 0, z]) down(0.01) {
-            cylinder(h=insert_hole + 0.01, d=insert_dia);
-            cylinder(h=lead_in + 0.01, d1=insert_dia + 2 * lead_in, d2=insert_dia);
-        }
+        // The hole the screws cut their thread in, its mouths chamfered
+        down(0.01) cylinder(h=length + 0.02, d=pilot);
+        for (z = [0, length]) translate([0, 0, z]) mirror([0, 0, z]) down(0.01)
+            cylinder(h=lead_in + 0.01, d1=pilot + 2 * lead_in, d2=pilot);
     }
 }
 
@@ -87,14 +82,6 @@ module faceplate_piece(size=16) {
     color("grey", 0.6) translate([0, 0, length]) difference() {
         translate([-size / 2, -size / 2, 0]) cube([size, size, backplate_thickness]);
         screw_hole();
-    }
-}
-
-// The inserts, a knurled sleeve round its thread at each end
-module inserts() {
-    color("#c90") for (z = [0, length - insert_length]) translate([0, 0, z]) difference() {
-        cylinder(h=insert_length, d=insert_dia);
-        down(0.01) cylinder(h=insert_length + 0.02, d=3);
     }
 }
 
@@ -117,7 +104,6 @@ module assembly(section=false) {
         union() {
             board_piece();
             standoff();
-            inserts();
             screws();
             faceplate_piece();
         }

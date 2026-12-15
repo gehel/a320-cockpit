@@ -55,7 +55,7 @@ Besides the BoM, you need:
 
 - for printing: clear PLA or PETG for the faceplates, and grey paint; opaque, black and translucent red filament for the Korrys and the FIRE pushbuttons; red, black or clear PETG for the guards; transparency film for the legends;
 - for each lane, two 1515 aluminium profiles, with M3 T-nuts and countersunk screws for the faceplates' rail holes;
-- for each board, a 15 mm M3 standoff at each of its screws, female at both ends, or a printed one (`standoff`) with a short M3 heat-set insert in each end; into each, an M3 × 6 mm countersunk screw (ISO 10642) through the faceplate and an M3 × 6 mm pan head screw through the board;
+- for each board, a 15 mm M3 standoff at each of its screws, female at both ends, or a printed one (`standoff`), which the screws cut their thread in; into each, an M3 × 8 mm countersunk screw (ISO 10642) through the faceplate and an M3 × 8 mm pan head screw through the board;
 - for each Korry, its three printed parts, and its legend, printed on transparency film and glued in the button's face (the switch and its two 3 mm LEDs are on the board's BoM as one part, the LEDs in the A320's lights' colours: the board marks each beside its LED);
 - for each FIRE pushbutton, its three printed parts, the button in translucent red, and its legend, clear with black letters, from the same sheet as the Korrys' (its two self-locking switches and four red LEDs are on the board's BoM as one part);
 - for each round pushbutton, its printed cap;
@@ -77,7 +77,7 @@ Besides the BoM, you need:
 | `guard-fire` | each FIRE pushbutton | face up, in its guard's colour |
 | `guard-switch` | each guarded toggle | on its plate's top, in its guard's colour |
 | `guard-blocks` | each guard, a pair | on their bottoms |
-| `standoff` | each screw between a board and its faceplate | on a flat side |
+| `standoff` | each screw between a board and its faceplate | on a flat side, solid (4 perimeters, or 100 % infill) |
 
 **The legends:** print `printed-parts/korry-legends.svg` at its actual size on transparency film, and cut the legends out along their marks. The sheet's notes say which switch takes each.
 
@@ -87,7 +87,7 @@ Besides the BoM, you need:
    - **A Korry:** put its spacer on the board, around the switch; stand its LEDs on the switch and the spacer, their legs through the spacer's slots and the board; solder the LEDs and the switch. Put the housing on, its tabs in the board's slots, and the button in it, on the switch's stem. Glue the legend in the button's face, the upper legend toward the top of the panel. A FIRE pushbutton is the same, over two switches and four red LEDs.
    - **A round pushbutton:** solder its tactile switch, and press the cap onto its actuator.
 2. **Fit the guards** to the faceplate: press an insert into each block's bottom with a soldering iron, and glue a magnet into each block's and each cover cheek's pocket, a cheek's facing its block's (mind their poles). Screw the blocks on from the faceplate's back, put the cover between them, push the pin through all three, and cut it flush.
-3. **Mount the faceplate**, or its pieces, on the board's standoffs: press an insert into each end of a printed standoff with a soldering iron, screw the standoffs on the board's front from its back, then the faceplate on them, through its face. Then mount the faceplate on its lane's rails, with countersunk M3 screws into T-nuts.
+3. **Mount the faceplate**, or its pieces, on the board's standoffs: screw the standoffs on the board's front from its back, then the faceplate on them, through its face. In a printed standoff, the screws cut their own thread: drive them in straight, and stop once they are snug. Then mount the faceplate on its lane's rails, with countersunk M3 screws into T-nuts.
 4. **Mount the controller** behind the AIR COND board, on its four 30 mm standoffs. It takes the 12 V supply on its jack, for the lights, and the PC's USB.
 5. **Connect each panel** to its port on the controller with the cables the controller's `pin-map.md` lists: an input ribbon, an output ribbon and a power cable at most. Each board's back prints its connectors' pinouts.
 

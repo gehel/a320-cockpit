@@ -72,7 +72,7 @@ None needs supports. As many as all the panels take:
 - `guard-fire`: 3, face up, in its colour
 - `guard-switch`: 2, on its plate's top, in its colour
 - `guard-blocks`: 19, on their bottoms, a pair for each guard
-- `standoff`: 63, on a flat side, one for each screw between a board and its faceplate
+- `standoff`: 63, on a flat side, solid, one for each screw between a board and its faceplate
 
 <!-- end -->
 
@@ -82,7 +82,7 @@ A round pushbutton's cap goes on a 6 × 6 mm tactile switch with a 13 mm actuato
 
 A guard hinges on two blocks screwed to the faceplate from behind. Each takes two M3 × 6 mm countersunk screws, two short M3 heat-set inserts, four 3 × 2 mm magnets, which hold it closed, and a piece of 1.75 mm filament for its pin.
 
-A standoff holds a faceplate 15 mm in front of its board, at each of the board's screws: a hexagon, which prints lying on a flat side, with a short M3 heat-set insert in each end, an M3 × 6 mm countersunk screw through the faceplate into one and an M3 × 6 mm pan head screw through the board into the other.
+A standoff holds a faceplate 15 mm in front of its board, at each of the board's screws: a hexagon, which prints lying on a flat side, and solid. The screws cut their own thread in it: an M3 × 8 mm countersunk screw through the faceplate into one end, and an M3 × 8 mm pan head screw through the board into the other.
 
 The faceplates and the printed parts are in the public domain (CC0 1.0): print them, change them, share them. The boards are under the CERN Open Hardware Licence version 2, Permissive, and the code under the Apache License 2.0 ([the licenses](https://github.com/gehel/a320-cockpit/blob/main/LICENSE.md)).
 
