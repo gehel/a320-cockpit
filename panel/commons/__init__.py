@@ -361,7 +361,8 @@ class KorrySwitch(PositionedComponent):
         self.text_right = text_right
         self.text_right_direction = text_right_direction
         # Electrical: an alternate-action pushbutton, which stays in when pushed until pushed again (a self-locking
-        # switch), or a momentary one, out again when released, as the A320's
+        # switch), or a momentary one, out again when released. The panels' are all momentary, though most of the
+        # A320's stay in: MobiFlight toggles the simulator's switch at each push, so the two can't disagree
         self.momentary = momentary
         # Electrical: the upper and lower lights, named after their legends, and their colours; None for an unlit half
         upper, lower = (_light(id, legend) if legend else None for legend in legends)

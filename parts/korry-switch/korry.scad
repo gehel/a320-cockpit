@@ -1,5 +1,6 @@
 // A Korry pushbutton for the panels: a printed button, housing and spacer on the boards'
-// `a320:Korry Switch` footprint, an 8 x 8 mm self-locking push switch between two 3 mm LEDs.
+// `a320:Korry Switch` footprint, an 8 x 8 mm push switch, momentary or self-locking,
+// between two 3 mm LEDs.
 //
 // - The button is a solid block, on the switch's stem. Each LED reaches into its own hole in the
 //   button's bottom, counterbored for its flange at the end of the stroke, which widens into a
@@ -66,7 +67,7 @@ fire_slot_x = 22;
 fire_outline = [48, 26];
 
 /* [Push switch] */
-// 8 x 8 mm, self-locking, DPDT, as measured
+// 8 x 8 mm, DPDT, as measured on a self-locking one; momentary ones work too
 push_body = 8;  // square
 push_body_height = 8;
 push_height = 13.3;  // the top of the stem, released
