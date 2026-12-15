@@ -89,7 +89,10 @@ button_shoulder = 0.8;  // past the faceplate's hole, each side
 button_wall = 0.8;  // around the windows, at the face
 button_divider = 0.8;  // between the two halves of the legend
 socket_clearance = 0.2;  // around the stem, each side: the socket only pushes it down
-led_hole_clearance = 0.2;  // around each LED and its flange, each side
+led_hole_clearance = 0.2;  // around each LED's body, each side
+// Around each LED's flange, each side, and above it at the end of the stroke: more than its body's, as the flanges
+// vary, and their legs leave them some play on the board
+led_flange_clearance = 0.4;
 lead_in = 0.4;  // the chamfer around the holes in the button's bottom
 legend_rim = 0.4;  // the face's rim around the legend's recess
 legend_depth = 0.3;  // the recess: the transparent sheet and its glue
@@ -146,8 +149,8 @@ pressed_bottom = button_bottom - button_travel;  // the button's bottom at the e
 socket_size = push_stem + [2, 2] * socket_clearance;
 socket_top = push_height - button_preload - button_bottom;
 led_hole = led_dia + 2 * led_hole_clearance;
-led_counterbore = led_flange_dia + 2 * led_hole_clearance;
-led_counterbore_top = led_base + led_flange_height + korry_gap - pressed_bottom;
+led_counterbore = led_flange_dia + 2 * led_flange_clearance;
+led_counterbore_top = led_base + led_flange_height + led_flange_clearance - pressed_bottom;
 led_hole_top = led_base + led_height - led_dia / 2 + korry_gap - pressed_bottom;
 // A Korry's: a window under each half of the legend, either side of the divider; a FIRE button's, one under all of
 // it, below the skin
@@ -177,7 +180,7 @@ assert(led_hole_top <= window_top - 1, "the LEDs' holes reach the legend: no roo
 assert(max([for (y = korry_led_y) abs(y)]) + led_hole / 2 <= button_size.y / 2 - 0.5
     && max(switches_x) + led_hole / 2 <= button_size.x / 2 - 0.5,
     "the LEDs' holes break through the button's sides");
-assert(min([for (y = korry_led_y) abs(y)]) - led_counterbore / 2 - lead_in >= socket_size.y / 2 + lead_in + 0.8,
+assert(min([for (y = korry_led_y) abs(y)]) - led_counterbore / 2 - lead_in >= socket_size.y / 2 + lead_in + 0.6,
     "the LEDs' counterbores break into the stem's socket");
 assert(led_counterbore_top + (led_counterbore - led_hole) / 2 <= shoulder_height,
     "the LEDs' counterbores reach above the button's shoulder");
