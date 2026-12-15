@@ -94,12 +94,12 @@ components: list[Component] = [
     *zone('FWD CABIN', 155.9),
     *zone('AFT CABIN', X_BLEED),
     Label('HOT AIR LABEL', 270.3, 98.3, text='HOT AIR'),
-    KorrySwitch('HOT AIR', 270.3, 79.4, legends=FAULT_OFF),
+    KorrySwitch('HOT AIR', 270.3, 79.4, legends=FAULT_OFF, momentary=True),
     # Packs
     Label('PACK 1 LABEL', 32.1, 63.1, text='PACK 1'),
-    KorrySwitch('PACK 1', 32.1, 50.3, legends=FAULT_OFF),
+    KorrySwitch('PACK 1', 32.1, 50.3, legends=FAULT_OFF, momentary=True),
     Label('PACK 2 LABEL', 280.5, 63.1, text='PACK 2'),
-    KorrySwitch('PACK 2', 280.5, 51, legends=FAULT_OFF),
+    KorrySwitch('PACK 2', 280.5, 51, legends=FAULT_OFF, momentary=True),
     # Synoptic: mixer line, packs, bleed duct
     Line('MIXER', (PACK_1, MIXER), (PACK_2, MIXER)),
     box('PACK 1 BOX', PACK_1, 53.3, 23.3, 7.6),
@@ -130,11 +130,11 @@ components: list[Component] = [
     *start('START 2', 220.1),
     *bleed('ENG 2 BLEED', PACK_2, 231.2, 257.7, 'ENG 2 BLEED'),
     # Bottom row
-    KorrySwitch('ENG 1 BLEED', PACK_1, 20.8, legends=FAULT_OFF),
-    KorrySwitch('RAM AIR', RAM_AIR, 20.8, legends=(None, ('ON', WHITE)), guard='clear'),
-    KorrySwitch('APU BLEED', APU_BLEED, 20.8, legends=('FAULT', 'ON')),
+    KorrySwitch('ENG 1 BLEED', PACK_1, 20.8, legends=FAULT_OFF, momentary=True),
+    KorrySwitch('RAM AIR', RAM_AIR, 20.8, legends=(None, ('ON', WHITE)), momentary=True, guard='clear'),
+    KorrySwitch('APU BLEED', APU_BLEED, 20.8, legends=('FAULT', 'ON'), momentary=True),
     RotarySelector('X BLEED', X_BLEED, 20.8, ['SHUT', 'AUTO', 'OPEN'], span=130),
-    KorrySwitch('ENG 2 BLEED', PACK_2, 20.8, legends=FAULT_OFF),
+    KorrySwitch('ENG 2 BLEED', PACK_2, 20.8, legends=FAULT_OFF, momentary=True),
 ]
 
 PANEL = Panel(

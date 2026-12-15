@@ -14,16 +14,16 @@ position), a momentary one only while held; a light's is unused.
 | 0 | PACK FLOW | LO | latching |
 | 1 | PACK FLOW | NORM | latching |
 | 2 | PACK FLOW | HI | latching |
-| 3 | HOT AIR | PUSH | latching |
-| 4 | PACK 1 | PUSH | latching |
-| 5 | PACK 2 | PUSH | latching |
-| 6 | ENG 1 BLEED | PUSH | latching |
-| 7 | RAM AIR | PUSH | latching |
-| 8 | APU BLEED | PUSH | latching |
+| 3 | HOT AIR | PUSH | momentary |
+| 4 | PACK 1 | PUSH | momentary |
+| 5 | PACK 2 | PUSH | momentary |
+| 6 | ENG 1 BLEED | PUSH | momentary |
+| 7 | RAM AIR | PUSH | momentary |
+| 8 | APU BLEED | PUSH | momentary |
 | 9 | X BLEED | SHUT | latching |
 | 10 | X BLEED | AUTO | latching |
 | 11 | X BLEED | OPEN | latching |
-| 12 | ENG 2 BLEED | PUSH | latching |
+| 12 | ENG 2 BLEED | PUSH | momentary |
 
 ## Output shift register
 

@@ -5071,7 +5071,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5712,7 +5712,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6353,7 +6353,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6994,7 +6994,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7635,7 +7635,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8264,7 +8264,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8905,7 +8905,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

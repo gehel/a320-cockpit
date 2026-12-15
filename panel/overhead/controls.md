@@ -21,8 +21,8 @@ On the built panels:
 | FIRE pushbutton | 3 |
 | knob | 6 |
 | Korry light | 8 |
-| Korry pushbutton, latching | 38 |
-| Korry pushbutton, momentary | 39 |
+| Korry pushbutton, latching | 31 |
+| Korry pushbutton, momentary | 46 |
 | rotary selector, 3 positions | 7 |
 | round pushbutton | 17 |
 | toggle switch, 2 positions | 6 |
@@ -161,14 +161,14 @@ On the built panels:
 | COCKPIT | knob | continuous |  |  |
 | FWD CABIN | knob | continuous |  |  |
 | AFT CABIN | knob | continuous |  |  |
-| HOT AIR | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| PACK 1 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| PACK 2 | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| ENG 1 BLEED | Korry pushbutton | in, out |  | FAULT amber / OFF white |
-| RAM AIR | Korry pushbutton | in, out | clear | — / ON white |
-| APU BLEED | Korry pushbutton | in, out |  | FAULT amber / ON blue |
+| HOT AIR | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| PACK 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| PACK 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| ENG 1 BLEED | Korry pushbutton | springs back |  | FAULT amber / OFF white |
+| RAM AIR | Korry pushbutton | springs back | clear | — / ON white |
+| APU BLEED | Korry pushbutton | springs back |  | FAULT amber / ON blue |
 | X BLEED | rotary selector | 3: SHUT, AUTO, OPEN |  |  |
-| ENG 2 BLEED | Korry pushbutton | in, out |  | FAULT amber / OFF white |
+| ENG 2 BLEED | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 
 ### Forward overhead: A320 overhead lights panel
 

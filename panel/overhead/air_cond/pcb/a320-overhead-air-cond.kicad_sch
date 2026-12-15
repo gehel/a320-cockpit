@@ -7723,7 +7723,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 50.8 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -8393,7 +8393,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 114.3 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9063,7 +9063,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 175.26 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9733,7 +9733,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 243.84 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10403,7 +10403,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 309.88 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10972,7 +10972,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 375.92 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -11642,7 +11642,7 @@
 				)
 			)
 		)
-		(property "Type" "latching"
+		(property "Type" "momentary"
 			(at 447.04 116.84 0)
 			(hide yes)
 			(show_name no)
