@@ -10686,6 +10686,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
+			(at 66.04 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "21e09f26-ea94-5b2c-97c2-e4bc9b2550f3")
 		)

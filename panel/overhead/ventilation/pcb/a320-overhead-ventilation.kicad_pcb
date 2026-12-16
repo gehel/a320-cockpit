@@ -9248,6 +9248,19 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70ff79c4-cb5d-551a-9846-9f4fdace0e93")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cfe7e6c8-2b70-521f-b520-cd6b89425371")
 		(sheetname "/")
 		(sheetfile "a320-overhead-ventilation.kicad_sch")
@@ -9261,7 +9274,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "70ff79c4-cb5d-551a-9846-9f4fdace0e93")
+			(uuid "f4fe70e4-eb7e-5562-af9b-ae2cc450378b")
 		)
 		(fp_line
 			(start 1 5.5)
@@ -9271,7 +9284,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f4fe70e4-eb7e-5562-af9b-ae2cc450378b")
+			(uuid "a15d1be0-2f56-5be2-adae-6180ce76d61c")
 		)
 		(fp_line
 			(start 5.5 -1)
@@ -9281,7 +9294,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "a15d1be0-2f56-5be2-adae-6180ce76d61c")
+			(uuid "e60ed078-4185-5174-a6fc-ff1ed4f368bb")
 		)
 		(fp_line
 			(start 6.75 3)
@@ -9291,7 +9304,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e60ed078-4185-5174-a6fc-ff1ed4f368bb")
+			(uuid "89bf562e-6803-5b92-8af7-e56322cd29e4")
 		)
 		(fp_line
 			(start -1.5 -1.5)
@@ -9301,7 +9314,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "89bf562e-6803-5b92-8af7-e56322cd29e4")
+			(uuid "6c2b8b5f-5910-5b82-9a55-7094fb8c24ce")
 		)
 		(fp_line
 			(start -1.5 -1.25)
@@ -9311,7 +9324,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "6c2b8b5f-5910-5b82-9a55-7094fb8c24ce")
+			(uuid "5317bcba-d84b-5512-a09e-4763f1d35fcc")
 		)
 		(fp_line
 			(start -1.5 5.75)
@@ -9321,7 +9334,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "5317bcba-d84b-5512-a09e-4763f1d35fcc")
+			(uuid "3fc5c009-af53-5edf-899c-608d9c82859c")
 		)
 		(fp_line
 			(start -1.5 5.75)
@@ -9331,7 +9344,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "3fc5c009-af53-5edf-899c-608d9c82859c")
+			(uuid "0bbdc355-20ba-5023-b1ef-cba607be9d50")
 		)
 		(fp_line
 			(start -1.5 6)
@@ -9341,7 +9354,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "0bbdc355-20ba-5023-b1ef-cba607be9d50")
+			(uuid "0e7943f8-7da5-5add-8876-69382c4309bd")
 		)
 		(fp_line
 			(start -1.25 -1.5)
@@ -9351,7 +9364,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "0e7943f8-7da5-5add-8876-69382c4309bd")
+			(uuid "46ed8588-9ee6-599d-a425-feaadb970d36")
 		)
 		(fp_line
 			(start 7.75 -1.5)
@@ -9361,7 +9374,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "46ed8588-9ee6-599d-a425-feaadb970d36")
+			(uuid "633e4851-149c-5725-aa66-5914752c096c")
 		)
 		(fp_line
 			(start 7.75 6)
@@ -9371,7 +9384,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "633e4851-149c-5725-aa66-5914752c096c")
+			(uuid "9d53761a-8d0f-5bad-a1ea-00bbfc42942d")
 		)
 		(fp_line
 			(start 7.75 6)
@@ -9381,7 +9394,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "9d53761a-8d0f-5bad-a1ea-00bbfc42942d")
+			(uuid "baf46587-691a-5652-8a1e-919f5df85667")
 		)
 		(fp_line
 			(start 8 -1.5)
@@ -9391,7 +9404,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "baf46587-691a-5652-8a1e-919f5df85667")
+			(uuid "8b4285b2-6012-5441-8538-a79097811862")
 		)
 		(fp_line
 			(start 8 -1.25)
@@ -9401,7 +9414,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "8b4285b2-6012-5441-8538-a79097811862")
+			(uuid "7edd1de8-9a2b-50e2-92be-40e99ab210c4")
 		)
 		(fp_line
 			(start 8 6)
@@ -9411,7 +9424,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "7edd1de8-9a2b-50e2-92be-40e99ab210c4")
+			(uuid "6a764adc-1adb-5aa8-b3a0-57c5b018d69c")
 		)
 		(fp_line
 			(start 0.25 -0.75)
@@ -9421,7 +9434,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "6a764adc-1adb-5aa8-b3a0-57c5b018d69c")
+			(uuid "31711f92-308a-5d1d-a055-19982c986a90")
 		)
 		(fp_line
 			(start 0.25 5.25)
@@ -9431,7 +9444,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "31711f92-308a-5d1d-a055-19982c986a90")
+			(uuid "048f15b4-1309-5947-ad5b-0ef8a9ddae96")
 		)
 		(fp_line
 			(start 3.25 -0.75)
@@ -9441,7 +9454,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "048f15b4-1309-5947-ad5b-0ef8a9ddae96")
+			(uuid "d9ce02a8-92c3-58d1-a6be-5b06a0ead763")
 		)
 		(fp_line
 			(start 6.25 -0.75)
@@ -9451,7 +9464,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "d9ce02a8-92c3-58d1-a6be-5b06a0ead763")
+			(uuid "26dc5ce8-bd6c-508b-9e42-88f08da61e6f")
 		)
 		(fp_line
 			(start 6.25 5.25)
@@ -9461,7 +9474,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "26dc5ce8-bd6c-508b-9e42-88f08da61e6f")
+			(uuid "a46dbdad-c3cf-5ebe-a5a1-4c4e94ea49a7")
 		)
 		(fp_circle
 			(center 3.25 2.25)
@@ -9472,12 +9485,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "a46dbdad-c3cf-5ebe-a5a1-4c4e94ea49a7")
+			(uuid "ce89a807-8f01-5276-97ed-8b3a40dd29bb")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 3.25 2.25 0)
 			(layer "F.Fab")
-			(uuid "ce89a807-8f01-5276-97ed-8b3a40dd29bb")
+			(uuid "a43757a1-4830-502a-8bb3-8f92d643c076")
 			(effects
 				(font
 					(size 1 1)
@@ -9491,7 +9504,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "a43757a1-4830-502a-8bb3-8f92d643c076")
+			(uuid "0fe4bc78-5776-5278-a0df-f66d6e02cc21")
 			(net "/F_O_RAIN_RPLNT_PUSH")
 			(pinfunction "1")
 			(pintype "passive")
@@ -9502,7 +9515,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "0fe4bc78-5776-5278-a0df-f66d6e02cc21")
+			(uuid "8ff4114b-a305-5d89-bb83-9514a6670228")
 			(net "/F_O_RAIN_RPLNT_PUSH")
 			(pinfunction "1")
 			(pintype "passive")
@@ -9513,7 +9526,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "8ff4114b-a305-5d89-bb83-9514a6670228")
+			(uuid "9f39212a-bd21-5fdc-96c6-4e28851ac72e")
 			(net "GND")
 			(pinfunction "2")
 			(pintype "passive")
@@ -9524,7 +9537,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "9f39212a-bd21-5fdc-96c6-4e28851ac72e")
+			(uuid "8fbcb8ea-9780-5d2a-9a37-91d2c817da0e")
 			(net "GND")
 			(pinfunction "2")
 			(pintype "passive")

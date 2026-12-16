@@ -14389,6 +14389,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
+			(at 66.04 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "02b8e4f2-b0e1-5ba8-93a0-b4048689c54a")
 		)
@@ -14812,6 +14823,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
+			(at 127 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "03578793-b876-51ab-97fb-ee0b336ea06c")
 		)
@@ -15225,6 +15247,17 @@
 			)
 		)
 		(property "MPN" "TS02-66-130-BK-260-LCR-D"
+			(at 190.5 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
 			(at 190.5 231.14 0)
 			(hide yes)
 			(show_name no)

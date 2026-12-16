@@ -21543,6 +21543,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
+			(at 60.96 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6dfbf531-4b43-5ec7-ad31-0488cfe4c2f6")
 		)
@@ -21956,6 +21967,17 @@
 			)
 		)
 		(property "MPN" "TS02-66-130-BK-260-LCR-D"
+			(at 116.84 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
 			(at 116.84 299.72 0)
 			(hide yes)
 			(show_name no)
@@ -22389,6 +22411,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
+			(at 175.26 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "09ba714d-54ea-5a9b-90bb-b9e67e5318b6")
 		)
@@ -22802,6 +22835,17 @@
 			)
 		)
 		(property "MPN" "TS02-66-130-BK-260-LCR-D"
+			(at 233.68 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
 			(at 233.68 299.72 0)
 			(hide yes)
 			(show_name no)

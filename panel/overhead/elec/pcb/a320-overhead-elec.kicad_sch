@@ -22522,6 +22522,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/kingbright/SC39-11EWA/3084564"
+			(at 53.34 358.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "43151d1b-230d-5098-ba94-d27dce32fd3d")
 		)
@@ -22858,6 +22869,17 @@
 			)
 		)
 		(property "MPN" "SC39-11EWA"
+			(at 114.3 358.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/kingbright/SC39-11EWA/3084564"
 			(at 114.3 358.14 0)
 			(hide yes)
 			(show_name no)
@@ -23214,6 +23236,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/kingbright/SC39-11EWA/3084564"
+			(at 175.26 358.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f3710d64-08f5-5414-8812-d9c5d10059c5")
 		)
@@ -23550,6 +23583,17 @@
 			)
 		)
 		(property "MPN" "SC39-11EWA"
+			(at 236.22 358.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/kingbright/SC39-11EWA/3084564"
 			(at 236.22 358.14 0)
 			(hide yes)
 			(show_name no)
@@ -23906,6 +23950,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/kingbright/SC39-11EWA/3084564"
+			(at 294.64 358.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "09e7b4f5-ed37-528e-a5c5-ea3afb24ea04")
 		)
@@ -24242,6 +24297,17 @@
 			)
 		)
 		(property "MPN" "SC39-11EWA"
+			(at 355.6 358.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/kingbright/SC39-11EWA/3084564"
 			(at 355.6 358.14 0)
 			(hide yes)
 			(show_name no)

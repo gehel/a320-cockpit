@@ -97,6 +97,8 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
 DIGIKEY_PAGES = {
     'SN74HC165N': 'https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966',
     'TLC5917IN': 'https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417',
+    'SC39-11EWA': 'https://www.digikey.ch/en/products/detail/kingbright/SC39-11EWA/3084564',
+    'TS02-66-130-BK-260-LCR-D': 'https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333',
     'PT01-D130D-B103': 'https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929',
     '61200621621': 'https://www.digikey.ch/en/products/detail/w%C3%BCrth-elektronik/61200621621/4846913',
     '0ZRE0150FF1A': 'https://www.digikey.ch/en/products/detail/bel-fuse-inc/0ZRE0150FF1A/6230306',

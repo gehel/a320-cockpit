@@ -14630,6 +14630,19 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34727eec-62a8-5106-829f-644cd1b31cc4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/38d5b424-3321-59cf-b747-4ec09748fb62")
 		(sheetname "/")
 		(sheetfile "a320-overhead-cargo-smoke.kicad_sch")
@@ -14643,7 +14656,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "34727eec-62a8-5106-829f-644cd1b31cc4")
+			(uuid "981f1d59-41b2-563b-918d-c5c2d6961940")
 		)
 		(fp_line
 			(start 1 5.5)
@@ -14653,7 +14666,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "981f1d59-41b2-563b-918d-c5c2d6961940")
+			(uuid "e8c62dd7-ad05-5218-a350-05a697257e72")
 		)
 		(fp_line
 			(start 5.5 -1)
@@ -14663,7 +14676,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e8c62dd7-ad05-5218-a350-05a697257e72")
+			(uuid "185fa0d6-b632-5724-a503-a5e6acfd59d7")
 		)
 		(fp_line
 			(start 6.75 3)
@@ -14673,7 +14686,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "185fa0d6-b632-5724-a503-a5e6acfd59d7")
+			(uuid "9c3bedf7-e97c-5f7c-a400-7779436d57e9")
 		)
 		(fp_line
 			(start -1.5 -1.5)
@@ -14683,7 +14696,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "9c3bedf7-e97c-5f7c-a400-7779436d57e9")
+			(uuid "82ac3a80-b219-5621-a086-803e111568e8")
 		)
 		(fp_line
 			(start -1.5 -1.25)
@@ -14693,7 +14706,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "82ac3a80-b219-5621-a086-803e111568e8")
+			(uuid "3ea267ee-093d-57c0-9f8d-1333d452cfbe")
 		)
 		(fp_line
 			(start -1.5 5.75)
@@ -14703,7 +14716,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "3ea267ee-093d-57c0-9f8d-1333d452cfbe")
+			(uuid "371be148-1fce-5db2-9888-b559c7702382")
 		)
 		(fp_line
 			(start -1.5 5.75)
@@ -14713,7 +14726,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "371be148-1fce-5db2-9888-b559c7702382")
+			(uuid "5a6c41d7-4e27-5fd4-8adb-f1db5a889e23")
 		)
 		(fp_line
 			(start -1.5 6)
@@ -14723,7 +14736,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "5a6c41d7-4e27-5fd4-8adb-f1db5a889e23")
+			(uuid "ccefa213-fcd3-5a6e-990e-1c964f82ec95")
 		)
 		(fp_line
 			(start -1.25 -1.5)
@@ -14733,7 +14746,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "ccefa213-fcd3-5a6e-990e-1c964f82ec95")
+			(uuid "33d0a78e-4d16-5d71-91e9-d2604ae2ada6")
 		)
 		(fp_line
 			(start 7.75 -1.5)
@@ -14743,7 +14756,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "33d0a78e-4d16-5d71-91e9-d2604ae2ada6")
+			(uuid "5a97100f-745e-5177-8b71-13dd5fa37148")
 		)
 		(fp_line
 			(start 7.75 6)
@@ -14753,7 +14766,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "5a97100f-745e-5177-8b71-13dd5fa37148")
+			(uuid "3865246e-a3a1-5e76-8f1c-6ddee0716af8")
 		)
 		(fp_line
 			(start 7.75 6)
@@ -14763,7 +14776,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "3865246e-a3a1-5e76-8f1c-6ddee0716af8")
+			(uuid "132a9717-d46a-548a-9409-3d54562fe9e0")
 		)
 		(fp_line
 			(start 8 -1.5)
@@ -14773,7 +14786,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "132a9717-d46a-548a-9409-3d54562fe9e0")
+			(uuid "838bdb65-80b1-55d8-a201-1efb888224f0")
 		)
 		(fp_line
 			(start 8 -1.25)
@@ -14783,7 +14796,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "838bdb65-80b1-55d8-a201-1efb888224f0")
+			(uuid "d91a2c0f-f02b-521a-9821-4ed84b08390b")
 		)
 		(fp_line
 			(start 8 6)
@@ -14793,7 +14806,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "d91a2c0f-f02b-521a-9821-4ed84b08390b")
+			(uuid "9b9d79da-1fee-5330-9795-ac7f079c6665")
 		)
 		(fp_line
 			(start 0.25 -0.75)
@@ -14803,7 +14816,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "9b9d79da-1fee-5330-9795-ac7f079c6665")
+			(uuid "1abf317f-78b6-5ff3-a780-2c8d68986139")
 		)
 		(fp_line
 			(start 0.25 5.25)
@@ -14813,7 +14826,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "1abf317f-78b6-5ff3-a780-2c8d68986139")
+			(uuid "6413c721-a241-5541-b1b8-b1c4fd7f00e5")
 		)
 		(fp_line
 			(start 3.25 -0.75)
@@ -14823,7 +14836,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "6413c721-a241-5541-b1b8-b1c4fd7f00e5")
+			(uuid "b5c99be6-4854-5f58-94d4-c1cc58647253")
 		)
 		(fp_line
 			(start 6.25 -0.75)
@@ -14833,7 +14846,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "b5c99be6-4854-5f58-94d4-c1cc58647253")
+			(uuid "2dd6924e-db63-5483-9145-f556d23da044")
 		)
 		(fp_line
 			(start 6.25 5.25)
@@ -14843,7 +14856,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "2dd6924e-db63-5483-9145-f556d23da044")
+			(uuid "a9d1dda5-3935-5952-9b81-106e4a6470a1")
 		)
 		(fp_circle
 			(center 3.25 2.25)
@@ -14854,12 +14867,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "a9d1dda5-3935-5952-9b81-106e4a6470a1")
+			(uuid "27d2121e-dfd1-5461-9df3-9d19548f8460")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 3.25 2.25 0)
 			(layer "F.Fab")
-			(uuid "27d2121e-dfd1-5461-9df3-9d19548f8460")
+			(uuid "2f7f7fc0-fdae-5017-877a-4d7be1a71f1e")
 			(effects
 				(font
 					(size 1 1)
@@ -14873,7 +14886,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "2f7f7fc0-fdae-5017-877a-4d7be1a71f1e")
+			(uuid "29b5d9ca-b645-56d4-8b72-1bbb4bcd8702")
 			(net "/CARGO_SMOKE_TEST_PUSH")
 			(pinfunction "1")
 			(pintype "passive")
@@ -14884,7 +14897,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "29b5d9ca-b645-56d4-8b72-1bbb4bcd8702")
+			(uuid "5782fc00-a101-514e-a8ae-19e15f3045be")
 			(net "/CARGO_SMOKE_TEST_PUSH")
 			(pinfunction "1")
 			(pintype "passive")
@@ -14895,7 +14908,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "5782fc00-a101-514e-a8ae-19e15f3045be")
+			(uuid "ddf0a0ef-e820-5547-b22d-73b0cdf1844b")
 			(net "GND")
 			(pinfunction "2")
 			(pintype "passive")
@@ -14906,7 +14919,7 @@
 			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "ddf0a0ef-e820-5547-b22d-73b0cdf1844b")
+			(uuid "2984ee59-aa9f-5e48-af94-a2373c99739f")
 			(net "GND")
 			(pinfunction "2")
 			(pintype "passive")
