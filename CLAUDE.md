@@ -35,7 +35,7 @@ make release      # tag the version on main as pushed, and push the tag: CI's Re
 - Imports are absolute (`from panel.commons import …`): run everything from the repo root.
 - pytest turns warnings into errors. Ruff's formatter removes blank lines inside a bracketed list, so panel descriptions group their components with `# …` comments.
 - `parts/korry-switch/previous/` is a bought model whose license forbids redistribution: it is gitignored, never commit it.
-- `parts/guard/photos/` holds the user's photos of a toggle switch, gitignored: their EXIF data holds a GPS position, never commit them.
+- `parts/guard/photos/` holds the user's photos of a toggle switch, gitignored: their EXIF data holds a GPS position, never commit them. Nor the build log's photos as taken (`doc/build-log/originals/`, gitignored): commit copies without metadata (see Layout).
 - `Lights v2.stl`, in the repo root, is a lights panel the user bought: a reference for the markings' sizes, gitignored (`*.stl`), never commit or publish it.
 - Keep new panels in the style of the lights faceplate: it was first written by hand, and the user is happy with it.
 - The Korry footprint is tested on hardware, with 8 × 8 mm switches, self-locking and momentary (the LEDs stand on the switch's body): don't move its pads.
@@ -56,6 +56,8 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 `panel/kit.py` gathers the build kit from `build/` into `build/kit/`: a folder for each board (`overhead/<panel>/`, `controller/`) with its faceplate's pieces (STL and 3MF) and, when it takes several, the whole faceplate (`faceplate/whole/`, for a larger bed; the README gives each faceplate's size), its fabrication zip, assembly guide, BoM, schematic and renders (`BOARD_FILES`) and its MobiFlight map, then `bom/`, `printed-parts/` (with the legend sheet), `licenses/` (the boards' and the panels', `LICENSES`) and a README it writes, the build steps (the hardware list comes from README.md's). It needs only Python's standard library (`KIT_PYTHON`, `python3`): CI runs it without the project's environment. Its README gives the version and the commit, as the boards print them.
 
 `doc/` holds the documents for builders. `doc/printables.md` is the model's page on Printables: its settings, then its description, to paste. Printables has no API to upload to, so a release's files go on the page by hand. `panel/printables.py` gathers them into `build/printables/` (`make kit`), one folder deep: each faceplate in its panel's folder (`lights/`), its pieces and the whole one, every printed part in `parts/`, all as STL and 3MF under the same names, a picture of each faceplate in `images/` (`make faceplates` renders them, `IMAGE_VIEW`), the legend sheet, `controls.md` and the page. The page's blocks between `<!-- generated: <name> -->` and `<!-- end -->` (the version and its links, the faceplates by lane, the printed parts and their counts) come from the descriptions: `python -m panel.overhead` writes them, and a test checks; edit the rest by hand.
+
+`doc/build-log/README.md` is the build log: an entry for each step of the build, newest first, with its date, what is on the board and what is still to come. Its photos are named `<date>-<panel>-<view>.jpg`: copies of the originals 2000 px wide, in sRGB, the right way up, without any metadata. The README shows the latest of them.
 
 `panel/compatibility.py` says what each level of the version covers, and fingerprints it; `panel/release.py` handles the version, the release's record (`release.json`) and its notes (see Releases).
 

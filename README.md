@@ -21,8 +21,11 @@ Each lane's faceplates screw onto two 1515 aluminium profiles, one down each sid
 This is a work in progress:
 
 - every panel's faceplate and board is designed, and the boards are routed and pass KiCad's checks. The Korry pushbutton is tested on hardware; [`TODO.md`](TODO.md) lists what is still to check;
+- the lights panel is the first being built: the [build log](doc/build-log/README.md) follows it;
 - the controller has a port for each of the center lane's four panels; the side lanes' aren't wired yet;
 - the CKPT DOOR BK UP panel above FIRE, the 3rd audio control and radio management panels, and the aft overhead are planned.
+
+![The lights panel, half assembled: its faceplate on its board, the toggles in place, the Korrys still without their buttons](doc/build-log/2026-12-16-lights-assembled.jpg)
 
 ## Download
 
@@ -144,7 +147,7 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 
 `parts/` holds the printed parts that don't belong to a single panel, each in OpenSCAD, its header explaining its design: the Korry pushbutton (`korry-switch/korry.scad`, our own design: a button, a housing and a spacer around an 8 × 8 mm momentary switch and two 3 mm LEDs), and the FIRE pushbutton, the same two Korrys wide, over two switches and four red LEDs; the round pushbutton without lights, as the A320's TEST and CALLS buttons (`pushbutton/pushbutton.scad`: a cap on a 6 × 6 mm tactile switch's 13 mm actuator); the guards over the guarded controls (`guard/guard.scad`: a flip-up cover over a Korry, a FIRE pushbutton, a round pushbutton or a toggle, hinged on two blocks screwed to the faceplate's front, and held closed by magnets); and the MCDU and throttle support (FreeCAD).
 
-`doc/` holds the documents for builders: [`printables.md`](doc/printables.md) is the project's page on Printables, its settings and its description.
+`doc/` holds the documents for builders: [`printables.md`](doc/printables.md) is the project's page on Printables, its settings and its description. [`build-log/`](doc/build-log/README.md) shows the panels as they get built, in dated photos.
 
 ## Building from source
 

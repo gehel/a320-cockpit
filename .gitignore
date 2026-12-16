@@ -34,6 +34,9 @@ fp-info-cache
 parts/korry-switch/previous/
 parts/guard/photos/
 
+# The build log's photos as taken: their EXIF data holds a GPS position
+doc/build-log/originals/
+
 # CAD and slicer exports, FreeCAD backups
 *.stl
 *.3mf
