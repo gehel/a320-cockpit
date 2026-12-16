@@ -15,6 +15,8 @@ On the board so far:
 
 Still to come: the chips, the capacitors, the inputs cable's connector, the two pots and their knobs, the Korrys' housings and buttons, and DITCHING's guard.
 
+The toggles' bushings come through the faceplate with room for their nuts, which the photos don't show yet: the 15 mm between the board and the faceplate suits them.
+
 ![The front of the board](2026-12-16-lights-front.jpg)
 
 PROBE/WINDOW HEAT, DITCHING and the light beside EMER EXIT LT have a single legend, so one LED each: their other LED's holes stay empty, as the back shows.
