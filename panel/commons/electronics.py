@@ -88,7 +88,7 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
     ('Connector:Barrel_Jack_Switch', None): ('GCT', 'DCJ200-10-A-K1-K'),
     ('Device:Polyfuse', '0ZRE0150FF'): ('Bel Fuse', '0ZRE0150FF1A'),
     ('Diode:1N5822', None): ('Vishay', '1N5822-E3/54'),
-    ('Device:D_TVS', 'P6KE18CA'): ('Littelfuse', 'P6KE18CA'),
+    ('Device:D_TVS', 'P6KE18CA'): ('Littelfuse', 'P6KE18CA-B'),  # -B: in bulk, the same diode as on tape
     ('Converter_DCDC:OKI-78SR-5_1.5-W36-C', None): ('Murata Power Solutions', 'OKI-78SR-5/1.5-W36-C'),
 }
 

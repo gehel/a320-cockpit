@@ -2383,7 +2383,7 @@
 				)
 			)
 		)
-		(property "MPN" "P6KE18CA"
+		(property "MPN" "P6KE18CA-B"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
