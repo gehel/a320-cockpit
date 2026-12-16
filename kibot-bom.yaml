@@ -29,13 +29,18 @@ filters:
         regex: '.'
 
   - name: not_ordered
-    comment: Parts not ordered yet, for the DigiKey file. Empty the list for a new order
+    comment: Parts neither ordered yet nor at hand, for the DigiKey file. Empty the lists for a new order
     type: generic
     exclude_any:
       # Ordered in 2026-12: the backlight LEDs, the IDC sockets and the ribbon, the MAX7219, the resettable fuse, the
-      # 74HC165s, the JST XH headers and the pre-crimped leads
+      # 74HC165s, the JST XH headers and the pre-crimped leads; then the TLC5917s, the pots, the 2x3 box headers and the
+      # controller's diodes and regulator. The XH housings (XHP-3) stay: 6 of the 8 are ordered, but not the FIRE, HYD
+      # and FUEL power cable's 2
       - column: MPN
-        regex: '^(OVLAW4CB7|71600-006LF|71600-008LF|71600-010LF|MAX7219CNG\+|0ZRE0150FF1A|SN74HC165N|3302/10 300SF|B3B-XH-A\(LF\)\(SN\)|ASXHSXH22K(203|254|305))$'
+        regex: '^(OVLAW4CB7|71600-006LF|71600-008LF|71600-010LF|MAX7219CNG\+|0ZRE0150FF1A|SN74HC165N|3302/10 300SF|B3B-XH-A\(LF\)\(SN\)|ASXHSXH22K(203|254|305)|TLC5917IN|PT01-D130D-B103|61200621621|1N5822-E3/54|P6KE18CA-B|OKI-78SR-5/1\.5-W36-C)$'
+      # Already at hand: the resistors, the capacitors, the 2x4 and 2x5 box headers and the barrel jack
+      - column: MPN
+        regex: '^(CFR-25JB-52-(10K|1K6|4K7|27K)|C320C104K5R5TA7301|860020472003|61200821621|61201021621|DCJ200-10-A-K1-K)$'
 
   - name: unlabelled
     comment: Drop their label, so the same parts group together, by their symbol, footprint and type
