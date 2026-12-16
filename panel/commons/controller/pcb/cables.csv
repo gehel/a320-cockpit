@@ -1,47 +1,47 @@
-Reference,Value,Part,Description,Manufacturer,MPN
-XS1,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF
-XS2,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF
-XS3,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
-XS4,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
-XH1,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
-XH2,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
-XC1,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6
-XC2,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6
-XC3,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6
-XC4,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6
-XC5,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6
-XC6,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6
-XS5,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
-XS6,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
-XS7,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
-XS8,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
-XH3,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
-XH4,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
-WL1,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254
-WL2,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254
-WL3,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254
-XS9,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF
-XS10,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF
-XS11,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF
-XS12,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF
-XH5,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
-XH6,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
-WL4,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203
-WL5,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203
-WL6,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203
-XS13,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
-XS14,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF
-XS15,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF
-XS16,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF
-XH7,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
-XH8,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3
-WL7,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254
-WL8,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254
-WL9,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254
-WR1,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
-WR2,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
-WR3,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
-WR4,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
-WR5,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
-WR6,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
-WR7,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF
+Reference,Value,Part,Description,Manufacturer,MPN,DigiKey
+XS1,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-006LF/1302571
+XS2,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-006LF/1302571
+XS3,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-008LF/1523262
+XS4,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-008LF/1523262
+XH1,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/XHP-3/1651017
+XH2,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/XHP-3/1651017
+XC1,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6/26213115
+XC2,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6/26213115
+XC3,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6/26213115
+XC4,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6/26213115
+XC5,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6/26213115
+XC6,crimp,XH_Contact,"JST XH crimp contact, 22 to 28 AWG",JST,SXH-001T-P0.6,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6/26213115
+XS5,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-008LF/1523262
+XS6,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-008LF/1523262
+XS7,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-008LF/1523262
+XS8,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-008LF/1523262
+XH3,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/XHP-3/1651017
+XH4,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/XHP-3/1651017
+WL1,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K254/9961919
+WL2,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K254/9961919
+WL3,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K254/9961919
+XS9,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-006LF/1302571
+XS10,2x3,IDC_Socket,"IDC socket, 2x3, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-006LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-006LF/1302571
+XS11,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-010LF/1002054
+XS12,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-010LF/1002054
+XH5,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/XHP-3/1651017
+XH6,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/XHP-3/1651017
+WL4,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K203/9961918
+WL5,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K203/9961918
+WL6,203 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 203 mm",JST,ASXHSXH22K203,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K203/9961918
+XS13,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-008LF/1523262
+XS14,2x4,IDC_Socket,"IDC socket, 2x4, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-008LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-008LF/1523262
+XS15,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-010LF/1002054
+XS16,2x5,IDC_Socket,"IDC socket, 2x5, 2.54 mm, polarized, strain relief",Amphenol ICC (FCI),71600-010LF,https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-010LF/1002054
+XH7,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/XHP-3/1651017
+XH8,1x3,XH_Housing,"JST XH housing, 3 positions, 2.5 mm",JST,XHP-3,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/XHP-3/1651017
+WL7,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K254/9961919
+WL8,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K254/9961919
+WL9,254 mm,XH_Lead,"JST XH pre-crimped lead, 22 AWG, 254 mm",JST,ASXHSXH22K254,https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K254/9961919
+WR1,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF,https://www.digikey.ch/en/products/detail/3m/3302-10-300SF/145766
+WR2,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF,https://www.digikey.ch/en/products/detail/3m/3302-10-300SF/145766
+WR3,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF,https://www.digikey.ch/en/products/detail/3m/3302-10-300SF/145766
+WR4,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF,https://www.digikey.ch/en/products/detail/3m/3302-10-300SF/145766
+WR5,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF,https://www.digikey.ch/en/products/detail/3m/3302-10-300SF/145766
+WR6,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF,https://www.digikey.ch/en/products/detail/3m/3302-10-300SF/145766
+WR7,"10 conductors, 1 ft",Ribbon,"Flat ribbon cable, 10 conductors, 28 AWG, 1.27 mm, by the foot",3M,3302/10 300SF,https://www.digikey.ch/en/products/detail/3m/3302-10-300SF/145766

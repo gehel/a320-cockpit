@@ -4977,6 +4977,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/w%C3%BCrth-elektronik/61200621621/4846913"
+			(at 45.72 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "11df0d6f-4c9d-54e5-9873-92b3f337575b")
 		)
@@ -14219,6 +14230,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929"
+			(at 40.64 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4b803744-2c26-5f1e-aff5-a507a8c55d31")
 		)
@@ -14612,6 +14634,17 @@
 			)
 		)
 		(property "MPN" "PT01-D130D-B103"
+			(at 78.74 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929"
 			(at 78.74 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -15025,6 +15058,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929"
+			(at 114.3 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3b13600e-f6d0-52a6-a251-87c0b862243c")
 		)
@@ -15407,6 +15451,17 @@
 			)
 		)
 		(property "MPN" "SN74HC165N"
+			(at 60.96 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
 			(at 60.96 340.36 0)
 			(hide yes)
 			(show_name no)
@@ -16347,6 +16402,17 @@
 			)
 		)
 		(property "MPN" "SN74HC165N"
+			(at 144.78 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
 			(at 144.78 340.36 0)
 			(hide yes)
 			(show_name no)
@@ -17565,6 +17631,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 58.42 431.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2f9d707b-e52b-5309-a478-4bd24d1d0b2f")
 		)
@@ -18657,6 +18734,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 144.78 431.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5587ca29-a39f-5908-ade2-fb54e61fe999")
 		)
@@ -19688,6 +19776,17 @@
 			)
 		)
 		(property "MPN" "TLC5917IN"
+			(at 228.6 431.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
 			(at 228.6 431.8 0)
 			(hide yes)
 			(show_name no)
@@ -20780,6 +20879,17 @@
 			)
 		)
 		(property "MPN" "TLC5917IN"
+			(at 307.34 431.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
 			(at 307.34 431.8 0)
 			(hide yes)
 			(show_name no)

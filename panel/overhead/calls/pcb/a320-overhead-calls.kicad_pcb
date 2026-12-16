@@ -174,6 +174,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/w%C3%BCrth-elektronik/61200621621/4846913"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "100e2d59-7696-5470-adf7-8c36a14fac0e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/85bc3a22-375e-55d4-b04a-d32e84e9fcfb")
 		(sheetname "/")
 		(sheetfile "a320-overhead-calls.kicad_sch")
@@ -14729,6 +14743,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "72272409-4f5a-54ee-b985-eab7956e7917")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/827c4907-0a7a-5aca-9a62-1eb079d89e28")
 		(sheetname "/")
 		(sheetfile "a320-overhead-calls.kicad_sch")
@@ -15297,6 +15325,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f514a282-245b-5125-abbd-ef3ddae32938")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/65c4e0e6-65f7-5c05-b6fe-7566757db6f6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-calls.kicad_sch")
@@ -15857,6 +15899,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "d02d4eae-0414-5193-9589-2d381d9506df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4aa5b4c8-dc7f-5e0e-8a9c-9eb7c28b190a")
 			(effects
 				(font
 					(size 1 1)
@@ -16620,6 +16676,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e7f9673d-cc52-50aa-b26c-1b080b053023")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "13e30e5e-da45-5a75-8d1c-b373c14be58b")
 			(effects
 				(font
 					(size 1 1)

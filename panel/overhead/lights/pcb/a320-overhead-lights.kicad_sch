@@ -21275,6 +21275,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929"
+			(at 40.64 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "576aa204-823c-5bdc-b103-9081bc1e4651")
 		)
@@ -21678,6 +21689,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929"
+			(at 78.74 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fbf27ecd-c27e-5cb7-be3b-bd7d30ff23c7")
 		)
@@ -22060,6 +22082,17 @@
 			)
 		)
 		(property "MPN" "SN74HC165N"
+			(at 68.58 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
 			(at 68.58 325.12 0)
 			(hide yes)
 			(show_name no)
@@ -23010,6 +23043,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 157.48 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "060247bb-1f9e-53c1-ad5f-3752f46458e4")
 		)
@@ -23950,6 +23994,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 246.38 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cb280e7d-75cc-5e06-8a47-39a81b3518ce")
 		)
@@ -24880,6 +24935,17 @@
 			)
 		)
 		(property "MPN" "SN74HC165N"
+			(at 340.36 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
 			(at 340.36 325.12 0)
 			(hide yes)
 			(show_name no)
@@ -25887,6 +25953,17 @@
 			)
 		)
 		(property "MPN" "SN74HC165N"
+			(at 424.18 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
 			(at 424.18 325.12 0)
 			(hide yes)
 			(show_name no)
@@ -27306,6 +27383,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 58.42 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a77c6cba-4965-5959-af75-d9891488b038")
 		)
@@ -28398,6 +28486,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 147.32 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "24ad5be8-408d-5497-b9fe-de6314f68c60")
 		)
@@ -29463,6 +29562,17 @@
 			)
 		)
 		(property "MPN" "TLC5917IN"
+			(at 236.22 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
 			(at 236.22 416.56 0)
 			(hide yes)
 			(show_name no)
@@ -30555,6 +30665,17 @@
 			)
 		)
 		(property "MPN" "TLC5917IN"
+			(at 317.5 416.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
 			(at 317.5 416.56 0)
 			(hide yes)
 			(show_name no)

@@ -14946,6 +14946,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 60.96 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "59231f0d-93b8-5d07-8e6a-5c50e3a8b13a")
 		)
@@ -15876,6 +15887,17 @@
 			)
 		)
 		(property "MPN" "SN74HC165N"
+			(at 139.7 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
 			(at 139.7 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -17161,6 +17183,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 58.42 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "50881c10-5b4f-5b43-a89c-87a5cf048250")
 		)
@@ -18243,6 +18276,17 @@
 			)
 		)
 		(property "MPN" "TLC5917IN"
+			(at 139.7 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
 			(at 139.7 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -19345,6 +19389,17 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 226.06 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "22ce769f-54b8-5f7d-8a6b-e56e8bb73555")
 		)
@@ -20359,6 +20414,17 @@
 			)
 		)
 		(property "MPN" "TLC5917IN"
+			(at 304.8 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
 			(at 304.8 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -21451,6 +21517,17 @@
 			)
 		)
 		(property "MPN" "TLC5917IN"
+			(at 383.54 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
 			(at 383.54 287.02 0)
 			(hide yes)
 			(show_name no)

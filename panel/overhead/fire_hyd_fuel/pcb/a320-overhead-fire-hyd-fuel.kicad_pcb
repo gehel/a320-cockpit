@@ -174,6 +174,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/w%C3%BCrth-elektronik/61200621621/4846913"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d1b0f191-4063-5e27-98f5-0303b64d7230")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f279f379-278d-592b-9368-3325a158f8ff")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -26021,6 +26035,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dd29c48e-c876-5f6f-bf5d-0bf0276f3c6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/35315038-5b13-5aab-a1f1-532e8e4b60e6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -26581,6 +26609,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "295b6bde-8a72-5780-bd66-007e458eac4f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7c9fd1d4-4968-5a70-8e6a-0f012cb6a6f3")
 			(effects
 				(font
 					(size 1 1)
@@ -27157,6 +27199,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7766db2e-fa10-5dc6-bbaf-7ddce52dd8d3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/32dfcb44-b7f4-5234-b929-d6b2da5e8f49")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -27725,6 +27781,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f3e07c81-2ac4-5a8b-8bc5-c23727a0b109")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/3172fbc8-7ff9-5a17-99c5-3f22e606afd6")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -28285,6 +28355,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2a88c4b7-3879-53b7-974a-0ed0237b48f4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8deae5ee-8d6f-5f80-80dc-04c1819ac020")
 			(effects
 				(font
 					(size 1 1)
@@ -29056,6 +29140,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "34d2673e-2fdb-5492-ac2c-317fd1197ab0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/e4d42dba-a331-55f6-a0bf-125bfcd679c0")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -29811,6 +29909,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "8badb73c-9dc5-5d8b-b92f-c8a6363aedfc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b665621f-234d-5476-88c1-92057e821673")
 			(effects
 				(font
 					(size 1 1)
@@ -30582,6 +30694,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1aecc5ad-c9ca-554d-895f-7333e4694ccf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d7b1e6d8-5d0a-51b5-bd04-491b4422ca1a")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -31337,6 +31463,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "888a3032-a45e-5452-b949-ddebb8cc346f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dfb1865f-b8d8-537a-874a-91bb3ba70351")
 			(effects
 				(font
 					(size 1 1)
@@ -32108,6 +32248,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2b1c8473-0447-5783-9640-3497e0504d00")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/c13d8054-13f6-5287-8cf4-b66486ab64b4")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -32871,6 +33025,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cc59af5b-5507-5671-a1a5-346c046d403e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/0d78459d-ac02-5ad7-9451-a4150a254d8f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-fire-hyd-fuel.kicad_sch")
@@ -33626,6 +33794,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "9fb67f5c-4bf3-52e6-98a7-750ee7e6f758")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ceded825-0a6e-5359-9343-9536b4aacbe3")
 			(effects
 				(font
 					(size 1 1)

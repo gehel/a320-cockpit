@@ -21,7 +21,7 @@ from functools import cache
 from typing import TYPE_CHECKING
 
 from panel.commons.controller import PANELS, SIZE, board, circuit
-from panel.commons.electronics import POWER, Cable
+from panel.commons.electronics import DIGIKEY_PAGES, POWER, Cable
 from panel.commons.geometry import Point
 from panel.commons.layout import ORIGIN
 
@@ -162,6 +162,7 @@ def bom_rows() -> list[dict[str, str]]:
                 'Description': description,
                 'Manufacturer': manufacturer,
                 'MPN': mpn,
+                'DigiKey': DIGIKEY_PAGES.get(mpn, ''),
             }
         )
 

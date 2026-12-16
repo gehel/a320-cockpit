@@ -20566,6 +20566,19 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c1867ce-1304-511c-aa42-38719785a034")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/81a5ceda-331f-50fb-b8d7-73116ac945c3")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -20579,7 +20592,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1c1867ce-1304-511c-aa42-38719785a034")
+			(uuid "544a8f49-3490-5aa7-8442-5cc3eae62784")
 		)
 		(fp_line
 			(start -4.97 2.255)
@@ -20589,7 +20602,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "544a8f49-3490-5aa7-8442-5cc3eae62784")
+			(uuid "02cfaf50-146f-573e-b23f-5d59c1c949aa")
 		)
 		(fp_line
 			(start -3.37 -6.12)
@@ -20599,7 +20612,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "02cfaf50-146f-573e-b23f-5d59c1c949aa")
+			(uuid "d09bb509-1fd1-5719-a835-d2ad30f3e508")
 		)
 		(fp_line
 			(start -0.871 -6.12)
@@ -20609,7 +20622,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d09bb509-1fd1-5719-a835-d2ad30f3e508")
+			(uuid "8945bd96-c873-52dc-ba7c-f7df73b4fbac")
 		)
 		(fp_line
 			(start 1.629 -6.12)
@@ -20619,7 +20632,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "8945bd96-c873-52dc-ba7c-f7df73b4fbac")
+			(uuid "98b3401a-1c32-5449-abc0-0fe2e1e85bb1")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -20629,7 +20642,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "98b3401a-1c32-5449-abc0-0fe2e1e85bb1")
+			(uuid "c6536758-c0b3-5fb4-9242-578d54c5148f")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -20639,7 +20652,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c6536758-c0b3-5fb4-9242-578d54c5148f")
+			(uuid "be47be3e-3f60-5b9c-b978-854bb760bf78")
 		)
 		(fp_line
 			(start 4.97 2.255)
@@ -20649,7 +20662,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "be47be3e-3f60-5b9c-b978-854bb760bf78")
+			(uuid "f7af8558-4d6e-530d-90af-0df9fb96923d")
 		)
 		(fp_line
 			(start 4.97 6.12)
@@ -20659,7 +20672,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f7af8558-4d6e-530d-90af-0df9fb96923d")
+			(uuid "b4fe4568-b5d4-550a-9e53-0fdc932403cc")
 		)
 		(fp_line
 			(start -6.65 -8.15)
@@ -20669,7 +20682,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "b4fe4568-b5d4-550a-9e53-0fdc932403cc")
+			(uuid "d75c91d4-c312-5476-ac98-8687ee3788df")
 		)
 		(fp_line
 			(start -6.65 6.25)
@@ -20679,7 +20692,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "d75c91d4-c312-5476-ac98-8687ee3788df")
+			(uuid "2c957082-8f17-574a-a2ce-98bc92c0ea04")
 		)
 		(fp_line
 			(start 6.65 -8.15)
@@ -20689,7 +20702,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "2c957082-8f17-574a-a2ce-98bc92c0ea04")
+			(uuid "b76373f7-0b48-53d0-b101-5fe0c8eeb1c8")
 		)
 		(fp_line
 			(start 6.65 6.25)
@@ -20699,7 +20712,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "b76373f7-0b48-53d0-b101-5fe0c8eeb1c8")
+			(uuid "01179ce9-9131-5d17-98d0-3e799d14aa25")
 		)
 		(fp_line
 			(start -4.85 -6)
@@ -20709,7 +20722,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "01179ce9-9131-5d17-98d0-3e799d14aa25")
+			(uuid "622cdcb8-6140-5e8b-8921-43d221fb51dc")
 		)
 		(fp_line
 			(start -4.85 6)
@@ -20719,7 +20732,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "622cdcb8-6140-5e8b-8921-43d221fb51dc")
+			(uuid "04f0d106-c737-5194-acd4-17c8c2b3b6a2")
 		)
 		(fp_line
 			(start 4.85 -6)
@@ -20729,7 +20742,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "04f0d106-c737-5194-acd4-17c8c2b3b6a2")
+			(uuid "31e06fe6-9a49-528f-8721-ad2de46d0459")
 		)
 		(fp_line
 			(start 4.85 6)
@@ -20739,7 +20752,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "31e06fe6-9a49-528f-8721-ad2de46d0459")
+			(uuid "d22e90da-d4fb-59de-bb39-d77113c7e560")
 		)
 		(fp_circle
 			(center 0 0)
@@ -20750,12 +20763,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "d22e90da-d4fb-59de-bb39-d77113c7e560")
+			(uuid "dc128276-800a-5f55-882e-324552796351")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -5 0)
 			(layer "F.Fab")
-			(uuid "dc128276-800a-5f55-882e-324552796351")
+			(uuid "72dc8a7d-71a3-569f-9936-31798f4a0c57")
 			(effects
 				(font
 					(size 1 1)
@@ -20769,7 +20782,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "72dc8a7d-71a3-569f-9936-31798f4a0c57")
+			(uuid "225b145c-7612-57ed-83b5-a61ee1c7e727")
 			(net "GND")
 			(pinfunction "1")
 			(pintype "passive")
@@ -20780,7 +20793,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "225b145c-7612-57ed-83b5-a61ee1c7e727")
+			(uuid "d8c230d8-c282-5208-a17a-49c1c2a19ae3")
 			(net "/POT_A")
 			(pinfunction "2")
 			(pintype "passive")
@@ -20791,7 +20804,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d8c230d8-c282-5208-a17a-49c1c2a19ae3")
+			(uuid "778fe022-d75c-54db-a676-04025814b3c0")
 			(net "+5V")
 			(pinfunction "3")
 			(pintype "passive")
@@ -20802,7 +20815,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "778fe022-d75c-54db-a676-04025814b3c0")
+			(uuid "07a9b18d-543c-5b1d-ad6e-4029ad53b1f2")
 			(net "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -20813,7 +20826,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "07a9b18d-543c-5b1d-ad6e-4029ad53b1f2")
+			(uuid "cd4e3218-ef76-57f7-ad8e-4f732b1fa5c6")
 			(net "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -20922,6 +20935,19 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3c6ca89-11ea-5d09-9596-f6f85917d7f2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/07734caa-149e-53b9-b853-fd779594d5a9")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -20935,7 +20961,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b3c6ca89-11ea-5d09-9596-f6f85917d7f2")
+			(uuid "6985649f-0541-5999-a8ee-2044aa8d62e0")
 		)
 		(fp_line
 			(start -4.97 2.255)
@@ -20945,7 +20971,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "6985649f-0541-5999-a8ee-2044aa8d62e0")
+			(uuid "4f11481d-ec22-5f75-a91a-454d9ac36e4f")
 		)
 		(fp_line
 			(start -3.37 -6.12)
@@ -20955,7 +20981,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4f11481d-ec22-5f75-a91a-454d9ac36e4f")
+			(uuid "ef4a61f8-d6db-5324-9786-f99ca689e59a")
 		)
 		(fp_line
 			(start -0.871 -6.12)
@@ -20965,7 +20991,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ef4a61f8-d6db-5324-9786-f99ca689e59a")
+			(uuid "f164a46f-a7c1-52cf-bd78-7bd2f8a303e1")
 		)
 		(fp_line
 			(start 1.629 -6.12)
@@ -20975,7 +21001,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f164a46f-a7c1-52cf-bd78-7bd2f8a303e1")
+			(uuid "c451a0e2-ba60-50a7-88eb-d492351c7c9f")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -20985,7 +21011,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c451a0e2-ba60-50a7-88eb-d492351c7c9f")
+			(uuid "c1039835-0e10-5c00-95fc-ad8499e388ff")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -20995,7 +21021,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c1039835-0e10-5c00-95fc-ad8499e388ff")
+			(uuid "c48cbdec-c1d4-51f0-bcd7-e8f01a7c578a")
 		)
 		(fp_line
 			(start 4.97 2.255)
@@ -21005,7 +21031,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c48cbdec-c1d4-51f0-bcd7-e8f01a7c578a")
+			(uuid "9237c9b8-cae4-5c2c-99c6-978639095ba8")
 		)
 		(fp_line
 			(start 4.97 6.12)
@@ -21015,7 +21041,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "9237c9b8-cae4-5c2c-99c6-978639095ba8")
+			(uuid "711aaef5-57e1-51ed-b8b0-b1bb09af2ebf")
 		)
 		(fp_line
 			(start -6.65 -8.15)
@@ -21025,7 +21051,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "711aaef5-57e1-51ed-b8b0-b1bb09af2ebf")
+			(uuid "3a0b5be2-60f0-5916-847c-0a10355f4eb6")
 		)
 		(fp_line
 			(start -6.65 6.25)
@@ -21035,7 +21061,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "3a0b5be2-60f0-5916-847c-0a10355f4eb6")
+			(uuid "1c601f8c-3cad-5720-848a-9bec7b181d30")
 		)
 		(fp_line
 			(start 6.65 -8.15)
@@ -21045,7 +21071,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "1c601f8c-3cad-5720-848a-9bec7b181d30")
+			(uuid "5684551c-1379-5d16-94e5-0eb50a94808e")
 		)
 		(fp_line
 			(start 6.65 6.25)
@@ -21055,7 +21081,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "5684551c-1379-5d16-94e5-0eb50a94808e")
+			(uuid "18fafd6c-129a-5fcd-8115-755d472e72ac")
 		)
 		(fp_line
 			(start -4.85 -6)
@@ -21065,7 +21091,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "18fafd6c-129a-5fcd-8115-755d472e72ac")
+			(uuid "81ca6241-4ca1-59d8-b2dd-2ae1e9f71f3f")
 		)
 		(fp_line
 			(start -4.85 6)
@@ -21075,7 +21101,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "81ca6241-4ca1-59d8-b2dd-2ae1e9f71f3f")
+			(uuid "8803db63-eda1-57e6-a111-5fe4949783f9")
 		)
 		(fp_line
 			(start 4.85 -6)
@@ -21085,7 +21111,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "8803db63-eda1-57e6-a111-5fe4949783f9")
+			(uuid "42ea6ef8-1b0d-556c-a904-c61569d76ee2")
 		)
 		(fp_line
 			(start 4.85 6)
@@ -21095,7 +21121,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "42ea6ef8-1b0d-556c-a904-c61569d76ee2")
+			(uuid "5e5eff39-60af-510f-b1f2-de4b11e4b50a")
 		)
 		(fp_circle
 			(center 0 0)
@@ -21106,12 +21132,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "5e5eff39-60af-510f-b1f2-de4b11e4b50a")
+			(uuid "d91fa3bc-d3d5-5ea5-8361-37552cf1a687")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -5 0)
 			(layer "F.Fab")
-			(uuid "d91fa3bc-d3d5-5ea5-8361-37552cf1a687")
+			(uuid "89055caa-5dfc-5f5b-baaf-7f4cf1b56fde")
 			(effects
 				(font
 					(size 1 1)
@@ -21125,7 +21151,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "89055caa-5dfc-5f5b-baaf-7f4cf1b56fde")
+			(uuid "a499a096-0f7f-5270-8f77-507dcaeb1f7a")
 			(net "GND")
 			(pinfunction "1")
 			(pintype "passive")
@@ -21136,7 +21162,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "a499a096-0f7f-5270-8f77-507dcaeb1f7a")
+			(uuid "711f3919-c856-51bb-9772-413797259d13")
 			(net "/POT_B")
 			(pinfunction "2")
 			(pintype "passive")
@@ -21147,7 +21173,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "711f3919-c856-51bb-9772-413797259d13")
+			(uuid "d79f051d-4ae2-5276-8484-c1e17ac985aa")
 			(net "+5V")
 			(pinfunction "3")
 			(pintype "passive")
@@ -21158,7 +21184,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d79f051d-4ae2-5276-8484-c1e17ac985aa")
+			(uuid "45e7ecf7-7726-5344-a6c7-89a1945c1ab1")
 			(net "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -21169,7 +21195,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "45e7ecf7-7726-5344-a6c7-89a1945c1ab1")
+			(uuid "86f0265b-f861-55a6-8686-cf474a57d79a")
 			(net "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -21275,6 +21301,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "13f5b536-3e26-54b4-b553-a2e4a9857b90")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dddeaae2-c2ba-5cd3-94d6-2d49e8d04556")
 			(effects
 				(font
 					(size 1 1)
@@ -21851,6 +21891,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "74ba218c-1e09-5193-be32-ef443b66615f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/5f0ee1b0-403d-5a7a-8e05-d59fac89dea1")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -22411,6 +22465,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6e0eeba7-f1b5-50b4-9ca6-0eed5722c5a7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "208a8fd0-1e5e-54fe-9306-ae3be50e3451")
 			(effects
 				(font
 					(size 1 1)
@@ -22987,6 +23055,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0491090f-23c2-5ec0-bfc4-25eeca59935f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/49a45f13-eadc-5f3f-9d09-798c30fc2a8d")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -23555,6 +23637,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c8bc5437-87c6-507f-8554-2b37aea00bd6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/ae055353-d9d0-5953-96a3-0d512617b55f")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -24115,6 +24211,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "a4edcc6a-0672-503e-b4cd-270cbce894be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ceeb5bbc-8750-5415-a7d3-34c0db335c74")
 			(effects
 				(font
 					(size 1 1)
@@ -24886,6 +24996,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "eef2ff8a-19da-50e6-a0b1-28b312e7af4c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/4a4e4d71-41c9-5381-a1fd-654c6503e807")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -25649,6 +25773,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8e26f507-442f-5b52-8477-7c3f2d35e426")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/ef259060-24dd-51a4-877d-1151497d9d90")
 		(sheetname "/")
 		(sheetfile "a320-overhead-lights.kicad_sch")
@@ -26404,6 +26542,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "80c90e8c-4589-5324-ad74-dd2944cf5cee")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "35318d18-daf1-5413-8f70-984e4d7d26d9")
 			(effects
 				(font
 					(size 1 1)

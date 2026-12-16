@@ -174,6 +174,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/w%C3%BCrth-elektronik/61200621621/4846913"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cd46c177-7b05-55a7-bbf7-be8086eaf2ce")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/76791d0e-fb75-5c08-81a6-f2457219e0cc")
 		(sheetname "/")
 		(sheetfile "a320-overhead-cargo-smoke.kicad_sch")
@@ -15196,6 +15210,19 @@
 				)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a8dbb7f-b806-5e49-9f97-8bf319f2aa6e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4bb0c64d-c500-5725-ab2d-2b57d4f469f0")
 		(sheetname "/")
 		(sheetfile "a320-overhead-cargo-smoke.kicad_sch")
@@ -15209,7 +15236,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2a8dbb7f-b806-5e49-9f97-8bf319f2aa6e")
+			(uuid "424dda22-d7a3-5ad8-ab20-42c7f7980d37")
 		)
 		(fp_line
 			(start -4.97 2.255)
@@ -15219,7 +15246,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "424dda22-d7a3-5ad8-ab20-42c7f7980d37")
+			(uuid "9a3ff202-e5ab-57ba-b141-88d36bd52aa5")
 		)
 		(fp_line
 			(start -3.37 -6.12)
@@ -15229,7 +15256,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "9a3ff202-e5ab-57ba-b141-88d36bd52aa5")
+			(uuid "202f1f0b-26ff-5624-9afe-18797333520c")
 		)
 		(fp_line
 			(start -0.871 -6.12)
@@ -15239,7 +15266,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "202f1f0b-26ff-5624-9afe-18797333520c")
+			(uuid "2744be36-0f86-5796-8645-67fae4388835")
 		)
 		(fp_line
 			(start 1.629 -6.12)
@@ -15249,7 +15276,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2744be36-0f86-5796-8645-67fae4388835")
+			(uuid "6adbf8dd-7561-58e9-9876-b613c3262753")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -15259,7 +15286,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "6adbf8dd-7561-58e9-9876-b613c3262753")
+			(uuid "473a256f-0682-5f8d-bad3-878a1e4e32f6")
 		)
 		(fp_line
 			(start 4.97 -6.12)
@@ -15269,7 +15296,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "473a256f-0682-5f8d-bad3-878a1e4e32f6")
+			(uuid "756b85cf-e2ee-51dd-baf8-c6fb9a146d08")
 		)
 		(fp_line
 			(start 4.97 2.255)
@@ -15279,7 +15306,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "756b85cf-e2ee-51dd-baf8-c6fb9a146d08")
+			(uuid "53657597-e7c6-5b27-b778-18774074b871")
 		)
 		(fp_line
 			(start 4.97 6.12)
@@ -15289,7 +15316,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "53657597-e7c6-5b27-b778-18774074b871")
+			(uuid "4a6f2826-5a2a-526d-a3b8-8ef436714c75")
 		)
 		(fp_line
 			(start -6.65 -8.15)
@@ -15299,7 +15326,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "4a6f2826-5a2a-526d-a3b8-8ef436714c75")
+			(uuid "614fdfba-4b7b-5439-9ebf-b49b6d5e3587")
 		)
 		(fp_line
 			(start -6.65 6.25)
@@ -15309,7 +15336,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "614fdfba-4b7b-5439-9ebf-b49b6d5e3587")
+			(uuid "48c15cdb-69ae-53a7-a85d-2c38ce3fb593")
 		)
 		(fp_line
 			(start 6.65 -8.15)
@@ -15319,7 +15346,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "48c15cdb-69ae-53a7-a85d-2c38ce3fb593")
+			(uuid "496d2a45-8cdc-519d-a6f8-c888821edc04")
 		)
 		(fp_line
 			(start 6.65 6.25)
@@ -15329,7 +15356,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "496d2a45-8cdc-519d-a6f8-c888821edc04")
+			(uuid "bf8c5eda-8c47-5d3b-9822-5658f5bf6040")
 		)
 		(fp_line
 			(start -4.85 -6)
@@ -15339,7 +15366,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "bf8c5eda-8c47-5d3b-9822-5658f5bf6040")
+			(uuid "c7f3524e-747e-58ea-b402-ca377ceff49e")
 		)
 		(fp_line
 			(start -4.85 6)
@@ -15349,7 +15376,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "c7f3524e-747e-58ea-b402-ca377ceff49e")
+			(uuid "8aba432f-3edd-53e7-b6df-2e2b06dc41c1")
 		)
 		(fp_line
 			(start 4.85 -6)
@@ -15359,7 +15386,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "8aba432f-3edd-53e7-b6df-2e2b06dc41c1")
+			(uuid "2737767a-cf11-5b62-b392-1bddaca2d918")
 		)
 		(fp_line
 			(start 4.85 6)
@@ -15369,7 +15396,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "2737767a-cf11-5b62-b392-1bddaca2d918")
+			(uuid "11eaf79f-4a6a-5a4e-a5cb-ecd8eaa9260f")
 		)
 		(fp_circle
 			(center 0 0)
@@ -15380,12 +15407,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "11eaf79f-4a6a-5a4e-a5cb-ecd8eaa9260f")
+			(uuid "a71cab93-618d-556d-bed6-97ef22cf04f2")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -5 0)
 			(layer "F.Fab")
-			(uuid "a71cab93-618d-556d-bed6-97ef22cf04f2")
+			(uuid "cb1988ba-55da-51f0-815e-5efa449af60c")
 			(effects
 				(font
 					(size 1 1)
@@ -15399,7 +15426,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "cb1988ba-55da-51f0-815e-5efa449af60c")
+			(uuid "4621a70a-2c15-582a-906c-ee04d25525f2")
 			(net "GND")
 			(pinfunction "1")
 			(pintype "passive")
@@ -15410,7 +15437,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "4621a70a-2c15-582a-906c-ee04d25525f2")
+			(uuid "507f00d3-9396-5dab-8305-ec7173e61f54")
 			(net "/POT_A")
 			(pinfunction "2")
 			(pintype "passive")
@@ -15421,7 +15448,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "507f00d3-9396-5dab-8305-ec7173e61f54")
+			(uuid "852dfd21-336e-5504-84f7-96a546462a03")
 			(net "+5V")
 			(pinfunction "3")
 			(pintype "passive")
@@ -15432,7 +15459,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "852dfd21-336e-5504-84f7-96a546462a03")
+			(uuid "adc3bd84-f9ba-5aa6-862e-1d264f58a4dd")
 			(net "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -15443,7 +15470,7 @@
 			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "adc3bd84-f9ba-5aa6-862e-1d264f58a4dd")
+			(uuid "bc9eb2e6-1a75-510c-b79b-be38b094bf17")
 			(net "GND")
 			(pinfunction "MountPin")
 			(pintype "passive")
@@ -15549,6 +15576,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "01bc0811-1db6-5e3c-996b-3a0802db2e01")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "80e6ffd7-1339-5f9e-a8da-b16b9e52b5e3")
 			(effects
 				(font
 					(size 1 1)
@@ -16125,6 +16166,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ef720885-f361-50bd-a790-5e96bf1714fb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f7b43141-4a54-5a69-acd0-7dad1db621ed")
 		(sheetname "/")
 		(sheetfile "a320-overhead-cargo-smoke.kicad_sch")
@@ -16685,6 +16740,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "d1010636-4774-570a-bc29-b88f4f138cf4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "043939b9-4bad-5d52-9eea-917fb60bfec7")
 			(effects
 				(font
 					(size 1 1)
@@ -17456,6 +17525,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "521ad764-67b0-5076-bdae-2d2fde6fa0fa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/b7592050-8606-52b1-b047-79b32b700d51")
 		(sheetname "/")
 		(sheetfile "a320-overhead-cargo-smoke.kicad_sch")
@@ -18219,6 +18302,20 @@
 				(justify mirror)
 			)
 		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "564280e8-e40d-58aa-9051-58e7e4103117")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/1dd0abdb-2206-543a-a74f-593739c36094")
 		(sheetname "/")
 		(sheetfile "a320-overhead-cargo-smoke.kicad_sch")
@@ -18974,6 +19071,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "8b910ad3-551c-51d8-968b-f54cda5ef1f1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DigiKey" "https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c12a9409-0244-56b0-a8ca-6cd95362d13d")
 			(effects
 				(font
 					(size 1 1)

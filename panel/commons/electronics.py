@@ -92,6 +92,28 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
     ('Converter_DCDC:OKI-78SR-5_1.5-W36-C', None): ('Murata Power Solutions', 'OKI-78SR-5/1.5-W36-C'),
 }
 
+# Their pages on digikey.ch, by part number, and the cables' parts': the parts' `DigiKey` field, in the schematics and
+# on the boards, and a column of the controller's cables.csv
+DIGIKEY_PAGES = {
+    'SN74HC165N': 'https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966',
+    'TLC5917IN': 'https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417',
+    'PT01-D130D-B103': 'https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929',
+    '61200621621': 'https://www.digikey.ch/en/products/detail/w%C3%BCrth-elektronik/61200621621/4846913',
+    '0ZRE0150FF1A': 'https://www.digikey.ch/en/products/detail/bel-fuse-inc/0ZRE0150FF1A/6230306',
+    '1N5822-E3/54': 'https://www.digikey.ch/en/products/detail/vishay-general-semiconductor-diodes-division/1N5822-E3-54/1023526',
+    'P6KE18CA-B': 'https://www.digikey.ch/en/products/detail/littelfuse-inc/P6KE18CA-B/715692',
+    'OKI-78SR-5/1.5-W36-C': 'https://www.digikey.ch/en/products/detail/murata-power-solutions-inc/OKI-78SR-5-1-5-W36-C/2259781',
+    # The cables'
+    '71600-006LF': 'https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-006LF/1302571',
+    '71600-008LF': 'https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-008LF/1523262',
+    '71600-010LF': 'https://www.digikey.ch/en/products/detail/amphenol-cs-fci/71600-010LF/1002054',
+    '3302/10 300SF': 'https://www.digikey.ch/en/products/detail/3m/3302-10-300SF/145766',
+    'XHP-3': 'https://www.digikey.ch/en/products/detail/jst-sales-america-inc/XHP-3/1651017',
+    'ASXHSXH22K203': 'https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K203/9961918',
+    'ASXHSXH22K254': 'https://www.digikey.ch/en/products/detail/jst-sales-america-inc/ASXHSXH22K254/9961919',
+    'SXH-001T-P0.6': 'https://www.digikey.ch/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6/26213115',  # by 100
+}
+
 FOOTPRINTS = {
     'toggle': 'a320:ToggleSwitch_MTS-102_SPDT',
     'korry': 'a320:Korry Switch',
@@ -630,11 +652,13 @@ def panel_circuit(
 
 
 def add_part_numbers(parts: list[Part]) -> None:
-    """Give each part what to order, from PART_NUMBERS: its `Manufacturer` and `MPN` fields."""
+    """Give each part what to order, from PART_NUMBERS: its `Manufacturer` and `MPN` fields, and its `DigiKey` page."""
     for part in parts:
         found = PART_NUMBERS.get((part.lib_id, part.value)) or PART_NUMBERS.get((part.lib_id, None))
         if found:
             part.fields['Manufacturer'], part.fields['MPN'] = found
+            if found[1] in DIGIKEY_PAGES:
+                part.fields['DigiKey'] = DIGIKEY_PAGES[found[1]]
 
 
 def _displays(

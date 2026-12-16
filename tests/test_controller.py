@@ -19,8 +19,8 @@ from panel.commons.controller import (
     port_pins,
     ports,
 )
-from panel.commons.controller.cables import STANDOFF, XH_LEADS, bom_csv, runs
-from panel.commons.electronics import BARCODE, FOOTPRINTS, PART_NUMBERS, POTS, POWER, PWM_LINES
+from panel.commons.controller.cables import STANDOFF, XH_LEADS, bom_csv, bom_rows, runs
+from panel.commons.electronics import BARCODE, DIGIKEY_PAGES, FOOTPRINTS, PART_NUMBERS, POTS, POWER, PWM_LINES
 from panel.commons.geometry import Box
 from panel.commons.kicad.board import text_extent, write_board
 from panel.commons.kicad.footprints import Footprints
@@ -239,6 +239,17 @@ def test_every_part_has_a_part_number_but_those_bought_elsewhere() -> None:
         if 'MPN' in part.fields
     }
     assert used == set(PART_NUMBERS)
+
+
+def test_digikey_pages_are_their_parts() -> None:
+    """Each page is a part's, on the boards or in the cables, whose `DigiKey` field links it; its address names it."""
+    parts = [part for panel in all_panels() for part in panel.circuit().parts] + circuit().parts
+    fields = [part.fields for part in parts] + bom_rows()
+    linked = {field['MPN']: field['DigiKey'] for field in fields if field.get('DigiKey')}
+    assert linked == DIGIKEY_PAGES
+    for mpn, page in DIGIKEY_PAGES.items():
+        name = re.escape(re.sub('[/. ]', '-', mpn))  # as DigiKey writes it in its addresses
+        assert re.fullmatch(rf'https://www\.digikey\.ch/en/products/detail/[^/]+/{name}/\d+', page)
 
 
 def test_a_panel_carries_the_controller_on_holes_matching_its_own() -> None:
