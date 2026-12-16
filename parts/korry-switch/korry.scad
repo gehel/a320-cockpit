@@ -89,9 +89,10 @@ button_shoulder = 0.8;  // past the faceplate's hole, each side
 button_wall = 0.8;  // around the windows, at the face
 button_divider = 0.8;  // between the two halves of the legend
 socket_clearance = 0.2;  // around the stem, each side: the socket only pushes it down
-led_hole_clearance = 0.2;  // around each LED's body, each side
-// Around each LED's flange, each side, and above it at the end of the stroke: more than its body's, as the flanges
-// vary, and their legs leave them some play on the board
+led_hole_clearance = 0.5;  // around each LED's body, each side: 4 mm holes, with room for LEDs a little out of place
+led_hole_wall = 0.5;  // left at least between the LEDs' holes, or their windows, and the button's sides
+// Around each LED's flange, each side, and above it at the end of the stroke: the flanges vary, and their legs leave
+// them some play on the board
 led_flange_clearance = 0.4;
 lead_in = 0.4;  // the chamfer around the holes in the button's bottom
 legend_rim = 0.4;  // the face's rim around the legend's recess
@@ -177,8 +178,10 @@ assert(push_travel > button_preload, "the preload takes the whole stroke");
 assert(shoulder_height >= 1, "the button's shoulder is too thin: the switch is too tall for board_gap");
 assert(socket_top >= 1.5, "the button barely reaches the switch's stem");
 assert(led_hole_top <= window_top - 1, "the LEDs' holes reach the legend: no room to widen into its windows");
-assert(max([for (y = korry_led_y) abs(y)]) + led_hole / 2 <= button_size.y / 2 - 0.5
-    && max(switches_x) + led_hole / 2 <= button_size.x / 2 - 0.5,
+// In the shoulder, which is wider than the button above it: there, the windows are cut to the button's sides
+assert(led_hole_top <= shoulder_height, "the LEDs' holes reach above the button's shoulder");
+assert(max([for (y = korry_led_y) abs(y)]) + led_hole / 2 <= shoulder_size.y / 2 - led_hole_wall
+    && max(switches_x) + led_hole / 2 <= shoulder_size.x / 2 - led_hole_wall,
     "the LEDs' holes break through the button's sides");
 assert(min([for (y = korry_led_y) abs(y)]) - led_counterbore / 2 - lead_in >= socket_size.y / 2 + lead_in + 0.6,
     "the LEDs' counterbores break into the stem's socket");
@@ -224,14 +227,22 @@ module korry_button() {
             translate([0, 0, led_counterbore_top - 0.01])
                 cylinder(h=(led_counterbore - led_hole) / 2 + 0.01, d1=led_counterbore + 0.02, d2=led_hole);
             translate([0, 0, -0.01]) cylinder(h=led_hole_top + 0.02, d=led_hole);
-            // Its window, under its half of the legend, or a FIRE button's whole legend
-            hull() {
-                translate([0, 0, led_hole_top]) cylinder(h=0.01, d=led_hole);
-                if (fire)
-                    translate([-window.x / 2 - led.x, -window.y / 2 - led.y, window_top]) cube([window.x, window.y, 0.01]);
-                else
-                    translate([-window.x / 2, (y > 0 ? button_divider / 2 : -button_divider / 2 - window.y) - y, window_top])
-                        cube([window.x, window.y, 0.01]);
+            // Its window, under its half of the legend, or a FIRE button's whole legend: the hole is wider than the
+            // window on the button's side, so it is cut there, above the shoulder, to leave the button its wall
+            intersection() {
+                hull() {
+                    translate([0, 0, led_hole_top]) cylinder(h=0.01, d=led_hole);
+                    if (fire)
+                        translate([-window.x / 2 - led.x, -window.y / 2 - led.y, window_top])
+                            cube([window.x, window.y, 0.01]);
+                    else
+                        translate([-window.x / 2, (y > 0 ? button_divider / 2 : -button_divider / 2 - window.y) - y, window_top])
+                            cube([window.x, window.y, 0.01]);
+                }
+                translate(-led) {
+                    linear_extrude(shoulder_height) square(shoulder_size, center=true);
+                    linear_extrude(button_height) square(button_size - [2, 2] * led_hole_wall, center=true);
+                }
             }
         }
         // The legend's recess
