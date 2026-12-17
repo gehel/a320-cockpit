@@ -2,8 +2,8 @@
 
 `make kit` renders and builds everything first (faceplates, printed parts, PCBs, BoM), then runs this. The kit
 holds only what a builder needs, one folder a board: what to print (STL and 3MF), what to order (each board's
-fabrication files, every board's parts together), and how to put it together (assembly guides, schematics,
-MobiFlight maps), with a README to start from. It needs only Python's standard library.
+fabrication files, every board's parts together), how to put it together (assembly guides, schematics, MobiFlight
+maps), and MobiFlight's configuration, with a README to start from. It needs only Python's standard library.
 """
 
 import re
@@ -29,6 +29,8 @@ from panel.commons.kicad.models import scad_settings
 from panel.commons.kicad.version import VERSION
 from panel.commons.overview import Stack
 from panel.commons.panel import Panel
+from panel.mobiflight import BOARD, DEVICES, LINKED
+from panel.mobiflight import PROJECT as MOBIFLIGHT_PROJECT
 from panel.overhead.lanes import CONTROLS, LEGENDS, OVERHEAD, OVERVIEW
 
 REPO = Path(__file__).resolve().parent.parent
@@ -48,8 +50,9 @@ BOARD_FILES = {
     'docs/{project}-bottom.png': 'a render of its back',
 }
 BOM_FILES = ('a320-cockpit-bom.html', 'a320-cockpit-bom.csv', 'a320-cockpit-digikey.csv')
-# The licenses of what the kit holds (REUSE.toml): the boards', and the faceplates' and printed parts'
-LICENSES = {'boards': 'CERN-OHL-P-2.0', 'panels': 'CC0-1.0'}
+# The licenses of what the kit holds (REUSE.toml): the boards', the faceplates' and printed parts', and the MobiFlight
+# configuration's
+LICENSES = {'boards': 'CERN-OHL-P-2.0', 'panels': 'CC0-1.0', 'mobiflight': 'Apache-2.0'}
 
 
 def _guarded(component: Component) -> bool:
@@ -259,6 +262,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' lanes to scale, every faceplate with its markings.',
         '- `controller/`: the controller board, with `pin-map.md`, its cables to the panels, and `cables.csv`,'
         ' their parts.',
+        "- `mobiflight/`: MobiFlight's configuration for the Fenix A320, so far for some of the panels (see Setting up"
+        ' MobiFlight, below).',
         "- `licenses/`: the licenses' texts (see License, below).",
         '',
         "A board's folder holds:",
@@ -304,16 +309,39 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '6. **Mount** the faceplate, or its pieces, on the board, on the standoffs, then the faceplate on its'
         " lane's rails.",
         '7. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
-        ' after its `io-map.md`.',
+        ' (below).',
+        '',
+        *mobiflight(panel for _, panel in panels),
         '',
         '## License',
         '',
         'The boards, with their `pcb/` files, their maps and the BoM, are under the CERN Open Hardware Licence'
         f' version 2, Permissive (`licenses/{LICENSES["boards"]}.txt`): keep its notice when you share them or'
         ' what you make of them. The faceplates and the printed parts, with the legend sheet, the overview and'
-        f' the list of controls, are in the public domain (CC0 1.0, `licenses/{LICENSES["panels"]}.txt`).',
+        f' the list of controls, are in the public domain (CC0 1.0, `licenses/{LICENSES["panels"]}.txt`). The'
+        f' MobiFlight configuration is under the Apache License 2.0 (`licenses/{LICENSES["mobiflight"]}.txt`).',
     ]
     return '\n'.join(lines) + '\n'
+
+
+def mobiflight(panels: Iterable[Panel]) -> list[str]:
+    """How to set MobiFlight up with the configuration, as the README's section, and which of the panels it covers."""
+    covered = ', '.join(panel.title for panel in panels if panel.module in LINKED)
+    return [
+        '## Setting up MobiFlight',
+        '',
+        f"`mobiflight/` holds MobiFlight 11.4's configuration for the Fenix A320. It covers only: {covered}. It hasn't"
+        ' been tried on the hardware nor in the simulator yet. For the other panels, add the devices and their links'
+        ' after each `io-map.md` and the Arduino pins in `controller/pin-map.md`.',
+        '',
+        "1. Flash MobiFlight's firmware onto the Arduino Mega with MobiFlight's connector.",
+        f"2. In MobiFlight's settings, open `mobiflight/{DEVICES.name}`, the devices, on the Arduino, and upload it. It"
+        f' replaces the devices already there, and names the board `{BOARD}`.',
+        f"3. Open `mobiflight/{MOBIFLIGHT_PROJECT.name}`, the project. It finds the board by that name; if it doesn't,"
+        ' bind its controller to your board by hand.',
+        "4. Fit the lights panel's LDG ELEV knob with its pointer on AUTO, the pot turned fully counterclockwise: it"
+        ' needs a knob held by a set screw.',
+    ]
 
 
 def build_kit(kit: Path = KIT) -> None:
@@ -331,6 +359,8 @@ def build_kit(kit: Path = KIT) -> None:
     copy_built(LEGENDS, kit / 'printed-parts' / LEGEND_SHEET)
     for file in (CONTROLS, OVERVIEW):
         copy_built(file, kit / 'overhead' / file.name)
+    for file in (DEVICES, MOBIFLIGHT_PROJECT):
+        copy_built(file, kit / 'mobiflight' / file.name)
     for name in LICENSES.values():
         copy_built(REPO / 'LICENSES' / f'{name}.txt', kit / 'licenses' / f'{name}.txt')
     (kit / 'README.md').write_text(readme(panels, _commit()))

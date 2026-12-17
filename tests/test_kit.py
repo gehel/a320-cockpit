@@ -7,6 +7,7 @@ import pytest
 
 from panel import kit
 from panel.commons.kicad.version import VERSION
+from panel.mobiflight import DEVICES, LINKED, PROJECT
 from panel.overhead import adirs, lights
 from panel.overhead.lanes import OVERHEAD
 
@@ -80,6 +81,23 @@ def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
     assert 'face up, in the colour `overhead/controls.md` gives its guard;' in readme
 
 
+def test_the_kit_holds_the_mobiflight_configuration(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """As committed, and its README names both files, and only the panels they cover."""
+    copied: dict[Path, Path] = {}
+    monkeypatch.setattr(kit, 'copy_built', lambda source, target: copied.update({target: source}))
+    (tmp_path / 'kit').mkdir()
+    monkeypatch.setattr(kit.shutil, 'rmtree', lambda *args, **kwargs: None)
+    kit.build_kit(tmp_path / 'kit')
+    folder = tmp_path / 'kit' / 'mobiflight'
+    assert {target: source for target, source in copied.items() if target.parent == folder} == {
+        folder / file.name: file for file in (DEVICES, PROJECT)
+    }
+    section = (tmp_path / 'kit' / 'README.md').read_text().split('\n## Setting up MobiFlight\n')[1].split('\n## ')[0]
+    assert all(f'`mobiflight/{file.name}`' in section for file in (DEVICES, PROJECT))
+    for _, panel in kit.built_panels(OVERHEAD.stacks):
+        assert (panel.title in section) == (panel.module in LINKED)
+
+
 def test_the_kits_licenses_are_the_repositorys() -> None:
     """As REUSE.toml gives them to the boards' projects and to the faceplates' sources, with their texts."""
     annotations = tomllib.loads((kit.REPO / 'REUSE.toml').read_text())['annotations']
@@ -90,6 +108,8 @@ def test_the_kits_licenses_are_the_repositorys() -> None:
     }
     assert by_path['panel/**/pcb/**'] == kit.LICENSES['boards']
     assert by_path['panel/**/*.scad'] == by_path['parts/**/*.scad'] == kit.LICENSES['panels']
+    assert by_path['**'] == kit.LICENSES['mobiflight']  # no annotation of its own
+    assert not any(path.startswith('panel/mobiflight') for path in by_path)
     for name in kit.LICENSES.values():
         assert (kit.REPO / 'LICENSES' / f'{name}.txt').is_file()
     readme = kit.readme(kit.built_panels(OVERHEAD.stacks), 'commit `abc1234`')

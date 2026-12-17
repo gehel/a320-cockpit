@@ -107,7 +107,7 @@ Flash MobiFlight's firmware onto the Arduino Mega with MobiFlight's connector, t
 
 Then link each input and output to your simulator's aircraft, the Fenix A320's events and variables, in MobiFlight.
 
-For the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS), with the Fenix A320, `panel/mobiflight/` has both done, in the files MobiFlight 11.4 takes. They haven't been tried on the hardware nor in the simulator yet:
+For the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS), with the Fenix A320, `panel/mobiflight/` (the build kit's `mobiflight/`) has both done, in the files MobiFlight 11.4 takes. They haven't been tried on the hardware nor in the simulator yet:
 
 1. In MobiFlight's settings, open [`a320-overhead.mfmc`](panel/mobiflight/a320-overhead.mfmc), the devices, on the Arduino, and upload it. It replaces the devices already there, and names the board `A320 overhead`.
 2. Open [`a320-overhead-fenix.mfproj`](panel/mobiflight/a320-overhead-fenix.mfproj), the project. It finds the board by that name; if it doesn't, bind its controller to your board by hand.
