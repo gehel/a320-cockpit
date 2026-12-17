@@ -1,0 +1,1330 @@
+{
+  "Name": "A320 overhead, Fenix A320",
+  "ConfigFiles": [
+    {
+      "Label": "A320 overhead",
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Type": "InputConfigItem",
+          "GUID": "c5a27654-8424-5120-a88b-d97d3f48de7a",
+          "Active": true,
+          "Name": "WING ANTI ICE",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:0"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_PNEUMATIC_WING_ANTI_ICE) ! (>L:S_OH_PNEUMATIC_WING_ANTI_ICE)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "195d1f46-71e5-5580-93e9-8e3ec6ebd81c",
+          "Active": true,
+          "Name": "ENG 1 ANTI ICE",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:1"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_PNEUMATIC_ENG1_ANTI_ICE) ! (>L:S_OH_PNEUMATIC_ENG1_ANTI_ICE)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "bfe45e67-e6b9-55a6-8f99-fe26876776aa",
+          "Active": true,
+          "Name": "ENG 2 ANTI ICE",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:2"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_PNEUMATIC_ENG2_ANTI_ICE) ! (>L:S_OH_PNEUMATIC_ENG2_ANTI_ICE)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "19aff5b4-715f-5a3e-a8b8-beded00c8722",
+          "Active": true,
+          "Name": "PROBE/WINDOW HEAT",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:3"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_PROBE_HEAT) ! (>L:S_OH_PROBE_HEAT)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "5137549b-953c-53be-b93f-4e94851847fd",
+          "Active": true,
+          "Name": "MAN V/S CTL: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:4"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_PNEUMATIC_PRESS_MAN)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_PNEUMATIC_PRESS_MAN)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "2ff76297-8408-5262-a586-85e0ff1a4712",
+          "Active": true,
+          "Name": "MAN V/S CTL: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:5"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_PNEUMATIC_PRESS_MAN)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_PNEUMATIC_PRESS_MAN)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "e5acea1f-1e6e-559b-a9b9-c93b1d30c533",
+          "Active": true,
+          "Name": "MODE SEL",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:6"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_PNEUMATIC_PRESS_MODE) ! (>L:S_OH_PNEUMATIC_PRESS_MODE)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "f49c12a7-f145-56f1-b1e5-98a55464fee0",
+          "Active": true,
+          "Name": "DITCHING",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:7"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_PNEUMATIC_DITCHING) ! (>L:S_OH_PNEUMATIC_DITCHING)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "9ac80d74-ae8c-5bb9-b53c-2b6cf54423df",
+          "Active": true,
+          "Name": "STROBE: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:8"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_EXT_LT_STROBE)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_STROBE)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "58e9a703-b318-5028-b062-415c7191160d",
+          "Active": true,
+          "Name": "STROBE: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:9"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_EXT_LT_STROBE)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_STROBE)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "252cebbe-3dbb-5475-a40a-287d09b9723e",
+          "Active": true,
+          "Name": "BEACON: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:10"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_BEACON)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_EXT_LT_BEACON)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "d3fbd937-7df1-5b7c-9351-3f1c1c0a85f9",
+          "Active": true,
+          "Name": "EXT LT WING: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:11"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_WING)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_EXT_LT_WING)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "12c912ba-7794-56f6-aaa2-e3df1cab6721",
+          "Active": true,
+          "Name": "NAV & LOGO: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:12"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_EXT_LT_NAV_LOGO)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_NAV_LOGO)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "0d1a4624-738b-5808-add4-20fcb324c659",
+          "Active": true,
+          "Name": "NAV & LOGO: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:13"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_EXT_LT_NAV_LOGO)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_NAV_LOGO)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "686d89e2-21b3-57ee-b228-66aee307be5c",
+          "Active": true,
+          "Name": "APU MASTER SW",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:14"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_ELEC_APU_MASTER) ! (>L:S_OH_ELEC_APU_MASTER)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "003e342b-3d20-5aa7-b086-d4bcd3016570",
+          "Active": true,
+          "Name": "ICE IND & STBY COMPASS: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:15"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_IN_LT_ICE)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_IN_LT_ICE)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "b6e7c08e-7ab4-50f0-a0b9-3f964716f927",
+          "Active": true,
+          "Name": "DOME: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:16"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_INT_LT_DOME)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_INT_LT_DOME)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "c222425a-0879-592e-93ef-a6541b661ba5",
+          "Active": true,
+          "Name": "DOME: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:17"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_INT_LT_DOME)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_INT_LT_DOME)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "211455ac-a040-5273-b1ce-41614785fddd",
+          "Active": true,
+          "Name": "ANN LT: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:18"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_IN_LT_ANN_LT)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_IN_LT_ANN_LT)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "83ac3e94-03d9-59c9-a030-ec7a9d7b59f6",
+          "Active": true,
+          "Name": "ANN LT: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:19"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_IN_LT_ANN_LT)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_IN_LT_ANN_LT)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "3ff92d68-f0b9-58c0-a718-34878c8aedcc",
+          "Active": true,
+          "Name": "RUNWAY TURN OFF: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:20"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_RWY_TURNOFF)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_EXT_LT_RWY_TURNOFF)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "6d37deea-e157-598f-838e-f1f6c3a68dda",
+          "Active": true,
+          "Name": "LAND L: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:21"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_EXT_LT_LANDING_L)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_LANDING_L)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "a7b9da43-4cb3-5a2b-86ec-f64696b92c2a",
+          "Active": true,
+          "Name": "LAND L: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:22"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_EXT_LT_LANDING_L)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_LANDING_L)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "3d0d80e4-21f2-5228-9e03-a01b3952d3f9",
+          "Active": true,
+          "Name": "LAND R: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:23"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_EXT_LT_LANDING_R)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_LANDING_R)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "cd100088-ddcc-5322-bebd-a82426dbd193",
+          "Active": true,
+          "Name": "LAND R: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:24"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_EXT_LT_LANDING_R)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_LANDING_R)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "47170f48-5830-50e2-b1bc-bd8f78fe3d1f",
+          "Active": true,
+          "Name": "NOSE: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:25"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_EXT_LT_NOSE)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_NOSE)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "8e314430-3743-53ca-b329-cdf24a7cdc41",
+          "Active": true,
+          "Name": "NOSE: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:26"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_EXT_LT_NOSE)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_EXT_LT_NOSE)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "18a17962-7804-5acd-a901-5e14ce74d3eb",
+          "Active": true,
+          "Name": "APU START",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:27"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_ELEC_APU_START) s0 2 % 0 == if{ l0 ++ (>L:S_OH_ELEC_APU_START) }"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_ELEC_APU_START) s0 2 % 0 != if{ l0 ++ (>L:S_OH_ELEC_APU_START) }"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "0b8eddd5-5e19-5fce-ad77-c0f9ffeb06ce",
+          "Active": true,
+          "Name": "SEAT BELTS: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:28"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_SIGNS)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_SIGNS)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "38c24b75-1b68-5e37-b347-4af82fb61164",
+          "Active": true,
+          "Name": "NO SMOKING: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:29"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_SIGNS_SMOKING)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_SIGNS_SMOKING)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "65f661a0-eba2-5de8-8c4a-ca62619e8b8c",
+          "Active": true,
+          "Name": "NO SMOKING: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_A:30"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_SIGNS_SMOKING)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_SIGNS_SMOKING)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "705a743b-e5f1-5628-95a9-158c4758e7c5",
+          "Active": true,
+          "Name": "EMER EXIT LT: down",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_B:0"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_OH_INT_LT_EMER)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_INT_LT_EMER)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "54215859-c088-5367-88f8-fa5a8462f682",
+          "Active": true,
+          "Name": "EMER EXIT LT: up",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "P4 IN_B:1"
+          },
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>L:S_OH_INT_LT_EMER)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_OH_INT_LT_EMER)"
+            }
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "1c660e53-8e9f-59ef-b314-6fe6e2d5ca4e",
+          "Active": true,
+          "Name": "WING ANTI ICE: FAULT",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 0",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PNEUMATIC_WING_ANTI_ICE_U)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "81d3ead1-a918-56db-bcd5-c36623e1ff2f",
+          "Active": true,
+          "Name": "WING ANTI ICE: ON",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 1",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PNEUMATIC_WING_ANTI_ICE_L)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "23664ed7-2b4e-57d1-bd21-6c78fc090b61",
+          "Active": true,
+          "Name": "ENG 1 ANTI ICE: FAULT",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 2",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PNEUMATIC_ENG1_ANTI_ICE_U)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "5dbcccae-8502-5ffe-bf04-a37d05a42668",
+          "Active": true,
+          "Name": "ENG 1 ANTI ICE: ON",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 3",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PNEUMATIC_ENG1_ANTI_ICE_L)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "7f641bbf-cc8b-59a2-ae7f-8701e088767b",
+          "Active": true,
+          "Name": "ENG 2 ANTI ICE: FAULT",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 4",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PNEUMATIC_ENG2_ANTI_ICE_U)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "933b5394-ff35-50c9-b6a1-850dd5af7ab2",
+          "Active": true,
+          "Name": "ENG 2 ANTI ICE: ON",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 5",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PNEUMATIC_ENG2_ANTI_ICE_L)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "200d8dc2-28df-594b-b4f0-40e11c121539",
+          "Active": true,
+          "Name": "PROBE/WINDOW HEAT: ON",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 6",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PROBE_HEAT_L)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "7d2b4c04-5ae1-5fc7-955e-77732c78cacb",
+          "Active": true,
+          "Name": "MODE SEL: FAULT",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 7",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PNEUMATIC_PRESS_MODE_U)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "676e90c9-a0d8-5e63-86c8-7441ff468491",
+          "Active": true,
+          "Name": "MODE SEL: MAN",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 8",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PNEUMATIC_PRESS_MODE_L)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "8e24f3ec-11b0-59c9-9268-094730159828",
+          "Active": true,
+          "Name": "DITCHING: ON",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 9",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_PNEUMATIC_DITCHING_L)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "76082ba0-94eb-528b-82ab-a680bd8c0eba",
+          "Active": true,
+          "Name": "APU MASTER SW: FAULT",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 10",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_ELEC_APU_MASTER_U)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "818126af-30e2-5920-8bbf-7a9d13cc4a76",
+          "Active": true,
+          "Name": "APU MASTER SW: ON",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 11",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_ELEC_APU_MASTER_L)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "ca9aff72-3fd1-54f6-aafc-749b8ce525f1",
+          "Active": true,
+          "Name": "APU START: AVAIL",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 12",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_ELEC_APU_START_U)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "5fa1207e-e6b9-5326-b800-43d6b0baec66",
+          "Active": true,
+          "Name": "APU START: ON",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 13",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_ELEC_APU_START_L)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "938ab054-8659-5299-a4b6-dde039f7f14f",
+          "Active": true,
+          "Name": "EMER EXIT LT LIGHT: OFF",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 14",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:I_OH_INT_LT_EMER_OFF)",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "cc960e07-49f2-544e-9daa-0820cc7fc428",
+          "Active": true,
+          "Name": "LDG ELEV",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "P4 POT_A"
+          },
+          "analog": {
+            "onChange": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1023 @ - 1023 / 252 * 14 + 33 - 16.5 / 2 - s0 -2.5 < if{ -3 } els{ l0 -2 max 14 min } (>L:A_OH_PNEUMATIC_LDG_ELEV)"
+            }
+          }
+        },
+        {
+          "Type": "InputConfigItem",
+          "GUID": "fe39ed10-425b-567a-beed-6531cf298aff",
+          "Active": true,
+          "Name": "OVHD INTEG LT",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "AnalogInput",
+            "Name": "P4 POT_B"
+          },
+          "analog": {
+            "onChange": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1023 @ - 1023 / 0 max 1 min (>L:A_OH_LIGHTING_OVD)"
+            }
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "5f69d2ee-c024-5779-aa67-7c034886b957",
+          "Active": true,
+          "Name": "Backlight: port 4",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "ShiftRegister",
+            "Address": "P4 LED",
+            "Pin": "Output 16|Output 17|Output 18|Output 19|Output 20|Output 21|Output 22|Output 23|Output 24|Output 25",
+            "Brightness": 255,
+            "PWM": false
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:A_OH_LIGHTING_OVD) 0 >",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "57b258a0-1cfe-5bb3-b2b4-2936636179a9",
+          "Active": true,
+          "Name": "ANNUN_OE",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Output",
+            "Pin": "ANNUN_OE",
+            "Brightness": 255,
+            "PwmMode": true
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "(L:S_OH_IN_LT_ANN_LT) 0 == if{ 191 } els{ 0 }",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        },
+        {
+          "Type": "OutputConfigItem",
+          "GUID": "9584702b-82fb-5f71-af1f-3f16189711d6",
+          "Active": true,
+          "Name": "BACKLIGHT_OE",
+          "Controller": {
+            "Name": "A320 overhead",
+            "Serial": "SN-000-000"
+          },
+          "Device": {
+            "Type": "Output",
+            "Pin": "BACKLIGHT_OE",
+            "Brightness": 255,
+            "PwmMode": true
+          },
+          "Source": {
+            "Type": "SimConnectSource",
+            "SimConnectValue": {
+              "Value": "1 (L:A_OH_LIGHTING_OVD) - 255 * near 0 max 255 min",
+              "VarType": 2
+            }
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "Sim": "msfs",
+  "Aircraft": [
+    {
+      "Name": "A320",
+      "Vendor": "FenixSim"
+    }
+  ],
+  "Features": {
+    "FSUIPC": false,
+    "ProSim": false
+  },
+  "_version": "0.11"
+}

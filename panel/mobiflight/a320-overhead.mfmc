@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ModuleType>MobiFlight Mega</ModuleType>
+  <ModuleName>A320 overhead</ModuleName>
+  <PowerSavingTime>600</PowerSavingTime>
+  <Output Name="ANNUN_OE" Pin="2" />
+  <Output Name="BACKLIGHT_OE" Pin="3" />
+  <InputShiftRegister Name="P4 IN_A" LatchPin="42" ClockPin="41" DataPin="43" NumModules="4" />
+  <InputShiftRegister Name="P4 IN_B" LatchPin="45" ClockPin="44" DataPin="46" NumModules="1" />
+  <ShiftRegister Name="P4 LED" LatchPin="48" ClockPin="47" DataPin="49" NumModules="4" />
+  <AnalogInput Name="P4 POT_A" Pin="57" Sensitivity="5" />
+  <AnalogInput Name="P4 POT_B" Pin="58" Sensitivity="5" />
+</Config>
