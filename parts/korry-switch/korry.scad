@@ -82,7 +82,10 @@ led_height = 5.6;  // the top of the dome, from the flange's bottom: 5.3 mm for 
 
 /* [Button] */
 korry_gap = 0.3;  // between a moving and a fixed part, at the end of the stroke
-button_clearance = 0.2;  // each side, in the faceplate's hole and in the housing
+// Each side, in the faceplate's hole: the button stands on the board's switch, and must not rub on a faceplate printed
+// and screwed on a little out of place. The housing guides it, closer, by its shoulder.
+button_clearance = 0.5;
+shoulder_clearance = 0.2;  // each side, in the housing
 button_protrusion = 2.5;  // the face above the faceplate's front, released
 button_preload = 0.2;  // the faceplate holds the button this far down the stroke, so all the buttons line up
 button_shoulder = 0.8;  // past the faceplate's hole, each side
@@ -153,6 +156,9 @@ led_hole = led_dia + 2 * led_hole_clearance;
 led_counterbore = led_flange_dia + 2 * led_flange_clearance;
 led_counterbore_top = led_base + led_flange_height + led_flange_clearance - pressed_bottom;
 led_hole_top = led_base + led_height - led_dia / 2 + korry_gap - pressed_bottom;
+// An LED's dome at the shoulder's top, at the end of the stroke: its radius there
+led_dome_rise = max(0, shoulder_height - (led_base + led_height - led_dia / 2 - pressed_bottom));
+led_dome_radius = sqrt(max(0, pow(led_dia / 2, 2) - pow(led_dome_rise, 2)));
 // A Korry's: a window under each half of the legend, either side of the divider; a FIRE button's, one under all of
 // it, below the skin
 window = fire
@@ -162,7 +168,7 @@ window_top = fire ? legend_bottom - fire_skin : legend_bottom;
 
 // The housing, and its tabs in the slots: from the inner edge, as wide as the slot leaves them
 housing_height = board_gap - housing_clearance;
-housing_bore = shoulder_size + [2, 2] * button_clearance;
+housing_bore = shoulder_size + [2, 2] * shoulder_clearance;
 housing_size = housing_bore + [2, 2] * housing_wall;
 tab_width = korry_slot_width - 2 * tab_clearance;
 
@@ -180,6 +186,8 @@ assert(socket_top >= 1.5, "the button barely reaches the switch's stem");
 assert(led_hole_top <= window_top - 1, "the LEDs' holes reach the legend: no room to widen into its windows");
 // In the shoulder, which is wider than the button above it: there, the windows are cut to the button's sides
 assert(led_hole_top <= shoulder_height, "the LEDs' holes reach above the button's shoulder");
+assert(max([for (y = korry_led_y) abs(y)]) + led_dome_radius <= button_size.y / 2 - led_hole_wall - 0.15,
+    "the LEDs' domes touch the button's sides, above its shoulder, at the end of the stroke");
 assert(max([for (y = korry_led_y) abs(y)]) + led_hole / 2 <= shoulder_size.y / 2 - led_hole_wall
     && max(switches_x) + led_hole / 2 <= shoulder_size.x / 2 - led_hole_wall,
     "the LEDs' holes break through the button's sides");
@@ -228,7 +236,8 @@ module korry_button() {
                 cylinder(h=(led_counterbore - led_hole) / 2 + 0.01, d1=led_counterbore + 0.02, d2=led_hole);
             translate([0, 0, -0.01]) cylinder(h=led_hole_top + 0.02, d=led_hole);
             // Its window, under its half of the legend, or a FIRE button's whole legend: the hole is wider than the
-            // window on the button's side, so it is cut there, above the shoulder, to leave the button its wall
+            // window on the button's side, so it is cut there, above the shoulder, to leave the button its wall. The
+            // cut comes in at 45° under the shoulder's top: the wall prints on it, not over the hole
             intersection() {
                 hull() {
                     translate([0, 0, led_hole_top]) cylinder(h=0.01, d=led_hole);
@@ -240,7 +249,11 @@ module korry_button() {
                             cube([window.x, window.y, 0.01]);
                 }
                 translate(-led) {
-                    linear_extrude(shoulder_height) square(shoulder_size, center=true);
+                    hull() {
+                        linear_extrude(led_hole_top)
+                            square(button_size - [2, 2] * (led_hole_wall - shoulder_height + led_hole_top), center=true);
+                        linear_extrude(shoulder_height) square(button_size - [2, 2] * led_hole_wall, center=true);
+                    }
                     linear_extrude(button_height) square(button_size - [2, 2] * led_hole_wall, center=true);
                 }
             }
@@ -261,7 +274,7 @@ module korry_housing() {
     color("#222") {
         linear_extrude(housing_height) difference() {
             rounded_square(x=housing_size.x, y=housing_size.y, r=1);
-            rounded_square(x=housing_bore.x, y=housing_bore.y, r=1 + button_clearance);
+            rounded_square(x=housing_bore.x, y=housing_bore.y, r=1 + shoulder_clearance);
         }
         // A tab in each slot
         for (x = [slot_x, -slot_x])

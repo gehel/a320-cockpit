@@ -54,7 +54,7 @@ def test_each_fire_pushbutton_takes_a_clear_piece_its_legends_black() -> None:
     *_, fire = legends(OVERHEAD.stacks)
     assert fire.fire and fire.name == 'FIRE / PUSH' == ' / '.join(FirePushButton.legends)
     assert [switch for _, switch in fire.switches] == ['ENG 1 FIRE', 'APU FIRE', 'ENG 2 FIRE']
-    assert pytest.approx((38.8, 18.8)) == FIRE_PIECE
+    assert pytest.approx((38.2, 18.2)) == FIRE_PIECE
     for text, cap, height in FIRE_LEGENDS:
         assert text_width(text, cap / CAP_HEIGHT, bold=True) <= FIRE_PIECE[0] - 2, text
         assert abs(height) + cap / 2 <= FIRE_PIECE[1] / 2 - 1, text
@@ -70,10 +70,10 @@ def test_a_blank_square_is_named_so() -> None:
 
 
 def test_a_square_fits_its_buttons_recess_and_covers_its_windows() -> None:
-    """As korry.scad makes the button: a 13.9 mm recess, and two windows either side of the divider."""
-    assert pytest.approx((13.9, 13.9)) == RECESS
-    assert pytest.approx((13.8, 13.8)) == PIECE
-    assert pytest.approx((13.1, 6.15)) == WINDOW
+    """As korry.scad makes the button: a 13.3 mm recess, and two windows either side of the divider."""
+    assert pytest.approx((13.3, 13.3)) == RECESS
+    assert pytest.approx((13.2, 13.2)) == PIECE
+    assert pytest.approx((12.5, 5.85)) == WINDOW
     assert WINDOW[0] < PIECE[0]
     assert WINDOW_OFFSET + WINDOW[1] / 2 < PIECE[1] / 2
 

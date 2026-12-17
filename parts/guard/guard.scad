@@ -59,7 +59,7 @@ magnet_fit = 0.15;  // added to each pocket's diameter and depth: the magnets ar
 // The Korry's button, as korry.scad makes it: its face above the faceplate, at rest, and its size. The FIRE
 // pushbutton's stands as far out, as much smaller than its hole.
 korry_button_protrusion = 2.5;
-korry_button = 14.7;
+korry_button = 14.1;
 // The toggle's lever, at rest: its tip's height above the faceplate (an estimate from photos, with a 15 mm board_gap:
 // measure a mounted one), and its width there and at its bushing. The toggle stands on the board: a larger board_gap
 // lowers its heights above the faceplate.

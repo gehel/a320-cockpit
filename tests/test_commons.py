@@ -43,7 +43,7 @@ from panel.commons import (
     write_scad,
 )
 from panel.commons.geometry import Box
-from panel.commons.kicad.models import scad_settings
+from panel.commons.kicad.models import KORRY_SCAD, scad_settings
 
 
 def test_shared_files_exist() -> None:
@@ -130,6 +130,16 @@ def test_a_korrys_cover_clears_a_round_pushbuttons_cap() -> None:
     guard = scad_settings(GUARD_SCAD)
     cap = scad_settings(GUARD_SCAD.parents[1] / 'pushbutton' / 'pushbutton.scad')
     assert cap['cap_protrusion'] <= guard['korry_button_protrusion']
+
+
+def test_the_korrys_button_clears_the_faceplate_and_its_guard_knows_its_size() -> None:
+    """At least 0.5 mm each side in the faceplate's hole: 0.2 mm was too tight. guard.scad repeats its size."""
+    korry = scad_settings(PANELS_SCAD, KORRY_SCAD)
+    guard = scad_settings(GUARD_SCAD)
+    assert korry['button_clearance'] >= 0.5
+    button = korry['korry_width'] + korry['tolerance'] - 2 * korry['button_clearance']
+    assert guard['korry_button'] == pytest.approx(button)
+    assert guard['korry_button_protrusion'] == korry['button_protrusion']
 
 
 def test_only_a_guarded_pushbutton_is_square() -> None:

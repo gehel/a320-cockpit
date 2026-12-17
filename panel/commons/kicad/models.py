@@ -158,7 +158,7 @@ def korry(pads: list[tuple[float, float]], scad: dict[str, float], fire: bool = 
     button, legend_colour = (RED, PINK) if fire else (GREY, WHITE)
 
     housing_top = gap - scad['housing_clearance']
-    bore_x, bore_y = shoulder_x + scad['button_clearance'], shoulder_y + scad['button_clearance']
+    bore_x, bore_y = shoulder_x + scad['shoulder_clearance'], shoulder_y + scad['shoulder_clearance']
     housing_x, housing_y = bore_x + scad['housing_wall'], bore_y + scad['housing_wall']
     tab = scad['korry_slot_width'] / 2 - scad['tab_clearance']  # half sizes, square ended
     tab_y = scad['korry_slot_length'] / 2 + tab
