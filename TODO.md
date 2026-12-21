@@ -8,3 +8,5 @@
 * [ ] FIRE pushbuttons: print one (`make parts`: `fire-button`, `fire-housing`, `fire-spacer`) on two momentary switches, and check that it goes down evenly when it is pushed off-center, and that its left switch, the only one read, closes wherever it is pushed: its button is 40 mm wide, guided only by its shoulder in the housing: the faceplate's hole leaves it 0.5 mm each side. If it tilts, guide the button longer (a skirt down the housing's walls). Check too that the skin over its window (`fire_skin`) spreads the four LEDs' light evenly, in translucent red
 * [ ] check the doubts the controls' research left:
   - the FIRE panel's AGENT pushbuttons (ENG 1 and ENG 2's AGENT 1 and AGENT 2, either side of their FIRE pushbutton, and the APU's AGENT, under its own) show SQUIB over DISCH, DISCH boxed in `msfs-overhead-lights.png`, maybe filled (dark letters on amber) rather than outlined, as `legends.svg` draws it: too blurry to tell;
+* [ ] On the controller board, mark each connector with the name of the board that needs to be connected. On all boards,
+  add clear marking on which pin is which on the power connectors.
