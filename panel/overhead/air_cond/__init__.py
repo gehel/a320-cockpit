@@ -47,7 +47,7 @@ PACK_2 = 244.8
 def zone(id: str, x: float) -> list[Component]:
     """A zone temperature knob (COLD to HOT), its boxed title, and its line down to the mixer line."""
     return [
-        Potentiometer(id, x, 81.3, text_bottom_left='COLD', text_bottom_right='HOT'),
+        Potentiometer(id, x, 81.3, text_bottom_left='COLD', text_bottom_right='HOT', knob='temperature'),
         box(f'{id} BOX', x, 104.1, 26, 7.6),
         Label(f'{id} TITLE', x, 104.1, text=id),
         Line(f'{id} INDEX', (x, 100.3), (x, 93)),

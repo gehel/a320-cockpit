@@ -72,7 +72,14 @@ def test_control_list_is_up_to_date() -> None:
             RotarySelector('WIPER', 0, 0, positions=['OFF', 'SLOW', 'FAST']),
             Control('WIPER', 'rotary selector', '3: OFF, SLOW, FAST', '', '', 'rotary selector, 3 positions'),
         ),
-        (Potentiometer('COCKPIT', 0, 0), Control('COCKPIT', 'knob', 'continuous', '', '', 'knob')),
+        (
+            Potentiometer('COCKPIT', 0, 0),
+            Control('COCKPIT', 'knob, temperature', 'continuous', '', '', 'knob, temperature'),
+        ),
+        (
+            Potentiometer('LDG ELEV', 0, 0, knob='ldg-elev'),
+            Control('LDG ELEV', 'knob, ldg-elev', 'continuous', '', '', 'knob, ldg-elev'),
+        ),
         (Label('PACK 1 LABEL', 0, 0, text='PACK 1'), None),
     ],
 )

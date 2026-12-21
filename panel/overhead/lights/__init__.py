@@ -83,7 +83,7 @@ components: list[Component] = [
         legends=('FAULT', 'MAN'),
         momentary=True,
     ),
-    Potentiometer('LDG ELEV', 252, 100),
+    Potentiometer('LDG ELEV', 252, 100, knob='ldg-elev'),
     Label('LDG ELEV LABEL', 252, 120, text='LDG ELEV'),
     *dial('LDG ELEV', 252, 100, LDG_ELEV_SCALE),
     KorrySwitch('DITCHING', 285, 100, text='DITCHING', legends=(None, ('ON', WHITE)), momentary=True, guard='clear'),
@@ -115,7 +115,13 @@ components: list[Component] = [
     Label('APU', 150, 78.2, text='APU', size=4.3),
     KorrySwitch('APU MASTER SW', 150, 55, text='MASTER SW', legends=FAULT_ON, momentary=True),
     Potentiometer(
-        'OVHD INTEG LT', 187, 59.5, text_top_1='OVHD INTEG LT', text_bottom_left='OFF', text_bottom_right='BRT'
+        'OVHD INTEG LT',
+        187,
+        59.5,
+        text_top_1='OVHD INTEG LT',
+        text_bottom_left='OFF',
+        text_bottom_right='BRT',
+        knob='integ-lt',
     ),
     FlipSwitch(
         'ICE IND & STBY COMPASS', 220, 59.5, text_top_1='ICE IND &', text_top_2='STBY COMPASS', text_bottom='OFF'

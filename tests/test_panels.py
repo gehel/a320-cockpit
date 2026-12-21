@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from schematic_nets import read_nets
 
-from panel.commons import PANELS_SCAD, Label, PositionedComponent, scad
+from panel.commons import KNOB_SCAD, PANELS_SCAD, Label, PositionedComponent, Potentiometer, scad
 from panel.commons.electronics import DIGIT, FOOTPRINTS, cable_blocks, io_map
 from panel.commons.geometry import Box, Point, segment_distance
 from panel.commons.kicad.board import write_board
@@ -30,7 +30,9 @@ from panel.commons.layout import (
     silk_keepouts,
     version_beside,
 )
+from panel.commons.mobiflight import POT_TURN
 from panel.commons.panel import Panel, all_panels
+from panel.overhead.lights import LDG_ELEV_SCALE
 
 PANELS = all_panels()
 STANDOFF_SCAD = PANELS_SCAD.parents[2] / 'parts' / 'standoff' / 'standoff.scad'
@@ -421,3 +423,34 @@ def test_selector_pin_hole_faces_the_switch_stop(panel: Panel) -> None:
         gap_x, gap_y = (first[0] + last[0]) / 2 - cx, (first[1] + last[1]) / 2 - cy
         gap_angle = math.degrees(math.atan2(-gap_y, gap_x))  # back to y up
         assert math.isclose((gap_angle - pin_angle + 180) % 360 - 180, 0, abs_tol=1), _point(node, 'at')
+
+
+# Where each knob points, its pot halfway through its travel, in degrees counterclockwise from the faceplate's +x: the
+# temperature and dimmer knobs straight up, on the middle of the arc pot_outline() draws; LDG ELEV's 140° clockwise
+# of AUTO, so that it stands on AUTO at the pot's counterclockwise stop, where the MobiFlight configuration reads
+# AUTO (panel/overhead/lights/fenix.py)
+KNOB_POINTERS = {'temperature': 90.0, 'integ-lt': 90.0, 'ldg-elev': LDG_ELEV_SCALE['AUTO'] - POT_TURN / 2}
+
+
+def test_each_knob_points_at_its_scale(panel: Panel) -> None:
+    """Each pot's knob points where its scale has it, its bore keyed on the shaft's flat as the pot's footprint
+    turns it.
+
+    Halfway through the PT01's travel, its shaft's flat faces its terminals (its datasheet: at its counterclockwise
+    stop, the flat faces 40° clockwise of the side away from them, and it turns 280° clockwise from there). A knob's
+    pointer stands `<knob>_pointer` degrees clockwise of its bore's flat (knob.scad).
+    """
+    settings = scad_settings(KNOB_SCAD)
+    pots = [component for component in panel.components if isinstance(component, Potentiometer)]
+    footprints = _front_footprints(panel, HOLE_FOOTPRINTS['pot'])
+    assert len(footprints) == len(pots)
+    for node in footprints:
+        center = _footprint_center(node)
+        (pot,) = [pot for pot in pots if _close(board_point((pot.x, pot.y), panel.height), center)]
+        pads = {text(pad[1]): pad for pad in children(node, 'pad')}
+        terminals = [_on_board(node, *_point(pads[pad_number], 'at')) for pad_number in ('1', '2', '3')]
+        towards_x = sum(x for x, _ in terminals) / 3 - center[0]
+        towards_y = sum(y for _, y in terminals) / 3 - center[1]
+        flat = math.degrees(math.atan2(-towards_y, towards_x))  # back to y up
+        pointer = flat - settings[f'{pot.knob.replace("-", "_")}_pointer']
+        assert math.isclose((pointer - KNOB_POINTERS[pot.knob] + 180) % 360 - 180, 0, abs_tol=1), pot.id

@@ -15,6 +15,8 @@ from panel.commons import (
     GUARD_PLATE_FRONT,
     GUARD_SCAD,
     GUARD_TAB,
+    KNOB_SCAD,
+    KNOBS,
     KORRY_SIZE,
     OUTLINE_DISTANCE,
     PANELS_SCAD,
@@ -44,6 +46,7 @@ from panel.commons import (
 )
 from panel.commons.geometry import Box
 from panel.commons.kicad.models import KORRY_SCAD, scad_settings
+from panel.commons.mobiflight import POT_TURN
 
 
 def test_shared_files_exist() -> None:
@@ -147,6 +150,21 @@ def test_only_a_guarded_pushbutton_is_square() -> None:
         PushButton('P', 0, 0, small=True, guard='red')
     with pytest.raises(ValueError, match='P: only a guarded pushbutton, in its square housing, has a label on its'):
         PushButton('P', 0, 0, text_right='AUTO')
+
+
+def test_a_pot_takes_a_known_knob() -> None:
+    with pytest.raises(ValueError, match='LDG ELEV: a knob is temperature, ldg-elev or integ-lt, not round'):
+        Potentiometer('LDG ELEV', 0, 0, knob='round')
+
+
+def test_each_knob_is_a_part_of_knob_scad_with_its_pointer() -> None:
+    """knob.scad prints each knob, its pointer turned from its bore's flat, for the pot's turn."""
+    source = KNOB_SCAD.read_text()
+    found = re.search(r'^part = "assembly";  // \[assembly, (.*)\]$', source, re.MULTILINE)
+    assert found and found.group(1).split(', ') == list(KNOBS)
+    settings = scad_settings(KNOB_SCAD)
+    assert all(f'{knob.replace("-", "_")}_pointer' in settings for knob in KNOBS)
+    assert settings['pot_turn'] == POT_TURN
 
 
 def test_a_guarded_toggle_takes_its_blocks_holes_at_its_side() -> None:

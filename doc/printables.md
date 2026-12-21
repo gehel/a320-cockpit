@@ -7,7 +7,7 @@ To publish a release on the page, replace its files with the zip's: a folder for
 ## Settings
 
 - **Name:** A320 cockpit overhead panels
-- **Summary:** Faceplates, Korry pushbuttons and guards for a home A320 cockpit's overhead panel, on boards for MobiFlight.
+- **Summary:** Faceplates, Korry pushbuttons, knobs and guards for a home A320 cockpit's overhead panel, on boards for MobiFlight.
 - **Tags:** a320, airbus, cockpit, home cockpit, flight simulator, msfs, mobiflight, overhead panel, korry, openscad
 - **Category:** the closest Printables has to flight simulator hardware: its list is fixed.
 - **License:** Creative Commons, public domain (CC0 1.0), as the faceplates' and printed parts' sources (`LICENSE.md`).
@@ -26,7 +26,7 @@ To publish a release on the page, replace its files with the zip's: a folder for
 
 <!-- end -->
 
-The faceplates of a home A320 cockpit's overhead panel, for a flight simulator, and the printed parts its controls take: the Korry pushbuttons, the FIRE pushbuttons, the round pushbuttons' caps and the guards, and the standoffs that hold each faceplate on its board. The panels' layout, controls and labels follow the A320's overhead, as Microsoft Flight Simulator shows it.
+The faceplates of a home A320 cockpit's overhead panel, for a flight simulator, and the printed parts its controls take: the Korry pushbuttons, the FIRE pushbuttons, the round pushbuttons' caps, the knobs and the guards, and the standoffs that hold each faceplate on its board. The panels' layout, controls and labels follow the A320's overhead, as Microsoft Flight Simulator shows it.
 
 Each faceplate goes on a board of its own, which carries its controls' switches and lights, its displays and its backlight. A controller board, an Arduino Mega running [MobiFlight](https://www.mobiflight.com/), reads and drives them for the simulator. The build kit has what it takes to build them.
 
@@ -68,6 +68,9 @@ None needs supports. As many as all the panels take:
 - `fire-housing`: 3, black, top down
 - `fire-spacer`: 3, as it stands on the board
 - `pushbutton-cap`: 17, on its face
+- `knob-temperature`: 4, light grey, on its skirt, its line painted black
+- `knob-ldg-elev`: 1, light grey, on its skirt, its line painted black
+- `knob-integ-lt`: 1, light grey, on its skirt, its line painted black
 - `guard-korry`: 14, face up, in the colour [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md) gives its guard
 - `guard-fire`: 3, face up, in its colour
 - `guard-switch`: 2, on its plate's top, in its colour
@@ -79,6 +82,8 @@ None needs supports. As many as all the panels take:
 A Korry is a printed button, housing and spacer over an 8 × 8 mm push switch and two 3 mm LEDs, which light its legends. Print the legend sheet on transparency film, at its actual size, cut the legends out and glue each in its button's face: the sheet says which switch takes each. A FIRE pushbutton is as wide as two Korrys, over two of their switches and four red LEDs: its button glows red, FIRE and PUSH dark on it.
 
 A round pushbutton's cap goes on a 6 × 6 mm tactile switch with a 13 mm actuator (Same Sky TS02-66-130), and slides in the faceplate's hole.
+
+A knob pushes onto its pot's 6 mm D shaft (Same Sky PT01-D130D-B103), after the A320's: the zone and cargo temperature selectors' (`knob-temperature`), LDG ELEV's and OVHD INTEG LT's. Its bore turns it to its scale: the temperature and OVHD INTEG LT knobs point straight up halfway, LDG ELEV's at AUTO at its stop. The list of controls, `controls.md`, says which pot takes which. Paint its line black.
 
 A guard hinges on two blocks screwed to the faceplate from behind. Each takes two M3 × 6 mm countersunk screws, two short M3 heat-set inserts, four 3 × 2 mm magnets, which hold it closed, and a piece of 1.75 mm filament for its pin.
 

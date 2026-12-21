@@ -37,7 +37,7 @@ Each [release](https://github.com/gehel/a320-cockpit/releases) has two zips:
     - `pcb/`: the fabrication zip to order the board, its interactive assembly guide (`…-ibom.html`), its parts list, its schematic and renders;
     - `io-map.md`: its MobiFlight inputs and outputs, and its cables' pinouts;
   - `bom/`: every board's parts together, and a file to order them from DigiKey;
-  - `printed-parts/`: the Korry and FIRE pushbuttons' parts, the round pushbuttons' caps and the guards, as STL and 3MF, and the legend sheet;
+  - `printed-parts/`: the Korry and FIRE pushbuttons' parts, the round pushbuttons' caps, the pots' knobs and the guards, as STL and 3MF, and the legend sheet;
   - `overhead/`: the list of controls and the overview;
   - `licenses/`.
 - `a320-cockpit-printables-v<version>.zip`: only what you print: each panel's faceplate in a folder of its own, in pieces and whole, and the printed parts in `parts/`, as STL and 3MF, the legend sheet and the list of controls, with a picture of each faceplate. They are what the project's Printables page publishes, once it is up.
@@ -56,13 +56,13 @@ Every board prints its version on its back. Within a major version, the faceplat
 
 Besides the BoM, you need:
 
-- for printing: clear PLA or PETG for the faceplates, and grey paint; opaque, black and translucent red filament for the Korrys and the FIRE pushbuttons; red, black or clear PETG for the guards; transparency film for the legends;
+- for printing: clear PLA or PETG for the faceplates, and grey paint; opaque, black and translucent red filament for the Korrys and the FIRE pushbuttons; light grey filament for the knobs, and black paint for their lines; red, black or clear PETG for the guards; transparency film for the legends;
 - for each lane, two 1515 aluminium profiles, with M3 T-nuts and countersunk screws for the faceplates' rail holes;
 - for each board, a 15 mm M3 standoff at each of its screws, female at both ends, or a printed one (`standoff`), which the screws cut their thread in; into each, an M3 × 8 mm countersunk screw (ISO 10642) through the faceplate and an M3 × 8 mm pan head screw through the board;
 - for each Korry, its three printed parts, and its legend, printed on transparency film and glued in the button's face (the switch and its two 3 mm LEDs are on the board's BoM as one part, the LEDs in the A320's lights' colours: the board marks each beside its LED);
 - for each FIRE pushbutton, its three printed parts, the button in translucent red, and its legend, clear with black letters, from the same sheet as the Korrys' (its two momentary switches and four red LEDs are on the board's BoM as one part);
 - for each round pushbutton, its printed cap;
-- for each pot, a knob for a 6 mm D shaft, at most 11 mm deep: the shaft stands 12 mm out of the faceplate;
+- for each pot, its printed knob, which pushes onto the shaft (a bought knob takes a 6 mm D shaft, at most 10.5 mm deep: the shaft stands 12 mm out of the faceplate);
 - for each guard (the list of controls gives the guarded controls, with their colours), its printed cover and pair of blocks, two M3 × 6 mm countersunk screws (ISO 10642), two short M3 heat-set inserts (3 mm long, in a 4 mm hole), four 3 × 2 mm neodymium magnets and a piece of 1.75 mm filament for its pin;
 - for the controller, four 30 mm M3 standoffs and eight M3 screws, to fix it behind the AIR COND board, and a 12 V supply with a barrel plug.
 
@@ -77,6 +77,7 @@ Besides the BoM, you need:
 | `korry-button`, `korry-housing`, `korry-spacer` | each Korry pushbutton | the button opaque, face up; the housing black, top down; the spacer as it stands on the board |
 | `fire-button`, `fire-housing`, `fire-spacer` | each FIRE pushbutton | the button translucent red, face up; the housing black, top down; the spacer as it stands on the board |
 | `pushbutton-cap` | each round pushbutton (TEST, CALLS…) | on its face |
+| `knob-temperature`, `knob-ldg-elev`, `knob-integ-lt` | each pot: the temperature selectors (COCKPIT, FWD CABIN, AFT CABIN, CARGO HEAT AFT), LDG ELEV, OVHD INTEG LT | light grey, on its skirt; paint its line black |
 | `guard-korry` | each guarded Korry or round pushbutton | face up, in its guard's colour |
 | `guard-fire` | each FIRE pushbutton | face up, in its guard's colour |
 | `guard-switch` | each guarded toggle | on its plate's top, in its guard's colour |
@@ -91,7 +92,7 @@ Besides the BoM, you need:
    - **A Korry:** put its spacer on the board, around the switch; stand its LEDs on the switch and the spacer, their legs through the spacer's slots and the board; solder the LEDs and the switch. Put the housing on, its tabs in the board's slots, and the button in it, on the switch's stem. Glue the legend in the button's face, the upper legend toward the top of the panel. A FIRE pushbutton is the same, over two switches and four red LEDs.
    - **A round pushbutton:** solder its tactile switch, and press the cap onto its actuator.
 2. **Fit the guards** to the faceplate: press an insert into each block's bottom with a soldering iron, and glue a magnet into each block's and each cover cheek's pocket, a cheek's facing its block's (mind their poles). Screw the blocks on from the faceplate's back, put the cover between them, push the pin through all three, and cut it flush.
-3. **Mount the faceplate**, or its pieces, on the board's standoffs: screw the standoffs on the board's front from its back, then the faceplate on them, through its face. In a printed standoff, the screws cut their own thread: drive them in straight, and stop once they are snug. Then mount the faceplate on its lane's rails, with countersunk M3 screws into T-nuts.
+3. **Mount the faceplate**, or its pieces, on the board's standoffs: screw the standoffs on the board's front from its back, then the faceplate on them, through its face. In a printed standoff, the screws cut their own thread: drive them in straight, and stop once they are snug. Then mount the faceplate on its lane's rails, with countersunk M3 screws into T-nuts, and push each pot's knob onto its shaft until it stops on the shaft's end: its bore turns it the right way.
 4. **Mount the controller** behind the AIR COND board, on its four 30 mm standoffs. It takes the 12 V supply on its jack, for the lights, and the PC's USB.
 5. **Connect each panel** to its port on the controller with the cables the controller's `pin-map.md` lists: an input ribbon, an output ribbon and a power cable at most. Each board's back prints its connectors' pinouts.
 
@@ -111,7 +112,7 @@ For the lights panel (ANTI ICE, CABIN PRESS, EXT LT, APU, INT LT, SIGNS), with t
 
 1. In MobiFlight's settings, open [`a320-overhead.mfmc`](panel/mobiflight/a320-overhead.mfmc), the devices, on the Arduino, and upload it. It replaces the devices already there, and names the board `A320 overhead`.
 2. Open [`a320-overhead-fenix.mfproj`](panel/mobiflight/a320-overhead-fenix.mfproj), the project. It finds the board by that name; if it doesn't, bind its controller to your board by hand.
-3. Fit LDG ELEV's knob with its pointer on AUTO, the pot turned fully counterclockwise: it needs a knob held by a set screw. The pot turns 280°, so the pointer stops a little past 12, short of 14.
+3. Turn LDG ELEV's knob fully counterclockwise: it points at AUTO, where the configuration reads AUTO. Its bore puts it there, within the pot's tolerance (10°); a bought knob needs a set screw, to set it there. The pot turns 280°, so the pointer stops a little past 12, short of 14.
 
 ## License
 

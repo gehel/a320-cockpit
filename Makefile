@@ -53,14 +53,15 @@ render = $(OPENSCAD) --hardwarnings --backend=manifold $(1) --export-format bins
 	&& $(OPENSCAD) --hardwarnings --backend=manifold $(1) -o $(basename $@).3mf $<
 
 # Printed parts that don't belong to a panel, each a `part` of its file: the Korry's button, housing and spacer, and
-# the FIRE pushbutton's (korry.scad's control="fire"), the round pushbutton's cap, the guards' covers (over a
-# Korry, a FIRE pushbutton, a toggle) and blocks, and the standoff between a board and its faceplate
+# the FIRE pushbutton's (korry.scad's control="fire"), the round pushbutton's cap, the pots' knobs, the guards'
+# covers (over a Korry, a FIRE pushbutton, a toggle) and blocks, and the standoff between a board and its faceplate
 KORRY_PARTS := button housing spacer
 PUSHBUTTON_PARTS := cap
+KNOB_PARTS := temperature ldg-elev integ-lt
 GUARD_PARTS := korry fire switch blocks
 PART_STLS := $(patsubst %,build/parts/korry-%.stl,$(KORRY_PARTS)) $(patsubst %,build/parts/fire-%.stl,$(KORRY_PARTS)) \
-	$(patsubst %,build/parts/pushbutton-%.stl,$(PUSHBUTTON_PARTS)) $(patsubst %,build/parts/guard-%.stl,$(GUARD_PARTS)) \
-	build/parts/standoff.stl
+	$(patsubst %,build/parts/pushbutton-%.stl,$(PUSHBUTTON_PARTS)) $(patsubst %,build/parts/knob-%.stl,$(KNOB_PARTS)) \
+	$(patsubst %,build/parts/guard-%.stl,$(GUARD_PARTS)) build/parts/standoff.stl
 
 # KiBot with KiCad 10, from a pinned Docker image (the one CI uses)
 KIBOT_IMAGE ?= ghcr.io/inti-cmnb/kicad10_auto_full:1.9.1-2_k10.0.5_d13.2_b4.2.4LTS
@@ -155,7 +156,7 @@ build/faceplates/%.png: panel/%.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
 	$(OPENSCAD) --hardwarnings --backend=manifold --render $(IMAGE_VIEW) -o $@ $<
 
-parts: $(PART_STLS) $(PART_STLS:.stl=.3mf)  ## Render the printed parts (the Korry's, the FIRE pushbutton's, the round pushbutton's, the guards, the standoff) to build/parts/
+parts: $(PART_STLS) $(PART_STLS:.stl=.3mf)  ## Render the printed parts (the Korry's, the FIRE pushbutton's, the round pushbutton's, the knobs, the guards, the standoff) to build/parts/
 
 build/parts/korry-%.stl build/parts/korry-%.3mf: parts/korry-switch/korry.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
@@ -166,6 +167,10 @@ build/parts/fire-%.stl build/parts/fire-%.3mf: parts/korry-switch/korry.scad pan
 	$(call render,-D 'part="$*"' -D 'control="fire"')
 
 build/parts/pushbutton-%.stl build/parts/pushbutton-%.3mf: parts/pushbutton/pushbutton.scad panel/commons/panels.scad
+	@mkdir -p $(@D)
+	$(call render,-D 'part="$*"')
+
+build/parts/knob-%.stl build/parts/knob-%.3mf: parts/knob/knob.scad panel/commons/panels.scad
 	@mkdir -p $(@D)
 	$(call render,-D 'part="$*"')
 

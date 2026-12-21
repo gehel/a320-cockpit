@@ -78,7 +78,9 @@ components: list[Component] = [
     ),
     Label('AFT BOX LABEL', AFT, AFT_BOX, text='AFT'),
     Line('AFT INDEX', (AFT, AFT_BOX - 3), (AFT, AFT_KNOB + 9)),
-    Potentiometer('CARGO HEAT AFT', AFT, AFT_KNOB, text_bottom_left='COLD', text_bottom_right='HOT'),
+    Potentiometer(
+        'CARGO HEAT AFT', AFT, AFT_KNOB, text_bottom_left='COLD', text_bottom_right='HOT', knob='temperature'
+    ),
     separator('CARGO HEAT LINE', CARGO_SMOKE_TOP),
     # CARGO SMOKE
     title('CARGO SMOKE TITLE', 'CARGO SMOKE', CARGO_SMOKE_TOP),

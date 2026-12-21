@@ -11,6 +11,7 @@ from panel.commons.geometry import Box, Point
 COMMONS_DIR = Path(__file__).resolve().parent
 PANELS_SCAD = COMMONS_DIR / 'panels.scad'
 GUARD_SCAD = COMMONS_DIR.parent.parent / 'parts' / 'guard' / 'guard.scad'
+KNOB_SCAD = COMMONS_DIR.parent.parent / 'parts' / 'knob' / 'knob.scad'
 
 # The faceplate's text, as panels.scad writes it, in Liberation Sans Bold: its em is the size / 0.72 (EM for a size of
 # 1), and vertical text puts its letters TTB_PITCH sizes apart. A control's labels are TEXT_SIZE high, their
@@ -48,6 +49,9 @@ GUARD_TAB = 2
 GUARD_PLATE_FRONT = 8
 # The sides a toggle's guard hinges on, and how its blocks and cover, drawn with the hinge above the toggle, turn
 HINGES = ('left', 'right')
+# The pots' printed knobs (knob.scad), after the A320's: the zone and cargo temperature selectors', LDG ELEV's, and
+# the integral lighting dimmers'
+KNOBS = ('temperature', 'ldg-elev', 'integ-lt')
 
 # The colours of the lights, as Airbus codes them: red for a warning, amber a caution, green a system working, blue a
 # system working that is only used for a while, white a pushbutton in an abnormal position, a test or maintenance
@@ -585,6 +589,8 @@ class FlipSwitch(PositionedComponent):
 
 
 class Potentiometer(PositionedComponent):
+    """A pot, under its printed knob, one of KNOBS: the A320's knob it stands for."""
+
     def __init__(
         self,
         id: str,
@@ -594,8 +600,12 @@ class Potentiometer(PositionedComponent):
         text_top_2: str | None = None,
         text_bottom_left: str | None = None,
         text_bottom_right: str | None = None,
+        knob: str = 'temperature',
     ) -> None:
         super().__init__(id, x, y)
+        if knob not in KNOBS:
+            raise ValueError(f'{id}: a knob is {", ".join(KNOBS[:-1])} or {KNOBS[-1]}, not {knob}')
+        self.knob = knob
         self.text_top_1 = text_top_1
         self.text_top_2 = text_top_2
         self.text_bottom_left = text_bottom_left

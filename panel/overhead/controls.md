@@ -9,7 +9,8 @@ MobiFlight numbers.
 
 Stand-ins: the FIRE pushbuttons are wide Korrys, two Korry switches under one button, and CARGO SMOKE's guarded
 discharge controls momentary three-position toggles. Each guard is a cover printed in its colour, hinged on two
-blocks screwed to the faceplate (`parts/guard/guard.scad`).
+blocks screwed to the faceplate (`parts/guard/guard.scad`). Each knob is printed after the A320's, as its kind says:
+`knob-temperature`, `knob-ldg-elev` or `knob-integ-lt` (`parts/knob/knob.scad`).
 
 ## Summary
 
@@ -19,7 +20,9 @@ On the built panels:
 | --- | --- |
 | display | 2 |
 | FIRE pushbutton | 3 |
-| knob | 6 |
+| knob, integ-lt | 1 |
+| knob, ldg-elev | 1 |
+| knob, temperature | 4 |
 | Korry light | 8 |
 | Korry pushbutton, momentary | 77 |
 | rotary selector, 3 positions | 7 |
@@ -157,9 +160,9 @@ On the built panels:
 | Control | Kind | Positions | Guard | Lights |
 | --- | --- | --- | --- | --- |
 | PACK FLOW | rotary selector | 3: LO, NORM, HI |  |  |
-| COCKPIT | knob | continuous |  |  |
-| FWD CABIN | knob | continuous |  |  |
-| AFT CABIN | knob | continuous |  |  |
+| COCKPIT | knob, temperature | continuous |  |  |
+| FWD CABIN | knob, temperature | continuous |  |  |
+| AFT CABIN | knob, temperature | continuous |  |  |
 | HOT AIR | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | PACK 1 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | PACK 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
@@ -179,14 +182,14 @@ On the built panels:
 | PROBE/WINDOW HEAT | Korry pushbutton | springs back |  | — / ON blue |
 | MAN V/S CTL | toggle switch | 3, springs back to the middle |  |  |
 | MODE SEL | Korry pushbutton | springs back |  | FAULT amber / MAN white |
-| LDG ELEV | knob | continuous |  |  |
+| LDG ELEV | knob, ldg-elev | continuous |  |  |
 | DITCHING | Korry pushbutton | springs back | clear | — / ON white |
 | STROBE | toggle switch | 3 |  |  |
 | BEACON | toggle switch | 2 |  |  |
 | EXT LT WING | toggle switch | 2 |  |  |
 | NAV & LOGO | toggle switch | 3 |  |  |
 | APU MASTER SW | Korry pushbutton | springs back |  | FAULT amber / ON blue |
-| OVHD INTEG LT | knob | continuous |  |  |
+| OVHD INTEG LT | knob, integ-lt | continuous |  |  |
 | ICE IND & STBY COMPASS | toggle switch | 2 |  |  |
 | DOME | toggle switch | 3 |  |  |
 | ANN LT | toggle switch | 3 |  |  |
@@ -224,7 +227,7 @@ On the built panels:
 | FAC 2 | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | CARGO HOT AIR | Korry pushbutton | springs back |  | FAULT amber / OFF white |
 | AFT ISOL VALVE | Korry pushbutton | springs back |  | FAULT amber / OFF white |
-| CARGO HEAT AFT | knob | continuous |  |  |
+| CARGO HEAT AFT | knob, temperature | continuous |  |  |
 | CARGO SMOKE FWD | Korry light |  |  | SMOKE red / — |
 | CARGO SMOKE TEST | round pushbutton | springs back |  |  |
 | CARGO SMOKE AFT | Korry light |  |  | SMOKE red / — |

@@ -14,12 +14,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from panel.commons import (
+    KNOBS,
     PANELS_SCAD,
     Component,
     FirePushButton,
     FlipSwitch,
     KorrySwitch,
     PositionedComponent,
+    Potentiometer,
     PushButton,
 )
 from panel.commons.controller import PANELS as PORTS
@@ -72,6 +74,11 @@ def _fire(component: Component) -> bool:
     return isinstance(component, FirePushButton)
 
 
+def _knob(knob: str) -> Callable[[Component], bool]:
+    """Whether a component is a pot that takes `knob`."""
+    return lambda component: isinstance(component, Potentiometer) and component.knob == knob
+
+
 # The printed parts that belong to no single panel (build/parts/), how to print each ({controls}: where the list of
 # controls is), and how many a panel takes
 PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
@@ -82,6 +89,8 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
     'fire-housing': ('black, top down', _each(_fire)),
     'fire-spacer': ('as it stands on the board', _each(_fire)),
     'pushbutton-cap': ('on its face', _each(lambda component: isinstance(component, PushButton))),
+    # On each pot's shaft, after the A320's knob it stands for
+    **{f'knob-{knob}': ('light grey, on its skirt, its line painted black', _each(_knob(knob))) for knob in KNOBS},
     # Over a Korry, or a round pushbutton in its square housing
     'guard-korry': (
         'face up, in the colour {controls} gives its guard',
@@ -255,7 +264,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' colours and switch types, and `a320-cockpit-digikey.csv` orders those DigiKey sells, through its BOM'
         ' Manager.',
         '- `printed-parts/`: the parts each Korry, FIRE pushbutton and round pushbutton takes, whatever its panel,'
-        ' the guards over the guarded controls, the standoffs between each board and its faceplate, and'
+        " the pots' knobs, the guards over the guarded controls, the standoffs between each board and its faceplate,"
+        ' and'
         f" `{LEGEND_SHEET}`, every Korry's and FIRE pushbutton's legend on one A4 sheet, with which switch takes"
         ' each.',
         '- `overhead/`: a folder for each panel, `controls.md`, how each control works, and `overview.svg`, the'
@@ -307,7 +317,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         " block's bottom, a magnet in each block and each cover's cheek, the blocks screwed on from the faceplate's"
         ' back, then the pin through the blocks and the cover.',
         '6. **Mount** the faceplate, or its pieces, on the board, on the standoffs, then the faceplate on its'
-        " lane's rails.",
+        " lane's rails. Push each pot's knob onto its shaft, until it stops on the shaft's end: `overhead/controls.md`"
+        ' says which knob each pot takes, and its bore turns it the right way.',
         '7. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
         ' (below).',
         '',
@@ -339,8 +350,8 @@ def mobiflight(panels: Iterable[Panel]) -> list[str]:
         f' replaces the devices already there, and names the board `{BOARD}`.',
         f"3. Open `mobiflight/{MOBIFLIGHT_PROJECT.name}`, the project. It finds the board by that name; if it doesn't,"
         ' bind its controller to your board by hand.',
-        "4. Fit the lights panel's LDG ELEV knob with its pointer on AUTO, the pot turned fully counterclockwise: it"
-        ' needs a knob held by a set screw.',
+        "4. Turn the lights panel's LDG ELEV knob fully counterclockwise: it points at AUTO, where the configuration"
+        " reads AUTO. Its bore puts it there, within the pot's tolerance (10°).",
     ]
 
 

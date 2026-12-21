@@ -16,7 +16,7 @@ make check        # ruff check + format --check, mypy, reuse lint (make licenses
 make format       # ruff format + safe fixes
 make generate     # every __main__.py: the panels, the overhead's overview, the controller
 make faceplates   # render every print/*.scad, and the faceplates cut in pieces whole, to build/faceplates/, STL and 3MF, and a PNG of each faceplate (OpenSCAD in Docker)
-make parts        # render the printed parts (the Korry's, the round pushbutton's, the guards, the standoff) to build/parts/, STL and 3MF
+make parts        # render the printed parts (the Korry's, the round pushbutton's, the knobs, the guards, the standoff) to build/parts/, STL and 3MF
 make route        # Freerouting: route the boards (BOARDS=… for some), then make generate
 make pcbs         # KiBot in Docker: ERC, DRC and outputs into build/pcb/<area>/<panel>/
 make bom          # KiBot: every board's parts together, into build/pcb/bom/ (HTML, CSV)
@@ -84,6 +84,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 
 - `korry-switch/korry.scad`: the Korry pushbutton, our own design; its header explains it. With `control="fire"`, the FIRE pushbutton: the same parts, two Korrys wide, over two of its switches and their four LEDs, the button printed in translucent red;
 - `pushbutton/pushbutton.scad`: the round pushbutton's cap, on a tactile switch's 13 mm actuator, in the same style;
+- `knob/knob.scad`: the pots' knobs, after the A320's (`KNOBS`): the temperature selectors' (a bar narrowing to a pointer past its skirt), LDG ELEV's (a straight bar) and the integral lighting dimmer's (fluted), each a `part`, its line a groove to paint. Each pushes onto the pot's D shaft, its bore's ceiling on the shaft's end, `knob_gap` over the faceplate's markings, a hub around the bore however narrow its grip. The bore also turns it: halfway through the PT01's travel its flat faces its terminals, above the shaft on every board, and a knob's pointer stands `<knob>_pointer` clockwise of the flat, so that the temperature and dimmer knobs point straight up halfway and LDG ELEV's at AUTO at its counterclockwise stop, where the MobiFlight configuration reads AUTO;
 - `guard/guard.scad`: the guards, in the same style: a flip-up cover over a Korry, a FIRE pushbutton or a guarded round pushbutton (on its outline), or a flat one over a toggle, hinged at its side, a V notch in its free edge closing around the lever (as the A320's CARGO SMOKE discharge switches'), its barrel on a 1.75 mm filament pin through two blocks beside it. Each block takes a short M3 heat-set insert, for an M3 × 6 countersunk screw from the faceplate's back, and a 3 × 2 mm magnet that faces one in the cover's cheek, a little lower, to hold it down closed. The overhead faces down, so gravity opens the covers;
 - `standoff/standoff.scad`: the standoff between a board and its faceplate, one at each screw: a hexagon `board_gap` long, which the M3 screws cut their thread in, from each end. It is no wider than the room the boards keep around each screw (a test checks), so it has no foot: it prints lying on a flat side;
 - `support-mcdu-throttle.FCStd`: FreeCAD;
@@ -145,16 +146,17 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
 - that the faceplate lines up with the board, read back from the committed `.scad` and `.kicad_pcb`:
   - each hole has its footprint centered behind it (the center comes from the largest silkscreen or fab outline, else the pads);
   - each display window has its digits behind it;
-  - each selector's pin hole matches the switch's stop.
+  - each selector's pin hole matches the switch's stop;
+  - each pot's knob points at its scale (`KNOB_POINTERS`), from where the footprint puts the pot's terminals, which its shaft's flat faces halfway.
 
 `tests/schematic_nets.py` rebuilds connectivity from a written schematic's geometry, independently of the writer, to compare with the `Circuit`. Other tests check that the lanes, the overview, the control list, the controller and the 3D models are up to date, and that the overview draws every component with all its text.
 
 ## Faceplates (`panel/commons/__init__.py`, `panels.scad`)
 
-- **Components:** `PositionedComponent(id, x, y)` → `KorrySwitch` (`KorryLight`), `FirePushButton`, `PushButton`, `FlipSwitch`, `Potentiometer`, `RotarySelector`, `SevenSegmentDisplay`, `Label` (`direction='ttb'` for vertical text). `Line`, `Polyline` (brackets; boxes when closed), `Arrow` and `Arc` (hops over crossing lines; full circles for valves) take points: separators and synoptics are raised lines.
+- **Components:** `PositionedComponent(id, x, y)` → `KorrySwitch` (`KorryLight`), `FirePushButton`, `PushButton`, `FlipSwitch`, `Potentiometer(knob)`, `RotarySelector`, `SevenSegmentDisplay`, `Label` (`direction='ttb'` for vertical text). `Line`, `Polyline` (brackets; boxes when closed), `Arrow` and `Arc` (hops over crossing lines; full circles for valves) take points: separators and synoptics are raised lines.
 - **Holes and markings:** each component emits `hole()`, cut from the plate, and `outline()`, its markings raised on the 3 mm plate. The faceplate prints in clear filament, painted grey, its markings sanded back for the backlight to shine through. Both call a module pair in `panels.scad` (`korry_hole`/`korry_outline`, …) whose parameters are its keyword arguments: a new component or label slot needs both sides, and its drawing in `drawing.py` for the overview (a test checks every component is drawn with all its text). `keepouts()` and `segments()` give the room its hole, text (measured with Arial Bold's widths, `panel/commons/font.py`, and vertical text's `TTB_PITCH`) and lines take: cuts stay out of keepouts, screws out of both.
 - **Dimensions** live at the top of `panels.scad`:
-  - `board_gap` = 15 mm, from the board's front to the faceplate's back. The rotary selectors set it (RS264 switches, Lorlin CK clones: 14.5 mm as measured; their drawing is in `panel/commons/kicad-lib/datasheets/`), with some play, at a length standoffs are sold in: it is the standoffs' length (`parts/standoff/`), and every front part must fit under it. The Korry's, the FIRE pushbutton's and the round pushbutton's printed parts follow it.
+  - `board_gap` = 15 mm, from the board's front to the faceplate's back. The rotary selectors set it (RS264 switches, Lorlin CK clones: 14.5 mm as measured; their drawing is in `panel/commons/kicad-lib/datasheets/`), with some play, at a length standoffs are sold in: it is the standoffs' length (`parts/standoff/`), and every front part must fit under it. The Korry's, the FIRE pushbutton's and the round pushbutton's printed parts follow it, and so do the knobs' heights.
   - Toggle and pot holes are counterbored to leave 1 mm of plate for the nut.
   - The Korry's cut-out is 15 × 15 mm, so the footprint's LEDs, 5 mm off center, shine through a hollow button. `KORRY_SIZE` and `OUTLINE_DISTANCE` repeat it in Python; a test checks they match. The button is 0.5 mm smaller each side (`korry.scad`'s `button_clearance`, the least the user wants), its shoulder closer in the housing (`shoulder_clearance`); its size sets the legends' and `guard.scad`'s `korry_button`.
   - The FIRE pushbutton's hole is `fire_width` × `fire_height` (40 × 20 mm), in a Korry's outline; `FIRE_SIZE` repeats it.
@@ -196,7 +198,7 @@ The tree follows the cockpit's grouping, `panel/<area>/<panel>/`:
   - `PushButton(small, guard)`: a round pushbutton without lights, a momentary input: a Same Sky TS02-66-130 tactile switch (6 × 6 mm, its actuator 13 mm above the board) on KiCad's `Button_Switch_THT:SW_PUSH_6mm_H13mm` (`ANCHORS` gives its center), under a printed cap pressed onto the actuator, which the faceplate's hole guides (`parts/pushbutton/`). A guarded one takes a Korry's outline, labels (`text_right` too) and guard.
   - `SevenSegmentDisplay`: SC39-11 digits on a MAX7219. Each chip takes 8 digits, a display never spans two chips, and MobiFlight chains 8 chips. MobiFlight writes from the highest digit line down, so digits are wired left to right on descending DIG lines.
   - `RotarySelector(positions)`: a Lorlin CK with as many ways as positions, so its stop allows no other (`ROTARY_SWITCHES`). 3 positions take a 4P3T (pole A), 12 a 1P12T; other counts are an error.
-  - `Potentiometer`: MobiFlight reads pots on analog pins only, so a panel takes 3 at most. A Same Sky PT01-D130D-B103, on Bourns' PTV09A footprint (the same holes): the board holds it, without a nut, and its 30 mm shaft, measured from the board, stands 12 mm past the faceplate's front for the knob. A change to `board_gap` changes that.
+  - `Potentiometer`: MobiFlight reads pots on analog pins only, so a panel takes 3 at most. A Same Sky PT01-D130D-B103, on Bourns' PTV09A footprint (the same holes): the board holds it, without a nut, and its 30 mm shaft, measured from the board, stands 12 mm past the faceplate's front for its printed knob (`knob`, one of `KNOBS`: `parts/knob/`). A change to `board_gap` changes that.
   - `Backlight(pitch, leds_per_string=3)`: white LEDs in strings of three on `+12V`, leaving the TLC5917 headroom.
 - **Layout hints:**
   - `Part.position` puts a front part at a faceplate position.

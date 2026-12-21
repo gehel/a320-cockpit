@@ -33,7 +33,8 @@ MobiFlight numbers.
 
 Stand-ins: the FIRE pushbuttons are wide Korrys, two Korry switches under one button, and CARGO SMOKE's guarded
 discharge controls momentary three-position toggles. Each guard is a cover printed in its colour, hinged on two
-blocks screwed to the faceplate (`parts/guard/guard.scad`).
+blocks screwed to the faceplate (`parts/guard/guard.scad`). Each knob is printed after the A320's, as its kind says:
+`knob-temperature`, `knob-ldg-elev` or `knob-integ-lt` (`parts/knob/knob.scad`).
 """
 
 
@@ -80,7 +81,8 @@ def control(component: Component) -> Control | None:
         positions = f'{count}: {", ".join(component.positions)}'
         return Control(component.id, 'rotary selector', positions, guard, '', f'rotary selector, {count} positions')
     if isinstance(component, Potentiometer):
-        return Control(component.id, 'knob', 'continuous', guard, '', 'knob')
+        kind = f'knob, {component.knob}'
+        return Control(component.id, kind, 'continuous', guard, '', kind)
     if isinstance(component, SevenSegmentDisplay):
         return Control(component.id, 'display', f'{component.digits} digits', guard, '', 'display')
     return None
