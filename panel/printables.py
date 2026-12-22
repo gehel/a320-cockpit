@@ -3,7 +3,8 @@
 Printables has no API to upload to, so each release's files go up by hand. `make kit` gathers them, and the Release
 workflow publishes them as a zip, one folder deep: each faceplate in its panel's folder (lights/), its pieces and
 the whole one, as STL and as 3MF; every printed part in parts/, as STL and as 3MF; a picture of each faceplate, in
-images/, for the page's gallery; the Korrys' legend sheet, the list of controls, and the page, doc/printables.md.
+images/, for the page's gallery; the Korrys' legend sheet (`make legends`), the list of controls, and the page,
+doc/printables.md.
 
 The page is written by hand, but for its blocks between `<!-- generated: <name> -->` and `<!-- end -->`: the version
 and its links, the faceplates and the printed parts. `make generate` writes them (`page`), from the panels'
@@ -20,7 +21,7 @@ from panel import kit
 from panel.commons.kicad.version import VERSION
 from panel.commons.overview import Stack
 from panel.commons.panel import Panel
-from panel.overhead.lanes import CONTROLS, LEGENDS, OVERHEAD
+from panel.overhead.lanes import CONTROLS, OVERHEAD
 
 PAGE = kit.REPO / 'doc' / 'printables.md'
 PRINTABLES = kit.BUILD / 'printables'
@@ -52,7 +53,7 @@ def blocks(panels: list[tuple[Stack, Panel]]) -> dict[str, str]:
         '',
         f"- [The build kit]({REPOSITORY}/releases/tag/v{VERSION}): the boards' fabrication files, their parts, the"
         ' assembly guides and the MobiFlight maps;',
-        f'- [the legend sheet]({at_version(LEGENDS)}) and {controls}, also among the files here;',
+        f'- the legend sheet and {controls}, also among the files here;',
         f'- [the sources]({REPOSITORY}/tree/v{VERSION}): OpenSCAD, KiCad and Python.',
     ]
     faceplates = [f'Print them {kit.faceplate_finish()}', '']
@@ -93,7 +94,8 @@ def build_printables(panels: list[tuple[Stack, Panel]], printables: Path = PRINT
         image = kit.rendered(panel).with_suffix('.png')
         kit.copy_built(image, printables / 'images' / image.name)
     copy_models((kit.BUILD / 'parts' / name for name in kit.PRINTED_PARTS), printables / PARTS)
-    kit.copy_built(LEGENDS, printables / kit.LEGEND_SHEET)
+    for name, path in kit.legend_sheets().items():
+        kit.copy_built(path, printables / name)
     for file in (CONTROLS, PAGE):
         kit.copy_built(file, printables / file.name)
 

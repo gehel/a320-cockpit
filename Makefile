@@ -84,7 +84,7 @@ BOARDS ?= $(PCB_PROJECTS:.kicad_pro=.kicad_pcb)
 # The build kit needs only Python's standard library: CI runs it without the project's environment
 KIT_PYTHON ?= python3
 
-.PHONY: help install python toolchain-key check lint format typecheck licenses test generate faceplates parts route pcbs bom kit release clean distclean
+.PHONY: help install python toolchain-key check lint format typecheck licenses test generate faceplates parts legends route pcbs bom kit release clean distclean
 
 help:  ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -183,6 +183,10 @@ build/parts/standoff.stl build/parts/standoff.3mf &: parts/standoff/standoff.sca
 	@mkdir -p $(@D)
 	$(call render,-D 'part="standoff"')
 
+# Generated for each build, not committed, as the kit needs them: with the kit's Python
+legends:  ## Lay the Korrys' legends out to print on transparency film, into build/legends/ (SVG)
+	$(KIT_PYTHON) -m panel.overhead.legends
+
 # Routing replaces a board's tracks: commit or stash them first. Regenerating then writes the boards as the tests expect.
 route:  ## Route the boards with Freerouting (BOARDS=… for some), then regenerate them
 	@test -n "$(FREEROUTING_JAR)" || { echo 'Freerouting not found: install its KiCad plugin, or set FREEROUTING_JAR' >&2; exit 1; }
@@ -202,7 +206,7 @@ pcbs:  ## Check (ERC, DRC) and build every PCB with KiBot into build/pcb/
 bom:  ## Bill of materials of every board together (HTML and CSV), with KiBot, into build/pcb/bom/
 	$(KIBOT) -c kibot-bom.yaml -e $(CONTROLLER_PCB).kicad_sch -b $(CONTROLLER_PCB).kicad_pcb -d build/pcb/bom
 
-kit: faceplates parts pcbs bom  ## Gather the build kit into build/kit/, and the Printables page's files into build/printables/
+kit: faceplates parts pcbs bom legends  ## Gather the build kit into build/kit/, and the Printables page's files into build/printables/
 	$(KIT_PYTHON) -m panel.kit
 	$(KIT_PYTHON) -m panel.printables
 

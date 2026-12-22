@@ -21,7 +21,7 @@ To publish a release on the page, replace its files with the zip's: a folder for
 **Version 1.1.0**, as the boards print it on their back: these files fit the boards of any 1.x version. Print the parts in `parts/` from one version: they are made for each other.
 
 - [The build kit](https://github.com/gehel/a320-cockpit/releases/tag/v1.1.0): the boards' fabrication files, their parts, the assembly guides and the MobiFlight maps;
-- [the legend sheet](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/legends.svg) and [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md), also among the files here;
+- the legend sheet and [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md), also among the files here;
 - [the sources](https://github.com/gehel/a320-cockpit/tree/v1.1.0): OpenSCAD, KiCad and Python.
 
 <!-- end -->

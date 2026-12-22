@@ -63,10 +63,11 @@ from panel.commons.kicad.schematic import Circuit
 from panel.commons.kicad.sexpr import children, dumps, parse
 from panel.commons.kicad.symbols import KICAD_LIB
 from panel.commons.kicad.version import PYPROJECT, VERSION_TEXT
+from panel.commons.legends import legends, sheets
 from panel.commons.panel import Panel, all_panels
 from panel.kit import hardware
 from panel.mobiflight import DEVICES, PROJECT
-from panel.overhead.lanes import CONTROLS, LEGENDS, OVERVIEW
+from panel.overhead.lanes import CONTROLS, OVERHEAD, OVERVIEW
 from panel.printables import PAGE
 
 Level = Literal['patch', 'minor', 'major']
@@ -245,7 +246,9 @@ def files_fingerprint() -> Fingerprint:
         'minor': {
             'printed parts': digest(read(sorted(REPO.glob(PRINTED_PARTS)))),
             'KiCad libraries': digest(dict(sorted(libraries.items()))),
-            'overhead: overview, controls and legends': digest(read((OVERVIEW, CONTROLS, LEGENDS))),
+            'overhead: overview, controls and legends': digest(
+                {**read((OVERVIEW, CONTROLS)), **sheets(legends(OVERHEAD.stacks))}
+            ),
             'MobiFlight configuration': digest(read((DEVICES, PROJECT))),
             'README: hardware': digest(hardware()),
             'KiBot': digest(read(REPO / file for file in KIBOT)),

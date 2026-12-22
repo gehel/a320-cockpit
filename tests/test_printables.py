@@ -90,7 +90,7 @@ def test_what_gets_printed_goes_to_printables(tmp_path: Path, monkeypatch: pytes
     models = [*(model for pieces in faceplates.values() for model in pieces), *parts]
     built = [model.with_suffix(f'.{extension}') for model in models for extension in kit.FORMATS]
     images = [kit.rendered(panel).with_suffix('.png') for _, panel in panels]
-    for path in (*built, *images):
+    for path in (*built, *images, *kit.legend_sheets().values()):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(path.name)
     printables.build_printables(panels, tmp_path / 'printables')

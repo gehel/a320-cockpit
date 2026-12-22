@@ -81,6 +81,19 @@ def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
     assert 'face up, in the colour `overhead/controls.md` gives its guard;' in readme
 
 
+def test_the_kit_holds_the_legend_sheets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """As `make legends` writes them, beside the printed parts."""
+    copied: dict[Path, Path] = {}
+    monkeypatch.setattr(kit, 'copy_built', lambda source, target: copied.update({target: source}))
+    (tmp_path / 'kit').mkdir()
+    monkeypatch.setattr(kit.shutil, 'rmtree', lambda *args, **kwargs: None)
+    kit.build_kit(tmp_path / 'kit')
+    folder = tmp_path / 'kit' / 'printed-parts'
+    assert {
+        target: source for target, source in copied.items() if target.parent == folder and target.suffix == '.svg'
+    } == {folder / kit.LEGEND_SHEET: kit.BUILD / 'legends' / 'legends.svg'}
+
+
 def test_the_kit_holds_the_mobiflight_configuration(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """As committed, and its README names both files, and only the panels they cover."""
     copied: dict[Path, Path] = {}

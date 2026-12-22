@@ -1,4 +1,7 @@
-"""The Korrys' legends: a square for each Korry, cut to its button's recess, on one A4 sheet kept up to date."""
+"""The Korrys' legends: a square for each Korry, cut to its button's recess, on one A4 sheet that `make legends`
+writes."""
+
+from pathlib import Path
 
 import pytest
 
@@ -19,15 +22,24 @@ from panel.commons.legends import (
     legend_size,
     legends,
     sheet,
+    sheets,
     text_width,
 )
 from panel.commons.panel import Panel
-from panel.overhead.lanes import LEGENDS, OVERHEAD
+from panel.overhead.lanes import OVERHEAD
+from panel.overhead.legends import write
 
 
-def test_legend_sheet_is_up_to_date() -> None:
-    """The committed sheet matches the panels: run `make generate` after changing one."""
-    assert sheet(legends(OVERHEAD.stacks)) == LEGENDS.read_text()
+def test_make_legends_writes_every_sheet_from_scratch(tmp_path: Path) -> None:
+    """Into build/legends/, generated for each build rather than committed: what an earlier run left goes."""
+    folder = tmp_path / 'legends'
+    folder.mkdir()
+    (folder / 'stale.svg').write_text('')
+    found = sheets(legends(OVERHEAD.stacks))
+    written = write(folder)
+    assert written == [folder / name for name in found] == sorted(folder.iterdir())
+    assert [path.read_text() for path in written] == list(found.values())
+    assert found == {'legends.svg': sheet(legends(OVERHEAD.stacks))}
 
 
 def test_each_korry_takes_one_square_and_the_same_legends_the_same() -> None:

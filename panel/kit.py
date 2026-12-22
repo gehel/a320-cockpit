@@ -29,11 +29,12 @@ from panel.commons.controller import PCB_DIR as CONTROLLER_PCB
 from panel.commons.controller import PROJECT as CONTROLLER
 from panel.commons.kicad.models import scad_settings
 from panel.commons.kicad.version import VERSION
+from panel.commons.legends import legends, sheets
 from panel.commons.overview import Stack
 from panel.commons.panel import Panel
 from panel.mobiflight import BOARD, DEVICES, LINKED
 from panel.mobiflight import PROJECT as MOBIFLIGHT_PROJECT
-from panel.overhead.lanes import CONTROLS, LEGENDS, OVERHEAD, OVERVIEW
+from panel.overhead.lanes import CONTROLS, OVERHEAD, OVERVIEW
 
 REPO = Path(__file__).resolve().parent.parent
 BUILD = REPO / 'build'
@@ -108,7 +109,8 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
         lambda panel: len(panel.layout().screws),
     ),
 }
-# The Korrys' legends, every panel's on one sheet
+# The Korrys' legends, every panel's on one sheet: `make legends` writes them into build/legends/
+LEGENDS = 'legends'
 LEGEND_SHEET = 'korry-legends.svg'
 
 
@@ -223,6 +225,11 @@ def printed_parts(panels: Iterable[Panel], controls: str) -> list[str]:
         f'- `{name}`: {count}, {PRINTED_PARTS[name][0].format(controls=controls)}'
         for name, count in counts(panels).items()
     ]
+
+
+def legend_sheets() -> dict[str, Path]:
+    """The legend sheets `make legends` writes, by their names in the kit."""
+    return {f'korry-{name}': BUILD / LEGENDS / name for name in sheets(legends(OVERHEAD.stacks))}
 
 
 def faceplate_finish() -> str:
@@ -367,7 +374,8 @@ def build_kit(kit: Path = KIT) -> None:
     for name in PRINTED_PARTS:
         for extension in FORMATS:
             copy_built(BUILD / 'parts' / f'{name}.{extension}', kit / 'printed-parts' / f'{name}.{extension}')
-    copy_built(LEGENDS, kit / 'printed-parts' / LEGEND_SHEET)
+    for name, path in legend_sheets().items():
+        copy_built(path, kit / 'printed-parts' / name)
     for file in (CONTROLS, OVERVIEW):
         copy_built(file, kit / 'overhead' / file.name)
     for file in (DEVICES, MOBIFLIGHT_PROJECT):

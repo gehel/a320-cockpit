@@ -168,6 +168,7 @@ make check       # ruff, mypy, reuse (every file's license) and pytest
 make generate    # generate the faceplates, schematics, boards and the overhead's overview
 make faceplates  # render the faceplates to build/faceplates/, in pieces and whole (STL and 3MF), and a picture of each (PNG)
 make parts       # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/ (STL and 3MF)
+make legends     # lay the Korrys' legends out to print on transparency film, to build/legends/
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 make bom         # every board's parts together, to build/pcb/bom/
 make kit         # all of the above, then the build kit, to build/kit/, and Printables' files, to build/printables/
@@ -181,7 +182,7 @@ make release     # tag the version and push the tag: CI publishes the release
 
 `make route` needs KiCad 10, with the Freerouting plugin from its Plugin and Content Manager, and Java.
 
-`make kit` and `make route` run on the system's Python (KiCad's, for its `pcbnew` module), not the Makefile's: it must be 3.11 or later, as on Ubuntu 24.04 and later.
+`make kit`, `make legends` and `make route` run on the system's Python (KiCad's, for its `pcbnew` module), not the Makefile's: it must be 3.11 or later, as on Ubuntu 24.04 and later.
 
 `make help` lists every target.
 
