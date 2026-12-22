@@ -18,6 +18,10 @@ The 10 cm sheets, for film cut in 10 cm squares, take the same pieces, as many s
 the FIRE pushbuttons' pieces, each sheet its blocks one under the other, with its number, a scale bar and a line on
 what to do with it. They leave the notes out: the A4 sheet, printed on paper, says which switch takes each square.
 
+Each sheet also comes mirrored, to print on the film's back face: glued printed side down, against the button, its
+ink is out of reach, and its legends read right through the film. A mirrored sheet is the other one, seen from
+behind, its title and its instructions saying so; the A4 one's are a line longer, which moves its blocks down.
+
 SVG in mm, at the paper's size. The text takes Arial's metrics, which Liberation Sans and Helvetica share, to fit
 the legends in their windows and wrap the notes.
 """
@@ -50,6 +54,12 @@ SMALL_NOTE = 1.8  # the instructions', short enough for five rows of squares und
 SMALL_INSTRUCTIONS = (
     'Print at its actual size (100 %, not fit to the page), on transparency film, as black as it prints, and cut along'
     ' the marks. The A4 legend sheet says how, and which switch takes each square.'
+)
+# On a mirrored sheet: in its title, and in front of its instructions
+MIRRORED = 'mirrored'
+MIRRORED_INSTRUCTIONS = (
+    "Mirrored, to print on the film's back face: glue each square printed side down, and its legends read right"
+    ' through the film.'
 )
 
 _SCAD = scad_settings(PANELS_SCAD, KORRY_SCAD)
@@ -337,7 +347,10 @@ def _scale_bar(right: float, y: float, length: float) -> list[str]:
     ]
 
 
-def _svg(page: tuple[float, float], title: str, elements: list[str]) -> str:
+def _svg(page: tuple[float, float], title: str, elements: list[str], mirrored: bool = False) -> str:
+    """The sheet's SVG, its elements mirrored across it, left for right, if `mirrored`."""
+    if mirrored:
+        elements = [f'<g transform="matrix(-1 0 0 1 {_n(page[0])} 0)">', *elements, '</g>']
     return (
         '\n'.join(
             [
@@ -352,13 +365,15 @@ def _svg(page: tuple[float, float], title: str, elements: list[str]) -> str:
     )
 
 
-def sheet(legends: list[Legend]) -> str:
-    """The sheet: what to do with it, the block of squares, and which switches take each square."""
+def sheet(legends: list[Legend], mirrored: bool = False) -> str:
+    """The sheet: what to do with it, the block of squares, and which switches take each square; mirrored, to
+    print on the film's back face."""
     width = PAGE[0] - 2 * MARGIN
     reach = MARK_GAP + MARK
     korrys = sum(len(legend.switches) for legend in legends if not legend.fire)
     fires = sum(len(legend.switches) for legend in legends if legend.fire)
-    out = [_text(MARGIN, MARGIN + 4, escape(TITLE), 5, ' font-weight="bold"')]
+    title = f'{TITLE}, {MIRRORED}' if mirrored else TITLE
+    out = [_text(MARGIN, MARGIN + 4, escape(title), 5, ' font-weight="bold"')]
     out += _scale_bar(PAGE[0] - MARGIN, MARGIN + 1.5, SCALE_BAR)
     y = MARGIN + 11
     fit = _SCAD['legend_fit']
@@ -366,7 +381,7 @@ def sheet(legends: list[Legend]) -> str:
         f"{korrys} squares of film, one for each Korry's button, and {fires} wider pieces, one for each FIRE"
         ' pushbutton: print the sheet at its actual size (100 %, not fit to the page), on transparency film for your'
         f' printer, as black as it prints. The bar above is {SCALE_BAR:g} mm long. If light shows through the black,'
-        ' print it twice, and stack the two squares.',
+        ' print it twice, and stack the two squares.' + (f' {MIRRORED_INSTRUCTIONS}' if mirrored else ''),
         'Cut along the marks, each cut across the whole block, a steel rule on the marks either side: a square is'
         f" {PIECE[0]:g} by {PIECE[1]:g} mm, {fit:g} mm smaller than its button's recess. The thin clear lines in"
         " the black fall on the squares' edges, over the button's rim.",
@@ -405,23 +420,29 @@ def sheet(legends: list[Legend]) -> str:
             ' fill="#666"',
         )
     )
-    return _svg(PAGE, TITLE, out)
+    return _svg(PAGE, title, out, mirrored)
 
 
-def small_sheets(legends: list[Legend], page: tuple[float, float] = SMALL_PAGE) -> list[str]:
-    """The squares and the FIRE pushbuttons' pieces on sheets of `page`, as many as they take.
+def small_sheets(legends: list[Legend], page: tuple[float, float] = SMALL_PAGE, mirrored: bool = False) -> list[str]:
+    """The squares and the FIRE pushbuttons' pieces on sheets of `page`, as many as they take; mirrored, to print
+    on the film's back face.
 
     Each sheet takes as many rows of squares as fit, in a block centered across it, and the next sheet the rest;
     the FIRE pushbuttons' pieces follow, under the last squares if they fit, else on a sheet of their own.
     """
     width = page[0] - 2 * SMALL_MARGIN
     reach = MARK_GAP + SMALL_MARK
-    # Under the title and the scale bar's length, and above the instructions
+    # Under the title and the scale bar's length, and above the instructions, as long as a mirrored sheet's: both
+    # lay their pieces out the same
     top = SMALL_MARGIN + 6
-    words = [[(word, False)] for word in SMALL_INSTRUCTIONS.split()]
-    lines = len(_wrap(words, SMALL_NOTE, width))
-    first = page[1] - SMALL_MARGIN - (lines - 1) * SMALL_NOTE * LINE  # the instructions' first baseline
-    bottom = first - SMALL_NOTE * CAP_HEIGHT - 1
+    texts = (SMALL_INSTRUCTIONS, f'{MIRRORED_INSTRUCTIONS} {SMALL_INSTRUCTIONS}')
+
+    def baseline(text: str) -> float:
+        """The instructions' first baseline, their last on the margin."""
+        lines = len(_wrap([[(word, False)] for word in text.split()], SMALL_NOTE, width))
+        return page[1] - SMALL_MARGIN - (lines - 1) * SMALL_NOTE * LINE
+
+    bottom = min(baseline(text) for text in texts) - SMALL_NOTE * CAP_HEIGHT - 1
     sheets: list[list[str]] = [[]]
     y = top
     for fire in (False, True):
@@ -440,17 +461,23 @@ def small_sheets(legends: list[Legend], page: tuple[float, float] = SMALL_PAGE) 
             elements, y = _block(taken, (page[0] - columns * size[0]) / 2, y, columns, SMALL_MARK)
             sheets[-1] += elements
             y += 1
+    text = texts[mirrored]
     out: list[str] = []
     for number, elements in enumerate(sheets, 1):
-        title = f'{TITLE}, {number} of {len(sheets)}'
+        title = f'{TITLE}, {MIRRORED + ", " if mirrored else ""}{number} of {len(sheets)}'
         header = [_text(SMALL_MARGIN, SMALL_MARGIN + 2, escape(title), SMALL_TITLE, ' font-weight="bold"')]
         header += _scale_bar(page[0] - SMALL_MARGIN, SMALL_MARGIN + 1.5, SMALL_SCALE_BAR)
-        instructions, _ = _paragraph(SMALL_INSTRUCTIONS, SMALL_MARGIN, first, SMALL_NOTE, width)
-        out.append(_svg(page, title, [*header, *elements, *instructions]))
+        instructions, _ = _paragraph(text, SMALL_MARGIN, baseline(text), SMALL_NOTE, width)
+        out.append(_svg(page, title, [*header, *elements, *instructions], mirrored))
     return out
 
 
 def sheets(legends: list[Legend]) -> dict[str, str]:
-    """Every sheet to print, by its file name: the A4 one, then the 10 cm ones, numbered."""
-    small = small_sheets(legends)
-    return {'legends-A4.svg': sheet(legends), **{f'legends-10x10cm-{n}.svg': svg for n, svg in enumerate(small, 1)}}
+    """Every sheet to print, by its file name: the A4 one, then the 10 cm ones, numbered; then each mirrored."""
+    found: dict[str, str] = {}
+    for mirrored in (False, True):
+        suffix = f'-{MIRRORED}' if mirrored else ''
+        found[f'legends-A4{suffix}.svg'] = sheet(legends, mirrored)
+        for number, svg in enumerate(small_sheets(legends, mirrored=mirrored), 1):
+            found[f'legends-10x10cm{suffix}-{number}.svg'] = svg
+    return found

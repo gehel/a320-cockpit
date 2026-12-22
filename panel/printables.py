@@ -3,8 +3,8 @@
 Printables has no API to upload to, so each release's files go up by hand. `make kit` gathers them, and the Release
 workflow publishes them as a zip, one folder deep: each faceplate in its panel's folder (lights/), its pieces and
 the whole one, as STL and as 3MF; every printed part in parts/, as STL and as 3MF; a picture of each faceplate, in
-images/, for the page's gallery; the Korrys' legend sheets, A4 and 10 cm (`make legends`), the list of controls,
-and the page, doc/printables.md.
+images/, for the page's gallery; the Korrys' legend sheets, A4 and 10 cm, plain and mirrored (`make legends`), the
+list of controls, and the page, doc/printables.md.
 
 The page is written by hand, but for its blocks between `<!-- generated: <name> -->` and `<!-- end -->`: the version
 and its links, the faceplates and the printed parts. `make generate` writes them (`page`), from the panels'
@@ -53,7 +53,8 @@ def blocks(panels: list[tuple[Stack, Panel]]) -> dict[str, str]:
         '',
         f"- [The build kit]({REPOSITORY}/releases/tag/v{VERSION}): the boards' fabrication files, their parts, the"
         ' assembly guides and the MobiFlight maps;',
-        f'- the legend sheets, A4 and 10 \N{MULTIPLICATION SIGN} 10 cm, and {controls}, also among the files here;',
+        f'- the legend sheets, A4 and 10 \N{MULTIPLICATION SIGN} 10 cm, plain and mirrored, and {controls}, also'
+        ' among the files here;',
         f'- [the sources]({REPOSITORY}/tree/v{VERSION}): OpenSCAD, KiCad and Python.',
     ]
     faceplates = [f'Print them {kit.faceplate_finish()}', '']

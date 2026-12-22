@@ -106,6 +106,8 @@ def test_what_gets_printed_goes_to_printables(tmp_path: Path, monkeypatch: pytes
         *(f'images/{image.name}' for image in images),
         kit.LEGEND_SHEET,
         *(f'korry-legends-10x10cm-{number}.svg' for number in range(1, 5)),
+        'korry-legends-A4-mirrored.svg',
+        *(f'korry-legends-10x10cm-mirrored-{number}.svg' for number in range(1, 5)),
         'controls.md',
         'printables.md',
     }

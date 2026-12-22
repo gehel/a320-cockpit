@@ -15,6 +15,7 @@ from panel.commons.legends import (
     FIRE_LEGENDS,
     FIRE_PIECE,
     LEGEND_SIZE,
+    PAGE,
     PIECE,
     RECESS,
     SMALL_MARGIN,
@@ -44,9 +45,12 @@ def test_make_legends_writes_every_sheet_from_scratch(tmp_path: Path) -> None:
     assert written == [folder / name for name in found] and sorted(written) == sorted(folder.iterdir())
     assert [path.read_text() for path in written] == list(found.values())
     small = small_sheets(legends(OVERHEAD.stacks))
+    mirrored = small_sheets(legends(OVERHEAD.stacks), mirrored=True)
     assert found == {
         'legends-A4.svg': sheet(legends(OVERHEAD.stacks)),
         **{f'legends-10x10cm-{number}.svg': svg for number, svg in enumerate(small, 1)},
+        'legends-A4-mirrored.svg': sheet(legends(OVERHEAD.stacks), mirrored=True),
+        **{f'legends-10x10cm-mirrored-{number}.svg': svg for number, svg in enumerate(mirrored, 1)},
     }
 
 
@@ -190,3 +194,33 @@ def test_a_piece_larger_than_the_10cm_sheet() -> None:
     assert len(small_sheets([fire])) == 1
     with pytest.raises(ValueError, match='piece takes more than a 30 mm sheet'):
         small_sheets([fire], page=(30, 30))
+
+
+# What a sheet draws: its pieces' and its cut marks' shapes, and the scale bar
+SHAPES = re.compile(r'<(?:rect|line) [^>]*>')
+
+
+@pytest.mark.parametrize('small', [False, True], ids=['A4', '10x10cm'])
+def test_a_mirrored_sheet_is_the_other_seen_from_behind(small: bool) -> None:
+    """To print on the film's back face: the same pieces and marks, mirrored across the sheet, its title and its
+    instructions saying so. The A4 one's instructions are a line longer: its blocks move down."""
+    found = legends(OVERHEAD.stacks)
+    if small:
+        plain, mirrored = small_sheets(found), small_sheets(found, mirrored=True)
+        assert len(plain) == len(mirrored) == 4
+    else:
+        plain, mirrored = [sheet(found)], [sheet(found, mirrored=True)]
+    width = SMALL_PAGE[0] if small else PAGE[0]
+    for one, other in zip(plain, mirrored, strict=True):
+        if small:
+            assert SHAPES.findall(one) == SHAPES.findall(other)
+        else:
+            across = re.compile(r' y\d?="[^"]*"')
+            assert [across.sub('', shape) for shape in SHAPES.findall(one)] == [
+                across.sub('', shape) for shape in SHAPES.findall(other)
+            ]
+        assert PIECE_TEXT.findall(one) == PIECE_TEXT.findall(other)
+        assert 'transform' not in one
+        assert other.count(f'<g transform="matrix(-1 0 0 1 {width:g} 0)">') == 1 and other.endswith('</g>\n</svg>\n')
+        assert 'legends, mirrored' in other.split('</title>')[0]
+        assert 'Mirrored,' in other and 'back face' in other and 'Mirrored' not in one
