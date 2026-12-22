@@ -76,7 +76,7 @@ def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
         assert f'   {item}' in readme
     assert f'Print `printed-parts/{kit.LEGEND_SHEET}` at its actual size' in readme
     assert 'or its 4 sheets of 10 \N{MULTIPLICATION SIGN} 10 cm on film cut to that size' in readme
-    assert '(`korry-legends-10cm-1.svg`…)' in readme
+    assert '(`korry-legends-10x10cm-1.svg`…)' in readme
     korrys = kit.counts(panel for _, panel in panels)['korry-button']
     assert f'  - `korry-button`: {korrys}, opaque, face up;' in readme
     assert '  - `guard-blocks`: ' in readme
@@ -94,9 +94,10 @@ def test_the_kit_holds_the_legend_sheets(tmp_path: Path, monkeypatch: pytest.Mon
     assert {
         target: source for target, source in copied.items() if target.parent == folder and target.suffix == '.svg'
     } == {
-        folder / kit.LEGEND_SHEET: kit.BUILD / 'legends' / 'legends.svg',
+        folder / kit.LEGEND_SHEET: kit.BUILD / 'legends' / 'legends-A4.svg',
         **{
-            folder / f'korry-legends-10cm-{n}.svg': kit.BUILD / 'legends' / f'legends-10cm-{n}.svg' for n in range(1, 5)
+            folder / f'korry-legends-10x10cm-{n}.svg': kit.BUILD / 'legends' / f'legends-10x10cm-{n}.svg'
+            for n in range(1, 5)
         },
     }
 

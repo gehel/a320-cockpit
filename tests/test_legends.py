@@ -45,8 +45,8 @@ def test_make_legends_writes_every_sheet_from_scratch(tmp_path: Path) -> None:
     assert [path.read_text() for path in written] == list(found.values())
     small = small_sheets(legends(OVERHEAD.stacks))
     assert found == {
-        'legends.svg': sheet(legends(OVERHEAD.stacks)),
-        **{f'legends-10cm-{number}.svg': svg for number, svg in enumerate(small, 1)},
+        'legends-A4.svg': sheet(legends(OVERHEAD.stacks)),
+        **{f'legends-10x10cm-{number}.svg': svg for number, svg in enumerate(small, 1)},
     }
 
 

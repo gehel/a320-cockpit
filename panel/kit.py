@@ -112,7 +112,7 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
 # The Korrys' legends, every panel's on one A4 sheet, and on 10 cm sheets: `make legends` writes them into
 # build/legends/
 LEGENDS = 'legends'
-LEGEND_SHEET = 'korry-legends.svg'
+LEGEND_SHEET = 'korry-legends-A4.svg'
 
 
 class Missing(FileNotFoundError):

@@ -453,4 +453,4 @@ def small_sheets(legends: list[Legend], page: tuple[float, float] = SMALL_PAGE) 
 def sheets(legends: list[Legend]) -> dict[str, str]:
     """Every sheet to print, by its file name: the A4 one, then the 10 cm ones, numbered."""
     small = small_sheets(legends)
-    return {'legends.svg': sheet(legends), **{f'legends-10cm-{n}.svg': svg for n, svg in enumerate(small, 1)}}
+    return {'legends-A4.svg': sheet(legends), **{f'legends-10x10cm-{n}.svg': svg for n, svg in enumerate(small, 1)}}

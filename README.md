@@ -84,7 +84,7 @@ Besides the BoM, you need:
 | `guard-blocks` | each guard, a pair | on their bottoms |
 | `standoff` | each screw between a board and its faceplate | on a flat side, solid (4 perimeters, or 100 % infill) |
 
-**The legends:** print `printed-parts/korry-legends.svg` at its actual size on transparency film, and cut the legends out along their marks. The sheet's notes say which switch takes each. For film cut in 10 × 10 cm squares, print the same legends on the 4 sheets `printed-parts/korry-legends-10cm-1.svg` to `-4.svg` instead, and the A4 sheet on paper for its notes.
+**The legends:** print `printed-parts/korry-legends-A4.svg` at its actual size on transparency film, and cut the legends out along their marks. The sheet's notes say which switch takes each. For film cut in 10 × 10 cm squares, print the same legends on the 4 sheets `printed-parts/korry-legends-10x10cm-1.svg` to `-4.svg` instead, and the A4 sheet on paper for its notes.
 
 ## Assembling
 
