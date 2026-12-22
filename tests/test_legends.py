@@ -1,6 +1,7 @@
-"""The Korrys' legends: a square for each Korry, cut to its button's recess, on one A4 sheet that `make legends`
-writes."""
+"""The Korrys' legends: a square for each Korry, cut to its button's recess, on one A4 sheet and on 10 cm sheets,
+that `make legends` writes."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -16,6 +17,8 @@ from panel.commons.legends import (
     LEGEND_SIZE,
     PIECE,
     RECESS,
+    SMALL_MARGIN,
+    SMALL_PAGE,
     WINDOW,
     WINDOW_OFFSET,
     Legend,
@@ -23,6 +26,7 @@ from panel.commons.legends import (
     legends,
     sheet,
     sheets,
+    small_sheets,
     text_width,
 )
 from panel.commons.panel import Panel
@@ -37,9 +41,13 @@ def test_make_legends_writes_every_sheet_from_scratch(tmp_path: Path) -> None:
     (folder / 'stale.svg').write_text('')
     found = sheets(legends(OVERHEAD.stacks))
     written = write(folder)
-    assert written == [folder / name for name in found] == sorted(folder.iterdir())
+    assert written == [folder / name for name in found] and sorted(written) == sorted(folder.iterdir())
     assert [path.read_text() for path in written] == list(found.values())
-    assert found == {'legends.svg': sheet(legends(OVERHEAD.stacks))}
+    small = small_sheets(legends(OVERHEAD.stacks))
+    assert found == {
+        'legends.svg': sheet(legends(OVERHEAD.stacks)),
+        **{f'legends-10cm-{number}.svg': svg for number, svg in enumerate(small, 1)},
+    }
 
 
 def test_each_korry_takes_one_square_and_the_same_legends_the_same() -> None:
@@ -144,3 +152,41 @@ def test_too_many_squares_for_a_sheet() -> None:
     many = [Legend(('FAULT', 'OFF'), tuple(('panel', f'PUMP {index}') for index in range(400)))]
     with pytest.raises(ValueError, match='more than an A4 sheet'):
         sheet(many)
+
+
+# A piece's legends, white on a square, black on a FIRE pushbutton's piece
+PIECE_TEXT = re.compile(r'text-anchor="middle" fill="(?:white|black)">([^<]+)</text>')
+
+
+def test_the_10cm_sheets_hold_the_a4_sheets_pieces_in_its_order() -> None:
+    """Five rows of six squares a sheet, and the FIRE pushbuttons' pieces on a sheet of their own: they don't fit
+    under the last squares."""
+    found = legends(OVERHEAD.stacks)
+    sheets = small_sheets(found)
+    assert len(sheets) == 4
+    assert PIECE_TEXT.findall(''.join(sheets)) == PIECE_TEXT.findall(sheet(found))
+    squares = [svg.count('fill="black"/>') for svg in sheets]
+    assert squares == [30, 30, 25, 0] and sum(squares) == sum(len(legend.switches) for legend in found[:-1])
+    assert sheets[-1].count('>FIRE</text>') == 3
+    assert 'legends, 1 of 4</title>' in sheets[0] and 'legends, 4 of 4</title>' in sheets[3]
+
+
+def test_the_10cm_sheets_stay_within_their_margins() -> None:
+    """The printer leaves SMALL_MARGIN around them: the squares, the cut marks and the text's anchors stay inside."""
+    low, high = SMALL_MARGIN, SMALL_PAGE[0] - SMALL_MARGIN
+    for svg in small_sheets(legends(OVERHEAD.stacks)):
+        for element in re.findall(r'<(?:rect|line|text) [^>]*>', svg):
+            numbers = dict(re.findall(r' (x|y|x1|y1|x2|y2|width|height)="([-\d.]+)"', element))
+            x = [float(numbers[key]) for key in ('x', 'x1', 'x2') if key in numbers]
+            y = [float(numbers[key]) for key in ('y', 'y1', 'y2') if key in numbers]
+            if element.startswith('<rect'):
+                x.append(x[0] + float(numbers['width']))
+                y.append(y[0] + float(numbers['height']))
+            assert all(low <= value <= high for value in x + y), element
+
+
+def test_a_piece_larger_than_the_10cm_sheet() -> None:
+    fire = Legend(FirePushButton.legends, (('panel', 'ENG 1 FIRE'),), fire=True)
+    assert len(small_sheets([fire])) == 1
+    with pytest.raises(ValueError, match='piece takes more than a 30 mm sheet'):
+        small_sheets([fire], page=(30, 30))

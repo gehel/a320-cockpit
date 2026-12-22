@@ -84,7 +84,7 @@ Besides the BoM, you need:
 | `guard-blocks` | each guard, a pair | on their bottoms |
 | `standoff` | each screw between a board and its faceplate | on a flat side, solid (4 perimeters, or 100 % infill) |
 
-**The legends:** print `printed-parts/korry-legends.svg` at its actual size on transparency film, and cut the legends out along their marks. The sheet's notes say which switch takes each.
+**The legends:** print `printed-parts/korry-legends.svg` at its actual size on transparency film, and cut the legends out along their marks. The sheet's notes say which switch takes each. For film cut in 10 × 10 cm squares, print the same legends on the 4 sheets `printed-parts/korry-legends-10cm-1.svg` to `-4.svg` instead, and the A4 sheet on paper for its notes.
 
 ## Assembling
 
@@ -168,7 +168,7 @@ make check       # ruff, mypy, reuse (every file's license) and pytest
 make generate    # generate the faceplates, schematics, boards and the overhead's overview
 make faceplates  # render the faceplates to build/faceplates/, in pieces and whole (STL and 3MF), and a picture of each (PNG)
 make parts       # render the printed parts (the Korry's, the round pushbutton's, the guards) to build/parts/ (STL and 3MF)
-make legends     # lay the Korrys' legends out to print on transparency film, to build/legends/
+make legends     # lay the Korrys' legends out to print on transparency film, A4 and 10 × 10 cm, to build/legends/
 make pcbs        # ERC, DRC and fabrication outputs to build/pcb/
 make bom         # every board's parts together, to build/pcb/bom/
 make kit         # all of the above, then the build kit, to build/kit/, and Printables' files, to build/printables/

@@ -105,6 +105,7 @@ def test_what_gets_printed_goes_to_printables(tmp_path: Path, monkeypatch: pytes
         *(f'parts/{model.name}.{extension}' for model in parts for extension in kit.FORMATS),
         *(f'images/{image.name}' for image in images),
         kit.LEGEND_SHEET,
+        *(f'korry-legends-10cm-{number}.svg' for number in range(1, 5)),
         'controls.md',
         'printables.md',
     }

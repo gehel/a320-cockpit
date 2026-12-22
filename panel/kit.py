@@ -109,7 +109,8 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
         lambda panel: len(panel.layout().screws),
     ),
 }
-# The Korrys' legends, every panel's on one sheet: `make legends` writes them into build/legends/
+# The Korrys' legends, every panel's on one A4 sheet, and on 10 cm sheets: `make legends` writes them into
+# build/legends/
 LEGENDS = 'legends'
 LEGEND_SHEET = 'korry-legends.svg'
 
@@ -259,6 +260,7 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
     board_files = [f'  - `{Path(name).name.format(project="…")}`: {what};' for name, what in BOARD_FILES.items()]
     parts = [f'  {item};' for item in printed_parts((p for _, p in panels), '`overhead/controls.md`')]
     parts[-1] = parts[-1][:-1] + '.'
+    small = [name for name in legend_sheets() if name != LEGEND_SHEET]
     lines = [
         '# A320 cockpit: the build kit',
         '',
@@ -274,7 +276,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         " the pots' knobs, the guards over the guarded controls, the standoffs between each board and its faceplate,"
         ' and'
         f" `{LEGEND_SHEET}`, every Korry's and FIRE pushbutton's legend on one A4 sheet, with which switch takes"
-        ' each.',
+        f' each, and the same legends on {len(small)} sheets of 10 \N{MULTIPLICATION SIGN} 10 cm (`{small[0]}`…),'
+        ' for film cut to that size.',
         '- `overhead/`: a folder for each panel, `controls.md`, how each control works, and `overview.svg`, the'
         ' lanes to scale, every faceplate with its markings.',
         '- `controller/`: the controller board, with `pin-map.md`, its cables to the panels, and `cables.csv`,'
@@ -314,8 +317,9 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' Print the parts in `printed-parts/`, as many as all the panels take:',
         *[f' {item}' for item in parts],
         '',
-        f'   Print `printed-parts/{LEGEND_SHEET}` at its actual size on transparency film, and cut the legends'
-        ' out: the sheet says how.',
+        f'   Print `printed-parts/{LEGEND_SHEET}` at its actual size on transparency film, or its {len(small)}'
+        ' sheets of 10 \N{MULTIPLICATION SIGN} 10 cm on film cut to that size, and cut the legends out: the A4 sheet'
+        ' says how.',
         '4. **Assemble the board** with its `pcb/…-ibom.html`. The silkscreen marks each Korry LED with its'
         " colour (RED, AMB, GRN, BLU, WHT). Glue each Korry's legend in its button's face, the upper legend"
         " toward the top of the panel: the legend sheet's notes say which switch takes which. A FIRE pushbutton"

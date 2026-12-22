@@ -2,7 +2,7 @@
 
 The model's page on [Printables](https://www.printables.com/): its settings, then its description. Printables has no API to upload to, so each release's files go up by hand: the release on GitHub has them in `a320-cockpit-printables-v<version>.zip`, with this page as it is at that version.
 
-To publish a release on the page, replace its files with the zip's: a folder for each panel (`lights/`…) with its faceplate, in pieces and whole, and `parts/` with the printed parts, all as STL and 3MF, then `korry-legends.svg` and `controls.md`; and its pictures with `images/`, one of each faceplate. Then copy the description below into the page's, at least its version. `make generate` writes the blocks between `<!-- generated: … -->` and `<!-- end -->` from the panels' descriptions (`panel/printables.py`): edit the rest.
+To publish a release on the page, replace its files with the zip's: a folder for each panel (`lights/`…) with its faceplate, in pieces and whole, and `parts/` with the printed parts, all as STL and 3MF, then `korry-legends.svg`, the `korry-legends-10cm-…` sheets and `controls.md`; and its pictures with `images/`, one of each faceplate. Then copy the description below into the page's, at least its version. `make generate` writes the blocks between `<!-- generated: … -->` and `<!-- end -->` from the panels' descriptions (`panel/printables.py`): edit the rest.
 
 ## Settings
 
@@ -21,7 +21,7 @@ To publish a release on the page, replace its files with the zip's: a folder for
 **Version 1.1.0**, as the boards print it on their back: these files fit the boards of any 1.x version. Print the parts in `parts/` from one version: they are made for each other.
 
 - [The build kit](https://github.com/gehel/a320-cockpit/releases/tag/v1.1.0): the boards' fabrication files, their parts, the assembly guides and the MobiFlight maps;
-- the legend sheet and [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md), also among the files here;
+- the legend sheets, A4 and 10 × 10 cm, and [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md), also among the files here;
 - [the sources](https://github.com/gehel/a320-cockpit/tree/v1.1.0): OpenSCAD, KiCad and Python.
 
 <!-- end -->
@@ -79,7 +79,7 @@ None needs supports. As many as all the panels take:
 
 <!-- end -->
 
-A Korry is a printed button, housing and spacer over an 8 × 8 mm push switch and two 3 mm LEDs, which light its legends. Print the legend sheet on transparency film, at its actual size, cut the legends out and glue each in its button's face: the sheet says which switch takes each. A FIRE pushbutton is as wide as two Korrys, over two of their switches and four red LEDs: its button glows red, FIRE and PUSH dark on it.
+A Korry is a printed button, housing and spacer over an 8 × 8 mm push switch and two 3 mm LEDs, which light its legends. Print the legend sheet on transparency film, at its actual size, or the `korry-legends-10cm` sheets on film cut in 10 × 10 cm squares, cut the legends out and glue each in its button's face: the A4 sheet says which switch takes each. A FIRE pushbutton is as wide as two Korrys, over two of their switches and four red LEDs: its button glows red, FIRE and PUSH dark on it.
 
 A round pushbutton's cap goes on a 6 × 6 mm tactile switch with a 13 mm actuator (Same Sky TS02-66-130), and slides in the faceplate's hole.
 

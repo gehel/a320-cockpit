@@ -33,7 +33,7 @@ changes something. Other printed parts may have to be printed again, and standof
     which the parts behind the faceplate are made for. They may no longer fit those of the last release;
   - the KiCad libraries' footprints, symbols and 3D models;
   - what else the kit holds to build from: the MobiFlight and pin maps, MobiFlight's configuration, the overview,
-    the list of controls, the legend sheet, the hardware list, KiBot's outputs;
+    the list of controls, the legend sheets, the hardware list, KiBot's outputs;
   - the Printables page (doc/printables.md), which publishes the printed files, but its version, which every
     release moves: in its text, in its links to the version's tag, and as its major (1.x).
 PATCH: nothing a builder gets changes: the code, the tests, the tooling, CI, the documentation for developers.

@@ -1,4 +1,5 @@
-"""The Korrys' legends, on one A4 sheet to print on transparency film: `make legends` writes it into build/legends/.
+"""The Korrys' legends, on one A4 sheet to print on transparency film, or on 10 cm square sheets of it: `make legends`
+writes them into build/legends/.
 
 A Korry's button takes its legend in a recess on its face (parts/korry-switch/korry.scad): a square of film,
 black but for its upper and lower legends, which stay clear over the button's two windows. As the A320's
@@ -12,6 +13,10 @@ each.
 The FIRE pushbuttons' pieces, as wide as their buttons, are the other way round: clear, FIRE and PUSH black on
 them, as the A320's, which glows red all over, its legends dark (msfs-overhead-lights.png). They take a column of
 their own, beside the notes.
+
+The 10 cm sheets, for film cut in 10 cm squares, take the same pieces, as many sheets as they need: the squares, then
+the FIRE pushbuttons' pieces, each sheet its blocks one under the other, with its number, a scale bar and a line on
+what to do with it. They leave the notes out: the A4 sheet, printed on paper, says which switch takes each square.
 
 SVG in mm, at the paper's size. The text takes Arial's metrics, which Liberation Sans and Helvetica share, to fit
 the legends in their windows and wrap the notes.
@@ -35,6 +40,17 @@ MARGIN = 12.0
 FONT = 'Liberation Sans, Arial, Helvetica, sans-serif'
 CAP_HEIGHT = 0.716  # Arial's capitals, in its font size
 TITLE = "A320 cockpit: the Korrys' legends"
+# The 10 cm sheets: their size, the room their printer leaves around them, and their shorter cut marks
+SMALL_PAGE = (100.0, 100.0)
+SMALL_MARGIN = 5.0
+SMALL_MARK = 3.5
+SMALL_SCALE_BAR = 20.0
+SMALL_TITLE = 2.5  # the title's font size
+SMALL_NOTE = 1.8  # the instructions', short enough for five rows of squares under them
+SMALL_INSTRUCTIONS = (
+    'Print at its actual size (100 %, not fit to the page), on transparency film, as black as it prints, and cut along'
+    ' the marks. The A4 legend sheet says how, and which switch takes each square.'
+)
 
 _SCAD = scad_settings(PANELS_SCAD, KORRY_SCAD)
 # The button's face, through the faceplate's hole; the square that fits its recess, inside the rim; and the two
@@ -217,24 +233,24 @@ def _fire_piece(legend: Legend, x: float, y: float) -> list[str]:
     ]
 
 
-def _block(legends: list[Legend], top: float, fire: bool = False) -> tuple[list[str], float]:
-    """Every square, the legends' side by side, in a block centered across the page, its cut marks around it; or
-    every FIRE pushbutton's piece, in a column at the page's right margin.
+def _pieces(legends: list[Legend], fire: bool) -> list[Legend]:
+    """Each square, as many times as switches take it, the same ones side by side; or each FIRE pushbutton's
+    piece."""
+    return [legend for legend in legends if legend.fire == fire for _ in legend.switches]
+
+
+def _block(pieces: list[Legend], left: float, top: float, columns: int, mark: float = MARK) -> tuple[list[str], float]:
+    """Squares, or FIRE pushbuttons' pieces, `columns` to a row in a block, its cut marks around it.
 
     Between the squares, a thin clear line: on its square's edge, over the button's rim, where nothing shows
-    through; between the FIRE pushbuttons' pieces, clear, a black one. `top` is the top of the cut marks. Returns
-    the elements, and the bottom of the cut marks below the block.
+    through; between the FIRE pushbuttons' pieces, clear, a black one. `left` is the block's left edge, `top` the
+    top of the cut marks. Returns the elements, and the bottom of the cut marks below the block.
     """
-    size, draw, line = (FIRE_PIECE, _fire_piece, 'black') if fire else (PIECE, _piece, 'white')
-    pieces = [legend for legend in legends if legend.fire == fire for _ in legend.switches]
     if not pieces:
         return [], top
-    reach = MARK_GAP + MARK
-    if fire:
-        columns, left = 1, PAGE[0] - MARGIN - reach - size[0]
-    else:
-        columns = min(int((PAGE[0] - 2 * MARGIN - 2 * reach) // size[0]), len(pieces))
-        left = (PAGE[0] - columns * size[0]) / 2
+    fire = pieces[0].fire
+    size, draw, line = (FIRE_PIECE, _fire_piece, 'black') if fire else (PIECE, _piece, 'white')
+    reach = MARK_GAP + mark
     rows = math.ceil(len(pieces) / columns)
     top += reach
     right, bottom = left + columns * size[0], top + rows * size[1]
@@ -310,20 +326,40 @@ def _notes(legends: list[Legend], y: float, width: float) -> tuple[list[str], fl
     return out, y
 
 
+def _scale_bar(right: float, y: float, length: float) -> list[str]:
+    """A bar `length` mm long, its right end at (right, y), and its length under it."""
+    left = right - length
+    return [
+        _line(left, y, right, y, 0.3),
+        _line(left, y - 1, left, y + 1, 0.3),
+        _line(right, y - 1, right, y + 1, 0.3),
+        _text(left + length / 2, y + 3.5, f'{length:g} mm', NOTE, ' text-anchor="middle"'),
+    ]
+
+
+def _svg(page: tuple[float, float], title: str, elements: list[str]) -> str:
+    return (
+        '\n'.join(
+            [
+                f'<svg xmlns="http://www.w3.org/2000/svg" width="{_n(page[0])}mm" height="{_n(page[1])}mm"'
+                f' viewBox="0 0 {_n(page[0])} {_n(page[1])}" font-family="{FONT}">',
+                f'<title>{escape(title)}</title>',
+                *elements,
+                '</svg>',
+            ]
+        )
+        + '\n'
+    )
+
+
 def sheet(legends: list[Legend]) -> str:
     """The sheet: what to do with it, the block of squares, and which switches take each square."""
     width = PAGE[0] - 2 * MARGIN
+    reach = MARK_GAP + MARK
     korrys = sum(len(legend.switches) for legend in legends if not legend.fire)
     fires = sum(len(legend.switches) for legend in legends if legend.fire)
     out = [_text(MARGIN, MARGIN + 4, escape(TITLE), 5, ' font-weight="bold"')]
-    # The scale bar, top right
-    bar = (PAGE[0] - MARGIN - SCALE_BAR, MARGIN + 1.5)
-    out += [
-        _line(bar[0], bar[1], bar[0] + SCALE_BAR, bar[1], 0.3),
-        _line(bar[0], bar[1] - 1, bar[0], bar[1] + 1, 0.3),
-        _line(bar[0] + SCALE_BAR, bar[1] - 1, bar[0] + SCALE_BAR, bar[1] + 1, 0.3),
-        _text(bar[0] + SCALE_BAR / 2, bar[1] + 3.5, f'{SCALE_BAR:g} mm', NOTE, ' text-anchor="middle"'),
-    ]
+    out += _scale_bar(PAGE[0] - MARGIN, MARGIN + 1.5, SCALE_BAR)
     y = MARGIN + 11
     fit = _SCAD['legend_fit']
     for paragraph in (
@@ -342,14 +378,19 @@ def sheet(legends: list[Legend]) -> str:
         elements, y = _paragraph(paragraph, MARGIN, y, TEXT, width)
         out += elements
         y += 1
-    elements, y = _block(legends, y - TEXT)
+    # The squares in a block centered across the page
+    squares = _pieces(legends, fire=False)
+    columns = min(int((width - 2 * reach) // PIECE[0]), len(squares))
+    elements, y = _block(squares, (PAGE[0] - columns * PIECE[0]) / 2, y - TEXT, columns)
     out += elements
     y += 6
     out.append(_text(MARGIN, y, f'Which switches take each square: {len(legends)} kinds', 3, ' font-weight="bold"'))
-    # The FIRE pushbuttons' pieces in a column beside the notes, its top level with the heading's capitals
-    elements, bottom = _block(legends, y - 3 * CAP_HEIGHT, fire=True)
+    # The FIRE pushbuttons' pieces in a column beside the notes, at the right margin, its top level with the
+    # heading's capitals
+    left = PAGE[0] - MARGIN - reach - FIRE_PIECE[0]
+    elements, bottom = _block(_pieces(legends, fire=True), left, y - 3 * CAP_HEIGHT, 1)
     out += elements
-    beside = FIRE_PIECE[0] + 2 * (MARK_GAP + MARK) + 3 if fires else 0
+    beside = FIRE_PIECE[0] + 2 * reach + 3 if fires else 0
     elements, y = _notes(legends, y + 4.5, width - beside)
     out += elements
     y = max(y, bottom + NOTE * LINE)
@@ -364,20 +405,52 @@ def sheet(legends: list[Legend]) -> str:
             ' fill="#666"',
         )
     )
-    return (
-        '\n'.join(
-            [
-                f'<svg xmlns="http://www.w3.org/2000/svg" width="{_n(PAGE[0])}mm" height="{_n(PAGE[1])}mm"'
-                f' viewBox="0 0 {_n(PAGE[0])} {_n(PAGE[1])}" font-family="{FONT}">',
-                f'<title>{escape(TITLE)}</title>',
-                *out,
-                '</svg>',
-            ]
-        )
-        + '\n'
-    )
+    return _svg(PAGE, TITLE, out)
+
+
+def small_sheets(legends: list[Legend], page: tuple[float, float] = SMALL_PAGE) -> list[str]:
+    """The squares and the FIRE pushbuttons' pieces on sheets of `page`, as many as they take.
+
+    Each sheet takes as many rows of squares as fit, in a block centered across it, and the next sheet the rest;
+    the FIRE pushbuttons' pieces follow, under the last squares if they fit, else on a sheet of their own.
+    """
+    width = page[0] - 2 * SMALL_MARGIN
+    reach = MARK_GAP + SMALL_MARK
+    # Under the title and the scale bar's length, and above the instructions
+    top = SMALL_MARGIN + 6
+    words = [[(word, False)] for word in SMALL_INSTRUCTIONS.split()]
+    lines = len(_wrap(words, SMALL_NOTE, width))
+    first = page[1] - SMALL_MARGIN - (lines - 1) * SMALL_NOTE * LINE  # the instructions' first baseline
+    bottom = first - SMALL_NOTE * CAP_HEIGHT - 1
+    sheets: list[list[str]] = [[]]
+    y = top
+    for fire in (False, True):
+        size = FIRE_PIECE if fire else PIECE
+        pieces = _pieces(legends, fire)
+        columns = min(int((width - 2 * reach) // size[0]), len(pieces))
+        while pieces:
+            rows = int((bottom - y - 2 * reach) // size[1]) if columns else 0
+            if rows < 1:
+                if not sheets[-1]:
+                    raise ValueError(f'a {size[0]:g} by {size[1]:g} mm piece takes more than a {page[0]:g} mm sheet')
+                sheets.append([])
+                y = top
+                continue
+            taken, pieces = pieces[: rows * columns], pieces[rows * columns :]
+            elements, y = _block(taken, (page[0] - columns * size[0]) / 2, y, columns, SMALL_MARK)
+            sheets[-1] += elements
+            y += 1
+    out: list[str] = []
+    for number, elements in enumerate(sheets, 1):
+        title = f'{TITLE}, {number} of {len(sheets)}'
+        header = [_text(SMALL_MARGIN, SMALL_MARGIN + 2, escape(title), SMALL_TITLE, ' font-weight="bold"')]
+        header += _scale_bar(page[0] - SMALL_MARGIN, SMALL_MARGIN + 1.5, SMALL_SCALE_BAR)
+        instructions, _ = _paragraph(SMALL_INSTRUCTIONS, SMALL_MARGIN, first, SMALL_NOTE, width)
+        out.append(_svg(page, title, [*header, *elements, *instructions]))
+    return out
 
 
 def sheets(legends: list[Legend]) -> dict[str, str]:
-    """Every sheet to print, by its file name."""
-    return {'legends.svg': sheet(legends)}
+    """Every sheet to print, by its file name: the A4 one, then the 10 cm ones, numbered."""
+    small = small_sheets(legends)
+    return {'legends.svg': sheet(legends), **{f'legends-10cm-{n}.svg': svg for n, svg in enumerate(small, 1)}}
