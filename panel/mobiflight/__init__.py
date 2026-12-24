@@ -11,7 +11,7 @@ from pathlib import Path
 from panel.commons.controller import DIMMING_PINS, PANELS, port_pins
 from panel.commons.mobiflight import PanelLinks, devices, project
 
-LINKED = ('panel.overhead.lights',)
+LINKED = ('panel.overhead.air_cond', 'panel.overhead.lights')
 
 BOARD = 'A320 overhead'  # the Arduino's name in MobiFlight
 NAME = 'A320 overhead, Fenix A320'

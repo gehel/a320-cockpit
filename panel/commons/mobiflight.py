@@ -9,7 +9,8 @@ variable that lights each of its legends, in the simulator's calculator code (RP
 comes from the panel's circuit, so a link names a control, never a number.
 
 When it starts, MobiFlight has the Arduino send every open contact's release, then every closed one's press, so that
-the simulator follows the toggles. A pushbutton's release must then do nothing unless it was pressed.
+the simulator follows the toggles and the rotary selectors. A pushbutton's release must then do nothing unless it was
+pressed.
 """
 
 from __future__ import annotations
@@ -93,6 +94,14 @@ def toggle(variable: str, *values: int) -> Binding:
         press={DOWN: _set(variable, down), UP: _set(variable, up)},
         release={DOWN: _set(variable, middle), UP: _set(variable, middle)},
     )
+
+
+def selector(variable: str, **values: int) -> Binding:
+    """A rotary selector, its variable's value at each of its positions.
+
+    Only the position it reaches counts: between two, every contact is open, and the variable keeps its value.
+    """
+    return Binding(press={position: _set(variable, value) for position, value in values.items()})
 
 
 def light(**lights: str) -> Binding:
@@ -233,7 +242,8 @@ def _items(board: str, panel: PanelLinks, backlight: str) -> Iterable[dict[str, 
             device = {'Type': 'AnalogInput', 'Name': panel.device(a.device)}
             yield _input(board, a.component, device, {'analog': {'onChange': _action(binding.turn)}})
         else:
-            name = {UP: f'{a.component}: up', DOWN: f'{a.component}: down'}.get(a.signal, a.component)
+            position = {UP: 'up', DOWN: 'down'}.get(a.signal, a.signal)
+            name = a.component if a.signal == 'PUSH' else f'{a.component}: {position}'
             actions = {'onPress': binding.press.get(a.signal), 'onRelease': binding.release.get(a.signal)}
             button = {event: _action(command) for event, command in actions.items() if command}
             device = {'Type': 'Button', 'Name': f'{panel.device(a.device)}:{a.number}'}

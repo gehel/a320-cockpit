@@ -19,8 +19,11 @@ from panel.commons.mobiflight import (
     pin_number,
 )
 from panel.mobiflight import BACKLIGHT, BOARD, DEVICES, DIMMING, PROJECT, files, links
+from panel.overhead.air_cond.fenix import BINDINGS as AIR_COND
 from panel.overhead.lights import LDG_ELEV_SCALE
-from panel.overhead.lights.fenix import BINDINGS
+from panel.overhead.lights.fenix import BINDINGS as LIGHTS
+
+BINDINGS = AIR_COND | LIGHTS
 
 BINARY: dict[str, Callable[[float, float], float]] = {
     '+': lambda a, b: a + b,
@@ -138,11 +141,12 @@ def test_the_project_links_every_used_input_and_output_once() -> None:
 
 
 def test_a_control_without_its_link_is_an_error() -> None:
-    (panel,) = links()
-    without = {component: binding for component, binding in BINDINGS.items() if component != 'DITCHING'}
+    panel = links()[-1]
+    assert panel.bindings == LIGHTS
+    without = {component: binding for component, binding in LIGHTS.items() if component != 'DITCHING'}
     with pytest.raises(ValueError, match='DITCHING'):
         PanelLinks(panel.port, panel.circuit, without, panel.pins)
-    swapped = {**BINDINGS, 'DITCHING': BINDINGS['BEACON']}
+    swapped = {**LIGHTS, 'DITCHING': BINDINGS['BEACON']}
     with pytest.raises(ValueError, match='DITCHING'):
         PanelLinks(panel.port, panel.circuit, swapped, panel.pins)
 
@@ -171,6 +175,25 @@ def test_toggles_set_their_position_at_the_start_whatever_the_simulators(
             variables = {variable: float(before)}
             start(component, closed, variables)
             assert variables == {variable: value}
+
+
+@pytest.mark.parametrize(
+    ('component', 'variable', 'positions'),
+    [
+        ('PACK FLOW', 'S_OH_PNEUMATIC_PACK_FLOW', ('LO', 'NORM', 'HI')),
+        ('X BLEED', 'S_OH_PNEUMATIC_XBLEED_SELECTOR', ('SHUT', 'AUTO', 'OPEN')),
+    ],
+)
+def test_selectors_set_their_position_at_the_start_and_as_they_turn(
+    component: str, variable: str, positions: tuple[str, ...]
+) -> None:
+    for value, position in enumerate(positions):
+        for before in (0, 1, 2):
+            variables = {variable: float(before)}
+            start(component, {position}, variables)
+            assert variables == {variable: value}
+    names = {item['Name'] for item in items() if item['Type'] == 'InputConfigItem'}
+    assert names >= {f'{component}: {position}' for position in positions}
 
 
 def test_a_push_flips_a_korry_and_the_start_leaves_it() -> None:
@@ -221,6 +244,13 @@ def test_ovhd_integ_lt_dims_the_backlight_from_off_to_full() -> None:
         variables = {'A_OH_LIGHTING_OVD': knob}
         assert run(BACKLIGHT, variables) == lit
         assert run(DIMMING['BACKLIGHT_OE'], variables) == duty
+
+
+@pytest.mark.parametrize('zone', ['COCKPIT', 'FWD CABIN', 'AFT CABIN'])
+def test_temperatures_rise_clockwise_from_cold_to_hot(zone: str) -> None:
+    assert _turn(zone, 0) == 0
+    assert _turn(zone, POT_TURN / 2) == pytest.approx(0.5, abs=0.01)
+    assert _turn(zone, POT_TURN) == 1
 
 
 def test_ann_lt_dims_the_korrys_on_dim_only() -> None:
