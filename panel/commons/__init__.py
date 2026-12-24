@@ -52,6 +52,8 @@ HINGES = ('left', 'right')
 # The pots' printed knobs (knob.scad), after the A320's: the zone and cargo temperature selectors', LDG ELEV's, and
 # the integral lighting dimmers'
 KNOBS = ('temperature', 'ldg-elev', 'integ-lt')
+# And the rotary selectors', on their switches' knurled shaft
+SELECTOR_KNOB = 'selector'
 
 # The colours of the lights, as Airbus codes them: red for a warning, amber a caution, green a system working, blue a
 # system working that is only used for a while, white a pushbutton in an abnormal position, a test or maintenance

@@ -34,7 +34,8 @@ MobiFlight numbers.
 Stand-ins: the FIRE pushbuttons are wide Korrys, two Korry switches under one button, and CARGO SMOKE's guarded
 discharge controls momentary three-position toggles. Each guard is a cover printed in its colour, hinged on two
 blocks screwed to the faceplate (`parts/guard/guard.scad`). Each knob is printed after the A320's, as its kind says:
-`knob-temperature`, `knob-ldg-elev` or `knob-integ-lt` (`parts/knob/knob.scad`).
+`knob-temperature`, `knob-ldg-elev` or `knob-integ-lt` (`parts/knob/knob.scad`); each rotary selector takes a
+`knob-selector`.
 """
 
 

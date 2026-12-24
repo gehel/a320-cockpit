@@ -71,6 +71,7 @@ None needs supports. As many as all the panels take:
 - `knob-temperature`: 4, light grey, on its skirt, its line painted black
 - `knob-ldg-elev`: 1, light grey, on its skirt, its line painted black
 - `knob-integ-lt`: 1, light grey, on its skirt, its line painted black
+- `knob-selector`: 7, light grey, on its skirt, its line painted black
 - `guard-korry`: 14, face up, in the colour [the list of controls](https://github.com/gehel/a320-cockpit/blob/v1.1.0/panel/overhead/controls.md) gives its guard
 - `guard-fire`: 3, face up, in its colour
 - `guard-switch`: 2, on its plate's top, in its colour
@@ -83,7 +84,7 @@ A Korry is a printed button, housing and spacer over an 8 × 8 mm push switch an
 
 A round pushbutton's cap goes on a 6 × 6 mm tactile switch with a 13 mm actuator (Same Sky TS02-66-130), and slides in the faceplate's hole.
 
-A knob pushes onto its pot's 6 mm D shaft (Same Sky PT01-D130D-B103), after the A320's: the zone and cargo temperature selectors' (`knob-temperature`), LDG ELEV's and OVHD INTEG LT's. Its bore turns it to its scale: the temperature and OVHD INTEG LT knobs point straight up halfway, LDG ELEV's at AUTO at its stop. The list of controls, `controls.md`, says which pot takes which. Paint its line black.
+A knob pushes onto its pot's 6 mm D shaft (Same Sky PT01-D130D-B103), after the A320's: the zone and cargo temperature selectors' (`knob-temperature`), LDG ELEV's and OVHD INTEG LT's. Its bore turns it to its scale: the temperature and OVHD INTEG LT knobs point straight up halfway, LDG ELEV's at AUTO at its stop. The list of controls, `controls.md`, says which pot takes which. A rotary selector's knob (`knob-selector`) pushes onto its RS264 switch's knurled shaft, 6 mm with 18 teeth, its pointer straight up at the middle position. Paint each knob's line black.
 
 A guard hinges on two blocks screwed to the faceplate from behind. Each takes two M3 × 6 mm countersunk screws, two short M3 heat-set inserts, four 3 × 2 mm magnets, which hold it closed, and a piece of 1.75 mm filament for its pin.
 

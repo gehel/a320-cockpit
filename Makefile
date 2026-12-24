@@ -53,11 +53,11 @@ render = $(OPENSCAD) --hardwarnings --backend=manifold $(1) --export-format bins
 	&& $(OPENSCAD) --hardwarnings --backend=manifold $(1) -o $(basename $@).3mf $<
 
 # Printed parts that don't belong to a panel, each a `part` of its file: the Korry's button, housing and spacer, and
-# the FIRE pushbutton's (korry.scad's control="fire"), the round pushbutton's cap, the pots' knobs, the guards'
+# the FIRE pushbutton's (korry.scad's control="fire"), the round pushbutton's cap, the pots' and rotary selectors' knobs, the guards'
 # covers (over a Korry, a FIRE pushbutton, a toggle) and blocks, and the standoff between a board and its faceplate
 KORRY_PARTS := button housing spacer
 PUSHBUTTON_PARTS := cap
-KNOB_PARTS := temperature ldg-elev integ-lt
+KNOB_PARTS := temperature ldg-elev integ-lt selector
 GUARD_PARTS := korry fire switch blocks
 PART_STLS := $(patsubst %,build/parts/korry-%.stl,$(KORRY_PARTS)) $(patsubst %,build/parts/fire-%.stl,$(KORRY_PARTS)) \
 	$(patsubst %,build/parts/pushbutton-%.stl,$(PUSHBUTTON_PARTS)) $(patsubst %,build/parts/knob-%.stl,$(KNOB_PARTS)) \

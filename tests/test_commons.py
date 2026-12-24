@@ -22,6 +22,7 @@ from panel.commons import (
     PANELS_SCAD,
     PUSHBUTTON_RING,
     PUSHBUTTON_RING_SMALL,
+    SELECTOR_KNOB,
     SWITCH_RING,
     TEXT_PITCH,
     TEXT_SIZE,
@@ -158,12 +159,13 @@ def test_a_pot_takes_a_known_knob() -> None:
 
 
 def test_each_knob_is_a_part_of_knob_scad_with_its_pointer() -> None:
-    """knob.scad prints each knob, its pointer turned from its bore's flat, for the pot's turn."""
+    """knob.scad prints each knob, the pots' and the rotary selectors', its pointer turned from its bore's flat or
+    ridge, for the pot's turn."""
     source = KNOB_SCAD.read_text()
     found = re.search(r'^part = "assembly";  // \[assembly, (.*)\]$', source, re.MULTILINE)
-    assert found and found.group(1).split(', ') == list(KNOBS)
+    assert found and found.group(1).split(', ') == [*KNOBS, SELECTOR_KNOB]
     settings = scad_settings(KNOB_SCAD)
-    assert all(f'{knob.replace("-", "_")}_pointer' in settings for knob in KNOBS)
+    assert all(f'{knob.replace("-", "_")}_pointer' in settings for knob in (*KNOBS, SELECTOR_KNOB))
     assert settings['pot_turn'] == POT_TURN
 
 

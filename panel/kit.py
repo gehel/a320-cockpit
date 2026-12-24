@@ -16,6 +16,7 @@ from pathlib import Path
 from panel.commons import (
     KNOBS,
     PANELS_SCAD,
+    SELECTOR_KNOB,
     Component,
     FirePushButton,
     FlipSwitch,
@@ -23,6 +24,7 @@ from panel.commons import (
     PositionedComponent,
     Potentiometer,
     PushButton,
+    RotarySelector,
 )
 from panel.commons.controller import PANELS as PORTS
 from panel.commons.controller import PCB_DIR as CONTROLLER_PCB
@@ -92,6 +94,11 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
     'pushbutton-cap': ('on its face', _each(lambda component: isinstance(component, PushButton))),
     # On each pot's shaft, after the A320's knob it stands for
     **{f'knob-{knob}': ('light grey, on its skirt, its line painted black', _each(_knob(knob))) for knob in KNOBS},
+    # On each rotary selector's knurled shaft
+    f'knob-{SELECTOR_KNOB}': (
+        'light grey, on its skirt, its line painted black',
+        _each(lambda component: isinstance(component, RotarySelector)),
+    ),
     # Over a Korry, or a round pushbutton in its square housing
     'guard-korry': (
         'face up, in the colour {controls} gives its guard',
@@ -274,7 +281,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' colours and switch types, and `a320-cockpit-digikey.csv` orders those DigiKey sells, through its BOM'
         ' Manager.',
         '- `printed-parts/`: the parts each Korry, FIRE pushbutton and round pushbutton takes, whatever its panel,'
-        " the pots' knobs, the guards over the guarded controls, the standoffs between each board and its faceplate,"
+        " the pots' and the rotary selectors' knobs, the guards over the guarded controls, the standoffs between each"
+        ' board and its faceplate,'
         ' and'
         f" `{LEGEND_SHEET}`, every Korry's and FIRE pushbutton's legend on one A4 sheet, with which switch takes"
         f' each, and the same legends on {len(small)} sheets of 10 \N{MULTIPLICATION SIGN} 10 cm (`{small[0]}`…),'
@@ -331,7 +339,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' back, then the pin through the blocks and the cover.',
         '6. **Mount** the faceplate, or its pieces, on the board, on the standoffs, then the faceplate on its'
         " lane's rails. Push each pot's knob onto its shaft, until it stops on the shaft's end: `overhead/controls.md`"
-        ' says which knob each pot takes, and its bore turns it the right way.',
+        ' says which knob each pot takes, and its bore turns it the right way. Turn each rotary selector to its middle'
+        ' position, and push its knob on with its pointer straight up.',
         '7. **Connect** it to the controller with the cables `controller/pin-map.md` lists, and set MobiFlight up'
         ' (below).',
         '',

@@ -37,7 +37,7 @@ Each [release](https://github.com/gehel/a320-cockpit/releases) has two zips:
     - `pcb/`: the fabrication zip to order the board, its interactive assembly guide (`…-ibom.html`), its parts list, its schematic and renders;
     - `io-map.md`: its MobiFlight inputs and outputs, and its cables' pinouts;
   - `bom/`: every board's parts together, and a file to order them from DigiKey;
-  - `printed-parts/`: the Korry and FIRE pushbuttons' parts, the round pushbuttons' caps, the pots' knobs and the guards, as STL and 3MF, and the legend sheet;
+  - `printed-parts/`: the Korry and FIRE pushbuttons' parts, the round pushbuttons' caps, the pots' and rotary selectors' knobs and the guards, as STL and 3MF, and the legend sheet;
   - `overhead/`: the list of controls and the overview;
   - `licenses/`.
 - `a320-cockpit-printables-v<version>.zip`: only what you print: each panel's faceplate in a folder of its own, in pieces and whole, and the printed parts in `parts/`, as STL and 3MF, the legend sheet and the list of controls, with a picture of each faceplate. They are what the project's Printables page publishes, once it is up.
@@ -63,6 +63,7 @@ Besides the BoM, you need:
 - for each FIRE pushbutton, its three printed parts, the button in translucent red, and its legend, clear with black letters, from the same sheet as the Korrys' (its two momentary switches and four red LEDs are on the board's BoM as one part);
 - for each round pushbutton, its printed cap;
 - for each pot, its printed knob, which pushes onto the shaft (a bought knob takes a 6 mm D shaft, at most 10.5 mm deep: the shaft stands 12 mm out of the faceplate);
+- for each rotary selector, its printed knob, which pushes onto the switch's knurled shaft (6 mm, 18 teeth, 12 mm long past its bushing; for another, set its sizes in `parts/knob/knob.scad`);
 - for each guard (the list of controls gives the guarded controls, with their colours), its printed cover and pair of blocks, two M3 × 6 mm countersunk screws (ISO 10642), two short M3 heat-set inserts (3 mm long, in a 4 mm hole), four 3 × 2 mm neodymium magnets and a piece of 1.75 mm filament for its pin;
 - for the controller, four 30 mm M3 standoffs and eight M3 screws, to fix it behind the AIR COND board, and a 12 V supply with a barrel plug.
 
@@ -78,6 +79,7 @@ Besides the BoM, you need:
 | `fire-button`, `fire-housing`, `fire-spacer` | each FIRE pushbutton | the button translucent red, face up; the housing black, top down; the spacer as it stands on the board |
 | `pushbutton-cap` | each round pushbutton (TEST, CALLS…) | on its face |
 | `knob-temperature`, `knob-ldg-elev`, `knob-integ-lt` | each pot: the temperature selectors (COCKPIT, FWD CABIN, AFT CABIN, CARGO HEAT AFT), LDG ELEV, OVHD INTEG LT | light grey, on its skirt; paint its line black |
+| `knob-selector` | each rotary selector (PACK FLOW, X BLEED, WIPER, IR MODE) | light grey, on its skirt; paint its line black |
 | `guard-korry` | each guarded Korry or round pushbutton | face up, in its guard's colour |
 | `guard-fire` | each FIRE pushbutton | face up, in its guard's colour |
 | `guard-switch` | each guarded toggle | on its plate's top, in its guard's colour |
@@ -92,7 +94,7 @@ Besides the BoM, you need:
    - **A Korry:** put its spacer on the board, around the switch; stand its LEDs on the switch and the spacer, their legs through the spacer's slots and the board; solder the LEDs and the switch. Put the housing on, its tabs in the board's slots, and the button in it, on the switch's stem. Glue the legend in the button's face, the upper legend toward the top of the panel. A FIRE pushbutton is the same, over two switches and four red LEDs.
    - **A round pushbutton:** solder its tactile switch, and press the cap onto its actuator.
 2. **Fit the guards** to the faceplate: press an insert into each block's bottom with a soldering iron, and glue a magnet into each block's and each cover cheek's pocket, a cheek's facing its block's (mind their poles). Screw the blocks on from the faceplate's back, put the cover between them, push the pin through all three, and cut it flush.
-3. **Mount the faceplate**, or its pieces, on the board's standoffs: screw the standoffs on the board's front from its back, then the faceplate on them, through its face. In a printed standoff, the screws cut their own thread: drive them in straight, and stop once they are snug. Then mount the faceplate on its lane's rails, with countersunk M3 screws into T-nuts, and push each pot's knob onto its shaft until it stops on the shaft's end: its bore turns it the right way.
+3. **Mount the faceplate**, or its pieces, on the board's standoffs: screw the standoffs on the board's front from its back, then the faceplate on them, through its face. In a printed standoff, the screws cut their own thread: drive them in straight, and stop once they are snug. Then mount the faceplate on its lane's rails, with countersunk M3 screws into T-nuts, and push each pot's knob onto its shaft until it stops on the shaft's end: its bore turns it the right way. Turn each rotary selector to its middle position, and push its knob on with its pointer straight up.
 4. **Mount the controller** behind the AIR COND board, on its four 30 mm standoffs. It takes the 12 V supply on its jack, for the lights, and the PC's USB.
 5. **Connect each panel** to its port on the controller with the cables the controller's `pin-map.md` lists: an input ribbon, an output ribbon and a power cable at most. Each board's back prints its connectors' pinouts.
 
