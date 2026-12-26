@@ -1,7 +1,9 @@
 // A round pushbutton for the panels, as the A320's TEST, CALLS or RAIN RPLNT: a printed cap on a 6 x 6 mm
-// tactile switch with a tall actuator, on the boards' `Button_Switch_THT:SW_PUSH_6mm_H13mm` footprint.
+// tactile switch with a tall actuator, on the boards' `Button_Switch_THT:SW_PUSH_6mm_H13mm` footprint
+// (KiCad's, for a 13 mm one: the same holes).
 //
-// The switch's actuator reaches up to just under the faceplate. The cap is pressed onto it, and slides in the
+// The switch's actuator, 15 mm above the board, reaches up to the faceplate's back. For another height,
+// set `tact_height`: the cap is made for one. The cap is pressed onto it, and slides in the
 // faceplate's round hole, which guides it: nothing else holds it, and it needs no guide on the board. Its
 // socket's ceiling sits on the actuator's top, so the cap's face stands `cap_protrusion` above the faceplate,
 // within the actuator's height tolerance. A groove down the socket lets the air out as it goes on.
@@ -30,10 +32,10 @@ section = true;
 pcb_thickness = 1.6;
 
 /* [Tactile switch] */
-// Same Sky TS02-66-130-BK-260-LCR-D, as its datasheet (TS02 series) draws it
+// Same Sky TS02-66-150-BK-260-LCR-D, as its datasheet (TS02 series) draws it
 tact_body = 6;  // square
 tact_body_height = 3.45;  // the metal cover's top
-tact_height = 13;  // the actuator's top, above the board (± 0.2): 130 in the part number
+tact_height = 15;  // the actuator's top, above the board, not above the switch's body (± 0.2): 150 in the part number
 tact_actuator_dia = 3.5;
 tact_travel = 0.25;  // (0.15 to 0.35)
 tact_leg_x = 3.25;  // the pins: 6.5 mm apart across x, 4.5 mm along y, as the footprint's pads

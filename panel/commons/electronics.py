@@ -67,8 +67,9 @@ PART_NUMBERS: dict[tuple[str, str | None], tuple[str, str]] = {
     ('Driver_LED:MAX7219', None): ('Analog Devices', 'MAX7219CNG+'),
     ('Display_Character:SC39-11EWA', None): ('Kingbright', 'SC39-11EWA'),
     ('Device:LED', None): ('TT Electronics/Optek', 'OVLAW4CB7'),  # the backlight's: 3 mm, white, 45°
-    # A round pushbutton's: 6 x 6 mm tactile, its actuator 13 mm high, 260 gf, long crimped pins
-    ('Switch:SW_Push', None): ('Same Sky', 'TS02-66-130-BK-260-LCR-D'),
+    # A round pushbutton's: 6 x 6 mm tactile, its actuator 15 mm above the board (its cap is made for
+    # that height), 260 gf, long crimped pins. KiCad's footprint for the 13 mm one has the same holes
+    ('Switch:SW_Push', None): ('Same Sky', 'TS02-66-150-BK-260-LCR-D'),
     # A pot: 10k linear, on the same holes as Bourns' PTV09A-4030F-B103, often out of stock. It has no bushing: the
     # board holds it. Its 6 mm D shaft is 30 mm long from the board, 12 mm past the faceplate's front, for the knob
     ('Device:R_Potentiometer_MountingPin', None): ('Same Sky', 'PT01-D130D-B103'),
@@ -98,7 +99,6 @@ DIGIKEY_PAGES = {
     'SN74HC165N': 'https://www.digikey.ch/en/products/detail/texas-instruments/SN74HC165N/376966',
     'TLC5917IN': 'https://www.digikey.ch/en/products/detail/texas-instruments/TLC5917IN/1906417',
     'SC39-11EWA': 'https://www.digikey.ch/en/products/detail/kingbright/SC39-11EWA/3084564',
-    'TS02-66-130-BK-260-LCR-D': 'https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333',
     'PT01-D130D-B103': 'https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/PT01-D130D-B103/15903929',
     '61200621621': 'https://www.digikey.ch/en/products/detail/w%C3%BCrth-elektronik/61200621621/4846913',
     '0ZRE0150FF1A': 'https://www.digikey.ch/en/products/detail/bel-fuse-inc/0ZRE0150FF1A/6230306',

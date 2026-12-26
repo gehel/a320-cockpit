@@ -10675,18 +10675,7 @@
 				)
 			)
 		)
-		(property "MPN" "TS02-66-130-BK-260-LCR-D"
-			(at 66.04 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DigiKey" "https://www.digikey.ch/en/products/detail/same-sky-formerly-cui-devices/TS02-66-130-BK-260-LCR-D/15634333"
+		(property "MPN" "TS02-66-150-BK-260-LCR-D"
 			(at 66.04 182.88 0)
 			(hide yes)
 			(show_name no)
