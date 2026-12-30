@@ -26337,7 +26337,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 168.11 96.95)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -26919,7 +26919,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 236.69 124.89)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -27501,7 +27501,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 188.43 176.96)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -28083,7 +28083,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 232.88 164.26)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -28665,7 +28665,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 150.33 96.95)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -29442,7 +29442,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 248.12 114.73)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -30219,7 +30219,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 268.44 145.21)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -30996,7 +30996,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 170.65 176.96)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -31773,7 +31773,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 231.61 187.12)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -32550,7 +32550,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 179.54 199.82)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -33327,7 +33327,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 179.54 126.16)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -34104,7 +34104,7 @@
 			(pintype "power_in")
 		)
 		(point
-			(at 3.81 -8.89)
+			(at 150.33 124.89)
 			(size 1.27)
 			(layer "B.Fab")
 		)
@@ -34692,7 +34692,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 72.5 222.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -34918,7 +34918,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 108 213.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -35144,7 +35144,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 141 222.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -35370,7 +35370,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 159.5 222.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -35596,7 +35596,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 191 222.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -35822,7 +35822,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 221 222.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -36048,7 +36048,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 251 222.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -36274,7 +36274,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 267 222.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -36500,7 +36500,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 300.5 213.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -36726,7 +36726,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 333.5 222.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -36952,7 +36952,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 333.5 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -37178,7 +37178,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 304.5 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -37404,7 +37404,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 275.5 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -37630,7 +37630,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 246.5 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -37856,7 +37856,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 221 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -38082,7 +38082,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 188.5 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -38308,7 +38308,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 159.5 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -38534,7 +38534,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 130.5 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -38760,7 +38760,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 101.5 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -38986,7 +38986,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 72.5 191.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -39212,7 +39212,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 72.5 161.225)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -39438,7 +39438,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 99 161.225)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -39664,7 +39664,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 130.5 161.225)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -39890,7 +39890,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 166.5 161.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -40116,7 +40116,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 188.5 161.225)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -40342,7 +40342,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 221.5 161.225)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -40568,7 +40568,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 246.5 161.225)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -40794,7 +40794,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 275.5 161.225)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -41020,7 +41020,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 311 161.225)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -41246,7 +41246,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 333.5 167.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -41472,7 +41472,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 333.5 130.475)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -41698,7 +41698,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 304.5 130.475)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -41924,7 +41924,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 275.5 130.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -42150,7 +42150,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 246.5 128.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -42376,7 +42376,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 217.5 130.475)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -42602,7 +42602,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 188.5 130.475)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -42828,7 +42828,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 159.5 130.475)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -43054,7 +43054,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 130.5 130.475)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -43280,7 +43280,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 101.5 130.475)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -43506,7 +43506,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 72.5 130.475)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -43732,7 +43732,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 72.5 105.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -43958,7 +43958,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 101.5 99.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -44184,7 +44184,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 130.5 99.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -44410,7 +44410,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 159.5 99.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -44636,7 +44636,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 201 99.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -44862,7 +44862,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 217.5 99.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -45088,7 +45088,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 246.5 99.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -45314,7 +45314,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 275.5 99.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -45540,7 +45540,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 305 99.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -45766,7 +45766,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 333.5 105.725)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -45992,7 +45992,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 321.5 65.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -46218,7 +46218,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 304.5 65.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -46444,7 +46444,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 275.5 65.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -46670,7 +46670,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 235.5 68.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -46896,7 +46896,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 217.5 83.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -47122,7 +47122,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 178 68.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -47348,7 +47348,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 173 68.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -47574,7 +47574,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 130.5 65.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -47800,7 +47800,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 101.5 65.975)
 			(size 2)
 			(layer "F.Fab")
 		)
@@ -48026,7 +48026,7 @@
 			(pintype "passive")
 		)
 		(point
-			(at 1.27 0)
+			(at 63 81.975)
 			(size 2)
 			(layer "F.Fab")
 		)

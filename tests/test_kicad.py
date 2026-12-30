@@ -426,6 +426,20 @@ def test_footprint_zones_are_placed_with_their_footprint(tmp_path: Path, librari
         assert {py for _, py in points} == {24, 36}
 
 
+def test_footprint_points_are_placed_with_their_footprint(tmp_path: Path, libraries: Libraries) -> None:
+    """KiCad 10 keeps a footprint's points in board coordinates, as its zones: the LED's, halfway between its pads.
+    Left at the library's, they stretch the footprint's box to the sheet's corner, and the iBoM's highlight with it."""
+    parts = [Part(ref, 'Device:LED', 'TEST', 'LED_THT:LED_D3.0mm', nets={'1': 'GND'}) for ref in ('D1', 'D2')]
+    circuit = Circuit('test', 'Test', parts, generator='test')
+    board = Board({'D1': Placement(50, 30), 'D2': Placement(100, 30, back=True)}, (0, 0, 120, 60))
+    path = tmp_path / 'test.kicad_pcb'
+    write_board(circuit, board, path, libraries=libraries)
+    _, footprints = _board_nets(path)
+    for ref, x in (('D1', '51.27'), ('D2', '101.27')):
+        (point,) = children(footprints[ref], 'point')
+        assert child(point, 'at') == ['at', x, '30']
+
+
 def test_the_barcodes_square_is_solid_on_the_back_silkscreen(tmp_path: Path, libraries: Libraries) -> None:
     """On the back, the square JLCPCB prints its barcode in is solid on the back silkscreen, 5 mm wide, and only
     silkscreen: tracks may run under it. The board's title block has the boards' version."""

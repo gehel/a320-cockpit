@@ -128,10 +128,10 @@ def _mirror(node: Node) -> None:
 
 
 def _offset(node: Node, x: float, y: float) -> None:
-    """Move a footprint's zone to its place on the board: KiCad keeps its outline in board coordinates."""
+    """Move a footprint's zone or point to its place on the board: KiCad keeps them in board coordinates."""
     if not isinstance(node, list):
         return
-    if head(node) == 'xy':
+    if head(node) in ('at', 'xy'):
         node[1:3] = [_fmt(number(node[1]) + x), _fmt(number(node[2]) + y)]
         return
     for item in node:
@@ -280,7 +280,7 @@ class _Writer:
             for item in node[5:]:
                 _mirror(item)
         for item in node[5:]:
-            if head(item) == 'zone':
+            if head(item) in ('zone', 'point'):
                 _offset(item, placement.x, placement.y)
         return node
 
