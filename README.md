@@ -21,11 +21,11 @@ Each lane's faceplates screw onto two 1515 aluminium profiles, one down each sid
 This is a work in progress:
 
 - every panel's faceplate and board is designed, and the boards are routed and pass KiCad's checks. The Korry pushbutton and the toggles' mounting are tested on hardware; [`TODO.md`](TODO.md) lists what is still to check;
-- the lights panel is the first being built: the [build log](doc/build-log/README.md) follows it;
+- the center lane's four panels are being built, the lights and AIR COND the furthest along: the [build log](doc/build-log/README.md) follows them;
 - the controller has a port for each of the center lane's four panels; the side lanes' aren't wired yet;
 - the CKPT DOOR BK UP panel above FIRE, the 3rd audio control and radio management panels, and the aft overhead are planned.
 
-![The lights panel, half assembled: its faceplate on its board, the toggles in place, the Korrys still without their buttons](doc/build-log/2026-12-16-lights-assembled.jpg)
+![The center lane being built, on its rails: the lights and AIR COND panels with their controls, ELEC and FIRE, HYD and FUEL still bare faceplates](doc/build-log/2026-12-30-center-lane-front.jpg)
 
 ## Download
 
