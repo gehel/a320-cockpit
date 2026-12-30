@@ -42,6 +42,7 @@ REPO = Path(__file__).resolve().parent.parent
 BUILD = REPO / 'build'
 KIT = BUILD / 'kit'
 FORMATS = ('stl', '3mf')
+BUILD_GUIDE = 'https://github.com/gehel/a320-cockpit/blob/main/doc/build-guide.md'
 WHOLE = 'whole'  # a faceplate cut in pieces, in one piece: the board folder's faceplate/whole/
 
 # What each board's KiBot outputs (build/pcb/<path>/) give its kit folder's pcb/, and what each is for
@@ -255,6 +256,12 @@ def faceplate_size(panel: Panel) -> str:
     return f'{face.max_x - face.min_x:g} \N{MULTIPLICATION SIGN} {face.max_y - face.min_y:g} mm'
 
 
+def ibom_link(board: Board) -> str:
+    """A link, from the kit's README, to a board's interactive assembly guide."""
+    name = f'{board.project}-ibom.html'
+    return f'[{name}]({board.folder}/pcb/{name})'
+
+
 def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
     rows = []
     for stack, panel in panels:
@@ -262,7 +269,8 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         port = f'P{PORTS.index(panel.module) + 1}' if panel.module in PORTS else 'not yet'
         pieces = len(board.pieces)
         rows.append(
-            f'| {stack.title} | {panel.title} | `{board.folder}/` | {faceplate_size(panel)} | {pieces} | {port} |'
+            f'| {stack.title} | {panel.title} | `{board.folder}/` | {faceplate_size(panel)} | {pieces} | {port}'
+            f' | {ibom_link(board)} |'
         )
     board_files = [f'  - `{Path(name).name.format(project="…")}`: {what};' for name, what in BOARD_FILES.items()]
     parts = [f'  {item};' for item in printed_parts((p for _, p in panels), '`overhead/controls.md`')]
@@ -308,9 +316,13 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         '',
         'Each lane top to bottom. The controller has a port for the center lane only so far.',
         '',
-        '| Lane | Panel | Folder | Faceplate | Pieces | Controller port |',
-        '| --- | --- | --- | --- | --- | --- |',
+        '| Lane | Panel | Folder | Faceplate | Pieces | Controller port | Assembly guide |',
+        '| --- | --- | --- | --- | --- | --- | --- |',
         *rows,
+        '',
+        f"The controller's assembly guide: {ibom_link(controller_board())}.",
+        '',
+        f'The [build guide]({BUILD_GUIDE}) takes you through the whole build.',
         '',
         '## Building a panel',
         '',

@@ -90,6 +90,8 @@ Besides the BoM, you need:
 
 ## Assembling
 
+The [build guide](doc/build-guide.md) gives the whole build in order; these are the details of its assembly steps.
+
 1. **Solder each board** with its interactive assembly guide, `pcb/…-ibom.html`: where each part goes, to tick off as you go. The silkscreen marks each Korry LED with its colour (RED, AMB, GRN, BLU, WHT).
    - **A Korry:** put its spacer on the board, around the switch; stand its LEDs on the switch and the spacer, their legs through the spacer's slots and the board; solder the LEDs and the switch. Put the housing on, its tabs in the board's slots, and the button in it, on the switch's stem. Glue the legend in the button's face, the upper legend toward the top of the panel. A FIRE pushbutton is the same, over two switches and four red LEDs.
    - **A round pushbutton:** solder its tactile switch, and press the cap onto its actuator.
@@ -156,7 +158,7 @@ Each panel lives in `panel/<area>/<panel>/`, for example `panel/overhead/lights/
 
 `parts/` holds the printed parts that don't belong to a single panel, each in OpenSCAD, its header explaining its design: the Korry pushbutton (`korry-switch/korry.scad`, our own design: a button, a housing and a spacer around an 8 × 8 mm momentary switch and two 3 mm LEDs), and the FIRE pushbutton, the same two Korrys wide, over two switches and four red LEDs; the round pushbutton without lights, as the A320's TEST and CALLS buttons (`pushbutton/pushbutton.scad`: a cap on a 6 × 6 mm tactile switch's 15 mm actuator); the guards over the guarded controls (`guard/guard.scad`: a flip-up cover over a Korry, a FIRE pushbutton, a round pushbutton or a toggle, hinged on two blocks screwed to the faceplate's front, and held closed by magnets); and the MCDU and throttle support (FreeCAD).
 
-`doc/` holds the documents for builders: [`printables.md`](doc/printables.md) is the project's page on Printables, its settings and its description. [`build-log/`](doc/build-log/README.md) shows the panels as they get built, in dated photos.
+`doc/` holds the documents for builders: [`build-guide.md`](doc/build-guide.md) takes them through the build, step by step; [`printables.md`](doc/printables.md) is the project's page on Printables, its settings and its description. [`build-log/`](doc/build-log/README.md) shows the panels as they get built, in dated photos.
 
 ## Building from source
 

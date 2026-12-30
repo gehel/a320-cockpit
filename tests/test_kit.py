@@ -1,5 +1,6 @@
 """The build kit: each board's files in its own folder, and a README that lists the panels and what they take."""
 
+import re
 import tomllib
 from pathlib import Path
 
@@ -83,6 +84,19 @@ def test_the_readme_lists_the_panels_their_ports_and_what_they_take() -> None:
     assert f'  - `korry-button`: {korrys}, opaque, face up;' in readme
     assert '  - `guard-blocks`: ' in readme
     assert 'face up, in the colour `overhead/controls.md` gives its guard;' in readme
+
+
+def test_each_board_is_linked_to_its_assembly_guide() -> None:
+    """The kit's README links to each board's interactive assembly guide, and the build guide names it."""
+    panels = kit.built_panels(OVERHEAD.stacks)
+    readme = kit.readme(panels, 'commit `abc1234`')
+    guide = (kit.REPO / 'doc' / 'build-guide.md').read_text()
+    for board in [kit.controller_board(), *(kit.panel_board(panel) for _, panel in panels)]:
+        path = f'{board.folder}/pcb/{board.project}-ibom.html'
+        assert f']({path})' in readme
+        assert f'`{path}`' in guide
+    for link in re.findall(r'\]\((?!https:)([^)#]+)', guide):
+        assert (kit.REPO / 'doc' / link).exists(), link
 
 
 def test_the_kit_holds_the_legend_sheets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
