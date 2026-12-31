@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from schematic_nets import read_nets
 
-from panel.commons import KNOB_SCAD, PANELS_SCAD, Label, PositionedComponent, Potentiometer, scad
+from panel.commons import KNOB_SCAD, PANELS_SCAD, Label, PositionedComponent, Potentiometer, SevenSegmentDisplay, scad
 from panel.commons.electronics import DIGIT, FOOTPRINTS, cable_blocks, io_map
 from panel.commons.geometry import Box, Point, segment_distance
 from panel.commons.kicad.board import write_board
@@ -37,6 +37,7 @@ from panel.overhead.lights import LDG_ELEV_SCALE
 PANELS = all_panels()
 PUSHBUTTON_SCAD = PANELS_SCAD.parents[2] / 'parts' / 'pushbutton' / 'pushbutton.scad'
 STANDOFF_SCAD = PANELS_SCAD.parents[2] / 'parts' / 'standoff' / 'standoff.scad'
+DIGIT_SPACER_SCAD = PANELS_SCAD.parents[2] / 'parts' / 'digit-spacer' / 'digit-spacer.scad'
 GUARD_CLEARANCE = 0.5  # mm, between a guard and a line: half the line's width, and some play
 TEXT_CLEARANCE = 0.7  # mm, between text and a line: half the line's width, and a gap the paint fills
 
@@ -187,6 +188,26 @@ def test_the_round_pushbuttons_bases_stand_clear_of_what_reaches_the_faceplate(p
             if part is not button:
                 assert layout.keepouts[part.ref].distance(x, y) > radius, (button.ref, part.ref)
         assert not [at for at in layout.screws if math.dist(at, (x, y)) < radius + corners], button.ref
+
+
+def test_the_digits_spacer_fits_every_display_and_the_digits_footprint(panel: Panel) -> None:
+    """The spacer (parts/digit-spacer/digit-spacer.scad) is made for each display's number of digits, stands clear of
+    the board's other parts, and has its slots over the footprint's rows of leads."""
+    spacer = scad_settings(PANELS_SCAD, DIGIT_SPACER_SCAD)
+    pads = Footprints()[FOOTPRINTS['digit']].pads
+    xs, ys = {pad.x for pad in pads}, {pad.y for pad in pads}
+    assert max(xs) - min(xs) == pytest.approx(2 * spacer['lead_row_x'])
+    assert max(ys) - min(ys) == pytest.approx(spacer['lead_row_length'])
+    layout = panel.layout()
+    digits = {part.ref for part in layout.circuit.parts if part.lib_id == DIGIT}
+    half_width = (spacer['digits'] * spacer['display_digit_pitch'] - spacer['side_gap']) / 2
+    half_length = spacer['digit_length'] / 2
+    for display in panel.components:
+        if isinstance(display, SevenSegmentDisplay):
+            assert display.digits == spacer['digits'], display.id
+            x, y = display.x, display.y
+            block = Box(x - half_width, y - half_length, x + half_width, y + half_length)
+            assert not [ref for ref, box in layout.keepouts.items() if ref not in digits and box.overlaps(block)]
 
 
 def test_boards_of_panels_as_wide_share_their_columns_and_fit_behind_the_faceplate(panel: Panel) -> None:

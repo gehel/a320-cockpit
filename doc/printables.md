@@ -26,7 +26,7 @@ To publish a release on the page, replace its files with the zip's: a folder for
 
 <!-- end -->
 
-The faceplates of a home A320 cockpit's overhead panel, for a flight simulator, and the printed parts its controls take: the Korry pushbuttons, the FIRE pushbuttons, the round pushbuttons' caps, the knobs and the guards, and the standoffs that hold each faceplate on its board. The panels' layout, controls and labels follow the A320's overhead, as Microsoft Flight Simulator shows it.
+The faceplates of a home A320 cockpit's overhead panel, for a flight simulator, and the printed parts its controls take: the Korry pushbuttons, the FIRE pushbuttons, the round pushbuttons' caps, the knobs and the guards, the standoffs that hold each faceplate on its board, and the spacers under the displays' digits. The panels' layout, controls and labels follow the A320's overhead, as Microsoft Flight Simulator shows it.
 
 Each faceplate goes on a board of its own, which carries its controls' switches and lights, its displays and its backlight. A controller board, an Arduino Mega running [MobiFlight](https://www.mobiflight.com/), reads and drives them for the simulator. The build kit has what it takes to build them.
 
@@ -77,6 +77,7 @@ None needs supports. As many as all the panels take:
 - `guard-switch`: 2, on its plate's top, in its colour
 - `guard-blocks`: 19, on their bottoms, a pair for each guard
 - `standoff`: 63, on a flat side, solid, one for each screw between a board and its faceplate
+- `digit-spacer`: 2, as it stands on the board, one for each display
 
 <!-- end -->
 
@@ -89,6 +90,8 @@ A knob pushes onto its pot's 6 mm D shaft (Same Sky PT01-D130D-B103), after the 
 A guard hinges on two blocks screwed to the faceplate from behind. Each takes two M3 × 6 mm countersunk screws, two short M3 heat-set inserts, four 3 × 2 mm magnets, which hold it closed, and a piece of 1.75 mm filament for its pin.
 
 A standoff holds a faceplate 15 mm in front of its board, at each of the board's screws: a hexagon, which prints lying on a flat side, and solid. The screws cut their own thread in it: an M3 × 8 mm countersunk screw through the faceplate into one end, and an M3 × 8 mm pan head screw through the board into the other.
+
+A digit spacer goes under a display's three 0.39" 7-segment digits (Kingbright SC39-11's package), and raises them 4 mm toward the faceplate: it is made for 6 mm leads through a 1 mm thick board.
 
 The faceplates and the printed parts are in the public domain (CC0 1.0): print them, change them, share them. The boards are under the CERN Open Hardware Licence version 2, Permissive, and the code under the Apache License 2.0 ([the licenses](https://github.com/gehel/a320-cockpit/blob/main/LICENSE.md)).
 

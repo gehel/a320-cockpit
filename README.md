@@ -62,6 +62,7 @@ Besides the BoM, you need:
 - for each Korry, its three printed parts, and its legend, printed on transparency film and glued in the button's face (the switch and its two 3 mm LEDs are on the board's BoM as one part, the LEDs in the A320's lights' colours: the board marks each beside its LED);
 - for each FIRE pushbutton, its three printed parts, the button in translucent red, and its legend, clear with black letters, from the same sheet as the Korrys' (its two momentary switches and four red LEDs are on the board's BoM as one part);
 - for each round pushbutton, its printed cap;
+- for each display, its printed spacer (`digit-spacer`), which raises its three digits toward the faceplate: it is made for digits with 6 mm leads on a 1 mm thick board (for another, set `lead_length` and `pcb_thickness` in `parts/digit-spacer/digit-spacer.scad`: a 1.6 mm board takes a 3.4 mm spacer rather than 4 mm);
 - for each pot, its printed knob, which pushes onto the shaft (a bought knob takes a 6 mm D shaft, at most 10.5 mm deep: the shaft stands 12 mm out of the faceplate);
 - for each rotary selector, its printed knob, which pushes onto the switch's knurled shaft (6 mm, 18 teeth, 12 mm long past its bushing; for another, set its sizes in `parts/knob/knob.scad`);
 - for each guard (the list of controls gives the guarded controls, with their colours), its printed cover and pair of blocks, two M3 × 6 mm countersunk screws (ISO 10642), two short M3 heat-set inserts (3 mm long, in a 4 mm hole), four 3 × 2 mm neodymium magnets and a piece of 1.75 mm filament for its pin;
@@ -85,6 +86,7 @@ Besides the BoM, you need:
 | `guard-switch` | each guarded toggle | on its plate's top, in its guard's colour |
 | `guard-blocks` | each guard, a pair | on their bottoms |
 | `standoff` | each screw between a board and its faceplate | on a flat side, solid (4 perimeters, or 100 % infill) |
+| `digit-spacer` | each display (BAT 1, BAT 2) | as it stands on the board |
 
 **The legends:** print `printed-parts/korry-legends-A4.svg` at its actual size on transparency film, and cut the legends out along their marks. The sheet's notes say which switch takes each. For film cut in 10 × 10 cm squares, print the same legends on the 4 sheets `printed-parts/korry-legends-10x10cm-1.svg` to `-4.svg` instead, and the A4 sheet on paper for its notes. To print on the film's back face, glued printed side down against the button, print the mirrored sheets instead: `korry-legends-A4-mirrored.svg`, `korry-legends-10x10cm-mirrored-1.svg`…
 
@@ -95,6 +97,7 @@ The [build guide](doc/build-guide.md) gives the whole build in order; these are 
 1. **Solder each board** with its interactive assembly guide, `pcb/…-ibom.html`: where each part goes, to tick off as you go. The silkscreen marks each Korry LED with its colour (RED, AMB, GRN, BLU, WHT).
    - **A Korry:** put its spacer on the board, around the switch; stand its LEDs on the switch and the spacer, their legs through the spacer's slots and the board; solder the LEDs and the switch. Put the housing on, its tabs in the board's slots, and the button in it, on the switch's stem. Glue the legend in the button's face, the upper legend toward the top of the panel. A FIRE pushbutton is the same, over two switches and four red LEDs.
    - **A round pushbutton:** solder its tactile switch, and press the cap onto its actuator before the faceplate goes on: the cap's base, wider than the faceplate's hole, keeps it from coming out.
+   - **A display:** stand its spacer on the board, put its digits' leads through the spacer and the board, press the digits down flat, and solder them from the back.
 2. **Fit the guards** to the faceplate: press an insert into each block's bottom with a soldering iron, and glue a magnet into each block's and each cover cheek's pocket, a cheek's facing its block's (mind their poles). Screw the blocks on from the faceplate's back, put the cover between them, push the pin through all three, and cut it flush.
 3. **Mount the faceplate**, or its pieces, on the board's standoffs: screw the standoffs on the board's front from its back, then the faceplate on them, through its face. In a printed standoff, the screws cut their own thread: drive them in straight, and stop once they are snug. Then mount the faceplate on its lane's rails, with countersunk M3 screws into T-nuts, and push each pot's knob onto its shaft until it stops on the shaft's end: its bore turns it the right way. Turn each rotary selector to its middle position, and push its knob on with its pointer straight up.
 4. **Mount the controller** behind the AIR COND board, on its four 30 mm standoffs. It takes the 12 V supply on its jack, for the lights, and the PC's USB.

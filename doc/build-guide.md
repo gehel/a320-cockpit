@@ -31,7 +31,7 @@ Each board has an interactive assembly guide, an HTML page to open in a browser:
 On a panel's board:
 
 1. **The back first**, lowest parts first: resistors, chip sockets, capacitors, connectors. Their joints are on the front, where the switches would cover them.
-2. **Then the front**: the backlight LEDs, the Korrys and FIRE pushbuttons, the round pushbuttons, the pots, the rotary selectors, the toggles and the digits. Put a Korry's spacer on before its switch and LEDs: [Assembling](../README.md#assembling) has the steps, and the board marks each LED's colour.
+2. **Then the front**: the backlight LEDs, the Korrys and FIRE pushbuttons, the round pushbuttons, the pots, the rotary selectors, the toggles and the digits. Put a Korry's spacer on before its switch and LEDs, and a display's before its digits: [Assembling](../README.md#assembling) has the steps, and the board marks each LED's colour.
 3. **Check** for shorts between each supply (`+5V`, `+5VL`, `+12V`) and GND, then put the chips in their sockets, their notches as the silkscreen shows.
 
 Mind which way round the LEDs, the electrolytic capacitors, the diodes and the chips go.

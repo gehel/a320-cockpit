@@ -25,6 +25,7 @@ from panel.commons import (
     Potentiometer,
     PushButton,
     RotarySelector,
+    SevenSegmentDisplay,
 )
 from panel.commons.controller import PANELS as PORTS
 from panel.commons.controller import PCB_DIR as CONTROLLER_PCB
@@ -115,6 +116,11 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
     'standoff': (
         'on a flat side, solid, one for each screw between a board and its faceplate',
         lambda panel: len(panel.layout().screws),
+    ),
+    # Under each display's digits
+    'digit-spacer': (
+        'as it stands on the board, one for each display',
+        _each(lambda component: isinstance(component, SevenSegmentDisplay)),
     ),
 }
 # The Korrys' legends, every panel's on one A4 sheet, and on 10 cm sheets, each also mirrored: `make legends`
@@ -290,7 +296,7 @@ def readme(panels: list[tuple[Stack, Panel]], commit: str) -> str:
         ' Manager.',
         '- `printed-parts/`: the parts each Korry, FIRE pushbutton and round pushbutton takes, whatever its panel,'
         " the pots' and the rotary selectors' knobs, the guards over the guarded controls, the standoffs between each"
-        ' board and its faceplate,'
+        " board and its faceplate, the spacers under the displays' digits,"
         ' and'
         f" `{LEGEND_SHEET}`, every Korry's and FIRE pushbutton's legend on one A4 sheet, with which switch takes"
         f' each, and the same legends on {len(small)} sheets of 10 \N{MULTIPLICATION SIGN} 10 cm (`{small[0]}`…),'
