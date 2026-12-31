@@ -92,7 +92,7 @@ PRINTED_PARTS: dict[str, tuple[str, Callable[[Panel], int]]] = {
     'fire-button': ('translucent red, face up', _each(_fire)),
     'fire-housing': ('black, top down', _each(_fire)),
     'fire-spacer': ('as it stands on the board', _each(_fire)),
-    'pushbutton-cap': ('on its face', _each(lambda component: isinstance(component, PushButton))),
+    'pushbutton-cap': ('standing on its base', _each(lambda component: isinstance(component, PushButton))),
     # On each pot's shaft, after the A320's knob it stands for
     **{f'knob-{knob}': ('light grey, on its skirt, its line painted black', _each(_knob(knob))) for knob in KNOBS},
     # On each rotary selector's knurled shaft

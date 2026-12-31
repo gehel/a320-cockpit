@@ -77,7 +77,7 @@ Besides the BoM, you need:
 | --- | --- | --- |
 | `korry-button`, `korry-housing`, `korry-spacer` | each Korry pushbutton | the button opaque, face up; the housing black, top down; the spacer as it stands on the board |
 | `fire-button`, `fire-housing`, `fire-spacer` | each FIRE pushbutton | the button translucent red, face up; the housing black, top down; the spacer as it stands on the board |
-| `pushbutton-cap` | each round pushbutton (TEST, CALLS…) | on its face |
+| `pushbutton-cap` | each round pushbutton (TEST, CALLS…) | standing on its base |
 | `knob-temperature`, `knob-ldg-elev`, `knob-integ-lt` | each pot: the temperature selectors (COCKPIT, FWD CABIN, AFT CABIN, CARGO HEAT AFT), LDG ELEV, OVHD INTEG LT | light grey, on its skirt; paint its line black |
 | `knob-selector` | each rotary selector (PACK FLOW, X BLEED, WIPER, IR MODE) | light grey, on its skirt; paint its line black |
 | `guard-korry` | each guarded Korry or round pushbutton | face up, in its guard's colour |
@@ -94,7 +94,7 @@ The [build guide](doc/build-guide.md) gives the whole build in order; these are 
 
 1. **Solder each board** with its interactive assembly guide, `pcb/…-ibom.html`: where each part goes, to tick off as you go. The silkscreen marks each Korry LED with its colour (RED, AMB, GRN, BLU, WHT).
    - **A Korry:** put its spacer on the board, around the switch; stand its LEDs on the switch and the spacer, their legs through the spacer's slots and the board; solder the LEDs and the switch. Put the housing on, its tabs in the board's slots, and the button in it, on the switch's stem. Glue the legend in the button's face, the upper legend toward the top of the panel. A FIRE pushbutton is the same, over two switches and four red LEDs.
-   - **A round pushbutton:** solder its tactile switch, and press the cap onto its actuator.
+   - **A round pushbutton:** solder its tactile switch, and press the cap onto its actuator before the faceplate goes on: the cap's base, wider than the faceplate's hole, keeps it from coming out.
 2. **Fit the guards** to the faceplate: press an insert into each block's bottom with a soldering iron, and glue a magnet into each block's and each cover cheek's pocket, a cheek's facing its block's (mind their poles). Screw the blocks on from the faceplate's back, put the cover between them, push the pin through all three, and cut it flush.
 3. **Mount the faceplate**, or its pieces, on the board's standoffs: screw the standoffs on the board's front from its back, then the faceplate on them, through its face. In a printed standoff, the screws cut their own thread: drive them in straight, and stop once they are snug. Then mount the faceplate on its lane's rails, with countersunk M3 screws into T-nuts, and push each pot's knob onto its shaft until it stops on the shaft's end: its bore turns it the right way. Turn each rotary selector to its middle position, and push its knob on with its pointer straight up.
 4. **Mount the controller** behind the AIR COND board, on its four 30 mm standoffs. It takes the 12 V supply on its jack, for the lights, and the PC's USB.

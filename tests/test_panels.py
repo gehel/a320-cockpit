@@ -35,6 +35,7 @@ from panel.commons.panel import Panel, all_panels
 from panel.overhead.lights import LDG_ELEV_SCALE
 
 PANELS = all_panels()
+PUSHBUTTON_SCAD = PANELS_SCAD.parents[2] / 'parts' / 'pushbutton' / 'pushbutton.scad'
 STANDOFF_SCAD = PANELS_SCAD.parents[2] / 'parts' / 'standoff' / 'standoff.scad'
 GUARD_CLEARANCE = 0.5  # mm, between a guard and a line: half the line's width, and some play
 TEXT_CLEARANCE = 0.7  # mm, between text and a line: half the line's width, and a gap the paint fills
@@ -169,6 +170,23 @@ def test_the_standoffs_stand_clear_of_the_boards_parts_and_the_faceplates_holes(
         standoff = Box.around(x, y, corners)
         assert not [ref for ref, box in parts.items() if box.overlaps(standoff)], (x, y)
         assert not [box for box in keepouts if box.overlaps(standoff)], (x, y)
+
+
+def test_the_round_pushbuttons_bases_stand_clear_of_what_reaches_the_faceplate(panel: Panel) -> None:
+    """Each cap's base, wider than its hole (parts/pushbutton/pushbutton.scad), is just behind the faceplate, clear of
+    the other parts the faceplate places and of the standoffs. The backlight's LEDs stay below it."""
+    radius = scad_settings(PUSHBUTTON_SCAD)['base_dia'] / 2
+    corners = scad_settings(STANDOFF_SCAD)['across_flats'] / math.sqrt(3)
+    layout = panel.layout()
+    front = [part for part in layout.circuit.parts if part.position and part.ref[0] != 'D']
+    for button in front:
+        if button.footprint != FOOTPRINTS['pushbutton']:
+            continue
+        x, y = layout.keepouts[button.ref].center
+        for part in front:
+            if part is not button:
+                assert layout.keepouts[part.ref].distance(x, y) > radius, (button.ref, part.ref)
+        assert not [at for at in layout.screws if math.dist(at, (x, y)) < radius + corners], button.ref
 
 
 def test_boards_of_panels_as_wide_share_their_columns_and_fit_behind_the_faceplate(panel: Panel) -> None:

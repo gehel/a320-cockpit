@@ -67,7 +67,7 @@ None needs supports. As many as all the panels take:
 - `fire-button`: 3, translucent red, face up
 - `fire-housing`: 3, black, top down
 - `fire-spacer`: 3, as it stands on the board
-- `pushbutton-cap`: 17, on its face
+- `pushbutton-cap`: 17, standing on its base
 - `knob-temperature`: 4, light grey, on its skirt, its line painted black
 - `knob-ldg-elev`: 1, light grey, on its skirt, its line painted black
 - `knob-integ-lt`: 1, light grey, on its skirt, its line painted black
@@ -82,7 +82,7 @@ None needs supports. As many as all the panels take:
 
 A Korry is a printed button, housing and spacer over an 8 × 8 mm push switch and two 3 mm LEDs, which light its legends. Print the legend sheet on transparency film, at its actual size, or the `korry-legends-10x10cm` sheets on film cut in 10 × 10 cm squares, cut the legends out and glue each in its button's face: the A4 sheet says which switch takes each. The `-mirrored` sheets print on the film's back face, glued printed side down. A FIRE pushbutton is as wide as two Korrys, over two of their switches and four red LEDs: its button glows red, FIRE and PUSH dark on it.
 
-A round pushbutton's cap goes on a 6 × 6 mm tactile switch with a 15 mm actuator, measured from the board (Same Sky TS02-66-150), and slides in the faceplate's hole.
+A round pushbutton's cap goes on a 6 × 6 mm tactile switch with a 15 mm actuator, measured from the board (Same Sky TS02-66-150), and slides in the faceplate's hole. Its base, wider than the hole, holds it behind the faceplate: put the caps on before the faceplate.
 
 A knob pushes onto its pot's 6 mm D shaft (Same Sky PT01-D130D-B103), after the A320's: the zone and cargo temperature selectors' (`knob-temperature`), LDG ELEV's and OVHD INTEG LT's. Its bore turns it to its scale: the temperature and OVHD INTEG LT knobs point straight up halfway, LDG ELEV's at AUTO at its stop. The list of controls, `controls.md`, says which pot takes which. A rotary selector's knob (`knob-selector`) pushes onto its RS264 switch's knurled shaft, 6 mm with 18 teeth, its pointer straight up at the middle position. Paint each knob's line black.
 

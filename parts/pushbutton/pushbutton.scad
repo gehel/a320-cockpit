@@ -4,14 +4,17 @@
 //
 // The switch's actuator, 15 mm above the board, reaches up to the faceplate's back. For another height,
 // set `tact_height`: the cap is made for one. The cap is pressed onto it, and slides in the
-// faceplate's round hole, which guides it: nothing else holds it, and it needs no guide on the board. Its
+// faceplate's round hole, which guides it: it needs no guide on the board. Its base, wider than the hole, stops
+// against the faceplate's back, so that the cap can't come out: at rest it stays `base_gap` short of it, for the
+// actuator's and the standoffs' tolerances, less than the socket's depth, so that the cap stays on the actuator. Its
 // socket's ceiling sits on the actuator's top, so the cap's face stands `cap_protrusion` above the faceplate,
 // within the actuator's height tolerance. A groove down the socket lets the air out as it goes on.
 //
-// Print the cap on its face: it needs no supports. The socket should take a firm push; if it is loose on the
-// actuator, a drop of glue holds it.
+// Print the cap standing on its base: it needs no supports, the socket's ceiling is a short bridge. The socket
+// should take a firm push; if it is loose on the actuator, a drop of glue holds it.
 //
-// Assemble: solder the switch; press the cap onto its actuator, then fit the faceplate over the caps.
+// Assemble: solder the switch; press the cap onto its actuator, then fit the faceplate over the caps: they
+// don't go in from its front.
 //
 // Open this file to see the pushbutton assembled on its board, behind a piece of faceplate. Pick a part to
 // print in the Customizer, or on the command line (`make parts` renders them all):
@@ -48,6 +51,8 @@ socket_depth = 4;  // over the actuator's top
 socket_fit = 0.05;  // added to the actuator's diameter: printed holes come out smaller
 vent = 0.5;  // the groove down the socket's side, square
 face_chamfer = 0.5;
+base_dia = 10;  // wider than the faceplate's hole, which it can't pass
+base_gap = 0.5;  // between the base and the faceplate's back, at rest
 
 /* [Hidden] */
 include <../../panel/commons/panels.scad>
@@ -62,11 +67,16 @@ cap_top = board_gap + backplate_thickness + cap_protrusion;
 cap_bottom = tact_height - socket_depth;
 cap_height = cap_top - cap_bottom;
 socket_dia = tact_actuator_dia + socket_fit;
+base_height = board_gap - base_gap - cap_bottom;  // a flat disc, up to base_gap from the faceplate's back
 
 assert(cap_bottom <= board_gap - 1, "the cap's bottom is in the faceplate's hole: the faceplate doesn't guide it all along");
 assert(cap_bottom - tact_travel >= tact_body_height + 1, "the cap reaches down to the switch's body");
 assert(cap_top - tact_height >= 1.5, "the cap's head over the actuator is too thin: is the actuator too tall?");
 assert(cap_dia - socket_dia >= 2, "the cap's wall around the actuator is too thin");
+assert(base_dia >= hole + 2, "the cap's base is too narrow for the faceplate to hold it");
+assert(base_height >= 1, "the cap's base is too thin");
+assert(base_gap >= 0.3, "the cap's base may press on the faceplate: the actuator is up to 0.2 mm taller");
+assert(base_gap + tact_travel <= socket_depth - 1, "the cap can come off the actuator before its base stops it");
 assert(cap_protrusion > tact_travel, "pushed, the cap would go into the faceplate");
 
 // The cap, its bottom at z = 0, socket down
@@ -74,7 +84,9 @@ module cap() {
     color("#333") difference() {
         rotate_extrude() polygon([
             [0, 0],
-            [cap_dia / 2, 0],
+            [base_dia / 2, 0],
+            [base_dia / 2, base_height],
+            [cap_dia / 2, base_height],
             [cap_dia / 2, cap_height - face_chamfer],
             [cap_dia / 2 - face_chamfer, cap_height],
             [0, cap_height],
@@ -128,7 +140,7 @@ module assembly(pushed=0, section=false) {
 
 assert(part == "assembly" || part == "cap", str("no such part: ", part));
 if (part == "cap")
-    // On its face
-    translate([0, 0, cap_height]) rotate([180, 0, 0]) cap();
+    // On its base, as it stands
+    cap();
 else
     assembly(pushed=pushed, section=section);
